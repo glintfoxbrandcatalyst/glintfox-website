@@ -62,3 +62,25 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #C8FF00;
 }
+
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+/* Custom Cursor Ring Styles */
+.custom-cursor-ring {
+  border: 1px solid rgba(10, 10, 10, 0.4);
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.dark .custom-cursor-ring {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.custom-cursor-ring.hovered {
+  border-color: rgba(200, 255, 0, 0.8) !important;
+  background-color: rgba(200, 255, 0, 0.25) !important;
+}

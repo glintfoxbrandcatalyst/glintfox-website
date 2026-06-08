@@ -38,15 +38,14 @@ export function Navbar() {
           animate={{
             y: isScrolled ? 15 : 24,
             opacity: 1,
-            backgroundColor: isScrolled ? "rgba(255, 255, 255, 0.75)" : "rgba(255, 255, 255, 0)",
-            borderColor: isScrolled ? "rgba(10, 10, 10, 0.08)" : "rgba(10, 10, 10, 0)",
-            boxShadow: isScrolled ? "0 10px 30px -10px rgba(10, 10, 10, 0.08)" : "0 0 0 rgba(0, 0, 0, 0)",
-            backdropFilter: isScrolled ? "blur(16px)" : "blur(0px)",
+            backgroundColor: "rgba(255, 255, 255, 0.75)",
+            borderColor: "rgba(10, 10, 10, 0.08)",
+            boxShadow: isScrolled ? "0 10px 30px -10px rgba(10, 10, 10, 0.08)" : "0 4px 20px -5px rgba(10, 10, 10, 0.02)",
+            backdropFilter: "blur(16px)",
           }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className={cn(
-            "w-full max-w-5xl rounded-full border px-6 py-3 md:py-4 flex items-center justify-between transition-all duration-300",
-            !isScrolled && "border-transparent"
+            "w-full max-w-5xl rounded-full border px-6 py-3 md:py-4 flex items-center justify-between transition-all duration-300"
           )}
         >
           {/* Logo */}
