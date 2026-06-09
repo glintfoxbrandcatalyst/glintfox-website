@@ -114,9 +114,11 @@ export function Services() {
                 transition={{
                   duration: 0.4,
                   ease: "easeInOut",
-                  delay: 0.13,
+                  delay: 0.15,
                 }}
-                className="flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b from-[#fa95f0] to-[#7C0170] bg-clip-text text-transparent font-black"
+                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b from-[#fa95f0] to-[#7C0170] bg-clip-text text-transparent font-black ${
+                  isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
+                }`}
               >
                 {srv.hoverTitle || label}
               </motion.span>
@@ -157,8 +159,8 @@ export function Services() {
           style={{
             width: `${HOVER_IMAGE_WIDTH}px`,
             height: "90px",
-            left: isImageLeft ? `-${HOVER_IMAGE_WIDTH - 20}px` : "auto",
-            right: isImageLeft ? "auto" : `-${HOVER_IMAGE_WIDTH - 20}px`,
+            left: isImageLeft ? "0px" : "auto",
+            right: isImageLeft ? "auto" : "0px",
           }}
         >
           <img
