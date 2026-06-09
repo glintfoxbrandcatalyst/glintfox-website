@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Syne, Outfit } from "next/font/google";
+import { Syne, Outfit, Anton } from "next/font/google";
 import { SmokeCursor } from "@/components/SmokeCursor";
 import "./globals.css";
 
@@ -16,10 +16,19 @@ const outfit = Outfit({
   subsets: ["latin"],
   display: "swap",
 });
+
+const anton = Anton({
+  variable: "--font-anton",
+  subsets: ["latin"],
+  weight: "400",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: "Glintfox Brand Catalyst | Kinetic Digital Marketing Agency",
   description: "A premium digital agency specializing in SEO, Paid Ads, Social Media, Web Design, and Brand Strategy that drives exponential growth.",
 };
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -28,7 +37,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${outfit.variable} h-full scroll-smooth antialiased`}
+      className={`${syne.variable} ${outfit.variable} ${anton.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#C8FF00] selection:text-[#0A0A0A]">
         {children}

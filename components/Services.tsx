@@ -4,6 +4,9 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 
+const HOVER_IMAGE_WIDTH = 140 // in pixels (adjustable)
+const HOVER_IMAGE_GAP = 12    // gap between image and hovered text in pixels (adjustable)
+
 const SERVICES_DATA = [
   {
     id: "brand-design",
@@ -79,53 +82,90 @@ export function Services() {
 
     const isHovered = hoveredId === id
     const idx = SERVICES_DATA.findIndex((s) => s.id === id)
-    const isImageLeft = idx !== -1 && idx % 2 !== 0
+    const isImageLeft = idx !== -1 && idx % 2 === 0
 
     return (
-      <div 
-        className={`flex items-center ${isImageLeft ? "flex-row-reverse" : "flex-row"}`}
-        onMouseEnter={() => setHoveredId(id)}
-        onMouseLeave={() => setHoveredId(null)}
-      >
-        <span 
-          className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] hover:text-[#6366f1] transition-colors duration-300 cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-12 sm:h-16 md:h-20"
-          style={isHovered ? { color: "#6366f1" } : {}}
-        >
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={isHovered ? "hovered" : "normal"}
-              initial={{ y: 20, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: -20, opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-            >
-              {isHovered && srv.hoverTitle ? srv.hoverTitle : label}
-            </motion.span>
-          </AnimatePresence>
-        </span>
-        <motion.div
-          initial={{ width: 0, opacity: 0 }}
+      <div className="relative flex items-center">
+        <motion.span
+          layout
+          onMouseEnter={() => setHoveredId(id)}
+          onMouseLeave={() => setHoveredId(null)}
+          className="font-anton text-xl sm:text-2xl md:text-3xl lg:text-5xl font-black uppercase tracking-wide cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-10 md:h-12 antialiased whitespace-nowrap"
           animate={{
-            width: isHovered ? "140px" : 0,
-            opacity: isHovered ? 1 : 0,
-            marginRight: isHovered ? 12 : 0,
-            marginLeft: isHovered ? 12 : 0,
+            color: isHovered ? "#7C0170" : "#0A0A0A",
+            scale: isHovered ? 1.02 : 1
           }}
-          transition={{ type: "spring", stiffness: 180, damping: 22 }}
-          className="h-10 sm:h-14 md:h-16 overflow-hidden flex-shrink-0 flex items-center justify-center"
+          transition={{
+            color: { duration: 0.3 },
+            scale: { duration: 0.3 },
+            layout: { duration: 0.35, ease: [0.33, 1, 0.68, 1] }
+          }}
         >
-          <motion.div
-            animate={{
-              scale: isHovered ? 1 : 0.6,
-              rotate: isHovered ? (isImageLeft ? 4 : -4) : 0,
+
+          <AnimatePresence mode="popLayout" initial={false}>
+            {isHovered ? (
+              <motion.span
+                key="hovered"
+                initial={{ y: 30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: 30, opacity: 0 }}
+                transition={{
+                  duration: 0.4,
+                  ease: "easeInOut",
+                  delay: 0.13,
+                }}
+                className="flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b from-[#fa95f0] to-[#7C0170] bg-clip-text text-transparent font-black"
+              >
+                {srv.hoverTitle || label}
+              </motion.span>
+            ) : (
+              <motion.span
+                key="normal"
+                initial={{ y: -30, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                exit={{ y: -30, opacity: 0 }}
+                transition={{
+                  duration: 0.4,
+                  ease: "easeInOut",
+                  delay: 0,
+                }}
+                className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
+              >
+                {label}
+              </motion.span>
+            )}
+          </AnimatePresence>
+        </motion.span>
+
+        <motion.div
+          initial={{ scale: 0, opacity: 0, y: "-50%", rotate: 0 }}
+          animate={{
+            scale: isHovered ? 1 : 0,
+            opacity: isHovered ? 1 : 0,
+            rotate: isHovered ? (isImageLeft ? -6 : 6) : 0,
+            y: "-50%"
+          }}
+          transition={{
+            type: "spring",
+            stiffness: 180,
+            damping: 22,
+            delay: isHovered ? 0.13 : 0
+          }}
+          className={`absolute pointer-events-none z-10 w-24 h-16 sm:w-28 sm:h-20 md:w-36 md:h-24 rounded-xl overflow-hidden border border-black/10 shadow-xl bg-neutral-900 top-1/2 ${
+            isImageLeft ? "-left-10 sm:-left-14 md:-left-18" : "-right-10 sm:-right-14 md:-right-18"
+          }`}
+        >
+          <img
+            src={srv.image}
+            alt=""
+            className="w-full h-full object-cover transition-all duration-500 ease-out"
+            style={{
+              filter: isHovered ? "grayscale(0%) contrast(100%)" : "grayscale(30%) contrast(90%)",
             }}
-            transition={{ duration: 0.3 }}
-            className="w-[140px] h-full overflow-hidden rounded-xl sm:rounded-2xl border border-black/10 shadow-md flex-shrink-0 bg-neutral-900"
-          >
-            <img src={srv.image} alt="" className="w-full h-full object-cover" />
-          </motion.div>
+          />
         </motion.div>
       </div>
+
     )
   }
 
@@ -134,6 +174,21 @@ export function Services() {
       <span className="text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider text-black/35 font-sans px-1 select-none self-center">
         ({tag})
       </span>
+    )
+  }
+
+  const renderRowDividerImage = (src: string) => {
+    return (
+      <motion.div
+        whileHover={{ scale: 1.1, rotate: 2 }}
+        className="w-12 h-7 sm:w-16 sm:h-9 md:w-20 md:h-11 rounded-full overflow-hidden border border-black/10 shadow-sm mx-2 sm:mx-3 flex-shrink-0 select-none self-center bg-neutral-100 cursor-pointer hidden sm:flex"
+      >
+        <img
+          src={src}
+          alt=""
+          className="w-full h-full object-cover filter  contrast-125  transition-all duration-500 ease-out"
+        />
+      </motion.div>
     )
   }
 
@@ -162,16 +217,46 @@ export function Services() {
 
         {/* Kinetic Typographic Stack */}
         <div className="w-full flex flex-col gap-4 md:gap-6 items-center">
-          {SERVICES_DATA.map((srv, idx) => (
-            <div 
-              key={srv.id} 
-              className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl"
-            >
-              {renderParenthesisTag(srv.tag)}
-              {renderServiceText(srv.id, srv.title)}
-              {renderParenthesisTag("0" + (idx + 1))}
-            </div>
-          ))}
+          {/* Row 1 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("STRATEGY")}
+            {renderServiceText("brand-design", "Brand & Design")}
+            {renderParenthesisTag("DESIGN")}
+          </div>
+
+          {/* Row 2 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("DESIGN")}
+            {renderServiceText("web-experience", "Web Experience")}
+            {renderRowDividerImage("/images/seo.png")}
+            {renderServiceText("seo-architecture", "SEO Architecture")}
+            {renderParenthesisTag("SEARCH")}
+          </div>
+
+          {/* Row 3 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("ACQUISITION")}
+            {renderServiceText("paid-ads", "High-ROAS Paid Ads")}
+            {renderRowDividerImage("/images/ads.png")}
+            {renderServiceText("conversion-opt", "Conversion Optimization")}
+            {renderParenthesisTag("VELOCITY")}
+          </div>
+
+          {/* Row 4 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("CREATIVE")}
+            {renderServiceText("social-amplification", "Social Amplification")}
+            {renderRowDividerImage("/images/ai.png")}
+            {renderServiceText("ai-logic", "AI Chatbots & Logic")}
+            {renderParenthesisTag("INTELLIGENCE")}
+          </div>
+
+          {/* Row 5 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 w-full max-w-6xl">
+            {renderParenthesisTag("CINEMA")}
+            {renderServiceText("video-production", "Video Production")}
+            {renderParenthesisTag("GLOBAL")}
+          </div>
         </div>
       </div>
     </section>

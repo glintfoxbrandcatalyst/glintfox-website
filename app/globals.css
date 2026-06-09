@@ -17,6 +17,7 @@
   --color-accent-hover: var(--brand-accent-hover);
   --font-display: var(--font-display);
   --font-sans: var(--font-sans);
+  --font-anton: var(--font-anton);
 }
 
 @layer base {
