@@ -75,6 +75,32 @@ const SERVICES_DATA = [
 
 export function Services() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+
+  const handleMouseEnter = (id: string) => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = null
+    }
+    setHoveredId(id)
+  }
+
+  const handleMouseLeave = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current)
+    }
+    timeoutRef.current = setTimeout(() => {
+      setHoveredId(null)
+    }, 100)
+  }
+
+  React.useEffect(() => {
+    return () => {
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current)
+      }
+    }
+  }, [])
 
   const renderServiceText = (id: string, label: string) => {
     const srv = SERVICES_DATA.find((s) => s.id === id)
@@ -87,8 +113,8 @@ export function Services() {
     return (
       <div 
         className={`relative flex items-center ${isHovered ? "z-20" : "z-0"}`}
-        onMouseEnter={() => setHoveredId(id)}
-        onMouseLeave={() => setHoveredId(null)}
+        onMouseEnter={() => handleMouseEnter(id)}
+        onMouseLeave={handleMouseLeave}
       >
         <motion.span
           layout
@@ -109,12 +135,15 @@ export function Services() {
               <motion.span
                 key="hovered"
                 initial={{ y: 30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: 30, opacity: 0 }}
-                transition={{
-                  duration: 0.4,
-                  ease: "easeInOut",
-                  delay: 0.15,
+                animate={{
+                  y: 0,
+                  opacity: 1,
+                  transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
+                }}
+                exit={{
+                  y: 30,
+                  opacity: 0,
+                  transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
                 }}
                 className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b from-[#fa95f0] to-[#7C0170] bg-clip-text text-transparent font-black ${
                   isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
@@ -126,12 +155,15 @@ export function Services() {
               <motion.span
                 key="normal"
                 initial={{ y: -30, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                exit={{ y: -30, opacity: 0 }}
-                transition={{
-                  duration: 0.4,
-                  ease: "easeInOut",
-                  delay: 0,
+                animate={{
+                  y: 0,
+                  opacity: 1,
+                  transition: { duration: 0.35, ease: [0.33, 1, 0.68, 1] }
+                }}
+                exit={{
+                  y: -30,
+                  opacity: 0,
+                  transition: { duration: 0.3, ease: [0.33, 1, 0.68, 1] }
                 }}
                 className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
               >
@@ -153,7 +185,6 @@ export function Services() {
             type: "spring",
             stiffness: 180,
             damping: 22,
-            delay: isHovered ? 0.13 : 0
           }}
           className="absolute pointer-events-none z-10 rounded-xl overflow-hidden border border-black/10 shadow-xl bg-neutral-900 top-1/2 hidden sm:block"
           style={{
@@ -179,7 +210,7 @@ export function Services() {
 
   const renderParenthesisTag = (tag: string) => {
     return (
-      <span className="text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider text-black/35 font-sans px-1 select-none self-center">
+      <span className="text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider text-black/35 font-sans px-1 select-none self-center pointer-events-none">
         ({tag})
       </span>
     )
