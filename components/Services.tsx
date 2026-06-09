@@ -1,78 +1,131 @@
 "use client"
-import React, { useEffect, useRef } from "react"
+
+import React, { useState } from "react"
 import { motion } from "framer-motion"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
-import { Search, TrendingUp, Share2, Compass, ArrowUpRight } from "lucide-react"
-gsap.registerPlugin(ScrollTrigger)
-const SERVICES = [
+
+const SERVICES_DATA = [
   {
-    icon: Search,
+    id: "brand-design",
+    title: "Brand & Design",
+    tag: "STRATEGY",
+    image: "/images/strategy.png",
+  },
+  {
+    id: "web-experience",
+    title: "Web Experience",
+    tag: "DESIGN",
+    image: "/images/strategy.png",
+  },
+  {
+    id: "seo-architecture",
     title: "SEO Architecture",
-    tag: "Visibility",
-    desc: "Dominating search engines with custom indexing strategies, semantic optimizations, and highly engineered authority building campaigns.",
-    bullets: ["Technical Auditing", "Semantic Clustering", "Backlink Acquisition"],
-    gridClass: "md:col-span-2 lg:col-span-1",
+    tag: "SEARCH",
+    image: "/images/seo.png",
   },
   {
-    icon: TrendingUp,
+    id: "paid-ads",
     title: "High-ROAS Paid Ads",
-    tag: "Acquisition",
-    desc: "Data-driven advertising across Search, Social, and Display channels built for maximum capital efficiency and scaling velocity.",
-    bullets: ["Performance Max Setup", "Dynamic Retargeting", "Ad Copy A/B Testing"],
-    gridClass: "md:col-span-2 lg:col-span-2 lg:translate-y-8",
+    tag: "ACQUISITION",
+    image: "/images/ads.png",
   },
   {
-    icon: Share2,
+    id: "ai-logic",
+    title: "AI Chatbots & Logic",
+    tag: "LOGIC",
+    image: "/images/ai.png",
+  },
+  {
+    id: "conversion-opt",
+    title: "Conversion Optimization",
+    tag: "VELOCITY",
+    image: "/images/ads.png",
+  },
+  {
+    id: "social-amplification",
     title: "Social Amplification",
-    tag: "Retention",
-    desc: "Kinetic brand storytelling and organic growth campaigns designed to turn passive audiences into loyal brand evangelists.",
-    bullets: ["Content Calendar Strategy", "Creator Integrations", "Community Moderation"],
-    gridClass: "md:col-span-2 lg:col-span-2",
+    tag: "CREATIVE",
+    image: "/images/ai.png",
   },
   {
-    icon: Compass,
-    title: "Web & Brand Strategy",
-    tag: "Design",
-    desc: "High-performance websites and editorial visual identity systems engineered to make a premium first impression that converts.",
-    bullets: ["React/Next.js Dev", "Visual Design Language", "Conversion Architecture"],
-    gridClass: "md:col-span-2 lg:col-span-1 lg:translate-y-8",
+    id: "geo-search",
+    title: "Generative Optimization",
+    tag: "SEARCH",
+    image: "/images/seo.png",
+  },
+  {
+    id: "video-production",
+    title: "Video Production",
+    tag: "CINEMA",
+    image: "/images/strategy.png",
   },
 ]
+
 export function Services() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Heading reveal
-      gsap.fromTo(
-        headerRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        }
-      )
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
+  const [hoveredId, setHoveredId] = useState<string | null>(null)
+
+  const renderServiceText = (id: string, label: string) => {
+    const srv = SERVICES_DATA.find((s) => s.id === id)
+    if (!srv) return null
+
+    const isHovered = hoveredId === id
+    const idx = SERVICES_DATA.findIndex((s) => s.id === id)
+    const isImageLeft = idx !== -1 && idx % 2 !== 0
+
+    return (
+      <div 
+        className={`flex items-center ${isImageLeft ? "flex-row-reverse" : "flex-row"}`}
+        onMouseEnter={() => setHoveredId(id)}
+        onMouseLeave={() => setHoveredId(null)}
+      >
+        <span 
+          className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] hover:text-[#6366f1] transition-colors duration-300 cursor-pointer select-none"
+          style={isHovered ? { color: "#6366f1" } : {}}
+        >
+          {label}
+        </span>
+        <motion.div
+          initial={{ width: 0, opacity: 0 }}
+          animate={{
+            width: isHovered ? "140px" : 0,
+            opacity: isHovered ? 1 : 0,
+            marginRight: isHovered ? 12 : 0,
+            marginLeft: isHovered ? 12 : 0,
+          }}
+          transition={{ type: "spring", stiffness: 180, damping: 22 }}
+          className="h-10 sm:h-14 md:h-16 overflow-hidden flex-shrink-0 flex items-center justify-center"
+        >
+          <motion.div
+            animate={{
+              scale: isHovered ? 1 : 0.6,
+              rotate: isHovered ? (isImageLeft ? 4 : -4) : 0,
+            }}
+            transition={{ duration: 0.3 }}
+            className="w-[140px] h-full overflow-hidden rounded-xl sm:rounded-2xl border border-black/10 shadow-md flex-shrink-0 bg-neutral-900"
+          >
+            <img src={srv.image} alt="" className="w-full h-full object-cover" />
+          </motion.div>
+        </motion.div>
+      </div>
+    )
+  }
+
+  const renderParenthesisTag = (tag: string) => {
+    return (
+      <span className="text-[10px] sm:text-xs md:text-sm font-semibold tracking-wider text-black/35 font-sans px-1 select-none self-center">
+        ({tag})
+      </span>
+    )
+  }
+
   return (
     <section
-      ref={sectionRef}
       id="services"
-      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] overflow-hidden px-6 md:px-12"
+      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] overflow-hidden px-4 sm:px-6 md:px-12 border-t border-black/5"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Header Block */}
-        <div ref={headerRef} className="max-w-3xl mb-16 md:mb-24">
+        <div className="max-w-3xl text-center mb-16 md:mb-24 flex flex-col items-center">
           <Badge variant="accent" className="mb-4">
             Services
           </Badge>
@@ -82,64 +135,52 @@ export function Services() {
               Built to Dominate.
             </span>
           </h2>
-          <p className="mt-6 text-lg md:text-xl text-[#0A0A0A]/70 leading-relaxed font-sans max-w-xl">
+          <p className="mt-6 text-base md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-xl">
             We don't deal in impressions. We build data-backed growth frameworks that drive customer
             acquisitions, repeat sales, and market authority.
           </p>
         </div>
-        {/* Asymmetric Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 pb-8 lg:pb-16">
-          {SERVICES.map((srv, idx) => {
-            const IconComponent = srv.icon
-            return (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -8, scale: 1.015 }}
-                transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                className={`${srv.gridClass} group relative flex flex-col justify-between bg-white border border-[#0A0A0A]/10 p-8 md:p-10 rounded-3xl overflow-hidden hover:border-[#0A0A0A]/20 transition-colors shadow-sm`}
-              >
-                {/* Accent Slide-in Underline */}
-                <span className="absolute bottom-0 left-0 h-1.5 bg-[#C8FF00] w-0 group-hover:w-full transition-all duration-500 ease-out" />
-                <div>
-                  {/* Icon & Tag */}
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="w-12 h-12 rounded-2xl bg-[#0A0A0A] flex items-center justify-center text-[#FAF9F6] group-hover:bg-[#C8FF00] group-hover:text-[#0A0A0A] transition-colors duration-300">
-                      <motion.div
-                        whileHover={{ rotate: 15, scale: 1.1 }}
-                        className="flex items-center justify-center"
-                      >
-                        <IconComponent className="w-6 h-6" />
-                      </motion.div>
-                    </div>
-                    <Badge variant="outline">{srv.tag}</Badge>
-                  </div>
-                  {/* Title & Desc */}
-                  <h3 className="font-display text-2xl font-black uppercase text-[#0A0A0A] mb-4">
-                    {srv.title}
-                  </h3>
-                  <p className="text-[#0A0A0A]/75 text-base leading-relaxed mb-6 font-sans">
-                    {srv.desc}
-                  </p>
-                </div>
-                {/* Bullets List */}
-                <div>
-                  <ul className="flex flex-col gap-2.5 mb-8 border-t border-[#0A0A0A]/5 pt-6">
-                    {srv.bullets.map((bullet, bIdx) => (
-                      <li key={bIdx} className="flex items-center gap-2 text-sm font-bold text-[#0A0A0A]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#C8FF00]" />
-                        <span>{bullet}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  {/* Call to Action */}
-                  <div className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#C8FF00] transition-colors cursor-pointer mt-auto">
-                    <span>Explore details</span>
-                    <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </div>
-                </div>
-              </motion.div>
-            )
-          })}
+
+        {/* Kinetic Typographic Stack */}
+        <div className="w-full flex flex-col gap-4 md:gap-6 items-center">
+          {/* Row 1 */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("STRATEGY")}
+            {renderServiceText("brand-design", "Brand & Design")}
+            {renderServiceText("web-experience", "Web Experience")}
+            {renderParenthesisTag("DESIGN")}
+          </div>
+
+          {/* Row 2 */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("SEARCH")}
+            {renderServiceText("seo-architecture", "SEO Architecture")}
+            {renderServiceText("paid-ads", "High-ROAS Paid Ads")}
+            {renderParenthesisTag("ACQUISITION")}
+          </div>
+
+          {/* Row 3 */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("LOGIC")}
+            {renderServiceText("ai-logic", "AI Chatbots & Logic")}
+            {renderServiceText("conversion-opt", "Conversion Optimization")}
+            {renderParenthesisTag("VELOCITY")}
+          </div>
+
+          {/* Row 4 */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+            {renderParenthesisTag("CREATIVE")}
+            {renderServiceText("social-amplification", "Social Amplification")}
+            {renderServiceText("geo-search", "Generative Optimization")}
+            {renderParenthesisTag("SEARCH")}
+          </div>
+
+          {/* Row 5 */}
+          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 w-full max-w-6xl">
+            {renderParenthesisTag("CINEMA")}
+            {renderServiceText("video-production", "Video Production")}
+            {renderParenthesisTag("GLOBAL")}
+          </div>
         </div>
       </div>
     </section>

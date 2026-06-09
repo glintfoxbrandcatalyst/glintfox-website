@@ -1,5 +1,6 @@
 "use client"
 import React, { useState, useEffect } from "react"
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
@@ -49,10 +50,15 @@ export function Navbar() {
           )}
         >
           {/* Logo */}
-          <a href="#" className="flex items-center gap-1.5 focus:outline-none">
-            <span className="font-display text-xl md:text-2xl font-black tracking-tight text-[#0A0A0A]">
-              GLINTFOX<span className="text-[#C8FF00] font-black">.</span>
-            </span>
+          <a href="#" className="flex items-center focus:outline-none">
+            <Image
+              src="/logoblack.png"
+              alt="Glintfox Logo"
+              width={190}
+              height={68}
+              className="h-9 w-auto md:h-11 object-contain"
+              priority
+            />
           </a>
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-2">
