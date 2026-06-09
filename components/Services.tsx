@@ -85,11 +85,13 @@ export function Services() {
     const isImageLeft = idx !== -1 && idx % 2 === 0
 
     return (
-      <div className="relative flex items-center">
+      <div 
+        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"}`}
+        onMouseEnter={() => setHoveredId(id)}
+        onMouseLeave={() => setHoveredId(null)}
+      >
         <motion.span
           layout
-          onMouseEnter={() => setHoveredId(id)}
-          onMouseLeave={() => setHoveredId(null)}
           className="font-anton text-xl sm:text-2xl md:text-3xl lg:text-5xl font-black uppercase tracking-wide cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-10 md:h-12 antialiased whitespace-nowrap"
           animate={{
             color: isHovered ? "#7C0170" : "#0A0A0A",
@@ -151,9 +153,13 @@ export function Services() {
             damping: 22,
             delay: isHovered ? 0.13 : 0
           }}
-          className={`absolute pointer-events-none z-10 w-24 h-16 sm:w-28 sm:h-20 md:w-36 md:h-24 rounded-xl overflow-hidden border border-black/10 shadow-xl bg-neutral-900 top-1/2 ${
-            isImageLeft ? "-left-10 sm:-left-14 md:-left-18" : "-right-10 sm:-right-14 md:-right-18"
-          }`}
+          className="absolute pointer-events-none z-10 rounded-xl overflow-hidden border border-black/10 shadow-xl bg-neutral-900 top-1/2 hidden sm:block"
+          style={{
+            width: `${HOVER_IMAGE_WIDTH}px`,
+            height: "90px",
+            left: isImageLeft ? `-${HOVER_IMAGE_WIDTH - 20}px` : "auto",
+            right: isImageLeft ? "auto" : `-${HOVER_IMAGE_WIDTH - 20}px`,
+          }}
         >
           <img
             src={srv.image}
