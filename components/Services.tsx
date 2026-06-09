@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 
 const SERVICES_DATA = [
@@ -10,54 +10,63 @@ const SERVICES_DATA = [
     title: "Brand & Design",
     tag: "STRATEGY",
     image: "/images/strategy.png",
+    hoverTitle: "Create Identity",
   },
   {
     id: "web-experience",
     title: "Web Experience",
     tag: "DESIGN",
     image: "/images/strategy.png",
+    hoverTitle: "Scale Digital",
   },
   {
     id: "seo-architecture",
     title: "SEO Architecture",
     tag: "SEARCH",
     image: "/images/seo.png",
+    hoverTitle: "Dominate Search",
   },
   {
     id: "paid-ads",
     title: "High-ROAS Paid Ads",
     tag: "ACQUISITION",
     image: "/images/ads.png",
+    hoverTitle: "Maximize ROAS",
   },
   {
     id: "ai-logic",
     title: "AI Chatbots & Logic",
     tag: "LOGIC",
     image: "/images/ai.png",
+    hoverTitle: "Automate Flows",
   },
   {
     id: "conversion-opt",
     title: "Conversion Optimization",
     tag: "VELOCITY",
     image: "/images/ads.png",
+    hoverTitle: "Multiply Sales",
   },
   {
     id: "social-amplification",
     title: "Social Amplification",
     tag: "CREATIVE",
     image: "/images/ai.png",
+    hoverTitle: "Go Viral Now",
   },
   {
     id: "geo-search",
     title: "Generative Optimization",
     tag: "SEARCH",
     image: "/images/seo.png",
+    hoverTitle: "Future Proof",
   },
   {
     id: "video-production",
     title: "Video Production",
     tag: "CINEMA",
     image: "/images/strategy.png",
+    hoverTitle: "Tell Stories",
   },
 ]
 
@@ -79,10 +88,20 @@ export function Services() {
         onMouseLeave={() => setHoveredId(null)}
       >
         <span 
-          className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] hover:text-[#6366f1] transition-colors duration-300 cursor-pointer select-none"
+          className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black uppercase tracking-tight text-[#0A0A0A] hover:text-[#6366f1] transition-colors duration-300 cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-12 sm:h-16 md:h-20"
           style={isHovered ? { color: "#6366f1" } : {}}
         >
-          {label}
+          <AnimatePresence mode="wait">
+            <motion.span
+              key={isHovered ? "hovered" : "normal"}
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: -20, opacity: 0 }}
+              transition={{ duration: 0.2, ease: "easeOut" }}
+            >
+              {isHovered && srv.hoverTitle ? srv.hoverTitle : label}
+            </motion.span>
+          </AnimatePresence>
         </span>
         <motion.div
           initial={{ width: 0, opacity: 0 }}
@@ -143,44 +162,16 @@ export function Services() {
 
         {/* Kinetic Typographic Stack */}
         <div className="w-full flex flex-col gap-4 md:gap-6 items-center">
-          {/* Row 1 */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("STRATEGY")}
-            {renderServiceText("brand-design", "Brand & Design")}
-            {renderServiceText("web-experience", "Web Experience")}
-            {renderParenthesisTag("DESIGN")}
-          </div>
-
-          {/* Row 2 */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("SEARCH")}
-            {renderServiceText("seo-architecture", "SEO Architecture")}
-            {renderServiceText("paid-ads", "High-ROAS Paid Ads")}
-            {renderParenthesisTag("ACQUISITION")}
-          </div>
-
-          {/* Row 3 */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("LOGIC")}
-            {renderServiceText("ai-logic", "AI Chatbots & Logic")}
-            {renderServiceText("conversion-opt", "Conversion Optimization")}
-            {renderParenthesisTag("VELOCITY")}
-          </div>
-
-          {/* Row 4 */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("CREATIVE")}
-            {renderServiceText("social-amplification", "Social Amplification")}
-            {renderServiceText("geo-search", "Generative Optimization")}
-            {renderParenthesisTag("SEARCH")}
-          </div>
-
-          {/* Row 5 */}
-          <div className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 w-full max-w-6xl">
-            {renderParenthesisTag("CINEMA")}
-            {renderServiceText("video-production", "Video Production")}
-            {renderParenthesisTag("GLOBAL")}
-          </div>
+          {SERVICES_DATA.map((srv, idx) => (
+            <div 
+              key={srv.id} 
+              className="flex flex-wrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl"
+            >
+              {renderParenthesisTag(srv.tag)}
+              {renderServiceText(srv.id, srv.title)}
+              {renderParenthesisTag("0" + (idx + 1))}
+            </div>
+          ))}
         </div>
       </div>
     </section>
