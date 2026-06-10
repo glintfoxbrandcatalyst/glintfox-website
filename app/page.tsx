@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer"
 import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
+import ScrollTextReveal from "@/components/ScrollTextReveal"
 
 
 export default function Home() {
@@ -29,7 +30,8 @@ export default function Home() {
         {/* Services Section */}
         <Services />
 
-        {/* Interactive Scroll Expansion Section */}
+        {/* Scroll-driven Text Highlight Section */}
+        <ScrollTextReveal />
 
         {/* Carousel Section */}
         <Carousel />
