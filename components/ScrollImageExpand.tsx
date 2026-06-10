@@ -45,7 +45,7 @@ export default function ScrollImageExpand() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 75px",
+          start: "top top",
           end: "+=280%", // pinned scroll distance
           scrub: 1,      // smooth scrubbing
           pin: true,
@@ -57,11 +57,12 @@ export default function ScrollImageExpand() {
 
       // Timeline Animations starting simultaneously (offset 0)
       
-      // Header fades out and shifts up
+      // Header fades out very early to prevent overlapping the zooming center image
       tl.to(headerRef.current, {
         opacity: 0,
         y: -90,
-        ease: "none",
+        duration: 0.15,
+        ease: "power1.out",
       }, 0)
 
       // Left Outer Card translates away, rotates, fades and scales down
@@ -156,16 +157,13 @@ export default function ScrollImageExpand() {
       {/* Section Heading Header (Fades out early) */}
       <div
         ref={headerRef}
-        className="absolute top-6 sm:top-8 md:top-12 text-center z-30 px-6 max-w-4xl"
+        className="absolute top-24 md:top-32 text-center z-40 px-6 max-w-none"
       >
         <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase mb-3 block">
           Brand Evolution
         </span>
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
-          Recode Your <br className="sm:hidden" />
-          <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>
-            Digital Presence
-          </span>
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight md:whitespace-nowrap">
+          Recode Your <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Digital Presence</span>
         </h2>
       </div>
 
@@ -218,7 +216,7 @@ export default function ScrollImageExpand() {
 
         <div
           ref={centerCardRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-20 w-[160px] h-[240px] md:w-[320px] md:h-[480px] rounded-3xl"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30 w-[160px] h-[240px] md:w-[320px] md:h-[480px] rounded-3xl"
         >
           {/* The Image inside Hover Motion container */}
           <motion.div

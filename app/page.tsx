@@ -24,11 +24,12 @@ export default function Home() {
         
         {/* Hero Section */}
         <Hero />
+        <ScrollImageExpand />
+
         {/* Services Section */}
         <Services />
 
         {/* Interactive Scroll Expansion Section */}
-        <ScrollImageExpand />
 
         {/* Carousel Section */}
         <Carousel />
