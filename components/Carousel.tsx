@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react"
 import Image from "next/image"
 import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { ChevronLeft, ChevronRight, X, ArrowUpRight } from "lucide-react"
 
 const CARDS = [
   {
@@ -88,18 +88,37 @@ const CARDS = [
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [radius, setRadius] = useState(520)
+  const [cardDimensions, setCardDimensions] = useState({ width: 260, height: 350, activeWidth: 380, activeHeight: 400 })
   
   const rotation = useMotionValue(0)
 
-  // Responsive 3D cylinder radius adjustment (wider radius)
+  // Responsive 3D cylinder radius and card size adjustment (wider radius & dynamic sizing)
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
         setRadius(250)
+        setCardDimensions({
+          width: 140,
+          height: 185,
+          activeWidth: 200,
+          activeHeight: 215
+        })
       } else if (window.innerWidth < 1024) {
         setRadius(380)
+        setCardDimensions({
+          width: 200,
+          height: 270,
+          activeWidth: 290,
+          activeHeight: 310
+        })
       } else {
         setRadius(520)
+        setCardDimensions({
+          width: 260,
+          height: 350,
+          activeWidth: 380,
+          activeHeight: 400
+        })
       }
     }
     handleResize()
@@ -218,16 +237,18 @@ export default function Carousel() {
                   e.stopPropagation()
                   handleCardClick(idx)
                 }}
-                className="absolute w-[140px] h-[185px] sm:w-[200px] sm:h-[270px] md:w-[260px] md:h-[350px] cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+                className="absolute cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
                 style={{
                   transformStyle: "preserve-3d",
                   backfaceVisibility: "hidden",
                 }}
                 animate={{
+                  width: isActive ? cardDimensions.activeWidth : cardDimensions.width,
+                  height: isActive ? cardDimensions.activeHeight : cardDimensions.height,
                   // Position card in a 3D cylinder
-                  // If active, pop out (more translateZ) and scale up
-                  transform: `rotateY(${cardAngle}deg) translateZ(${isActive ? radius + 110 : radius}px)`,
-                  scale: isActive ? 1.25 : 1,
+                  // If active, keep depth similar (radius + 10 to avoid clipping) to keep height exact
+                  transform: `rotateY(${cardAngle}deg) translateZ(${isActive ? radius + 10 : radius}px)`,
+                  scale: 1,
                   opacity: isAnyActive ? (isActive ? 1 : 0.15) : 1,
                   filter: isAnyActive ? (isActive ? "blur(0px)" : "blur(4px)") : "blur(0px)",
                   zIndex: isActive ? 50 : 10,
@@ -245,21 +266,81 @@ export default function Carousel() {
                     src={card.image}
                     alt={card.title}
                     fill
-                    sizes="(max-width: 640px) 120px, (max-width: 1024px) 170px, 220px"
+                    sizes="(max-width: 640px) 140px, (max-width: 1024px) 200px, 260px"
                     className="object-cover transition-transform duration-500 hover:scale-105"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
                   
                   {/* Title overlay (visible when not expanded) */}
-                  <div className="absolute bottom-4 left-4 right-4 pointer-events-none transition-opacity duration-300">
-                    <p className="text-[10px] md:text-xs font-bold text-[#C8FF00] tracking-wider uppercase mb-1">
-                      {card.category}
-                    </p>
-                    <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
-                      {card.title}
-                    </h4>
-                  </div>
+                  <AnimatePresence>
+                    {!isActive && (
+                      <motion.div 
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="absolute bottom-4 left-4 right-4 pointer-events-none"
+                      >
+                        <p className="text-[10px] md:text-xs font-bold text-[#C8FF00] tracking-wider uppercase mb-1">
+                          {card.category}
+                        </p>
+                        <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
+                          {card.title}
+                        </h4>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Details Overlay (visible when expanded directly on top of card) */}
+                  <AnimatePresence>
+                    {isActive && (
+                      <motion.div
+                        onClick={(e) => e.stopPropagation()}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-20 p-5 sm:p-6 md:p-8 flex flex-col justify-between text-left"
+                      >
+                        {/* Circle Close Button at Top Right */}
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation()
+                            handleClose()
+                          }}
+                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#C8FF00] hover:border-[#C8FF00]/40 hover:bg-white/5 active:scale-90 transition-all duration-300 z-30"
+                          aria-label="Close details"
+                        >
+                          <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                        </button>
+
+                        <div className="flex-grow overflow-y-auto pr-1">
+                          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-1.5 block">
+                            {card.category}
+                          </span>
+                          <h3 className="font-display text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
+                            {card.title}
+                          </h3>
+                          <p className="text-[11px] sm:text-xs md:text-sm text-white/70 font-sans leading-relaxed">
+                            {card.description}
+                          </p>
+                        </div>
+                        
+                        <div className="mt-3 pt-3 border-t border-white/10 shrink-0">
+                          <button 
+                            onClick={(e) => {
+                              e.stopPropagation()
+                            }}
+                            className="w-full py-2 sm:py-2.5 rounded-full bg-[#C8FF00] text-[#0A0A0A] font-bold text-[11px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#b8eb00] active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
+                          >
+                            View Case Study
+                            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               </motion.div>
             )
@@ -286,46 +367,6 @@ export default function Carousel() {
         >
           <ChevronRight className="w-5 h-5" />
         </button>
-      </div>
-
-      {/* Glassmorphic Project Info Drawer */}
-      <div 
-        onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg px-4 mt-6 z-30 h-[220px] flex items-center justify-center"
-      >
-        <AnimatePresence mode="wait">
-          {activeIndex !== null && (
-            <motion.div
-              key={activeIndex}
-              initial={{ opacity: 0, y: 30, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full p-6 md:p-8 rounded-3xl bg-white/[0.04] backdrop-blur-xl border border-white/10 text-center flex flex-col items-center shadow-2xl"
-            >
-              <span className="text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-1.5">
-                {CARDS[activeIndex].category}
-              </span>
-              <h3 className="font-display text-2xl md:text-3xl font-black uppercase tracking-tight text-white mb-2 leading-none">
-                {CARDS[activeIndex].title}
-              </h3>
-              <p className="text-xs md:text-sm text-white/70 font-sans leading-relaxed mb-5 max-w-sm">
-                {CARDS[activeIndex].description}
-              </p>
-              <div className="flex gap-3">
-                <button className="px-5 py-2 rounded-full bg-[#C8FF00] text-[#0A0A0A] font-bold text-xs md:text-sm hover:scale-105 hover:bg-[#b8eb00] transition-all duration-300 shadow-md">
-                  View Case Study
-                </button>
-                <button
-                  onClick={handleClose}
-                  className="px-5 py-2 rounded-full border border-white/20 text-white font-bold text-xs md:text-sm hover:bg-white/5 hover:border-white/40 transition-all duration-300"
-                >
-                  Close
-                </button>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </div>
 
       {/* Custom Branding Logo in Bottom-Right Corner */}
