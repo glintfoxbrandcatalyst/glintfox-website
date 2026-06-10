@@ -238,9 +238,9 @@ export default function Carousel() {
               if (diff < -N / 2) diff += N
 
               if (diff > 0) {
-                angleOffset = 18 / diff // push right cards
+                angleOffset = 11 / diff // push right cards
               } else if (diff < 0) {
-                angleOffset = -18 / Math.abs(diff) // push left cards
+                angleOffset = -11 / Math.abs(diff) // push left cards
               }
             }
 
