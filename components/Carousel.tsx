@@ -87,6 +87,7 @@ const CARDS = [
 
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
+  const [isSnapping, setIsSnapping] = useState(false)
   const [radius, setRadius] = useState(520)
   const [cardDimensions, setCardDimensions] = useState({ width: 260, height: 350, activeWidth: 380, activeHeight: 400 })
   
@@ -128,8 +129,8 @@ export default function Carousel() {
 
   // Auto-scroll animation effect
   useEffect(() => {
-    // Stop auto-scroll only if a card is expanded (does not stop on hover)
-    if (activeIndex !== null) return
+    // Stop auto-scroll only if a card is expanded or if we are snapping
+    if (activeIndex !== null || isSnapping) return
 
     const controls = animate(rotation, rotation.get() - 360, {
       ease: "linear",
@@ -138,7 +139,7 @@ export default function Carousel() {
     })
 
     return () => controls.stop()
-  }, [activeIndex, rotation])
+  }, [activeIndex, isSnapping, rotation])
 
   const handleCardClick = (idx: number) => {
     if (activeIndex === idx) {
@@ -174,11 +175,13 @@ export default function Carousel() {
       const newIndex = (activeIndex - 1 + CARDS.length) % CARDS.length
       handleCardClick(newIndex)
     } else {
+      setIsSnapping(true)
       const target = Math.round(rotation.get() / step) * step + step
       animate(rotation, target, {
         type: "spring",
         stiffness: 100,
         damping: 20,
+        onComplete: () => setIsSnapping(false),
       })
     }
   }
@@ -189,11 +192,13 @@ export default function Carousel() {
       const newIndex = (activeIndex + 1) % CARDS.length
       handleCardClick(newIndex)
     } else {
+      setIsSnapping(true)
       const target = Math.round(rotation.get() / step) * step - step
       animate(rotation, target, {
         type: "spring",
         stiffness: 100,
         damping: 20,
+        onComplete: () => setIsSnapping(false),
       })
     }
   }
@@ -387,13 +392,13 @@ export default function Carousel() {
       </div>
 
       {/* Custom Branding Logo in Bottom-Right Corner */}
-      <div className="absolute bottom-8 right-8 hidden sm:flex items-center font-sans tracking-widest text-white/20 uppercase select-none text-xs md:text-sm">
+      {/* <div className="absolute bottom-8 right-8 hidden sm:flex items-center font-sans tracking-widest text-white/20 uppercase select-none text-xs md:text-sm">
         <div className="flex flex-col text-right mr-1.5 leading-none font-bold">
           <span>V</span>
           <span>E</span>
         </div>
         <div className="text-xl md:text-2xl font-black font-display text-white">V</div>
-      </div>
+      </div> */}
     </section>
   )
 }
