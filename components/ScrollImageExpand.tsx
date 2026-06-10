@@ -40,65 +40,65 @@ export default function ScrollImageExpand() {
   // 1. Background color transition (light to dark)
   const bgTransition = useTransform(
     scrollYProgress,
-    [0.1, 0.65],
+    [0, 0.65],
     ["#FAF9F6", "#0A0A0A"]
   )
 
   // 2. Section Header Text Animations
-  const headerOpacity = useTransform(scrollYProgress, [0, 0.25], [1, 0])
-  const headerY = useTransform(scrollYProgress, [0, 0.25], [0, -60])
+  const headerOpacity = useTransform(scrollYProgress, [0, 0.2], [1, 0])
+  const headerY = useTransform(scrollYProgress, [0, 0.2], [0, -60])
 
   // 3. Side Cards Animations (Translate out and fade out)
   // Left Outer Card
-  const leftOuterX = useTransform(scrollYProgress, [0.05, 0.45], [0, isMobile ? -300 : -700])
-  const leftOuterOpacity = useTransform(scrollYProgress, [0.05, 0.35], [1, 0])
-  const leftOuterScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 0.85])
-  const leftOuterRotate = useTransform(scrollYProgress, [0, 0.45], [-6, -15])
+  const leftOuterX = useTransform(scrollYProgress, [0, 0.4], [0, isMobile ? -300 : -700])
+  const leftOuterOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0])
+  const leftOuterScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.85])
+  const leftOuterRotate = useTransform(scrollYProgress, [0, 0.4], [-6, -15])
 
   // Left Inner Card
-  const leftInnerX = useTransform(scrollYProgress, [0.05, 0.45], [0, isMobile ? -180 : -400])
-  const leftInnerOpacity = useTransform(scrollYProgress, [0.05, 0.4], [1, 0])
-  const leftInnerScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 0.9])
-  const leftInnerRotate = useTransform(scrollYProgress, [0, 0.45], [-3, -8])
+  const leftInnerX = useTransform(scrollYProgress, [0, 0.4], [0, isMobile ? -180 : -400])
+  const leftInnerOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0])
+  const leftInnerScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.9])
+  const leftInnerRotate = useTransform(scrollYProgress, [0, 0.4], [-3, -8])
 
   // Right Inner Card
-  const rightInnerX = useTransform(scrollYProgress, [0.05, 0.45], [0, isMobile ? 180 : 400])
-  const rightInnerOpacity = useTransform(scrollYProgress, [0.05, 0.4], [1, 0])
-  const rightInnerScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 0.9])
-  const rightInnerRotate = useTransform(scrollYProgress, [0, 0.45], [3, 8])
+  const rightInnerX = useTransform(scrollYProgress, [0, 0.4], [0, isMobile ? 180 : 400])
+  const rightInnerOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0])
+  const rightInnerScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.9])
+  const rightInnerRotate = useTransform(scrollYProgress, [0, 0.4], [3, 8])
 
   // Right Outer Card
-  const rightOuterX = useTransform(scrollYProgress, [0.05, 0.45], [0, isMobile ? 300 : 700])
-  const rightOuterOpacity = useTransform(scrollYProgress, [0.05, 0.35], [1, 0])
-  const rightOuterScale = useTransform(scrollYProgress, [0.05, 0.45], [1, 0.85])
-  const rightOuterRotate = useTransform(scrollYProgress, [0, 0.45], [6, 15])
+  const rightOuterX = useTransform(scrollYProgress, [0, 0.4], [0, isMobile ? 300 : 700])
+  const rightOuterOpacity = useTransform(scrollYProgress, [0, 0.3], [1, 0])
+  const rightOuterScale = useTransform(scrollYProgress, [0, 0.4], [1, 0.85])
+  const rightOuterRotate = useTransform(scrollYProgress, [0, 0.4], [6, 15])
 
   // 4. Center Card Expansion Animations
   const centerWidth = useTransform(
     scrollYProgress,
-    [0.15, 0.75],
+    [0, 0.7],
     [startW, dimensions.width]
   )
   const centerHeight = useTransform(
     scrollYProgress,
-    [0.15, 0.75],
+    [0, 0.7],
     [startH, dimensions.height]
   )
   const borderRadius = useTransform(
     scrollYProgress,
-    [0.15, 0.72],
+    [0, 0.65],
     [24, 0]
   )
 
   // Dark overlay opacity inside the expanding image (makes text overlay readable)
-  const overlayOpacity = useTransform(scrollYProgress, [0.2, 0.75], [0.15, 0.65])
+  const overlayOpacity = useTransform(scrollYProgress, [0, 0.7], [0.15, 0.65])
 
   // 5. Immersive Text Content Reveal inside Center Card (Fades in when expanded)
-  const contentOpacity = useTransform(scrollYProgress, [0.72, 0.9], [0, 1])
-  const contentY = useTransform(scrollYProgress, [0.72, 0.9], [40, 0])
+  const contentOpacity = useTransform(scrollYProgress, [0.65, 0.85], [0, 1])
+  const contentY = useTransform(scrollYProgress, [0.65, 0.85], [40, 0])
 
   // 6. Scroll Hint Animation (Bottom banner telling user to scroll)
-  const hintOpacity = useTransform(scrollYProgress, [0, 0.15], [1, 0])
+  const hintOpacity = useTransform(scrollYProgress, [0, 0.08], [1, 0])
 
   // SSR Fallback (Simple static centered layout for server rendering)
   if (!isMounted) {
@@ -132,7 +132,7 @@ export default function ScrollImageExpand() {
         {/* Section Heading Header (Fades out early) */}
         <motion.div
           style={{ opacity: headerOpacity, y: headerY }}
-          className="absolute top-16 md:top-24 text-center z-20 px-6 max-w-4xl"
+          className="absolute top-6 sm:top-8 md:top-7 text-center z-30 px-6 max-w-4xl"
         >
           <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase mb-3 block">
             Brand Evolution
