@@ -100,9 +100,9 @@ export default function Carousel() {
         setRadius(250)
         setCardDimensions({
           width: 140,
-          height: 185,
-          activeWidth: 200,
-          activeHeight: 215
+          height: 195,
+          activeWidth: 240,
+          activeHeight: 320
         })
       } else if (window.innerWidth < 1024) {
         setRadius(380)
@@ -323,7 +323,7 @@ export default function Carousel() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-20 p-5 sm:p-6 md:p-8 flex flex-col justify-between text-left"
+                        className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-20 p-4 sm:p-6 md:p-8 flex flex-col justify-between text-left"
                       >
                         {/* Circle Close Button at Top Right */}
                         <button
@@ -337,24 +337,24 @@ export default function Carousel() {
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </button>
 
-                        <div className="flex-grow overflow-y-auto pr-1">
-                          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-1.5 block">
+                        <div className="flex-grow overflow-y-auto pr-1 no-scrollbar">
+                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-1.5 block">
                             {card.category}
                           </span>
-                          <h3 className="font-display text-lg sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
+                          <h3 className="font-display text-sm sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
                             {card.title}
                           </h3>
-                          <p className="text-[11px] sm:text-xs md:text-sm text-white/70 font-sans leading-relaxed">
+                          <p className="text-[10px] sm:text-xs md:text-sm text-white/70 font-sans leading-relaxed">
                             {card.description}
                           </p>
                         </div>
                         
-                        <div className="mt-3 pt-3 border-t border-white/10 shrink-0">
+                        <div className="mt-2.5 pt-2.5 border-t border-white/10 shrink-0">
                           <button 
                             onClick={(e) => {
                               e.stopPropagation()
                             }}
-                            className="w-full py-2 sm:py-2.5 rounded-full bg-[#C8FF00] text-[#0A0A0A] font-bold text-[11px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#b8eb00] active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
+                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#C8FF00] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#b8eb00] active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
                           >
                             View Case Study
                             <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
