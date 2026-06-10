@@ -96,7 +96,7 @@ export function SmokeCursor() {
             y: py,
             vx: (Math.random() - 0.5) * 0.3,
             vy: (Math.random() - 0.5) * 0.3 - 0.08, // light rising drift
-            alpha: 0.3, // increased opacity of the smoke
+            alpha: 0.06, // increased opacity of the smoke
             size: Math.random() * 40 + 70, // very large base size to blend circles
             growth: Math.random() * 1.2 + 0.8, // swells rapidly
             decay: Math.random() * 0.0006 + 0.0004 // decays very slowly
