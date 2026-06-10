@@ -9,6 +9,7 @@ import { Testimonials } from "@/components/Testimonials"
 import { ContactBanner } from "@/components/ContactBanner"
 import { Footer } from "@/components/Footer"
 import Hero from "@/components/Hero"
+import Carousel from "@/components/Carousel"
 
 
 export default function Home() {
@@ -24,6 +25,10 @@ export default function Home() {
         <Hero />
         {/* Services Section */}
         <Services />
+
+        {/* Carousel Section */}
+        <Carousel />
+        
         {/* Stats Section */}
         <Stats />
         {/* Featured Case Studies */}
