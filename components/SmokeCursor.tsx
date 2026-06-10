@@ -82,24 +82,23 @@ export function SmokeCursor() {
       const dy = y - lastMouseRef.current.y
       const dist = Math.sqrt(dx * dx + dy * dy)
 
-      // Only spawn particles if mouse moved at least 6px
-      if (dist > 6) {
-        // Limit steps to keep performance extremely high
-        const steps = Math.min(Math.floor(dist / 12), 4)
+      // Spawn particles when mouse moved at least 5px
+      if (dist > 5) {
+        const steps = Math.min(Math.floor(dist / 5), 8)
         for (let i = 0; i <= steps; i++) {
           const t = steps === 0 ? 1 : i / steps
           const px = lastMouseRef.current.x + dx * t
           const py = lastMouseRef.current.y + dy * t
 
-          // Low opacity to make it faint and subtle (near 0 opacity)
+          // Slightly increased opacity for a richer smoke trail
           particlesRef.current.push({
             x: px,
             y: py,
-            vx: (Math.random() - 0.5) * 0.4,
-            vy: (Math.random() - 0.5) * 0.4 - 0.12, // light rising drift
-            alpha: 0.035, // extremely subtle opacity to give the "near-zero" look
-            size: Math.random() * 30 + 40, // moderate size
-            growth: Math.random() * 0.8 + 0.6, // grows gently
+            vx: (Math.random() - 0.5) * 0.3,
+            vy: (Math.random() - 0.5) * 0.3 - 0.08, // light rising drift
+            alpha: 0.3, // increased opacity of the smoke
+            size: Math.random() * 40 + 70, // very large base size to blend circles
+            growth: Math.random() * 1.2 + 0.8, // swells rapidly
             decay: Math.random() * 0.0006 + 0.0004 // decays very slowly
           })
         }
@@ -140,9 +139,9 @@ export function SmokeCursor() {
 
     let animationId: number
     
-    // Gradient color configs (warm soft coral/peach and rose/pink)
-    const r1 = 238, g1 = 135, b1 = 120 // Coral
-    const r2 = 230, g2 = 155, b2 = 170 // Rose pink
+    // Muted Sage Green & Sand/Clay Grey colors matching the screenshot
+    const r1 = 162, g1 = 185, b1 = 171 // Sage Green
+    const r2 = 195, g2 = 190, b2 = 185 // Warm Clay Grey
 
     const loop = () => {
       const dpr = window.devicePixelRatio || 1
@@ -154,7 +153,6 @@ export function SmokeCursor() {
       // 1. Update & Render smoke particles on canvas
       if (particles.length > 0) {
         ctx.save()
-        // source-over blends beautifully
         ctx.globalCompositeOperation = "source-over"
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -174,12 +172,12 @@ export function SmokeCursor() {
             continue
           }
 
-          // Create soft radial gradient that fades out to 0 at the edge (no canvas filter needed!)
+          // Create soft radial gradient
           const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.size)
-          grad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${p.alpha * 1.2})`)
-          grad.addColorStop(0.35, `rgba(${r2}, ${g2}, ${b2}, ${p.alpha * 0.4})`)
-          grad.addColorStop(0.8, `rgba(${r2}, ${g2}, ${b2}, ${p.alpha * 0.05})`)
-          grad.addColorStop(1, "rgba(230, 155, 170, 0)")
+          grad.addColorStop(0, `rgba(${r1}, ${g1}, ${b1}, ${p.alpha * 1.25})`)
+          grad.addColorStop(0.4, `rgba(${r2}, ${g2}, ${b2}, ${p.alpha * 0.5})`)
+          grad.addColorStop(0.8, `rgba(${r2}, ${g2}, ${b2}, ${p.alpha * 0.1})`)
+          grad.addColorStop(1, "rgba(195, 190, 185, 0)")
 
           ctx.fillStyle = grad
           ctx.beginPath()
@@ -189,8 +187,8 @@ export function SmokeCursor() {
         ctx.restore()
 
         // Cap maximum particles to prevent any lag build-up
-        if (particles.length > 100) {
-          particles.splice(0, particles.length - 100)
+        if (particles.length > 150) {
+          particles.splice(0, particles.length - 150)
         }
       }
 
@@ -198,13 +196,13 @@ export function SmokeCursor() {
       const targetOpacity = isVisibleRef.current ? 1.0 : 0.0
       currentOpacityRef.current += (targetOpacity - currentOpacityRef.current) * 0.12
 
-      // Dot follows mouse quickly
-      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.22
-      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.22
+      // Dot follows mouse smoothly with reduced sensitivity (slower lerp)
+      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.16
+      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.16
 
-      // Ring trails with elastic delay
-      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.09
-      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.09
+      // Ring trails with smoother elastic delay
+      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.06
+      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.06
 
       // Scale calculations based on interactive states (hover/click) and velocity
       const dx = mouseRef.current.x - ringRef.current.x
@@ -259,6 +257,11 @@ export function SmokeCursor() {
       <canvas
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[9999] w-screen h-screen"
+        style={{
+          filter: "blur(28px) contrast(1.05)",
+          transform: "translate3d(0,0,0)",
+          willChange: "filter",
+        }}
       />
       {/* Custom Cursor Ring */}
       <div
