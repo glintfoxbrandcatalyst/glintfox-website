@@ -10,11 +10,12 @@ import { ContactBanner } from "@/components/ContactBanner"
 import { Footer } from "@/components/Footer"
 import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
+import ScrollImageExpand from "@/components/ScrollImageExpand"
 
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#C8FF00] selection:text-[#0A0A0A] overflow-x-hidden">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#C8FF00] selection:text-[#0A0A0A] overflow-x-clip">
       {/* Floating Navbar */}
       <Navbar />
       {/* Main Sections */}
@@ -25,6 +26,9 @@ export default function Home() {
         <Hero />
         {/* Services Section */}
         <Services />
+
+        {/* Interactive Scroll Expansion Section */}
+        <ScrollImageExpand />
 
         {/* Carousel Section */}
         <Carousel />
