@@ -226,7 +226,25 @@ export default function Carousel() {
           className="relative w-full h-full flex items-center justify-center"
         >
           {CARDS.map((card, idx) => {
-            const cardAngle = (idx * 360) / CARDS.length
+            const step = 360 / CARDS.length
+            const baseAngle = idx * step
+            
+            // Calculate 3D push offset for neighboring cards to make room for the expanded active card inline
+            let angleOffset = 0
+            if (activeIndex !== null) {
+              const N = CARDS.length
+              let diff = idx - activeIndex
+              if (diff > N / 2) diff -= N
+              if (diff < -N / 2) diff += N
+
+              if (diff > 0) {
+                angleOffset = 18 / diff // push right cards
+              } else if (diff < 0) {
+                angleOffset = -18 / Math.abs(diff) // push left cards
+              }
+            }
+
+            const cardAngle = baseAngle + angleOffset
             const isActive = activeIndex === idx
             const isAnyActive = activeIndex !== null
 
@@ -249,8 +267,7 @@ export default function Carousel() {
                   // If active, keep depth similar (radius + 10 to avoid clipping) to keep height exact
                   transform: `rotateY(${cardAngle}deg) translateZ(${isActive ? radius + 10 : radius}px)`,
                   scale: 1,
-                  opacity: isAnyActive ? (isActive ? 1 : 0.15) : 1,
-                  filter: isAnyActive ? (isActive ? "blur(0px)" : "blur(4px)") : "blur(0px)",
+                  opacity: isAnyActive ? (isActive ? 1 : 0.8) : 1,
                   zIndex: isActive ? 50 : 10,
                 }}
                 transition={{
@@ -301,7 +318,7 @@ export default function Carousel() {
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.4 }}
-                        className="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-20 p-5 sm:p-6 md:p-8 flex flex-col justify-between text-left"
+                        className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-20 p-5 sm:p-6 md:p-8 flex flex-col justify-between text-left"
                       >
                         {/* Circle Close Button at Top Right */}
                         <button
@@ -309,7 +326,7 @@ export default function Carousel() {
                             e.stopPropagation()
                             handleClose()
                           }}
-                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#C8FF00] hover:border-[#C8FF00]/40 hover:bg-white/5 active:scale-90 transition-all duration-300 z-30"
+                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#C8FF00] hover:border-[#C8FF00]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
                           aria-label="Close details"
                         >
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
