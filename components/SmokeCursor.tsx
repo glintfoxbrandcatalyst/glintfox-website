@@ -48,6 +48,26 @@ export function SmokeCursor() {
       const simulation = new WebGLFluidEnhanced(container)
       simulationRef.current = simulation
 
+      // WebGLFluidEnhanced overrides the container styling with relative positioning.
+      // We restore fixed positioning so it overlays the entire webpage correctly.
+      container.style.position = "fixed"
+      container.style.inset = "0"
+      container.style.width = "100vw"
+      container.style.height = "100vh"
+      container.style.display = "block"
+      container.style.pointerEvents = "none"
+
+      // Apply the same fixed fullscreen overlay styles directly to the canvas to guarantee dimensions.
+      const canvas = container.querySelector("canvas")
+      if (canvas) {
+        canvas.style.position = "fixed"
+        canvas.style.inset = "0"
+        canvas.style.width = "100vw"
+        canvas.style.height = "100vh"
+        canvas.style.display = "block"
+        canvas.style.pointerEvents = "none"
+      }
+
       simulation.setConfig({
         simResolution: 228,
         dyeResolution: 456,
@@ -62,12 +82,13 @@ export function SmokeCursor() {
         colorful: false,            // disabled to strictly use our palette colors
         // brightness: 0.3,            // dim the initial dye intensity to make generation smooth and soft
         colorPalette: [
-          "#1c5850",                // desaturated teal-grey
-          "#255f55",
-          "#877396",                // soft lavender
-          "#7a648c",
+          "#7C0170",                // desaturated teal-grey
+          "#00BAF5",
+          "#CD0140",                // soft lavender
+          "#E38900",
+          "#012874"
         ],
-        transparent: false,          // transparent background so site content shows through
+        transparent: true,          // transparent background so site content shows through
         bloom: false,               // no neon bloom glow
         sunrays: false,
         hover: false,               // we handle interaction manually to bypass pointer-events-none
