@@ -66,6 +66,7 @@ export function SmokeCursor() {
         canvas.style.height = "100vh"
         canvas.style.display = "block"
         canvas.style.pointerEvents = "none"
+        canvas.style.opacity = "0.4" // Reduce overall opacity/visibility of the smoke simulation
       }
 
       simulation.setConfig({
@@ -147,12 +148,12 @@ export function SmokeCursor() {
           const randomHex = palette[Math.floor(Math.random() * palette.length)]
           const rgb = hexToRgb(randomHex)
 
-          // Normalize RGB values (0 to 1) and scale gently (1.2 multiplier instead of 10)
-          // to make it smooth, soft, and prevent blowing out into a flare.
+          // Normalize RGB values (0 to 1) and scale gently (0.7 multiplier)
+          // to make it smooth, soft, and reduce opacity.
           const color = {
-            r: (rgb.r / 255) * 1.2,
-            g: (rgb.g / 255) * 1.2,
-            b: (rgb.b / 255) * 1.2
+            r: (rgb.r / 255) * 0.7,
+            g: (rgb.g / 255) * 0.7,
+            b: (rgb.b / 255) * 0.7
           }
 
           // Call the core WebGL simulation splat method directly
