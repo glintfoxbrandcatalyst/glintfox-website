@@ -66,19 +66,19 @@ export function SmokeCursor() {
         canvas.style.height = "100vh"
         canvas.style.display = "block"
         canvas.style.pointerEvents = "none"
-        canvas.style.opacity = "0.8" // Reduce overall opacity/visibility of the smoke simulation
+        canvas.style.opacity = "0.65" // Opacity of the overlay (increased for denser look)
       }
 
       simulation.setConfig({
         simResolution: 528,
-        dyeResolution: 156,
-        densityDissipation: 4.8,    // how fast the color fades (higher = cleaner/faster fade)
-        velocityDissipation: 3.5,   // how fast the flow slows down (lower = smoother flow)
+        dyeResolution: 656,
+        densityDissipation: 3.2,    // slower fade, allowing it to expand more
+        velocityDissipation: 1.8,   // slower slowing down, allowing the velocity to expand the smoke further
         pressure: 0.8,              // buttery-smooth fluid pressure
         pressureIterations: 30,     // higher iterations = smoother simulation
-        curl: 18,                   // curliness/swirl detail (higher = more curls for a smoke look)
-        splatRadius: 0.25,           // size of splat (smaller/thinner for delicate wisps)
-        splatForce: 1500,           // strength of splats
+        curl: 32,                   // curliness/swirl detail (higher = more curls for a smoke look)
+        splatRadius: 0.25,          // default radius (will be overridden dynamically)
+        splatForce: 3500,           // strength of splats
         shading: false,             // disabled to remove shiny specular highlights/flares
         colorful: false,            // disabled to strictly use our palette colors
         colorPalette: [
@@ -128,34 +128,66 @@ export function SmokeCursor() {
       if (dist > 1.5 && simulationRef.current && simulationRef.current.simulation) {
         const canvasEl = container.querySelector("canvas")
         if (canvasEl) {
-          // Normalize coordinates correctly using CSS dimensions to handle any DPR
-          const normX = x / canvasEl.clientWidth
-          const normY = 1.0 - y / canvasEl.clientHeight
+          const clientW = canvasEl.clientWidth
+          const clientH = canvasEl.clientHeight
 
-          // Use much gentler force scaling so the fluid moves softly and slowly
-          const forceX = dx * 0.3
-          const forceY = -dy * 0.3 // WebGL Y is inverted compared to screen Y
+          // Calculate movement direction unit vector
+          const dirX = dist > 0 ? dx / dist : 0
+          const dirY = dist > 0 ? dy / dist : 0
 
-          // Pick a random color from the palette
-          const palette = [
-            "#012874",
-            "#E38900",
-            "#828282",
-            "#CD0140"
-          ]
-          const randomHex = palette[Math.floor(Math.random() * palette.length)]
-          const rgb = hexToRgb(randomHex)
+          // Step along the path to interpolate points and guarantee a continuous, buttery-smooth trail.
+          // We space the splats every 8 pixels to ensure smooth overlap without spotted gaps.
+          const stepSize = 8.0
+          const steps = Math.max(1, Math.floor(dist / stepSize))
 
-          // Normalize RGB values (0 to 1) and scale gently (0.4 multiplier)
-          // to make it smooth, soft, and reduce opacity.
-          const color = {
-            r: (rgb.r / 255) * 0.4,
-            g: (rgb.g / 255) * 0.4,
-            b: (rgb.b / 255) * 0.4
+          for (let i = 0; i <= steps; i++) {
+            const t = i / steps
+            // Interpolate position from last mouse position to current mouse position
+            const interX = lastMouseRef.current.x + dx * t
+            const interY = lastMouseRef.current.y + dy * t
+
+            // Project the splat slightly forward in the direction of cursor movement.
+            // This pushes/spawns the smoke ahead of the cursor as you drag it.
+            const forwardLead = 24.0 // lead offset in CSS pixels
+            const finalX = interX + dirX * forwardLead
+            const finalY = interY + dirY * forwardLead
+
+            // Normalize coordinates correctly using CSS dimensions
+            const normX = finalX / clientW
+            const normY = 1.0 - (finalY / clientH)
+
+            // Inject velocity force vector (pushed forward) scaled gently
+            const forceX = dx * 0.4
+            const forceY = -dy * 0.4 // WebGL Y is inverted
+
+            // 55% chance of gray smoke, 45% chance of brand colors
+            const isGray = Math.random() < 0.55
+            const randomHex = isGray
+              ? ["#6E6E6E", "#A6A6A6", "#444444", "#828282"][Math.floor(Math.random() * 4)]
+              : ["#012874", "#E38900", "#CD0140"][Math.floor(Math.random() * 3)]
+            const rgb = hexToRgb(randomHex)
+
+            // Gray smoke is denser/darker, brand colors are slightly softer
+            const densityFactor = isGray ? 0.95 : 0.45
+            const color = {
+              r: (rgb.r / 255) * densityFactor,
+              g: (rgb.g / 255) * 0.45, // keep G and B channels soft for gray smoke aesthetics
+              b: (rgb.b / 255) * 0.45
+            }
+            if (isGray) {
+              color.g = (rgb.g / 255) * 0.95
+              color.b = (rgb.b / 255) * 0.95
+            }
+
+            // Mix thick and thin smoke dynamically by changing splatRadius per step
+            // 35% chance of thick puffy smoke (0.35 radius), 65% chance of thin wispy detail (0.08 radius)
+            const isThick = Math.random() < 0.35
+            const splatRadius = isThick ? 0.35 : 0.08
+            simulationRef.current.simulation.splatRadius = splatRadius
+
+            // Trigger the WebGL splat at the forward-projected position
+            simulationRef.current.simulation.splat(normX, normY, forceX, forceY, color)
           }
-
-          // Call the core WebGL simulation splat method directly
-          simulationRef.current.simulation.splat(normX, normY, forceX, forceY, color)
         }
       }
 
