@@ -55,11 +55,12 @@ export function SmokeCursor() {
         velocityDissipation: 2.8,   // how fast the flow slows down
         pressure: 0.15,
         pressureIterations: 20,
-        curl: 14,                   // curliness/swirl detail
-        splatRadius: 0.08,          // size of splat
+        curl: 10,                   // curliness/swirl detail
+        splatRadius: 0.15,          // size of splat (broader and softer)
         splatForce: 3500,           // strength of splats
-        shading: true,              // volumetric look
-        colorful: true,            // monochromatic palette
+        shading: false,             // disabled to remove shiny specular highlights/flares
+        colorful: false,            // disabled to strictly use our palette colors
+        // brightness: 0.3,            // dim the initial dye intensity to make generation smooth and soft
         colorPalette: [
           "#1c5850",                // desaturated teal-grey
           "#255f55",
