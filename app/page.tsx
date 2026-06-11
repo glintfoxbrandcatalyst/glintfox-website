@@ -37,7 +37,7 @@ export default function Home() {
         <Carousel />
         
         {/* Stats Section */}
-        <Stats />
+        {/* <Stats /> */}
         {/* Featured Case Studies */}
         <FeaturedWork />
         {/* Why Us Section */}

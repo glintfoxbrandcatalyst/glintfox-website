@@ -5,7 +5,7 @@ import React, { useEffect, useRef, useState } from "react"
 export function SmokeCursor() {
   const containerRef = useRef<HTMLDivElement>(null)
   const simulationRef = useRef<any>(null)
-  
+
   const cursorDotRef = useRef<HTMLDivElement>(null)
   const cursorRingRef = useRef<HTMLDivElement>(null)
 
@@ -71,20 +71,19 @@ export function SmokeCursor() {
       simulation.setConfig({
         simResolution: 228,
         dyeResolution: 456,
-        densityDissipation: 4.8,    // how fast it fades
-        velocityDissipation: 2.8,   // how fast the flow slows down
-        pressure: 0.15,
+        densityDissipation: 4.5,    // how fast the color fades (higher = cleaner/faster fade)
+        velocityDissipation: 1.0,   // how fast the flow slows down (lower = smoother flow)
+        pressure: 0.2,
         pressureIterations: 20,
-        curl: 10,                   // curliness/swirl detail
-        splatRadius: 0.15,          // size of splat (broader and softer)
-        splatForce: 3500,           // strength of splats
+        curl: 22,                   // curliness/swirl detail (higher = more curls for a smoke look)
+        splatRadius: 0.35,          // size of splat (smaller/thinner for delicate wisps)
+        splatForce: 500,           // strength of splats
         shading: false,             // disabled to remove shiny specular highlights/flares
         colorful: false,            // disabled to strictly use our palette colors
-        // brightness: 0.3,            // dim the initial dye intensity to make generation smooth and soft
         colorPalette: [
-          "#7C0170",                // desaturated teal-grey
+          "#7C0170",
           "#00BAF5",
-          "#CD0140",                // soft lavender
+          "#CD0140",
           "#E38900",
           "#012874"
         ],
@@ -98,6 +97,14 @@ export function SmokeCursor() {
     }).catch((err) => {
       console.error("Failed to load WebGL Fluid simulation:", err)
     })
+
+    // Helper to convert hex to RGB
+    const hexToRgb = (hex: string) => {
+      const r = parseInt(hex.slice(1, 3), 16)
+      const g = parseInt(hex.slice(3, 5), 16)
+      const b = parseInt(hex.slice(5, 7), 16)
+      return { r, g, b }
+    }
 
     const handleMouseMove = (e: MouseEvent) => {
       const x = e.clientX
@@ -118,10 +125,39 @@ export function SmokeCursor() {
       const dist = Math.sqrt(dx * dx + dy * dy)
 
       // Trigger fluid simulation splats on mouse move
-      if (dist > 1.5 && simulationRef.current) {
-        const forceX = dx * 12
-        const forceY = dy * 12
-        simulationRef.current.splatAtLocation(x, y, forceX, forceY)
+      if (dist > 1.5 && simulationRef.current && simulationRef.current.simulation) {
+        const canvasEl = container.querySelector("canvas")
+        if (canvasEl) {
+          // Normalize coordinates correctly using CSS dimensions to handle any DPR
+          const normX = x / canvasEl.clientWidth
+          const normY = 1.0 - y / canvasEl.clientHeight
+
+          // Use much gentler force scaling so the fluid moves softly
+          const forceX = dx * 1.5
+          const forceY = -dy * 1.5 // WebGL Y is inverted compared to screen Y
+
+          // Pick a random color from the palette
+          const palette = [
+            "#7C0170",
+            "#00BAF5",
+            "#CD0140",
+            "#E38900",
+            "#012874"
+          ]
+          const randomHex = palette[Math.floor(Math.random() * palette.length)]
+          const rgb = hexToRgb(randomHex)
+
+          // Normalize RGB values (0 to 1) and scale gently (1.2 multiplier instead of 10)
+          // to make it smooth, soft, and prevent blowing out into a flare.
+          const color = {
+            r: (rgb.r / 255) * 1.2,
+            g: (rgb.g / 255) * 1.2,
+            b: (rgb.b / 255) * 1.2
+          }
+
+          // Call the core WebGL simulation splat method directly
+          simulationRef.current.simulation.splat(normX, normY, forceX, forceY, color)
+        }
       }
 
       lastMouseRef.current = { x, y }
