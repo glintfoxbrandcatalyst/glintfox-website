@@ -2,43 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react"
 
-// Simple 2D Value Noise generator for smooth fluid simulations
-class SimpleNoise {
-  private permutation: number[]
-
-  constructor() {
-    this.permutation = Array.from({ length: 256 }, () =>
-      Math.floor(Math.random() * 256)
-    )
-  }
-
-  public noise(x: number, y: number): number {
-    const X = Math.floor(x) & 255
-    const Y = Math.floor(y) & 255
-    const xf = x - Math.floor(x)
-    const yf = y - Math.floor(y)
-
-    // Fade curve (smoothstep interpolation)
-    const u = xf * xf * (3 - 2 * xf)
-    const v = yf * yf * (3 - 2 * yf)
-
-    const n00 = this.hash(X, Y)
-    const n10 = this.hash(X + 1, Y)
-    const n01 = this.hash(X, Y + 1)
-    const n11 = this.hash(X + 1, Y + 1)
-
-    const x1 = n00 + u * (n10 - n00)
-    const x2 = n01 + u * (n11 - n01)
-
-    return x1 + v * (x2 - x1)
-  }
-
-  private hash(x: number, y: number): number {
-    const h = this.permutation[(x & 255) ^ this.permutation[y & 255]]
-    return h / 255.0
-  }
-}
-
 interface Particle {
   x: number
   y: number
@@ -52,8 +15,7 @@ interface Particle {
   maxSize: number
   lifetime: number // 1.0 (spawn) to 0.0 (death)
   decay: number
-  stretch: number
-  color: string
+  gVal: number // Randomized green channel for color variation
   seed: number
 }
 
@@ -74,6 +36,9 @@ export function SmokeCursor() {
   const currentScaleRef = useRef(1.0)
   const currentOpacityRef = useRef(0.0)
   const particlesRef = useRef<Particle[]>([])
+
+  // Cache to store pre-generated HTMLCanvasElement sprites
+  const spriteCacheRef = useRef<Map<number, HTMLCanvasElement>>(new Map())
 
   const [shouldRender, setShouldRender] = useState(false)
 
@@ -99,14 +64,14 @@ export function SmokeCursor() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    const noise = new SimpleNoise()
-
     // High DPI resizing
     const resizeCanvas = () => {
       const dpr = window.devicePixelRatio || 1
       canvas.width = window.innerWidth * dpr
       canvas.height = window.innerHeight * dpr
       ctx.scale(dpr, dpr)
+      // Clear cache on resize since context might be re-initialized
+      spriteCacheRef.current.clear()
     }
     resizeCanvas()
     window.addEventListener("resize", resizeCanvas)
@@ -121,6 +86,56 @@ export function SmokeCursor() {
         // Avoid initial snap jump
         dotRef.current = { x, y }
         ringRef.current = { x, y }
+        lastMouseRef.current = { x, y }
+      }
+
+      // Calculate distance traveled since last puff spawn
+      const dx = x - lastMouseRef.current.x
+      const dy = y - lastMouseRef.current.y
+      const dist = Math.sqrt(dx * dx + dy * dy)
+
+      // Spawn a new billowing cloud puff if cursor moves more than 22 pixels
+      if (dist > 12) {
+        // Spawn cluster of 10-14 particles to optimize performance
+        const count = 18 + Math.floor(Math.random() * 8)
+        
+        // Initial velocity inheritance: cursorDelta * 0.3
+        const inheritVx = dx * 0.3
+        const inheritVy = dy * 0.3
+
+        for (let i = 0; i < count; i++) {
+          // Spread randomly in 360 degrees
+          const angle = Math.random() * Math.PI * 2
+          const spreadSpeed = Math.random() * 1.5 + 0.4 // expanding outward speed
+
+          const vx = inheritVx + Math.cos(angle) * spreadSpeed
+          const vy = inheritVy + Math.sin(angle) * spreadSpeed
+
+          const initialSize = 2.0 // Starts small (r=2)
+          const maxSize = Math.random() * 30 + 55 // Grows to r=35-55 (r=40+)
+          const decay = Math.random() * 0.006 + 0.005 // Decay lifespan factor
+
+          // Teal base: rgb(32, 178, 170) with ±10 green channel variation
+          const gVal = 178 + Math.floor((Math.random() - 0.5) * 20)
+
+          particlesRef.current.push({
+            x,
+            y,
+            vx,
+            vy,
+            rotation: Math.random() * Math.PI * 2,
+            angularVelocity: (Math.random() - 0.5) * 0.02,
+            alpha: Math.random() * 0.12 + 0.08, // Increased opacity layering
+            initialSize,
+            size: initialSize,
+            maxSize,
+            lifetime: 1.0,
+            decay,
+            gVal,
+            seed: Math.random() * 100
+          })
+        }
+
         lastMouseRef.current = { x, y }
       }
     }
@@ -161,32 +176,38 @@ export function SmokeCursor() {
     let animationId: number
     let lastTime = performance.now()
 
-    // Helper to compute divergence-free curl noise
-    const computeCurl = (x: number, y: number, time: number) => {
-      const eps = 1.0
-      const scale = 0.0035 // Spacing of the vortex curls
-      const tScale = 0.5   // Speed of noise morphing
+    // Helper to get or create a pre-rendered, pre-blurred soft radial gradient sprite from cache
+    const getCachedSprite = (gVal: number): HTMLCanvasElement => {
+      let sprite = spriteCacheRef.current.get(gVal)
+      if (!sprite) {
+        sprite = document.createElement("canvas")
+        sprite.width = 256
+        sprite.height = 256
+        const oCtx = sprite.getContext("2d")
+        if (oCtx) {
+          // Apply a light blur ONCE during sprite generation to keep internal wispy detail
+          oCtx.filter = "blur(4px)"
+          
+          // Create radial gradient centered at (64, 64) with radius 48
+          const grad = oCtx.createRadialGradient(128, 128, 0, 128, 128, 96)
+          // Center color at ~0.15 alpha, edge at 0 alpha
+          // grad.addColorStop(0, `rgba(32, ${gVal}, 170, 0.16)`)
+          // grad.addColorStop(0.35, `rgba(32, ${gVal}, 170, 0.08)`)
+          // grad.addColorStop(1.0, `rgba(32, ${gVal}, 170, 0.0)`)
 
-      // Combine two octaves of value noise for richer potential field detail
-      const getPotential = (px: number, py: number) => {
-        const n1 = noise.noise(px * scale, py * scale + time * tScale)
-        const n2 = noise.noise(px * scale * 2.5, py * scale * 2.5 - time * tScale * 1.5) * 0.4
-        return n1 + n2
+            grad.addColorStop(0,   `rgba(32, ${gVal}, 170, 0.85)`)  // Extremely dense core
+            grad.addColorStop(0.35, `rgba(32, ${gVal}, 170, 0.45)`) // Rich medium density
+            grad.addColorStop(0.7,  `rgba(32, ${gVal}, 170, 0.15)`) // Volumetric wisp tail
+            grad.addColorStop(1.0,  `rgba(32, ${gVal}, 170, 0.0)`)
+          
+          oCtx.fillStyle = grad
+          oCtx.beginPath()
+          oCtx.arc(128, 128, 96, 0, Math.PI * 2)
+          oCtx.fill()
+        }
+        spriteCacheRef.current.set(gVal, sprite)
       }
-
-      const pY1 = getPotential(x, y + eps)
-      const pY2 = getPotential(x, y - eps)
-      const pX1 = getPotential(x + eps, y)
-      const pX2 = getPotential(x - eps, y)
-
-      // Divergence-free components:
-      // vx = dPsi/dy
-      const vx = (pY1 - pY2) / (2 * eps)
-      // vy = -dPsi/dx
-      const vy = -(pX1 - pX2) / (2 * eps)
-
-      // Scale velocities to achieve a beautiful, visible curling pixel offset
-      return { vx: vx * 480.0, vy: vy * 480.0 }
+      return sprite
     }
 
     const loop = (currentTime: number) => {
@@ -200,73 +221,25 @@ export function SmokeCursor() {
 
       const particles = particlesRef.current
 
-      // 1. Spawning system
-      const dx = mouseRef.current.x - lastMouseRef.current.x
-      const dy = mouseRef.current.y - lastMouseRef.current.y
-      const speed = Math.sqrt(dx * dx + dy * dy)
-
+      // Spawn a tiny simmer puff when cursor is still to keep the effect active
       if (isVisibleRef.current) {
-        if (speed > 1.0) {
-          // Spawn 8-12 particles per frame when cursor is moving
-          const spawnCount = Math.min(Math.floor(speed * 0.45) + 3, 12)
-          for (let i = 0; i < spawnCount; i++) {
-            const t = i / spawnCount
-            const px = lastMouseRef.current.x + dx * t
-            const py = lastMouseRef.current.y + dy * t
+        const dx = mouseRef.current.x - lastMouseRef.current.x
+        const dy = mouseRef.current.y - lastMouseRef.current.y
+        const speed = Math.sqrt(dx * dx + dy * dy)
 
-            // Particles inherit 12% of cursor velocity, plus slight random thermal deviation
-            const vx = dx * 0.12 + (Math.random() - 0.5) * 0.7
-            const vy = dy * 0.12 + (Math.random() - 0.5) * 0.7
-
-            const initialSize = Math.random() * 8 + 10
-            const maxSize = initialSize * (Math.random() * 2.5 + 2.0)
-            const decay = Math.random() * 0.009 + 0.007 // Decay over ~80-140 frames
-
-            // Palette of beautiful, semi-transparent teal/green colors
-            const colors = [
-              "rgba(42, 157, 143, ", // primary teal #2a9d8f
-              "rgba(38, 70, 83, ",   // dark slate teal #264653
-              "rgba(6, 78, 59, ",    // dark forest green #064e3b
-              "rgba(13, 148, 136, ",  // emerald teal-600 #0d9488
-              "rgba(20, 110, 120, "  // bright deep teal
-            ]
-            const color = colors[Math.floor(Math.random() * colors.length)]
-
-            particles.push({
-              x: px,
-              y: py,
-              vx,
-              vy,
-              rotation: Math.atan2(vy, vx) + (Math.random() - 0.5) * 0.2,
-              angularVelocity: (Math.random() - 0.5) * 0.015,
-              alpha: Math.random() * 0.14 + 0.09, // semi-transparent layering
-              initialSize,
-              size: initialSize,
-              maxSize,
-              lifetime: 1.0,
-              decay,
-              stretch: 1.0,
-              color,
-              seed: Math.random() * 100
-            })
-          }
-        } else {
-          // Spawn a very faint, simmering wisp when cursor is still
-          if (Math.random() < 0.14) {
+        if (speed < 0.5 && Math.random() < 0.08) {
+          const simmerCount = 2 + Math.floor(Math.random() * 3) // 2-4 simmer particles
+          for (let i = 0; i < simmerCount; i++) {
             const angle = Math.random() * Math.PI * 2
-            const simmerSpeed = Math.random() * 0.4
-            const vx = Math.cos(angle) * simmerSpeed
-            const vy = Math.sin(angle) * simmerSpeed - 0.12 // slow rise
+            const spreadSpeed = Math.random() * 0.6 + 0.2
+            
+            const vx = Math.cos(angle) * spreadSpeed
+            const vy = Math.sin(angle) * spreadSpeed - 0.12 // float upward gently
 
-            const initialSize = Math.random() * 6 + 8
-            const maxSize = initialSize * (Math.random() * 2.0 + 1.5)
-            const decay = Math.random() * 0.016 + 0.01
-
-            const colors = [
-              "rgba(42, 157, 143, ",
-              "rgba(38, 70, 83, "
-            ]
-            const color = colors[Math.floor(Math.random() * colors.length)]
+            const initialSize = 2.0
+            const maxSize = Math.random() * 15 + 25
+            const decay = Math.random() * 0.015 + 0.01
+            const gVal = 178 + Math.floor((Math.random() - 0.5) * 20)
 
             particles.push({
               x: mouseRef.current.x,
@@ -275,23 +248,20 @@ export function SmokeCursor() {
               vy,
               rotation: Math.random() * Math.PI * 2,
               angularVelocity: (Math.random() - 0.5) * 0.01,
-              alpha: Math.random() * 0.08 + 0.04,
+              alpha: Math.random() * 0.04 + 0.02,
               initialSize,
               size: initialSize,
               maxSize,
               lifetime: 1.0,
               decay,
-              stretch: 1.0,
-              color,
+              gVal,
               seed: Math.random() * 100
             })
           }
         }
-        lastMouseRef.current = { x: mouseRef.current.x, y: mouseRef.current.y }
       }
 
-      // 2. Physics Update
-      const timeSec = currentTime * 0.001
+      // Physics Update
       for (let i = particles.length - 1; i >= 0; i--) {
         const p = particles[i]
 
@@ -303,16 +273,14 @@ export function SmokeCursor() {
           continue
         }
 
-        // Apply Curl Noise velocity field
-        const curl = computeCurl(p.x, p.y, timeSec + p.seed)
-        p.vx += curl.vx * 0.15 * timeScale
-        p.vy += curl.vy * 0.15 * timeScale
+        // Upward buoyancy drift: vy -= 0.02 per frame
+        p.vy -= 0.02 * timeScale
 
-        // Add gentle thermal lift (upward buoyancy)
-        p.vy -= 0.035 * timeScale
+        // Turbulence: random horizontal vx wobble (±0.1) each frame
+        p.vx += (Math.random() - 0.5) * 0.2 * timeScale
 
         // Fluid friction/damping (viscosity)
-        const drag = Math.pow(0.925, timeScale)
+        const drag = Math.pow(0.95, timeScale)
         p.vx *= drag
         p.vy *= drag
 
@@ -320,91 +288,53 @@ export function SmokeCursor() {
         p.x += p.vx * timeScale
         p.y += p.vy * timeScale
 
-        // Update rotation with noise-driven oscillation
-        p.rotation += (p.angularVelocity + Math.sin(timeSec * 2 + p.seed) * 0.004) * timeScale
-
-        // Grow in size smoothly as the particle dissipates
+        // Grow in size smoothly as the particle dissipates (scale from r=2 to r=40+)
         const progress = 1.0 - p.lifetime
         p.size = p.initialSize + (p.maxSize - p.initialSize) * progress
+
+        // Rotation
+        p.rotation += p.angularVelocity * timeScale
       }
 
-      // Cap maximum active particles to prevent performance degradation
-      if (particles.length > 250) {
-        particles.splice(0, particles.length - 250)
+      // Cap maximum active particles to allow dense accumulation over their 3s lifetime
+      if (particles.length > 320) {
+        particles.splice(0, particles.length - 320)
       }
 
-      // 3. Render tendril lines (skeletal structure of the ink/smoke)
-      if (particles.length > 1) {
-        ctx.save()
-        // Apply sharper blur to the lines so they render as distinct threads
-        ctx.filter = "blur(3px)"
-        
-        for (let i = 1; i < particles.length; i++) {
-          const p1 = particles[i - 1]
-          const p2 = particles[i]
-
-          const dx = p1.x - p2.x
-          const dy = p1.y - p2.y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-
-          // Only connect if they are close and young (freshly spawned in the same stroke)
-          if (dist < 50 && p1.lifetime > 0.2 && p2.lifetime > 0.2) {
-            const avgAlpha = ((p1.alpha * p1.lifetime) + (p2.alpha * p2.lifetime)) * 0.5
-            
-            ctx.beginPath()
-            ctx.moveTo(p1.x, p1.y)
-            ctx.lineTo(p2.x, p2.y)
-
-            // Draw faint connections mimicking strands of ink in water
-            ctx.strokeStyle = `rgba(42, 157, 143, ${avgAlpha * 0.22})`
-            ctx.lineWidth = (p1.size + p2.size) * 0.14
-            ctx.lineCap = "round"
-            ctx.stroke()
-          }
-        }
-        ctx.restore()
-      }
-
-      // 4. Render volumetric smoke particles (rotated ellipses)
+      // Render Billing Smoke Particles
       if (particles.length > 0) {
         ctx.save()
-        // Apply softer blur for the body of the smoke/ink
-        ctx.filter = "blur(8px)"
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i]
           const drawAlpha = p.alpha * p.lifetime
+          const sprite = getCachedSprite(p.gVal)
 
           ctx.save()
           ctx.translate(p.x, p.y)
 
-          // Ellipse rotation aligned with velocity vector
+          // Rotate in the direction of velocity (or fallback to random rotation)
           const speed = Math.sqrt(p.vx * p.vx + p.vy * p.vy)
           const angle = speed > 0.15 ? Math.atan2(p.vy, p.vx) : p.rotation
           ctx.rotate(angle)
 
-          // Stretch along velocity vector to simulate movement trail
-          const stretch = 1.0 + Math.min(speed * 0.14, 2.0)
+          // Fast cursor = more stretched smoke. Slow/still cursor = perfectly round expanding puff.
+          const stretch = 1.0 + Math.min(speed * 0.15, 2.0)
           ctx.scale(stretch, 1.0)
 
-          // Radial gradient with ultra-low alpha at the edges to blend smoothly
-          const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.size)
-          grad.addColorStop(0, p.color + drawAlpha + ")")
-          grad.addColorStop(0.35, p.color + drawAlpha * 0.45 + ")")
-          grad.addColorStop(0.7, p.color + drawAlpha * 0.08 + ")")
-          grad.addColorStop(1, "rgba(0, 0, 0, 0)")
+          // Set low opacity layering globalAlpha
+          ctx.globalAlpha = drawAlpha * 2.0
 
-          ctx.fillStyle = grad
-          ctx.beginPath()
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2)
-          ctx.fill()
+          // Draw the pre-rendered, pre-blurred sprite centered at (0, 0)
+          ctx.drawImage(sprite, -p.size * 0.7, -p.size * 0.7, p.size * 1.4, p.size * 1.4)
 
           ctx.restore()
         }
+
         ctx.restore()
       }
 
-      // 5. Smoothly interpolate (lerp) DOM cursor dot & ring positions
+      // Smoothly interpolate (lerp) DOM cursor dot & ring positions
       const targetOpacity = isVisibleRef.current ? 1.0 : 0.0
       currentOpacityRef.current += (targetOpacity - currentOpacityRef.current) * 0.12
 
@@ -470,7 +400,8 @@ export function SmokeCursor() {
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[9999] w-screen h-screen"
         style={{
-          filter: "contrast(1.18)", // Boost colors and contrast to keep tendril curls vibrant
+          // GPU-accelerated CSS blur & contrast to merge separate particles into a single fluid smoke volume
+          filter: "blur(12px) contrast(1.25) brightness(1.02)",
           transform: "translate3d(0,0,0)",
           willChange: "filter",
         }}
