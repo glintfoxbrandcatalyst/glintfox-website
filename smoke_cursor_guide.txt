@@ -2,7 +2,7 @@
 BILLOWING SMOKE CURSOR GUIDE & PERFORMANCE ANALYSIS (UPDATED)
 ================================================================================
 
-This guide explains how the custom, billowing green/teal smoke/ink cursor effect is
+This guide explains how the custom, billowing teal smoke/ink cursor effect is
 built, the technical problems that made it stutter, and how they were optimized to
 achieve a buttery-smooth 120 FPS experience on all systems.
 
@@ -14,8 +14,8 @@ The billowing smoke cursor is built using a canvas-based particle system with
 the following mechanics:
 
 A. Spawning (360-degree Billowing Clusters):
-   - On cursor movement, if the mouse moves more than 12 pixels, the canvas spawns
-     a cluster of 18-25 particles at the current mouse position.
+   - On cursor movement, if the mouse moves more than 8 pixels, the canvas spawns
+     a cluster of 12-18 particles at the current mouse position.
    - Each particle is initialized with a different, randomized direction vector
      spreading in a full 360-degree circle. This creates a billowing "puff"
      rather than a thin path-following trail.
@@ -24,13 +24,13 @@ A. Spawning (360-degree Billowing Clusters):
 
 B. Physics (Buoyancy, Damping & Wobble):
    - Growth: Particles start tiny (radius = 2px) and expand smoothly to their max 
-     size (radius = 35px - 55px) as they age, creating the expanding cloud look.
-   - Buoyancy: An upward drift vector (vy -= 0.02 per frame) is applied continuously 
+     size (radius = 60px - 100px) as they age, creating the expanding cloud look.
+   - Buoyancy: An upward drift vector (vy -= 0.035 per frame) is applied continuously 
      to simulate rising smoke.
    - Wind wobble/Turbulence: A random horizontal wobble (vx += random value between 
-     -0.1 and 0.1) is added every frame to simulate air currents.
-   - Damping: Fluid friction (0.95 multiplier per frame) slows down initial cursor 
-     momentum, allowing the smoke to detach and float freely.
+     -0.075 and 0.075) is added every frame to simulate air currents.
+   - Damping: Fluid friction (0.97 multiplier per frame) slows down initial cursor 
+     momentum, allowing the smoke to float freely.
 
 C. Directional Ellipse Stretching:
    - Particles are drawn as rotated ellipses. 
@@ -39,21 +39,22 @@ C. Directional Ellipse Stretching:
      is fast, the particles stretch into elongated plumes; when still, they 
      expand as perfectly circular puffs.
 
-D. Opacity Layering:
-   - Each particle is drawn with low opacity (globalAlpha = drawAlpha * 2.0, where
-     initial particle alpha is between 0.08 and 0.20) and fades to 0 over its 
-     lifetime. Overlapping multiple transparent layers creates the dense, wispy 
-     cloud volumetric shape.
+D. Opacity Layering (Double-Draw Technique):
+   - Each particle is drawn using a double-pass drawing system:
+     1. First draw: Full size, full alpha (globalAlpha = drawAlpha, where initial 
+        particle alpha is between 0.3 and 0.7).
+     2. Second draw: 60% size, 50% alpha (globalAlpha = drawAlpha * 0.5) to build 
+        up a dense, wispy, organic core.
+   - This creates a realistic volumetric density gradient inside the cloud.
 
-E. Blending and Merging (CSS Metaball Filter):
+E. Blending and Merging (Baked Heavy Sprite Blur):
    - Drawing separate circles on canvas makes the smoke look like discrete, 
-     spotted paint splatters. To merge them, the main canvas is given a GPU-
-     accelerated CSS filter:
-     filter: "blur(12px) contrast(1.25) brightness(1.02)"
-   - The CSS blur filter bleeds the overlapping circles together, and the 
-     contrast filter sharpens the core while keeping the outer boundaries 
-     feathered. This merges separate particles into a single continuous organic 
-     smoke cloud.
+     spotted paint splatters. To merge them softly without using CPU-draining
+     canvas filters or contrast filters (which cause neon glowing orbs on dark
+     backgrounds), a heavy blur (blur(16px)) is baked directly into the 
+     pre-rendered 200x200 sprite itself.
+   - This keeps the main canvas rendering completely free of CSS and context 
+     filters, maintaining 100% hardware acceleration on the GPU.
 
 --------------------------------------------------------------------------------
 2. THE PERFORMANCE BOTTLENECKS (WHY THE CURSOR LAGGED)
@@ -72,10 +73,10 @@ A. The Fullscreen Browser Compositor Pipeline (ctx.filter inside the loop):
      This takes 40-80ms per frame, dropping the page to 12-25 FPS and causing the 
      mouse cursor elements to stutter and stick.
 
-B. Fullscreen CSS Filters without Sprite Caching:
-   - Setting a heavy blur filter on the fullscreen canvas element is fast on 
-     dedicated GPUs but can drop frames on integrated graphics or Linux window 
-     compositors if the source canvas drawing operations are heavy or un-batched.
+B. Fullscreen CSS Filters (Contrast Filter Neon Orbs):
+   - Setting a heavy blur/contrast filter on the fullscreen canvas element is fast 
+     on white backgrounds (metaball effect) but on dark backgrounds it creates 
+     glowing neon edges and sparkles, breaking the soft wisp-of-smoke appearance.
 
 C. Dynamic Shader Compilation (createRadialGradient):
    - Calling "ctx.createRadialGradient" inside the render loop for 100+ active
@@ -92,31 +93,23 @@ To resolve all lag and keep the cursor moving at full monitor refresh rates (60H
 
 A. Baked-Blur Sprites:
    - During runtime, when a particle with a new green color value (gVal) is 
-     spawned, we pre-render a 256x256 pixel sprite onto an offscreen canvas.
-   - During this one-time offscreen initialization, we apply a light blur 
-     (oCtx.filter = "blur(4px)") and the radial gradient stops:
-     * Stop 0 (Center): rgba(32, gVal, 170, 0.85) -> extremely dense core
-     * Stop 0.35: rgba(32, gVal, 170, 0.45)
-     * Stop 0.7: rgba(32, gVal, 170, 0.15)
-     * Stop 1.0 (Edge): rgba(32, gVal, 170, 0.0)
-   - This "bakes" the radial gradient and the initial light blur into a static 
+     spawned, we pre-render a 200x200 pixel sprite onto an offscreen canvas.
+   - During this one-time offscreen initialization, we apply a heavy blur 
+     (oCtx.filter = "blur(16px)") and the radial gradient stops:
+     * Stop 0.0: rgba(20, gVal, 150, 0.18) -> extremely soft center
+     * Stop 0.3: rgba(20, gVal, 150, 0.10)
+     * Stop 0.6: rgba(20, gVal, 150, 0.04)
+     * Stop 1.0 (Edge): rgba(20, gVal, 150, 0.0)
+   - This "bakes" the radial gradient and the heavy blur into a static 
      texture once.
 
 B. GPU drawImage Blitting:
    - In the live requestAnimationFrame loop, we completely remove ctx.filter.
-   - To render each particle, we simply call "ctx.drawImage(sprite, -size * 0.7, 
-     -size * 0.7, size * 1.4, size * 1.4)" on the main canvas.
+   - To render each particle, we simply call "ctx.drawImage(sprite, -size, 
+     -size, size * 2, size * 2)" on the main canvas.
    - ctx.drawImage is fully hardware-accelerated by the GPU (using basic texture 
      quad mapping). The GPU can easily copy hundreds of pre-blurred sprites in 
      microseconds, yielding a locked 120 FPS render loop.
-
-C. Double-Layered Blurring:
-   - The sprite cache holds a light blur (4px) to preserve internal wispy details
-     and billowing swirls.
-   - The canvas element style applies a larger compositor blur (12px) to bleed
-     overlapping particles together.
-   - This dual approach creates a highly detailed, volumetric ink-in-water flow
-     with zero performance cost.
 
 --------------------------------------------------------------------------------
 4. COMPLETE SMOKECURSOR.TSX IMPLEMENTATION CODE
@@ -218,29 +211,29 @@ export function SmokeCursor() {
       const dy = y - lastMouseRef.current.y
       const dist = Math.sqrt(dx * dx + dy * dy)
 
-      // Spawn a new billowing cloud puff if cursor moves more than 12 pixels
-      if (dist > 12) {
-        // Spawn cluster of 18-25 particles to optimize performance
-        const count = 18 + Math.floor(Math.random() * 8)
+      // Spawn a new billowing cloud puff if cursor moves more than 8 pixels
+      if (dist > 8) {
+        // Spawn cluster of 12-18 particles
+        const count = 12 + Math.floor(Math.random() * 6)
         
-        // Initial velocity inheritance: cursorDelta * 0.3
-        const inheritVx = dx * 0.3
-        const inheritVy = dy * 0.3
+        // Initial velocity inheritance: cursorDelta * 0.2
+        const inheritVx = dx * 0.2
+        const inheritVy = dy * 0.2
 
         for (let i = 0; i < count; i++) {
           // Spread randomly in 360 degrees
           const angle = Math.random() * Math.PI * 2
-          const spreadSpeed = Math.random() * 1.5 + 0.4 // expanding outward speed
+          const spreadSpeed = Math.random() * 2.5 + 0.8 // expanding outward speed
 
           const vx = inheritVx + Math.cos(angle) * spreadSpeed
           const vy = inheritVy + Math.sin(angle) * spreadSpeed
 
           const initialSize = 2.0 // Starts small (r=2)
-          const maxSize = Math.random() * 30 + 55 // Grows to r=35-55 (r=40+)
-          const decay = Math.random() * 0.006 + 0.005 // Decay lifespan factor
+          const maxSize = Math.random() * 40 + 60 // Grows to r=60-100 (more coverage)
+          const decay = Math.random() * 0.004 + 0.003 // Slower decay, longer-lived smoke
 
-          // Teal base: rgb(32, 178, 170) with ±10 green channel variation
-          const gVal = 178 + Math.floor((Math.random() - 0.5) * 20)
+          // Teal base: rgb(20, 160, 150) with ±10 green channel variation
+          const gVal = 160 + Math.floor((Math.random() - 0.5) * 20)
 
           particlesRef.current.push({
             x,
@@ -249,7 +242,7 @@ export function SmokeCursor() {
             vy,
             rotation: Math.random() * Math.PI * 2,
             angularVelocity: (Math.random() - 0.5) * 0.02,
-            alpha: Math.random() * 0.12 + 0.08, // Increased opacity layering
+            alpha: Math.random() * 0.4 + 0.3, // Spawn alpha range 0.3-0.7
             initialSize,
             size: initialSize,
             maxSize,
@@ -305,24 +298,25 @@ export function SmokeCursor() {
       let sprite = spriteCacheRef.current.get(gVal)
       if (!sprite) {
         sprite = document.createElement("canvas")
-        sprite.width = 256
-        sprite.height = 256
+        sprite.width = 200
+        sprite.height = 200
         const oCtx = sprite.getContext("2d")
         if (oCtx) {
-          // Apply a light blur ONCE during sprite generation to keep internal wispy detail
-          oCtx.filter = "blur(4px)"
+          // Apply a heavy blur ONCE during sprite generation to create wispy smoke edges
+          oCtx.filter = "blur(16px)"
           
-          // Create radial gradient centered at (128, 128) with radius 96
-          const grad = oCtx.createRadialGradient(128, 128, 0, 128, 128, 96)
+          // Create radial gradient centered at (100, 100) with radius 70
+          const grad = oCtx.createRadialGradient(100, 100, 0, 100, 100, 70)
           
-          grad.addColorStop(0,   `rgba(32, ${gVal}, 170, 0.85)`)  // Extremely dense core
-          grad.addColorStop(0.35, `rgba(32, ${gVal}, 170, 0.45)`) // Rich medium density
-          grad.addColorStop(0.7,  `rgba(32, ${gVal}, 170, 0.15)`) // Volumetric wisp tail
-          grad.addColorStop(1.0,  `rgba(32, ${gVal}, 170, 0.0)`)
+          // Soft radial gradient stops exactly as requested
+          grad.addColorStop(0.0, `rgba(20, ${gVal}, 150, 0.18)`)
+          grad.addColorStop(0.3, `rgba(20, ${gVal}, 150, 0.10)`)
+          grad.addColorStop(0.6, `rgba(20, ${gVal}, 150, 0.04)`)
+          grad.addColorStop(1.0, `rgba(20, ${gVal}, 150, 0.0)`)
           
           oCtx.fillStyle = grad
           oCtx.beginPath()
-          oCtx.arc(128, 128, 96, 0, Math.PI * 2)
+          oCtx.arc(100, 100, 70, 0, Math.PI * 2)
           oCtx.fill()
         }
         spriteCacheRef.current.set(gVal, sprite)
@@ -359,7 +353,7 @@ export function SmokeCursor() {
             const initialSize = 2.0
             const maxSize = Math.random() * 15 + 25
             const decay = Math.random() * 0.015 + 0.01
-            const gVal = 178 + Math.floor((Math.random() - 0.5) * 20)
+            const gVal = 160 + Math.floor((Math.random() - 0.5) * 20)
 
             particles.push({
               x: mouseRef.current.x,
@@ -368,7 +362,7 @@ export function SmokeCursor() {
               vy,
               rotation: Math.random() * Math.PI * 2,
               angularVelocity: (Math.random() - 0.5) * 0.01,
-              alpha: Math.random() * 0.04 + 0.02,
+              alpha: Math.random() * 0.4 + 0.3, // Spawn alpha range 0.3-0.7
               initialSize,
               size: initialSize,
               maxSize,
@@ -393,14 +387,14 @@ export function SmokeCursor() {
           continue
         }
 
-        // Upward buoyancy drift: vy -= 0.02 per frame
-        p.vy -= 0.02 * timeScale
+        // Upward buoyancy drift: vy -= 0.035 per frame
+        p.vy -= 0.035 * timeScale
 
-        // Turbulence: random horizontal vx wobble (±0.1) each frame
-        p.vx += (Math.random() - 0.5) * 0.2 * timeScale
+        // Turbulence: random horizontal vx wobble (±0.075 per step = ±0.15 wobble total)
+        p.vx += (Math.random() - 0.5) * 0.15 * timeScale
 
         // Fluid friction/damping (viscosity)
-        const drag = Math.pow(0.95, timeScale)
+        const drag = Math.pow(0.97, timeScale)
         p.vx *= drag
         p.vy *= drag
 
@@ -408,7 +402,7 @@ export function SmokeCursor() {
         p.x += p.vx * timeScale
         p.y += p.vy * timeScale
 
-        // Grow in size smoothly as the particle dissipates (scale from r=2 to r=40+)
+        // Grow in size smoothly as the particle dissipates (scale from r=2 to r=60-100)
         const progress = 1.0 - p.lifetime
         p.size = p.initialSize + (p.maxSize - p.initialSize) * progress
 
@@ -417,8 +411,8 @@ export function SmokeCursor() {
       }
 
       // Cap maximum active particles to allow dense accumulation over their 3s lifetime
-      if (particles.length > 320) {
-        particles.splice(0, particles.length - 320)
+      if (particles.length > 200) {
+        particles.splice(0, particles.length - 200)
       }
 
       // Render Billing Smoke Particles
@@ -442,11 +436,13 @@ export function SmokeCursor() {
           const stretch = 1.0 + Math.min(speed * 0.15, 2.0)
           ctx.scale(stretch, 1.0)
 
-          // Set low opacity layering globalAlpha
-          ctx.globalAlpha = drawAlpha * 2.0
+          // First draw — full size, full alpha
+          ctx.globalAlpha = drawAlpha
+          ctx.drawImage(sprite, -p.size, -p.size, p.size * 2, p.size * 2)
 
-          // Draw the pre-rendered, pre-blurred sprite centered at (0, 0)
-          ctx.drawImage(sprite, -p.size * 0.7, -p.size * 0.7, p.size * 1.4, p.size * 1.4)
+          // Second draw — 60% size, 50% alpha — builds the dense wispy core
+          ctx.globalAlpha = drawAlpha * 0.5
+          ctx.drawImage(sprite, -p.size * 0.6, -p.size * 0.6, p.size * 1.2, p.size * 1.2)
 
           ctx.restore()
         }
@@ -520,10 +516,8 @@ export function SmokeCursor() {
         ref={canvasRef}
         className="fixed inset-0 pointer-events-none z-[9999] w-screen h-screen"
         style={{
-          // GPU-accelerated CSS blur & contrast to merge separate particles into a single fluid smoke volume
-          filter: "blur(12px) contrast(1.25) brightness(1.02)",
           transform: "translate3d(0,0,0)",
-          willChange: "filter",
+          willChange: "transform",
         }}
       />
       {/* Custom Cursor Ring */}

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Syne, Outfit, Anton } from "next/font/google";
-import { SmokeCursor } from "@/components/SmokeCursor";
+// import { SmokeCursor } from "@/components/SmokeCursor";
 import "./globals.css";
+import SmokeCursor from "@/components/SmokeCursor";
 
 
 

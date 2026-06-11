@@ -51,7 +51,6 @@ export default function ScrollImageExpand() {
           pin: true,
           pinSpacing: true,
           invalidateOnRefresh: true,
-          markers: true, // Show visual debugging indicators for scroll hit points
         }
       })
 
