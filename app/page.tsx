@@ -12,6 +12,7 @@ import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
+import OurStory from "@/components/OurStory"
 
 
 export default function Home() {
@@ -32,6 +33,9 @@ export default function Home() {
 
         {/* Scroll-driven Text Highlight Section */}
         <ScrollTextReveal />
+
+        {/* Our Story Pinned Reveal Section */}
+        <OurStory />
 
         {/* Carousel Section */}
         <Carousel />

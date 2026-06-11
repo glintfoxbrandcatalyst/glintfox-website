@@ -8,6 +8,7 @@ import { Sheet } from "@/components/ui/sheet"
 import { cn } from "@/components/utils"
 const NAV_LINKS = [
   { name: "Services", href: "#services" },
+  { name: "Our Story", href: "#our-story" },
   { name: "Work", href: "#work" },
   { name: "Why Us", href: "#why-us" },
   { name: "Testimonials", href: "#testimonials" },
