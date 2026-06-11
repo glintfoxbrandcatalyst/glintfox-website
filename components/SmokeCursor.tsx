@@ -66,27 +66,26 @@ export function SmokeCursor() {
         canvas.style.height = "100vh"
         canvas.style.display = "block"
         canvas.style.pointerEvents = "none"
-        canvas.style.opacity = "0.4" // Reduce overall opacity/visibility of the smoke simulation
+        canvas.style.opacity = "0.8" // Reduce overall opacity/visibility of the smoke simulation
       }
 
       simulation.setConfig({
-        simResolution: 228,
-        dyeResolution: 456,
-        densityDissipation: 4.5,    // how fast the color fades (higher = cleaner/faster fade)
-        velocityDissipation: 1.0,   // how fast the flow slows down (lower = smoother flow)
-        pressure: 0.2,
-        pressureIterations: 20,
-        curl: 22,                   // curliness/swirl detail (higher = more curls for a smoke look)
-        splatRadius: 0.35,          // size of splat (smaller/thinner for delicate wisps)
-        splatForce: 500,           // strength of splats
+        simResolution: 528,
+        dyeResolution: 156,
+        densityDissipation: 4.8,    // how fast the color fades (higher = cleaner/faster fade)
+        velocityDissipation: 3.5,   // how fast the flow slows down (lower = smoother flow)
+        pressure: 0.8,              // buttery-smooth fluid pressure
+        pressureIterations: 30,     // higher iterations = smoother simulation
+        curl: 18,                   // curliness/swirl detail (higher = more curls for a smoke look)
+        splatRadius: 0.25,           // size of splat (smaller/thinner for delicate wisps)
+        splatForce: 1500,           // strength of splats
         shading: false,             // disabled to remove shiny specular highlights/flares
         colorful: false,            // disabled to strictly use our palette colors
         colorPalette: [
-          "#7C0170",
-          "#00BAF5",
-          "#CD0140",
+          "#012874",
           "#E38900",
-          "#012874"
+          "#828282",
+          "#CD0140"
         ],
         transparent: true,          // transparent background so site content shows through
         bloom: false,               // no neon bloom glow
@@ -133,27 +132,26 @@ export function SmokeCursor() {
           const normX = x / canvasEl.clientWidth
           const normY = 1.0 - y / canvasEl.clientHeight
 
-          // Use much gentler force scaling so the fluid moves softly
-          const forceX = dx * 1.5
-          const forceY = -dy * 1.5 // WebGL Y is inverted compared to screen Y
+          // Use much gentler force scaling so the fluid moves softly and slowly
+          const forceX = dx * 0.3
+          const forceY = -dy * 0.3 // WebGL Y is inverted compared to screen Y
 
           // Pick a random color from the palette
           const palette = [
-            "#7C0170",
-            "#00BAF5",
-            "#CD0140",
+            "#012874",
             "#E38900",
-            "#012874"
+            "#828282",
+            "#CD0140"
           ]
           const randomHex = palette[Math.floor(Math.random() * palette.length)]
           const rgb = hexToRgb(randomHex)
 
-          // Normalize RGB values (0 to 1) and scale gently (0.7 multiplier)
+          // Normalize RGB values (0 to 1) and scale gently (0.4 multiplier)
           // to make it smooth, soft, and reduce opacity.
           const color = {
-            r: (rgb.r / 255) * 0.7,
-            g: (rgb.g / 255) * 0.7,
-            b: (rgb.b / 255) * 0.7
+            r: (rgb.r / 255) * 0.4,
+            g: (rgb.g / 255) * 0.4,
+            b: (rgb.b / 255) * 0.4
           }
 
           // Call the core WebGL simulation splat method directly
@@ -204,12 +202,12 @@ export function SmokeCursor() {
       currentOpacityRef.current += (targetOpacity - currentOpacityRef.current) * 0.12
 
       // Dot follows mouse
-      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.16
-      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.16
+      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.08
+      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.08
 
       // Ring trails with elastic delay
-      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.06
-      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.06
+      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.03
+      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.03
 
       // Dynamic cursor ring scaling based on hover states and mouse speed
       const rDx = mouseRef.current.x - ringRef.current.x
