@@ -16,7 +16,7 @@ export default function OurStory() {
   const leftTextRef = useRef<HTMLDivElement>(null)
   const rightTextRef = useRef<HTMLDivElement>(null)
   const imageContainerRef = useRef<HTMLDivElement>(null)
-  const maskRectRef = useRef<SVGRectElement>(null)
+  const maskCircleRef = useRef<SVGCircleElement>(null)
   const displacementRef = useRef<SVGFEDisplacementMapElement>(null)
   const subtextRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
@@ -91,31 +91,19 @@ export default function OurStory() {
         0
       )
 
-      // 4. Animate the mask rect (revealing window) from small circle to full size rectangle
+      // 4. Animate the mask circle (revealing window) from small circle to full size circle
       const startSize = isMobile ? 50 : 80
-      tl.fromTo(maskRectRef.current,
+      tl.fromTo(maskCircleRef.current,
         {
-          attr: {
-            x: () => {
-              const W = imageContainerRef.current?.offsetWidth || 0
-              return W / 2 - startSize / 2
-            },
-            y: () => {
-              const H = imageContainerRef.current?.offsetHeight || 0
-              return H / 2 - startSize / 2
-            },
-            width: startSize,
-            height: startSize,
-            rx: startSize / 2,
-          }
+          attr: { r: startSize / 2 }
         },
         {
           attr: {
-            x: 0,
-            y: 0,
-            width: () => imageContainerRef.current?.offsetWidth || 0,
-            height: () => imageContainerRef.current?.offsetHeight || 0,
-            rx: 0,
+            r: () => {
+              const W = imageContainerRef.current?.offsetWidth || 0
+              const H = imageContainerRef.current?.offsetHeight || 0
+              return Math.sqrt((W / 2) ** 2 + (H / 2) ** 2)
+            }
           },
           ease: "power1.inOut",
         },
@@ -132,13 +120,13 @@ export default function OurStory() {
           attr: { scale: 0 },
           ease: "power1.inOut",
           onUpdate: function() {
-            if (displacementRef.current && maskRectRef.current) {
+            if (displacementRef.current && maskCircleRef.current) {
               const scaleAttr = displacementRef.current.getAttribute("scale")
               const currentScale = scaleAttr ? parseFloat(scaleAttr) : 0
               if (currentScale < 0.5) {
-                maskRectRef.current.setAttribute("filter", "none")
+                maskCircleRef.current.setAttribute("filter", "none")
               } else {
-                maskRectRef.current.setAttribute("filter", "url(#splatter-noise)")
+                maskCircleRef.current.setAttribute("filter", "url(#splatter-noise)")
               }
             }
           }
@@ -249,14 +237,9 @@ export default function OurStory() {
                 <filter id="splatter-noise" x="-30%" y="-30%" width="160%" height="160%">
                   <feTurbulence
                     type="fractalNoise"
-                    baseFrequency="0.08"
-                    numOctaves="4"
+                    baseFrequency="0.07"
+                    numOctaves="1"
                     result="noise"
-                  />
-                  <feColorMatrix
-                    type="matrix"
-                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
-                    result="threshold"
                   />
                   <feDisplacementMap
                     ref={displacementRef}
@@ -270,13 +253,11 @@ export default function OurStory() {
 
                 <mask id="team-mask" maskUnits="userSpaceOnUse">
                   <rect x="0" y="0" width="100%" height="100%" fill="black" />
-                  <rect
-                    ref={maskRectRef}
-                    x="0"
-                    y="0"
-                    width="0"
-                    height="0"
-                    rx="0"
+                  <circle
+                    ref={maskCircleRef}
+                    cx="50%"
+                    cy="50%"
+                    r="0"
                     fill="white"
                     filter="url(#splatter-noise)"
                   />
