@@ -66,7 +66,7 @@ export function SmokeCursor() {
         canvas.style.height = "100vh"
         canvas.style.display = "block"
         canvas.style.pointerEvents = "none"
-        canvas.style.opacity = "0.65" // Opacity of the overlay (increased for denser look)
+        canvas.style.opacity = "0.60" // Opacity of the overlay (slightly reduced for better brightness balance)
       }
 
       simulation.setConfig({
@@ -167,16 +167,16 @@ export function SmokeCursor() {
               : ["#012874", "#E38900", "#CD0140"][Math.floor(Math.random() * 3)]
             const rgb = hexToRgb(randomHex)
 
-            // Gray smoke is denser/darker, brand colors are slightly softer
-            const densityFactor = isGray ? 0.95 : 0.45
+            // Soften overall brightness/opacity of the smoke color to prevent it from blowing out.
+            // Using lower intensity values results in a more realistic, subtle smoke look.
+            const grayIntensity = 0.05
+            const brandIntensity = 0.20
+            const intensity = isGray ? grayIntensity : brandIntensity
+
             const color = {
-              r: (rgb.r / 255) * densityFactor,
-              g: (rgb.g / 255) * 0.45, // keep G and B channels soft for gray smoke aesthetics
-              b: (rgb.b / 255) * 0.45
-            }
-            if (isGray) {
-              color.g = (rgb.g / 255) * 0.95
-              color.b = (rgb.b / 255) * 0.95
+              r: (rgb.r / 255) * intensity,
+              g: (rgb.g / 255) * intensity,
+              b: (rgb.b / 255) * intensity
             }
 
             // Mix thick and thin smoke dynamically by changing splatRadius per step
