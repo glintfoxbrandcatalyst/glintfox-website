@@ -16,7 +16,7 @@ export default function OurStory() {
   const leftTextRef = useRef<HTMLDivElement>(null)
   const rightTextRef = useRef<HTMLDivElement>(null)
   const imageContainerRef = useRef<HTMLDivElement>(null)
-  const innerWrapperRef = useRef<HTMLDivElement>(null)
+  const maskRectRef = useRef<SVGRectElement>(null)
   const displacementRef = useRef<SVGFEDisplacementMapElement>(null)
   const subtextRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
@@ -91,21 +91,32 @@ export default function OurStory() {
         0
       )
 
-      // 4. Animate the inner wrapper (revealing window) from small square circle to 100% size sharp corner rectangle
-      tl.fromTo(innerWrapperRef.current,
+      // 4. Animate the mask rect (revealing window) from small circle to full size rectangle
+      const startSize = isMobile ? 50 : 80
+      tl.fromTo(maskRectRef.current,
         {
-          width: isMobile ? 50 : 80,
-          height: isMobile ? 50 : 80,
-          borderRadius: "50%",
-          xPercent: -50,
-          yPercent: -50,
+          attr: {
+            x: () => {
+              const W = imageContainerRef.current?.offsetWidth || 0
+              return W / 2 - startSize / 2
+            },
+            y: () => {
+              const H = imageContainerRef.current?.offsetHeight || 0
+              return H / 2 - startSize / 2
+            },
+            width: startSize,
+            height: startSize,
+            rx: startSize / 2,
+          }
         },
         {
-          width: "100%",
-          height: "100%",
-          borderRadius: "0px",
-          xPercent: -50,
-          yPercent: -50,
+          attr: {
+            x: 0,
+            y: 0,
+            width: () => imageContainerRef.current?.offsetWidth || 0,
+            height: () => imageContainerRef.current?.offsetHeight || 0,
+            rx: 0,
+          },
           ease: "power1.inOut",
         },
         0
@@ -120,6 +131,17 @@ export default function OurStory() {
         {
           attr: { scale: 0 },
           ease: "power1.inOut",
+          onUpdate: function() {
+            if (displacementRef.current && maskRectRef.current) {
+              const scaleAttr = displacementRef.current.getAttribute("scale")
+              const currentScale = scaleAttr ? parseFloat(scaleAttr) : 0
+              if (currentScale < 0.5) {
+                maskRectRef.current.setAttribute("filter", "none")
+              } else {
+                maskRectRef.current.setAttribute("filter", "url(#splatter-noise)")
+              }
+            }
+          }
         },
         0
       )
@@ -193,60 +215,54 @@ export default function OurStory() {
           className="relative flex items-center justify-center w-full select-none"
           style={{ zIndex: 1 }}
         >
-          <div
-            ref={leftTextRef}
-            className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
-          >
-            OUR
+          {/* Left Container */}
+          <div className="flex-1 flex justify-end">
+            <div
+              ref={leftTextRef}
+              className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
+            >
+              OUR
+            </div>
           </div>
 
           {/* Spacer equal to normal word separation, leaving padding on sides of circle */}
           <div className="w-[90px] md:w-[140px] shrink-0" />
 
-          <div
-            ref={rightTextRef}
-            className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
-          >
-            STORY
+          {/* Right Container */}
+          <div className="flex-1 flex justify-start">
+            <div
+              ref={rightTextRef}
+              className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
+            >
+              STORY
+            </div>
           </div>
 
           {/* Static-Size Container wraps the revealing window (placed in higher z-index stack layer inside the text wrapper) */}
           <div
             ref={imageContainerRef}
-            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none w-[90vw] h-[45vh] md:w-[75vw] md:h-[62vh]"
-            style={{ opacity: 0, zIndex: 10 }}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none w-[90vw] h-[45vh] md:w-[65vw] md:h-[62vh]"
+            style={{
+              opacity: 0,
+              zIndex: 10,
+              mask: "url(#team-mask)",
+              WebkitMask: "url(#team-mask)",
+            }}
           >
-            {/* Inner Wrapper (reveals from center circular window to full rectangle) */}
+            {/* The actual team image (static size centered inside the masked container) */}
             <div
-              ref={innerWrapperRef}
-              className="absolute left-[630px] top-1/2 overflow-hidden pointer-events-auto z-30"
-              style={{
-                width: isMobile ? "50px" : "80px",
-                height: isMobile ? "50px" : "80px",
-                borderRadius: "50%",
-                transform: "translate(-50%, -50%)",
-                filter: "url(#splatter-noise)",
-              }}
+              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full pointer-events-auto"
             >
-              {/* The actual team image (static size centered inside the revealing window) */}
-              <div
-                className="absolute left-[800px] top-1/2 -translate-x-1/2 -translate-y-1/2"
-                style={{
-                  width: isMobile ? "90vw" : "65vw",
-                  height: isMobile ? "45vh" : "62vh",
-                }}
-              >
-                <Image
-                  src="/images/team_story.png"
-                  alt="Our Story Team"
-                  fill
-                  className="object-cover max-w-none"
-                  priority
-                />
-              </div>
+              <Image
+                src="/images/team_story.png"
+                alt="Our Story Team"
+                fill
+                className="object-cover max-w-none"
+                priority
+              />
             </div>
 
-            {/* SVG filter definition (visually hidden) */}
+            {/* SVG filter and mask definitions (visually hidden) */}
             <svg width="0" height="0" className="absolute pointer-events-none">
               <defs>
                 <filter id="splatter-noise" x="-30%" y="-30%" width="160%" height="160%">
@@ -270,6 +286,20 @@ export default function OurStory() {
                     yChannelSelector="G"
                   />
                 </filter>
+
+                <mask id="team-mask" maskUnits="userSpaceOnUse">
+                  <rect x="0" y="0" width="100%" height="100%" fill="black" />
+                  <rect
+                    ref={maskRectRef}
+                    x="0"
+                    y="0"
+                    width="0"
+                    height="0"
+                    rx="0"
+                    fill="white"
+                    filter="url(#splatter-noise)"
+                  />
+                </mask>
               </defs>
             </svg>
           </div>
