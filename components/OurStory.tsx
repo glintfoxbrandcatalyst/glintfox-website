@@ -91,11 +91,11 @@ export default function OurStory() {
         0
       )
 
-      // 4. Animate the inner wrapper (revealing window) from square circle to 100% size sharp corner rectangle
+      // 4. Animate the inner wrapper (revealing window) from small square circle to 100% size sharp corner rectangle
       tl.fromTo(innerWrapperRef.current,
         {
-          width: isMobile ? 180 : 320,
-          height: isMobile ? 180 : 320,
+          width: isMobile ? 50 : 80,
+          height: isMobile ? 50 : 80,
           borderRadius: "50%",
           xPercent: -50,
           yPercent: -50,
@@ -112,7 +112,7 @@ export default function OurStory() {
       )
 
       // 5. Morph displacement map scale to 0 (dotted circular edge to sharp clean rectangular edges)
-      const startFilterScale = isMobile ? 35 : 55
+      const startFilterScale = isMobile ? 35 : 65
       tl.fromTo(displacementRef.current,
         {
           attr: { scale: startFilterScale }
@@ -200,8 +200,8 @@ export default function OurStory() {
             OUR
           </div>
 
-          {/* Spacer equal to normal word separation */}
-          <div className="w-[3vw] shrink-0" />
+          {/* Spacer equal to normal word separation, leaving padding on sides of circle */}
+          <div className="w-[90px] md:w-[140px] shrink-0" />
 
           <div
             ref={rightTextRef}
@@ -209,65 +209,70 @@ export default function OurStory() {
           >
             STORY
           </div>
-        </div>
 
-        {/* Static-Size Container wraps the revealing window (placed in higher z-index stack layer) */}
-        <div
-          ref={imageContainerRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none w-[90vw] h-[45vh] md:w-[75vw] md:h-[62vh]"
-          style={{ opacity: 0, zIndex: 10 }}
-        >
-          {/* Inner Wrapper (reveals from center circular window to full rectangle) */}
+          {/* Static-Size Container wraps the revealing window (placed in higher z-index stack layer inside the text wrapper) */}
           <div
-            ref={innerWrapperRef}
-            className="absolute left-1/2 top-1/2 overflow-hidden pointer-events-auto z-30"
-            style={{
-              width: isMobile ? "180px" : "320px",
-              height: isMobile ? "180px" : "320px",
-              borderRadius: "50%",
-              transform: "translate(-50%, -50%)",
-              filter: "url(#splatter-noise)",
-            }}
+            ref={imageContainerRef}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none w-[90vw] h-[45vh] md:w-[75vw] md:h-[62vh]"
+            style={{ opacity: 0, zIndex: 10 }}
           >
-            {/* The actual team image (static size centered inside the revealing window) */}
+            {/* Inner Wrapper (reveals from center circular window to full rectangle) */}
             <div
-              className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+              ref={innerWrapperRef}
+              className="absolute left-[630px] top-1/2 overflow-hidden pointer-events-auto z-30"
               style={{
-                width: isMobile ? "90vw" : "65vw",
-                height: isMobile ? "45vh" : "62vh",
+                width: isMobile ? "50px" : "80px",
+                height: isMobile ? "50px" : "80px",
+                borderRadius: "50%",
+                transform: "translate(-50%, -50%)",
+                filter: "url(#splatter-noise)",
               }}
             >
-              <Image
-                src="/images/team_story.png"
-                alt="Our Story Team"
-                fill
-                className="object-cover max-w-none"
-                priority
-              />
+              {/* The actual team image (static size centered inside the revealing window) */}
+              <div
+                className="absolute left-[800px] top-1/2 -translate-x-1/2 -translate-y-1/2"
+                style={{
+                  width: isMobile ? "90vw" : "65vw",
+                  height: isMobile ? "45vh" : "62vh",
+                }}
+              >
+                <Image
+                  src="/images/team_story.png"
+                  alt="Our Story Team"
+                  fill
+                  className="object-cover max-w-none"
+                  priority
+                />
+              </div>
             </div>
-          </div>
 
-          {/* SVG filter definition (visually hidden) */}
-          <svg width="0" height="0" className="absolute pointer-events-none">
-            <defs>
-              <filter id="splatter-noise" x="-10%" y="-10%" width="120%" height="120%">
-                <feTurbulence
-                  type="fractalNoise"
-                  baseFrequency="0.04"
-                  numOctaves="4"
-                  result="noise"
-                />
-                <feDisplacementMap
-                  ref={displacementRef}
-                  in="SourceGraphic"
-                  in2="noise"
-                  scale={isMobile ? 35 : 55}
-                  xChannelSelector="R"
-                  yChannelSelector="G"
-                />
-              </filter>
-            </defs>
-          </svg>
+            {/* SVG filter definition (visually hidden) */}
+            <svg width="0" height="0" className="absolute pointer-events-none">
+              <defs>
+                <filter id="splatter-noise" x="-30%" y="-30%" width="160%" height="160%">
+                  <feTurbulence
+                    type="fractalNoise"
+                    baseFrequency="0.08"
+                    numOctaves="4"
+                    result="noise"
+                  />
+                  <feColorMatrix
+                    type="matrix"
+                    values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -8"
+                    result="threshold"
+                  />
+                  <feDisplacementMap
+                    ref={displacementRef}
+                    in="SourceGraphic"
+                    in2="threshold"
+                    scale={isMobile ? 35 : 65}
+                    xChannelSelector="R"
+                    yChannelSelector="G"
+                  />
+                </filter>
+              </defs>
+            </svg>
+          </div>
         </div>
         
         {/* Description tagline fading in at the end of the reveal */}
