@@ -27,7 +27,7 @@ export default function OurStory() {
   useEffect(() => {
     setIsMounted(true)
     setIsMobile(window.innerWidth < 768)
-    
+
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768)
     }
@@ -119,7 +119,7 @@ export default function OurStory() {
         {
           attr: { scale: 0 },
           ease: "power1.inOut",
-          onUpdate: function() {
+          onUpdate: function () {
             if (displacementRef.current && maskCircleRef.current) {
               const scaleAttr = displacementRef.current.getAttribute("scale")
               const currentScale = scaleAttr ? parseFloat(scaleAttr) : 0
@@ -197,7 +197,7 @@ export default function OurStory() {
 
       {/* Inner animation wrapper with relative stacking context */}
       <div className="relative w-full max-w-7xl px-4 flex flex-col items-center justify-center z-10">
-        
+
         {/* Animated text layer (placed in lower z-index stack layer) */}
         <div
           className="relative flex items-center justify-center w-full select-none"
@@ -274,7 +274,7 @@ export default function OurStory() {
             </svg>
           </div>
         </div>
-        
+
         {/* Description tagline fading in at the end of the reveal */}
         <div
           ref={subtextRef}
