@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer"
 import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
+import ScrollTiltedZoomGallery from "@/components/ScrollTiltedZoomGallery"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
 import OurStory from "@/components/OurStory"
 
@@ -26,7 +27,9 @@ export default function Home() {
         
         {/* Hero Section */}
         <Hero />
-        <ScrollImageExpand />
+        {/* original section left intact in codebase but replaced here by user request */}
+        {/* <ScrollImageExpand /> */}
+        <ScrollTiltedZoomGallery />
 
         {/* Services Section */}
         <Services />
