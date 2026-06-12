@@ -28,8 +28,7 @@ export default function Home() {
         {/* Hero Section */}
         <Hero />
         {/* original section left intact in codebase but replaced here by user request */}
-        {/* <ScrollImageExpand /> */}
-        <ScrollTiltedZoomGallery />
+        <ScrollImageExpand />
 
         {/* Services Section */}
         <Services />
@@ -48,6 +47,8 @@ export default function Home() {
         {/* Featured Case Studies */}
         <FeaturedWork />
         {/* Why Us Section */}
+        <ScrollTiltedZoomGallery />
+
         <WhyUs />
         {/* Testimonials Slider */}
         <Testimonials />

@@ -159,11 +159,8 @@ export default function ScrollTiltedZoomGallery() {
       }, 0)
 
       // STAGE 2: Zoom Phase (30% to 55% of scroll)
-      // Straighten track rotation and skew to 0.
+      // Keep track in its tilted position (do not straighten)
       tl.to(trackRef.current, {
-        rotate: 0,
-        skewX: 0,
-        scale: 1,
         x: 0,
         duration: 1,
         ease: "power2.inOut"
@@ -193,7 +190,8 @@ export default function ScrollTiltedZoomGallery() {
           borderRadius: 0,
           x: 0,
           y: 0,
-          rotate: 0,
+          rotate: isMobile ? 3 : 5, // Counteract parent track rotation
+          skewX: isMobile ? 2 : 4,   // Counteract parent track skew
           scale: 1,
           opacity: 1,
           duration: 1,
