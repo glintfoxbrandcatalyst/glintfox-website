@@ -379,7 +379,7 @@ export default function ScrollTiltedZoomGallery() {
         }}
       >
         <div className="max-w-xl">
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-4 block">
+          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
             Phase 02 / Impact & Scale
           </span>
           <h3 className="font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-none mb-6">
@@ -394,7 +394,7 @@ export default function ScrollTiltedZoomGallery() {
               const el = document.getElementById("our-story")
               if (el) el.scrollIntoView({ behavior: "smooth" })
             }}
-            className="px-6 py-3.5 rounded-full bg-[#C8FF00] text-[#0A0A0A] hover:bg-white transition-all duration-300 font-bold text-xs tracking-wider uppercase flex items-center gap-2 group cursor-pointer"
+            className="px-6 py-3.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-[#012874] hover:text-white transition-all duration-300 font-bold text-xs tracking-wider uppercase flex items-center gap-2 group cursor-pointer"
           >
             Our Story
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

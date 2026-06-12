@@ -304,7 +304,7 @@ export default function Carousel() {
                         transition={{ duration: 0.3 }}
                         className="absolute bottom-4 left-4 right-4 pointer-events-none"
                       >
-                        <p className="text-[10px] md:text-xs font-bold text-[#C8FF00] tracking-wider uppercase mb-1">
+                        <p className="text-[10px] md:text-xs font-bold text-[#00BAF5] tracking-wider uppercase mb-1">
                           {card.category}
                         </p>
                         <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
@@ -331,14 +331,14 @@ export default function Carousel() {
                             e.stopPropagation()
                             handleClose()
                           }}
-                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#C8FF00] hover:border-[#C8FF00]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
+                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#00BAF5] hover:border-[#00BAF5]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
                           aria-label="Close details"
                         >
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </button>
 
                         <div className="flex-grow overflow-y-auto pr-1 no-scrollbar">
-                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-1.5 block">
+                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-1.5 block">
                             {card.category}
                           </span>
                           <h3 className="font-display text-sm sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
@@ -354,7 +354,7 @@ export default function Carousel() {
                             onClick={(e) => {
                               e.stopPropagation()
                             }}
-                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#C8FF00] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#b8eb00] active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
+                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#012874] hover:text-white active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
                           >
                             View Case Study
                             <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />

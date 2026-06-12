@@ -18,7 +18,7 @@ import OurStory from "@/components/OurStory"
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#C8FF00] selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Floating Navbar */}
       <Navbar />
       {/* Main Sections */}

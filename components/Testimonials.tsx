@@ -80,13 +80,13 @@ export function Testimonials() {
               key={`t1-${idx}`}
               className="inline-block w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-8 md:p-10 rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
             >
-              <Quote className="w-8 h-8 text-[#C8FF00] absolute top-6 right-8 opacity-40" />
+              <Quote className="w-8 h-8 text-[#E38900] absolute top-6 right-8 opacity-40" />
               <p className="text-[#0A0A0A]/80 text-base md:text-lg leading-relaxed mb-6 font-medium italic font-sans">
                 "{t.quote}"
               </p>
               <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#C8FF00] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#00BAF5] flex items-center justify-center font-display font-black text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
@@ -106,13 +106,13 @@ export function Testimonials() {
               key={`t2-${idx}`}
               className="inline-block w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-8 md:p-10 rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
             >
-              <Quote className="w-8 h-8 text-[#C8FF00] absolute top-6 right-8 opacity-40" />
+              <Quote className="w-8 h-8 text-[#E38900] absolute top-6 right-8 opacity-40" />
               <p className="text-[#0A0A0A]/80 text-base md:text-lg leading-relaxed mb-6 font-medium italic font-sans">
                 "{t.quote}"
               </p>
               <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#C8FF00] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#00BAF5] flex items-center justify-center font-display font-black text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>

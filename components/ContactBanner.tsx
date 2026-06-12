@@ -23,8 +23,8 @@ export function ContactBanner() {
       className="relative w-full py-24 md:py-36 bg-[#0A0A0A] text-[#FAF9F6] overflow-hidden px-6 md:px-12"
     >
       {/* Decorative gradient overlay */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C8FF00]/10 rounded-full blur-[150px] pointer-events-none z-0" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#C8FF00]/5 rounded-full blur-[100px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00BAF5]/10 rounded-full blur-[150px] pointer-events-none z-0" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#E38900]/5 rounded-full blur-[100px] pointer-events-none z-0" />
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
         {/* Left Side: Call to Action */}
         <motion.div
@@ -39,14 +39,14 @@ export function ContactBanner() {
           </Badge>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#FAF9F6] leading-tight tracking-tight mb-6">
             Let's Ignite <br />
-            <span className="text-[#C8FF00]">Your Strategy.</span>
+            <span className="text-[#00BAF5]">Your Strategy.</span>
           </h2>
           <p className="text-[#FAF9F6]/75 text-lg leading-relaxed font-sans max-w-lg mb-8">
             Book a complimentary 30-minute growth audit with our lead architects. We'll analyze your search visibility, competitor ad spent, and conversion leaks. No obligations, pure value.
           </p>
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#C8FF00]/10 flex items-center justify-center text-[#C8FF00]">
+              <div className="w-6 h-6 rounded-full bg-[#00BAF5]/10 flex items-center justify-center text-[#00BAF5]">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#FAF9F6]/90">
@@ -54,7 +54,7 @@ export function ContactBanner() {
               </span>
             </div>
             <div className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-[#C8FF00]/10 flex items-center justify-center text-[#C8FF00]">
+              <div className="w-6 h-6 rounded-full bg-[#00BAF5]/10 flex items-center justify-center text-[#00BAF5]">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#FAF9F6]/90">
@@ -91,7 +91,7 @@ export function ContactBanner() {
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     placeholder="Enter your name"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#C8FF00] focus:ring-1 focus:ring-[#C8FF00] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#00BAF5] focus:ring-1 focus:ring-[#00BAF5] transition-colors"
                   />
                 </div>
                 <div>
@@ -105,7 +105,7 @@ export function ContactBanner() {
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     placeholder="you@company.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#C8FF00] focus:ring-1 focus:ring-[#C8FF00] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#00BAF5] focus:ring-1 focus:ring-[#00BAF5] transition-colors"
                   />
                 </div>
                 <div>
@@ -118,7 +118,7 @@ export function ContactBanner() {
                     value={formData.website}
                     onChange={(e) => setFormData({ ...formData, website: e.target.value })}
                     placeholder="https://example.com"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#C8FF00] focus:ring-1 focus:ring-[#C8FF00] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#00BAF5] focus:ring-1 focus:ring-[#00BAF5] transition-colors"
                   />
                 </div>
                 <div>
@@ -129,7 +129,7 @@ export function ContactBanner() {
                     id="interest"
                     value={formData.interest}
                     onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                    className="w-full bg-[#111111] border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#C8FF00] transition-colors cursor-pointer"
+                    className="w-full bg-[#111111] border border-white/10 rounded-xl px-5 py-4 text-[#FAF9F6] outline-none focus:border-[#00BAF5] transition-colors cursor-pointer"
                   >
                     <option value="seo">SEO Architecture</option>
                     <option value="ads">High-ROAS Paid Ads</option>
@@ -141,7 +141,7 @@ export function ContactBanner() {
                   type="submit"
                   variant="secondary"
                   size="lg"
-                  className="w-full mt-4"
+                  className="w-full mt-4 hover:text-white border-accent hover:border-white"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Generating Slot..." : "Secure My Strategy Audit"}
@@ -156,7 +156,7 @@ export function ContactBanner() {
                 transition={{ duration: 0.5 }}
                 className="flex flex-col items-center text-center py-8"
               >
-                <div className="w-16 h-16 rounded-full bg-[#C8FF00]/10 flex items-center justify-center text-[#C8FF00] mb-6">
+                <div className="w-16 h-16 rounded-full bg-[#00BAF5]/10 flex items-center justify-center text-[#00BAF5] mb-6">
                   <CheckCircle className="w-10 h-10" />
                 </div>
                 <h3 className="font-display text-2xl font-black uppercase text-[#FAF9F6] mb-3">
@@ -164,7 +164,7 @@ export function ContactBanner() {
                 </h3>
                 <p className="text-[#FAF9F6]/75 text-base max-w-sm mb-6 leading-relaxed">
                   Thank you, {formData.name}. Our lead growth architect will email you within 12 hours at{" "}
-                  <strong className="text-[#C8FF00] font-semibold">{formData.email}</strong> to schedule
+                  <strong className="text-[#00BAF5] font-semibold">{formData.email}</strong> to schedule
                   your session.
                 </p>
                 <Button variant="ghost" size="sm" onClick={() => setIsSubmitted(false)}>

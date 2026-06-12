@@ -85,7 +85,7 @@ export function SmokeCursor() {
           "#012874",
           "#E38900",
           "#828282",
-          "#CD0140"
+          "#00BAF5"
         ],
         transparent: true,          // transparent background so site content shows through
         bloom: false,               // no neon bloom glow
@@ -164,7 +164,7 @@ export function SmokeCursor() {
             const isGray = Math.random() < 0.55
             const randomHex = isGray
               ? ["#6E6E6E", "#A6A6A6", "#444444", "#828282"][Math.floor(Math.random() * 4)]
-              : ["#012874", "#E38900", "#CD0140"][Math.floor(Math.random() * 3)]
+              : ["#012874", "#E38900", "#00BAF5"][Math.floor(Math.random() * 3)]
             const rgb = hexToRgb(randomHex)
 
             // Soften overall brightness/opacity of the smoke color to prevent it from blowing out.
@@ -234,12 +234,12 @@ export function SmokeCursor() {
       currentOpacityRef.current += (targetOpacity - currentOpacityRef.current) * 0.12
 
       // Dot follows mouse
-      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.08
-      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.08
+      dotRef.current.x += (mouseRef.current.x - dotRef.current.x) * 0.12
+      dotRef.current.y += (mouseRef.current.y - dotRef.current.y) * 0.12
 
-      // Ring trails with elastic delay
-      ringRef.current.x += (mouseRef.current.x - ringRef.current.x) * 0.03
-      ringRef.current.y += (mouseRef.current.y - ringRef.current.y) * 0.03
+      // Ring is pinned with dot
+      ringRef.current.x = dotRef.current.x
+      ringRef.current.y = dotRef.current.y
 
       // Dynamic cursor ring scaling based on hover states and mouse speed
       const rDx = mouseRef.current.x - ringRef.current.x
@@ -314,7 +314,7 @@ export function SmokeCursor() {
       {/* Custom Cursor Dot */}
       <div
         ref={cursorDotRef}
-        className="fixed pointer-events-none z-[10000] hidden md:block opacity-0 w-2.5 h-2.5 bg-[#0A0A0A] dark:bg-white rounded-full border border-white/60 dark:border-[#0A0A0A]/60 shadow-sm"
+        className="fixed pointer-events-none z-[10000] hidden md:block opacity-0 w-2.5 h-2.5 bg-[#00BAF5] rounded-full border border-white/60 dark:border-[#0A0A0A]/60 shadow-sm"
         style={{
           left: 0,
           top: 0,

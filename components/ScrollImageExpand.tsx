@@ -242,13 +242,13 @@ export default function ScrollImageExpand() {
               style={{ opacity: contentOpacity, y: contentY }}
               className="absolute inset-0 flex flex-col justify-center items-center text-center z-20 px-6 max-w-4xl mx-auto text-white pointer-events-auto"
             >
-              <span className="px-4 py-1.5 rounded-full border border-white/20 bg-white/5 text-[10px] md:text-xs font-bold tracking-widest text-[#C8FF00] uppercase mb-6 backdrop-blur-xs">
+             <span className="px-4 py-1.5 rounded-full border border-white/20 bg-white/5 text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-6 backdrop-blur-xs">
                 Glintfox Engine
               </span>
               
               <h3 className="text-3xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight leading-none text-white mb-6">
                 RECODE THE RULES OF <br />
-                <span className="text-[#C8FF00]">BRAND MOMENTUM</span>
+                <span className="text-[#00BAF5]">BRAND MOMENTUM</span>
               </h3>
               
               <p className="text-sm sm:text-base md:text-lg text-white/70 font-sans max-w-2xl leading-relaxed mb-10">
@@ -260,12 +260,12 @@ export default function ScrollImageExpand() {
                   const el = document.getElementById("work")
                   if (el) el.scrollIntoView({ behavior: "smooth" })
                 }}
-                className="px-8 py-4 rounded-full bg-[#C8FF00] text-[#0A0A0A] hover:bg-[#b8eb00] font-bold text-xs md:text-sm tracking-wider uppercase flex items-center gap-2 group transition-all duration-300 hover:scale-105 shadow-[0_10px_30px_rgba(200,255,0,0.2)] active:scale-95 cursor-pointer"
+                className="px-8 py-4 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-[#012874] hover:text-white font-bold text-xs md:text-sm tracking-wider uppercase flex items-center gap-2 group transition-all duration-300 hover:scale-105 shadow-[0_10px_30px_rgba(0,186,245,0.25)] active:scale-95 cursor-pointer"
               >
                 Explore Showcase
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </button>
-            </motion.div> */}
+            </motion.div> */ }
           </motion.div>
         </div>
 

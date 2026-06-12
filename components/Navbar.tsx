@@ -116,7 +116,7 @@ export function Navbar() {
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleScrollTo(e, link.href)}
-                className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#C8FF00] hover:-translate-x-1 transition-all duration-300"
+                className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#00BAF5] hover:-translate-x-1 transition-all duration-300"
               >
                 {link.name}
               </a>

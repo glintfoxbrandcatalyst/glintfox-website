@@ -36,10 +36,10 @@ function StatItem({ target, prefix, suffix, label }: { target: number; prefix: s
   }, [target])
   return (
     <div className="flex flex-col items-center md:items-start text-center md:text-left py-6 md:py-0">
-      <div className="flex items-baseline justify-center md:justify-start font-display text-5xl sm:text-6xl md:text-7xl font-black text-[#C8FF00] tracking-tight">
+      <div className="flex items-baseline justify-center md:justify-start font-display text-5xl sm:text-6xl md:text-7xl font-black text-[#00BAF5] tracking-tight">
         <span>{prefix}</span>
         <span ref={numberRef}>0</span>
-        <span>{suffix}</span>
+        <span className="text-[#E38900]">{suffix}</span>
       </div>
       <p className="mt-3 text-sm md:text-base font-bold text-[#FAF9F6]/75 uppercase tracking-widest max-w-[180px]">
         {label}

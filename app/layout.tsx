@@ -41,7 +41,7 @@ export default function RootLayout({
       lang="en"
       className={`${syne.variable} ${outfit.variable} ${anton.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#C8FF00] selection:text-[#0A0A0A]">
+      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A]">
         <SmoothScroll />
         {children}
         <SmokeCursor />

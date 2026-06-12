@@ -21,7 +21,7 @@ export function Footer() {
           <div className="col-span-1 md:col-span-6 flex flex-col justify-between">
             <div>
               <span className="font-display text-2xl font-black tracking-tight text-[#0A0A0A]">
-                GLINTFOX<span className="text-[#C8FF00]">.</span>
+                GLINTFOX<span className="text-[#E38900]">.</span>
               </span>
               <p className="mt-4 text-base text-[#0A0A0A]/60 max-w-sm font-sans leading-relaxed">
                 A high-fidelity growth engineering and digital marketing studio. We partner with fast-growing brands to dominate modern search engines and paid channels.
@@ -32,7 +32,7 @@ export function Footer() {
             <div className="flex items-center gap-4 mt-8">
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#C8FF00] hover:-translate-y-1 transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#00BAF5] hover:-translate-y-1 transition-all duration-300"
                 aria-label="LinkedIn"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -41,7 +41,7 @@ export function Footer() {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#C8FF00] hover:-translate-y-1 transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#00BAF5] hover:-translate-y-1 transition-all duration-300"
                 aria-label="Twitter"
               >
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -50,7 +50,7 @@ export function Footer() {
               </a>
               <a
                 href="#"
-                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#C8FF00] hover:-translate-y-1 transition-all duration-300"
+                className="w-10 h-10 rounded-full border border-[#0A0A0A]/10 flex items-center justify-center hover:bg-[#0A0A0A] hover:text-[#00BAF5] hover:-translate-y-1 transition-all duration-300"
                 aria-label="GitHub"
               >
                 <svg className="w-5 h-5 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -69,7 +69,7 @@ export function Footer() {
                 <a
                   href="#services"
                   onClick={(e) => handleScrollTo(e, "#services")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#C8FF00] hover:translate-x-1 inline-block transition-all"
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Services
                 </a>
@@ -78,7 +78,7 @@ export function Footer() {
                 <a
                   href="#work"
                   onClick={(e) => handleScrollTo(e, "#work")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#C8FF00] hover:translate-x-1 inline-block transition-all"
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Selected Work
                 </a>
@@ -87,7 +87,7 @@ export function Footer() {
                 <a
                   href="#why-us"
                   onClick={(e) => handleScrollTo(e, "#why-us")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#C8FF00] hover:translate-x-1 inline-block transition-all"
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Why Partner
                 </a>
@@ -96,7 +96,7 @@ export function Footer() {
                 <a
                   href="#testimonials"
                   onClick={(e) => handleScrollTo(e, "#testimonials")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#C8FF00] hover:translate-x-1 inline-block transition-all"
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Testimonials
                 </a>
@@ -113,7 +113,7 @@ export function Footer() {
                 <span className="block text-xs font-bold text-[#0A0A0A]/40 uppercase tracking-wider mb-0.5">
                   General Inquiries
                 </span>
-                <a href="mailto:hello@glintfox.com" className="hover:text-[#C8FF00] transition-colors">
+                <a href="mailto:hello@glintfox.com" className="hover:text-[#00BAF5] transition-colors">
                   hello@glintfox.com
                 </a>
               </li>
@@ -121,7 +121,7 @@ export function Footer() {
                 <span className="block text-xs font-bold text-[#0A0A0A]/40 uppercase tracking-wider mb-0.5">
                   Growth Strategy
                 </span>
-                <a href="mailto:scale@glintfox.com" className="hover:text-[#C8FF00] transition-colors">
+                <a href="mailto:scale@glintfox.com" className="hover:text-[#00BAF5] transition-colors">
                   scale@glintfox.com
                 </a>
               </li>
