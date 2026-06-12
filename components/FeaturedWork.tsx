@@ -47,6 +47,14 @@ export function FeaturedWork() {
   const sectionRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    setIsMobile(window.innerWidth < 768)
+    const handleResize = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
+  }, [])
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -97,20 +105,24 @@ export function FeaturedWork() {
         <div className="flex flex-col md:flex-row gap-6 w-full min-h-[500px] md:h-[620px] items-stretch">
           {PROJECTS.map((proj, idx) => {
             const isHovered = hoveredIndex === idx
-            // Default equal width (flex-1). On hover, expanded gets flex-[2.2], others shrink to flex-[0.6]
-            const flexClass = hoveredIndex === null
-              ? "flex-1"
+            const flexGrow = hoveredIndex === null
+              ? 1
               : isHovered
-                ? "md:flex-[2.2] flex-[1.5]"
-                : "md:flex-[0.6] flex-[0.8]"
+                ? (isMobile ? 1.5 : 2.2)
+                : (isMobile ? 0.8 : 0.6)
 
             return (
               <div
                 key={idx}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className={`relative rounded-[32px] overflow-hidden cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col ${flexClass} group`}
-                style={{ willChange: "flex" }}
+                className="relative rounded-[32px] overflow-hidden cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col group"
+                style={{
+                  flexGrow: flexGrow,
+                  flexShrink: 1,
+                  flexBasis: "0%",
+                  willChange: "flex-grow",
+                }}
               >
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
@@ -119,7 +131,7 @@ export function FeaturedWork() {
                     alt={proj.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 800px"
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-102"
+                    className="object-cover transition-transform duration-[1000ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     priority={idx === 0}
                   />
                   {/* Bottom Vignette Overlay */}
@@ -127,7 +139,7 @@ export function FeaturedWork() {
                   {/* Top Vignette Overlay */}
                   <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-transparent z-1 pointer-events-none" />
                   {/* Active Hover Accent Overlay */}
-                  <div className="absolute inset-0 bg-[#6366F1]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-1 pointer-events-none" />
+                  <div className="absolute inset-0 bg-[#6366F1]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] z-1 pointer-events-none" />
                 </div>
 
                 {/* Top Header Row */}
@@ -156,7 +168,7 @@ export function FeaturedWork() {
 
                   {/* Floating Action Button */}
                   <div className="pointer-events-auto">
-                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-[#C8FF00] group-hover:scale-105 transition-all duration-500">
+                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-[#C8FF00] group-hover:scale-105 transition-[background-color,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
                       <ArrowUpRight className="w-6 h-6" />
                     </div>
                   </div>
@@ -189,11 +201,12 @@ export function FeaturedWork() {
 
                     {/* Expandable Text Body */}
                     <div
-                      className={`transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
+                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
                         isHovered
                           ? "max-h-[120px] opacity-90 mt-3 translate-y-0"
-                          : "max-h-0 opacity-0 translate-y-2 pointer-events-none"
+                          : "max-h-0 opacity-0 mt-0 translate-y-2 pointer-events-none"
                       }`}
+                      style={{ willChange: "max-height, opacity, transform" }}
                     >
                       <p className="text-sm md:text-base text-white/75 font-sans leading-relaxed max-w-lg drop-shadow-sm">
                         {proj.description}

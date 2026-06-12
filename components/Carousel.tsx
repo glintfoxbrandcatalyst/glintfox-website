@@ -260,7 +260,7 @@ export default function Carousel() {
                   e.stopPropagation()
                   handleCardClick(idx)
                 }}
-                className="absolute cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+                className="absolute cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
                 style={{
                   transformStyle: "preserve-3d",
                   backfaceVisibility: "hidden",
@@ -289,7 +289,7 @@ export default function Carousel() {
                     alt={card.title}
                     fill
                     sizes="(max-width: 640px) 140px, (max-width: 1024px) 200px, 260px"
-                    className="object-cover transition-transform duration-500 hover:scale-105"
+                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
@@ -377,14 +377,14 @@ export default function Carousel() {
       >
         <button
           onClick={handlePrev}
-          className="p-2.5 rounded-full border border-white/10 hover:border-white/30 text-white/50 hover:text-white transition-all cursor-pointer bg-white/5 hover:bg-white/10 flex items-center justify-center active:scale-95"
+          className="p-2.5 rounded-full border border-white/10 hover:border-white/30 text-white/50 hover:text-white transition-[border-color,color,background-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer bg-white/5 hover:bg-white/10 flex items-center justify-center active:scale-95"
           aria-label="Previous card"
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
         <button
           onClick={handleNext}
-          className="p-2.5 rounded-full border border-white/10 hover:border-white/30 text-white/50 hover:text-white transition-all cursor-pointer bg-white/5 hover:bg-white/10 flex items-center justify-center active:scale-95"
+          className="p-2.5 rounded-full border border-white/10 hover:border-white/30 text-white/50 hover:text-white transition-[border-color,color,background-color,transform] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] cursor-pointer bg-white/5 hover:bg-white/10 flex items-center justify-center active:scale-95"
           aria-label="Next card"
         >
           <ChevronRight className="w-5 h-5" />
