@@ -14,6 +14,8 @@ const SERVICES_DATA = [
     tag: "STRATEGY",
     image: "/images/strategy.png",
     hoverTitle: "Create Identity",
+    gradient: "from-[#FA95F0] to-[#7C0170]",
+    hoverColor: "#7C0170",
   },
   {
     id: "web-experience",
@@ -21,6 +23,8 @@ const SERVICES_DATA = [
     tag: "DESIGN",
     image: "/images/strategy.png",
     hoverTitle: "Scale Digital",
+    gradient: "from-[#7CA4FF] to-[#012874]",
+    hoverColor: "#012874",
   },
   {
     id: "seo-architecture",
@@ -28,6 +32,8 @@ const SERVICES_DATA = [
     tag: "SEARCH",
     image: "/images/seo.png",
     hoverTitle: "Dominate Search",
+    gradient: "from-[#99E4FF] to-[#00BAF5]",
+    hoverColor: "#00BAF5",
   },
   {
     id: "paid-ads",
@@ -35,6 +41,8 @@ const SERVICES_DATA = [
     tag: "ACQUISITION",
     image: "/images/ads.png",
     hoverTitle: "Maximize ROAS",
+    gradient: "from-[#FFA6C1] to-[#CD0140]",
+    hoverColor: "#CD0140",
   },
   {
     id: "ai-logic",
@@ -42,6 +50,8 @@ const SERVICES_DATA = [
     tag: "LOGIC",
     image: "/images/ai.png",
     hoverTitle: "Automate Flows",
+    gradient: "from-[#FFCE7A] to-[#E38900]",
+    hoverColor: "#E38900",
   },
   {
     id: "conversion-opt",
@@ -49,6 +59,8 @@ const SERVICES_DATA = [
     tag: "VELOCITY",
     image: "/images/ads.png",
     hoverTitle: "Multiply Sales",
+    gradient: "from-[#FFA6C1] to-[#CD0140]",
+    hoverColor: "#CD0140",
   },
   {
     id: "social-amplification",
@@ -56,6 +68,8 @@ const SERVICES_DATA = [
     tag: "CREATIVE",
     image: "/images/ai.png",
     hoverTitle: "Go Viral Now",
+    gradient: "from-[#FA95F0] to-[#7C0170]",
+    hoverColor: "#7C0170",
   },
   {
     id: "geo-search",
@@ -63,6 +77,8 @@ const SERVICES_DATA = [
     tag: "SEARCH",
     image: "/images/seo.png",
     hoverTitle: "Future Proof",
+    gradient: "from-[#99E4FF] to-[#00BAF5]",
+    hoverColor: "#00BAF5",
   },
   {
     id: "video-production",
@@ -70,6 +86,8 @@ const SERVICES_DATA = [
     tag: "CINEMA",
     image: "/images/strategy.png",
     hoverTitle: "Tell Stories",
+    gradient: "from-[#FFCE7A] to-[#E38900]",
+    hoverColor: "#E38900",
   },
 ]
 
@@ -120,7 +138,7 @@ export function Services() {
           layout
           className="font-anton text-xl sm:text-2xl md:text-3xl lg:text-5xl font-black uppercase tracking-wide cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-10 md:h-12 antialiased whitespace-nowrap"
           animate={{
-            color: isHovered ? "#7C0170" : "#0A0A0A",
+            color: isHovered ? (srv.hoverColor || "#00BAF5") : "#0A0A0A",
             scale: isHovered ? 1.02 : 1
           }}
           transition={{
@@ -145,7 +163,7 @@ export function Services() {
                   opacity: 0,
                   transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
                 }}
-                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b from-[#fa95f0] to-[#7C0170] bg-clip-text text-transparent font-black ${
+                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-black ${
                   isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
                 }`}
               >
