@@ -30,11 +30,11 @@ const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
   const diff = idx - zoomIndex
   const isZoomCard = idx === zoomIndex
   
-  // Rotation: tilts slightly counter-clockwise along the band
-  const rotate = -6 + diff * 1.5
+  // Rotation: 0 (all images parallel to each other and track tilt)
+  const rotate = 0
   
-  // Y-offset: forms a curved arc path sloping upwards from left to right
-  const yOffset = -diff * (isMobile ? 25 : 50)
+  // Y-offset: 0 (keeps all images in a straight row along the track's tilt)
+  const yOffset = 0
   
   const scale = isZoomCard ? 1.0 : (1 - Math.min(Math.abs(diff) * 0.05, 0.25))
   const opacity = isZoomCard ? 1.0 : (0.9 - Math.min(Math.abs(diff) * 0.08, 0.3))
