@@ -22,8 +22,15 @@ const IMAGES = [
   { id: 8, src: "/images/signature_stays.png", alt: "Nova Editorial" }, // Target Zoom Image (vintage computer)
 ]
 
-// Dynamically locate the zoom target index
-const ZOOM_INDEX = IMAGES.findIndex(img => img.src === "/images/nova.png")
+// Duplicate the array on both sides to build a seamless looping track
+const LOOP_IMAGES = [
+  ...IMAGES.map((img, i) => ({ ...img, id: `loop1-${img.id}-${i}` })),
+  ...IMAGES,
+  ...IMAGES.map((img, i) => ({ ...img, id: `loop2-${img.id}-${i}` }))
+]
+
+// Dynamically locate the zoom target index within the middle copy
+const ZOOM_INDEX = IMAGES.length + IMAGES.findIndex(img => img.src === "/images/nova.png")
 
 // Dynamically compute card initial values based on its position relative to the zoom target
 const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
@@ -37,7 +44,7 @@ const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
   const yOffset = 0
   
   const scale = isZoomCard ? 1.0 : (1 - Math.min(Math.abs(diff) * 0.05, 0.25))
-  const opacity = isZoomCard ? 1.0 : (0.9 - Math.min(Math.abs(diff) * 0.08, 0.3))
+  const opacity = isZoomCard ? 1.0 : (0.9 - Math.min(Math.abs(diff) * 0.08, 0.4))
   
   return { rotate, yOffset, scale, opacity }
 }
@@ -88,7 +95,7 @@ export default function ScrollTiltedZoomGallery() {
 
     const ctx = gsap.context(() => {
       // Set initial states for all cards dynamically
-      IMAGES.forEach((_, idx) => {
+      LOOP_IMAGES.forEach((_, idx) => {
         const card = cardsRef.current[idx]
         if (!card) return
         const config = getCardConfig(idx, ZOOM_INDEX, isMobile)
@@ -114,7 +121,7 @@ export default function ScrollTiltedZoomGallery() {
         rotate: isMobile ? -3 : -5,
         skewX: isMobile ? -2 : -4,
         scale: 1.05,
-        x: isMobile ? 60 : 180,
+        x: isMobile ? 800 : 2000, // offset further to allow more horizontal scroll of loop images
       })
 
       // 1. Master timeline pinned to containerRef
@@ -122,7 +129,7 @@ export default function ScrollTiltedZoomGallery() {
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: "+=400%", // pinned scroll depth (stages spread over 400vh)
+          end: "+=500%", // pinned scroll depth (stages spread over 500vh)
           scrub: 1,
           pin: true,
           pinSpacing: true,
@@ -130,11 +137,11 @@ export default function ScrollTiltedZoomGallery() {
         }
       })
 
-      // STAGE 1: Horizontal scroll of the tilted track (0% to 25% of scroll)
+      // STAGE 1: Horizontal scroll of the tilted track (0% to 30% of scroll)
       // Translate the track horizontally to bring the Zoom Card to center (x: 0).
       tl.to(trackRef.current, {
         x: 0,
-        duration: 1,
+        duration: 1.5, // increased duration for a longer scroll
         ease: "none"
       }, 0)
 
@@ -142,16 +149,16 @@ export default function ScrollTiltedZoomGallery() {
       tl.to(headerRef.current, {
         opacity: 0,
         y: -50,
-        duration: 0.4,
+        duration: 0.6,
         ease: "power1.out"
       }, 0)
       tl.to(hintRef.current, {
         opacity: 0,
-        duration: 0.3,
+        duration: 0.4,
         ease: "power1.out"
       }, 0)
 
-      // STAGE 2: Zoom Phase (25% to 55% of scroll)
+      // STAGE 2: Zoom Phase (30% to 55% of scroll)
       // Straighten track rotation and skew to 0.
       tl.to(trackRef.current, {
         rotate: 0,
@@ -160,28 +167,19 @@ export default function ScrollTiltedZoomGallery() {
         x: 0,
         duration: 1,
         ease: "power2.inOut"
-      }, 1)
+      }, 1.5)
 
-      // Disperse other cards dynamically
-      IMAGES.forEach((_, idx) => {
+      // Fade out other cards in place dynamically
+      LOOP_IMAGES.forEach((_, idx) => {
         if (idx === ZOOM_INDEX) return
         const card = cardsRef.current[idx]
         if (!card) return
-        const isLeft = idx < ZOOM_INDEX
         
         tl.to(card, {
-          x: isLeft 
-            ? (isMobile ? -250 - (ZOOM_INDEX - idx) * 50 : -600 - (ZOOM_INDEX - idx) * 150)
-            : (isMobile ? 250 + (idx - ZOOM_INDEX) * 50 : 600 + (idx - ZOOM_INDEX) * 150),
-          y: isLeft 
-            ? (isMobile ? 100 : 200)
-            : (isMobile ? -50 - (idx - ZOOM_INDEX) * 20 : -150 - (idx - ZOOM_INDEX) * 40),
           opacity: 0,
-          scale: 0.7,
-          rotate: isLeft ? -15 : 15,
           duration: 1,
           ease: "power2.inOut"
-        }, 1)
+        }, 1.5)
       })
 
       // Expand Zoom Card to fill full screen using width/height & margins
@@ -200,7 +198,7 @@ export default function ScrollTiltedZoomGallery() {
           opacity: 1,
           duration: 1,
           ease: "power2.inOut"
-        }, 1)
+        }, 1.5)
       }
 
       // STAGE 3: Horizontal Scroll to Panel 1 (55% to 80% of scroll)
@@ -215,7 +213,7 @@ export default function ScrollTiltedZoomGallery() {
           marginTop: isMobile ? "-25vh" : "-50vh",
           duration: 1,
           ease: "power2.inOut"
-        }, 2)
+        }, 2.5)
       }
 
       tl.to(panel1Ref.current, {
@@ -223,7 +221,7 @@ export default function ScrollTiltedZoomGallery() {
         y: isMobile ? "-50vh" : 0, // slides up on mobile
         duration: 1,
         ease: "power2.inOut"
-      }, 2)
+      }, 2.5)
 
       // STAGE 4: Horizontal Scroll to Panel 2 (80% to 100% of scroll)
       // Slide Zoom Card and Panel 1 off/left, slide Panel 2 in to full/half view.
@@ -231,10 +229,10 @@ export default function ScrollTiltedZoomGallery() {
         tl.to(zoomCard, {
           x: isMobile ? 0 : "-75vw", // slides completely out of screen on left
           y: isMobile ? "-75vh" : 0,
-          opacity: isMobile ? 0 : 0.2,
+          opacity: isMobile ? 0 : 1,
           duration: 1,
           ease: "power2.inOut"
-        }, 3)
+        }, 3.5)
       }
 
       tl.to(panel1Ref.current, {
@@ -242,14 +240,14 @@ export default function ScrollTiltedZoomGallery() {
         y: isMobile ? "-100vh" : 0,
         duration: 1,
         ease: "power2.inOut"
-      }, 3)
+      }, 3.5)
 
       tl.to(panel2Ref.current, {
         x: isMobile ? 0 : "-100vw", // slides in from right to cover the screen/right half
         y: isMobile ? "-100vh" : 0,
         duration: 1,
         ease: "power2.inOut"
-      }, 3)
+      }, 3.5)
 
     }, containerRef)
 
@@ -305,7 +303,7 @@ export default function ScrollTiltedZoomGallery() {
           willChange: "transform",
         }}
       >
-        {IMAGES.map((img, idx) => {
+        {LOOP_IMAGES.map((img, idx) => {
           const dim = getCardDimensions(idx, isMobile)
           const isZoomCard = idx === ZOOM_INDEX
           
@@ -313,10 +311,10 @@ export default function ScrollTiltedZoomGallery() {
             <div
               key={img.id}
               ref={(el) => { cardsRef.current[idx] = el }}
-              className={`absolute overflow-hidden z-20 pointer-events-auto transition-shadow duration-300 ${
+              className={`absolute overflow-hidden pointer-events-auto transition-shadow duration-300 ${
                 isZoomCard 
-                  ? "rounded-none shadow-[0_25px_60px_rgba(0,0,0,0.25)]" 
-                  : "rounded-none shadow-lg border border-[#0A0A0A]/5 opacity-90"
+                  ? "rounded-none shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30" 
+                  : "rounded-none shadow-lg border border-[#0A0A0A]/5 opacity-90 z-20"
               }`}
               style={{
                 width: dim.w,
