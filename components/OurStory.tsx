@@ -278,13 +278,13 @@ export default function OurStory() {
         {/* Description tagline fading in at the end of the reveal */}
         <div
           ref={subtextRef}
-          className="absolute bottom-16 md:bottom-20 text-center max-w-md px-6 z-10 pointer-events-auto"
+          className="absolute bottom-16 md:bottom-20 text-center max-w-md py-5 shadow-lg shadow-[#4949498e] border border-[#0A0A0A]/10  rounded-[60px] bg-[#dbdbdb3f] backdrop-blur-sm px-6 z-10 pointer-events-auto"
           style={{
             opacity: 0,
             transform: "translateY(30px)",
           }}
         >
-          <span className="text-[10px] md:text-xs font-bold text-[#0A0A0A]/40 tracking-widest uppercase mb-2 block">
+          <span className="text-[10px] md:text-xs font-bold text-[#0A0A0A]/80 tracking-widest uppercase mb-2 block">
             Who We Are
           </span>
           <p className="text-sm md:text-base font-semibold text-[#0A0A0A]/80 font-sans leading-relaxed">
