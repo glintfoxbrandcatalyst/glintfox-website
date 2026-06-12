@@ -44,13 +44,13 @@ export default function ScrollTextReveal() {
 
     const ctx = gsap.context(() => {
       // Create a scrub timeline without pinning.
-      // Slowed down the scroll speed by extending the end point and increasing padding/scrub time.
+      // Adjusted scroll trigger and stagger to make the animation faster and ensure everything reveals fully while visible.
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
-          start: "top 85%", // starts early as it enters
-          end: "bottom+=300px 10%", // extended scroll duration
-          scrub: 1.5,       // smoother and slower catch-up
+          start: "top 80%", // starts as it enters
+          end: "bottom 35%", // finishes while the text is fully on screen
+          scrub: 0.8,       // faster, more responsive scrub
           pin: false,       // no pinning
           pinSpacing: false,
           invalidateOnRefresh: true,
@@ -65,8 +65,8 @@ export default function ScrollTextReveal() {
           tl.to(span, {
             opacity: 1,
             color: isHighlight ? "#6366F1" : "#0A0A0A", // Violet highlight or solid black
-            duration: 0.15,
-          }, index * 0.01) // slower stagger interval (0.02s per character)
+            duration: 0.1,
+          }, index * 0.007) // faster stagger interval
         })
       }
     }, containerRef)
