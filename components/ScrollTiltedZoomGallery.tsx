@@ -56,7 +56,7 @@ const getCardDimensions = (idx: number, isMobile: boolean) => {
     }
   } else {
     return {
-      w: 220,
+      w: 280,
       h: 330,
     }
   }
@@ -101,7 +101,7 @@ export default function ScrollTiltedZoomGallery() {
         
         let initialX = 0
         if (!isMobile) {
-          initialX = (idx - ZOOM_INDEX) * 250 // tighter spacing to reduce the gap
+          initialX = (idx - ZOOM_INDEX) * 300 // tighter spacing to reduce the gap
         } else {
           initialX = (idx - ZOOM_INDEX) * 120
         }
@@ -118,7 +118,7 @@ export default function ScrollTiltedZoomGallery() {
       // Set initial transform of the track to tilt it and offset to the right
       gsap.set(trackRef.current, {
         rotate: isMobile ? -3 : -5,
-        skewX: isMobile ? -2 : -4,
+        // skewX: isMobile ? -2 : -4,
         scale: 1.05,
         x: isMobile ? 800 : 1000, // offset further to allow more horizontal scroll of loop images
       })
@@ -190,7 +190,7 @@ export default function ScrollTiltedZoomGallery() {
           x: 0,
           y: 0,
           rotate: isMobile ? 3 : 5, // Counteract parent track rotation
-          skewX: isMobile ? 2 : 4,   // Counteract parent track skew
+          // skewX: isMobile ? 2 : 4,   // Counteract parent track skew
           scale: 1,
           opacity: 1,
           duration: 1,
