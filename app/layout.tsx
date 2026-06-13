@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Syne, Outfit, Anton } from "next/font/google";
-// import { SmokeCursor } from "@/components/SmokeCursor";
 import "./globals.css";
 import SmokeCursor from "@/components/SmokeCursor";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -44,7 +43,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A]">
         <SmoothScroll />
         {children}
-        <SmokeCursor />
+        {/* <SmokeCursor /> */}
       </body>
     </html>
   );

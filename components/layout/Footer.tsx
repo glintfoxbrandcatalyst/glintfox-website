@@ -1,18 +1,45 @@
 "use client"
 import React from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Separator } from "@/components/ui/separator"
 import { ArrowUp } from "lucide-react"
+
 export function Footer() {
+  const pathname = usePathname()
+
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
   }
+
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    const target = document.querySelector(href)
-    if (target) {
-      target.scrollIntoView({ behavior: "smooth" })
+    // Extract hash if it exists in the link
+    let hash = ""
+    if (href.includes("#")) {
+      hash = href.substring(href.indexOf("#"))
+    } else if (href.startsWith("#")) {
+      hash = href
+    }
+
+    if (hash) {
+      try {
+        const target = document.querySelector(hash)
+        if (target) {
+          e.preventDefault()
+          target.scrollIntoView({ behavior: "smooth" })
+        }
+      } catch (err) {
+        console.error("Invalid selector in footer", err)
+      }
+    } else {
+      // Direct page link - if already on the page, scroll to top
+      if (pathname === href) {
+        e.preventDefault()
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      }
     }
   }
+
   return (
     <footer className="w-full bg-[#FAF9F6] text-[#0A0A0A] py-12 md:py-16 border-t border-[#0A0A0A]/10 px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
@@ -66,40 +93,40 @@ export function Footer() {
             </h4>
             <ul className="flex flex-col gap-4">
               <li>
-                <a
-                  href="#services"
-                  onClick={(e) => handleScrollTo(e, "#services")}
+                <Link
+                  href="/services"
+                  onClick={(e) => handleScrollTo(e, "/services")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Services
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#work"
-                  onClick={(e) => handleScrollTo(e, "#work")}
+                <Link
+                  href="/#work"
+                  onClick={(e) => handleScrollTo(e, "/#work")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Selected Work
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#why-us"
-                  onClick={(e) => handleScrollTo(e, "#why-us")}
+                <Link
+                  href="/#why-us"
+                  onClick={(e) => handleScrollTo(e, "/#why-us")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Why Partner
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#testimonials"
-                  onClick={(e) => handleScrollTo(e, "#testimonials")}
+                <Link
+                  href="/#testimonials"
+                  onClick={(e) => handleScrollTo(e, "/#testimonials")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
                   Testimonials
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
