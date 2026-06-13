@@ -96,17 +96,17 @@ export function Navbar() {
         <motion.div
           initial={{ y: -50, opacity: 0 }}
           animate={{
-            y:  24,
+            y: 24,
             opacity: 1,
           }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-5xl rounded-full p-[1.2px] relative overflow-hidden flex items-center justify-center transition-all duration-300"
           style={{
-            boxShadow:  "0 4px 20px -5px rgba(10, 10, 10, 0.02)",
+            boxShadow: "0 0 10px px rgba(0, 186, 245, 0.5), 0 0 10px 0px rgb(205, 1, 64), 0 0px 10px 0px rgb(227, 137, 0)",
           }}
         >
           {/* Rotating Conic Gradient Border */}
-          <motion.div 
+          <motion.div
             className="absolute w-[110%] aspect-square pointer-events-none z-0 left-1/2 top-1/2"
             style={{
               background: "conic-gradient(from 0deg, #00BAF5, #CD0140, #7C0170, #E38900, #00BAF5)",
@@ -138,7 +138,7 @@ export function Navbar() {
             {/* Desktop Nav Links */}
             <div ref={containerRef} className="hidden md:flex items-center gap-2 relative">
               {/* Gooey Background Layer */}
-              <div 
+              <div
                 className="absolute inset-0 pointer-events-none z-0 overflow-visible"
                 style={{ filter: "url(#gooey-menu)" }}
               >

@@ -109,6 +109,7 @@ export default function OurStory() {
         },
         0
       )
+      
 
       // 5. Morph displacement map scale to 0 (dotted circular edge to sharp clean rectangular edges)
       const startFilterScale = isMobile ? 35 : 65
