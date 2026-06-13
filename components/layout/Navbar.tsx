@@ -35,24 +35,6 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Handle smooth scroll on load/route change if hash is in URL
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash) {
-      const hash = window.location.hash
-      const timer = setTimeout(() => {
-        try {
-          const target = document.querySelector(hash)
-          if (target) {
-            target.scrollIntoView({ behavior: "smooth" })
-          }
-        } catch (err) {
-          console.error("Invalid selector on load", err)
-        }
-      }, 500)
-      return () => clearTimeout(timer)
-    }
-  }, [pathname])
-
   // Sync blob style with active link on mount and pathname change
   useEffect(() => {
     if (containerRef.current) {
@@ -111,116 +93,134 @@ export function Navbar() {
   return (
     <>
       <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 md:px-8">
-        <motion.nav
+        <motion.div
           initial={{ y: -50, opacity: 0 }}
           animate={{
-            y: isScrolled ? 15 : 24,
+            y:  24,
             opacity: 1,
-            backgroundColor: "rgba(255, 255, 255, 0.75)",
-            borderColor: "rgba(10, 10, 10, 0.08)",
-            boxShadow: isScrolled ? "0 10px 30px -10px rgba(10, 10, 10, 0.08)" : "0 4px 20px -5px rgba(10, 10, 10, 0.02)",
-            backdropFilter: "blur(16px)",
           }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className={cn(
-            "w-full max-w-5xl rounded-full border px-6 py-3 md:py-4 flex items-center justify-between transition-all duration-300"
-          )}
+          className="w-full max-w-5xl rounded-full p-[1.2px] relative overflow-hidden flex items-center justify-center transition-all duration-300"
+          style={{
+            boxShadow:  "0 4px 20px -5px rgba(10, 10, 10, 0.02)",
+          }}
         >
-          {/* Logo */}
-          <Link href="/" className="flex items-center focus:outline-none">
-            <Image
-              src="/logoblack.png"
-              alt="Glintfox Logo"
-              width={190}
-              height={68}
-              className="h-9 w-auto md:h-11 object-contain"
-              priority
-            />
-          </Link>
-          {/* Desktop Nav Links */}
-          <div ref={containerRef} className="hidden md:flex items-center gap-2 relative">
-            {/* Gooey Background Layer */}
-            <div 
-              className="absolute inset-0 pointer-events-none z-0 overflow-visible"
-              style={{ filter: "url(#gooey-menu)" }}
-            >
-              {/* Static Anchor Dots */}
-              <div className="absolute inset-0 flex items-center gap-2">
-                {NAV_LINKS.map((link) => (
-                  <div
-                    key={link.name}
-                    className="px-4 py-2 text-sm font-bold opacity-0 relative flex justify-center items-center select-none"
-                  >
-                    <span>{link.name}</span>
-                    <div className="absolute w-3 h-3 rounded-full bg-[#00BAF5]/25" />
-                  </div>
-                ))}
+          {/* Rotating Conic Gradient Border */}
+          <motion.div 
+            className="absolute w-[110%] aspect-square pointer-events-none z-0 left-1/2 top-1/2"
+            style={{
+              background: "conic-gradient(from 0deg, #00BAF5, #CD0140, #7C0170, #E38900, #00BAF5)",
+              x: "-50%",
+              y: "-50%",
+            }}
+            animate={{ rotate: 360 }}
+            transition={{ repeat: Infinity, duration: 8, ease: "linear" }}
+          />
+
+          {/* Main Navbar Inner Content */}
+          <nav
+            className={cn(
+              "w-full rounded-full px-6 py-3 md:py-4 flex items-center justify-between transition-all duration-300 z-10",
+              "bg-white"
+            )}
+          >
+            {/* Logo */}
+            <Link href="/" className="flex items-center focus:outline-none">
+              <Image
+                src="/logoblack.png"
+                alt="Glintfox Logo"
+                width={190}
+                height={68}
+                className="h-9 w-auto md:h-11 object-contain"
+                priority
+              />
+            </Link>
+            {/* Desktop Nav Links */}
+            <div ref={containerRef} className="hidden md:flex items-center gap-2 relative">
+              {/* Gooey Background Layer */}
+              <div 
+                className="absolute inset-0 pointer-events-none z-0 overflow-visible"
+                style={{ filter: "url(#gooey-menu)" }}
+              >
+                {/* Static Anchor Dots */}
+                <div className="absolute inset-0 flex items-center gap-2">
+                  {NAV_LINKS.map((link) => (
+                    <div
+                      key={link.name}
+                      className="px-4 py-2 text-sm font-bold opacity-0 relative flex justify-center items-center select-none"
+                    >
+                      <span>{link.name}</span>
+                      <div className="absolute w-3 h-3 rounded-full bg-[#00BAF5]/25" />
+                    </div>
+                  ))}
+                </div>
+
+                {/* Moving Viscous Blob */}
+                <motion.div
+                  className="absolute bg-[#00BAF5] rounded-full"
+                  animate={{
+                    left: blobStyle.left,
+                    width: blobStyle.width,
+                    height: blobStyle.height,
+                    opacity: blobStyle.opacity
+                  }}
+                  style={{
+                    top: 0
+                  }}
+                  transition={{
+                    type: "spring",
+                    stiffness: 110,
+                    damping: 20,
+                    mass: 1.4
+                  }}
+                />
               </div>
 
-              {/* Moving Viscous Blob */}
-              <motion.div
-                className="absolute bg-[#00BAF5] rounded-full"
-                animate={{
-                  left: blobStyle.left,
-                  width: blobStyle.width,
-                  height: blobStyle.height,
-                  opacity: blobStyle.opacity
-                }}
-                style={{
-                  top: 0
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 240,
-                  damping: 20
-                }}
-              />
+              {/* Nav Links */}
+              {NAV_LINKS.map((link, idx) => {
+                const isActive = pathname === link.href
+                const isHovered = hoveredIdx === idx
+                const isWhiteText = isHovered || (hoveredIdx === null && isActive)
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleScrollTo(e, link.href)}
+                    onMouseEnter={(e) => handleMouseEnter(e, idx)}
+                    onMouseLeave={handleMouseLeave}
+                    className="relative px-4 py-2 text-sm font-bold transition-colors duration-500 focus:outline-none z-10"
+                    style={{
+                      color: isWhiteText ? "#FFFFFF" : "rgba(10, 10, 10, 0.65)"
+                    }}
+                  >
+                    <span className="relative z-10">{link.name}</span>
+                  </Link>
+                )
+              })}
             </div>
-
-            {/* Nav Links */}
-            {NAV_LINKS.map((link, idx) => {
-              const isActive = pathname === link.href
-              const isHovered = hoveredIdx === idx
-              const isWhiteText = isHovered || (hoveredIdx === null && isActive)
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleScrollTo(e, link.href)}
-                  onMouseEnter={(e) => handleMouseEnter(e, idx)}
-                  onMouseLeave={handleMouseLeave}
-                  className="relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10"
-                  style={{
-                    color: isWhiteText ? "#FFFFFF" : "rgba(10, 10, 10, 0.65)"
-                  }}
-                >
-                  <span className="relative z-10">{link.name}</span>
-                </Link>
-              )
-            })}
-          </div>
-          {/* Right Action */}
-          <div className="flex items-center gap-4">
-            <Button
-              variant="primary"
-              size="sm"
-              className="hidden md:inline-flex"
-              onClick={() => {
-                router.push("/contact")
-              }}
-            >
-              Let's Talk
-            </Button>
-            {/* Mobile Hamburger Menu */}
-            <button
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="md:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
-              aria-label="Open menu"
-            >
-              <Menu className="w-6 h-6 text-[#0A0A0A]" />
-            </button>
-          </div>
-        </motion.nav>
+            {/* Right Action */}
+            <div className="flex items-center gap-4">
+              <Button
+                variant="primary"
+                size="sm"
+                className="hidden md:inline-flex"
+                onClick={() => {
+                  router.push("/contact")
+                }}
+              >
+                Let's Talk
+              </Button>
+              {/* Mobile Hamburger Menu */}
+              <button
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="md:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
+                aria-label="Open menu"
+              >
+                <Menu className="w-6 h-6 text-[#0A0A0A]" />
+              </button>
+            </div>
+          </nav>
+        </motion.div>
       </div>
       {/* Mobile Drawer */}
       <Sheet isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)}>
