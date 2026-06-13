@@ -19,7 +19,6 @@ const IMAGES = [
   { id: 5, src: "/images/seo.png", alt: "SEO Engineering" },
   { id: 6, src: "/images/apex.png", alt: "SEO Engineering" },
   { id: 7, src: "/images/ai.png", alt: "SEO Engineering" },
-  { id: 8, src: "/images/signature_stays.png", alt: "Nova Editorial" }, // Target Zoom Image (vintage computer)
 ]
 
 // Duplicate the array on both sides to build a seamless looping track
@@ -43,7 +42,7 @@ const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
   // Y-offset: 0 (keeps all images in a straight row along the track's tilt)
   const yOffset = 0
   
-  const scale = isZoomCard ? 1.0 : (1 - Math.min(Math.abs(diff) * 0.05, 0.25))
+  const scale = 1.0
   const opacity = isZoomCard ? 1.0 : (0.9 - Math.min(Math.abs(diff) * 0.08, 0.4))
   
   return { rotate, yOffset, scale, opacity }
@@ -121,7 +120,7 @@ export default function ScrollTiltedZoomGallery() {
         rotate: isMobile ? -3 : -5,
         skewX: isMobile ? -2 : -4,
         scale: 1.05,
-        x: isMobile ? 800 : 2000, // offset further to allow more horizontal scroll of loop images
+        x: isMobile ? 800 : 1000, // offset further to allow more horizontal scroll of loop images
       })
 
       // 1. Master timeline pinned to containerRef

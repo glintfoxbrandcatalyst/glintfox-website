@@ -9,85 +9,67 @@ const HOVER_IMAGE_GAP = 12    // gap between image and hovered text in pixels (a
 
 const SERVICES_DATA = [
   {
+    id: "cinematography",
+    title: "Cinematography",
+    tag: "CINEMA",
+    image: "/images/strategy.png",
+    hoverTitle: "Tell Stories",
+    gradient: "from-[#FFCE7A] to-[#E38900]",
+    hoverColor: "#E38900",
+  },
+  {
+    id: "cgi-animation",
+    title: "CGI Animation",
+    tag: "MOTION",
+    image: "/images/ai.png",
+    hoverTitle: "Simulate Worlds",
+    gradient: "from-[#FA95F0] to-[#7C0170]",
+    hoverColor: "#7C0170",
+  },
+  {
     id: "brand-design",
-    title: "Brand & Design",
-    tag: "STRATEGY",
+    title: "Branding & Design",
+    tag: "IDENTITY",
     image: "/images/strategy.png",
     hoverTitle: "Create Identity",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
   },
   {
-    id: "web-experience",
-    title: "Web Experience",
-    tag: "DESIGN",
+    id: "web-development",
+    title: "Website Development",
+    tag: "ENGINEERING",
     image: "/images/strategy.png",
     hoverTitle: "Scale Digital",
     gradient: "from-[#7CA4FF] to-[#012874]",
     hoverColor: "#012874",
   },
   {
-    id: "seo-architecture",
-    title: "SEO Architecture",
-    tag: "SEARCH",
+    id: "pr-management",
+    title: "PR Management",
+    tag: "INFLUENCE",
     image: "/images/seo.png",
-    hoverTitle: "Dominate Search",
+    hoverTitle: "Command Press",
     gradient: "from-[#99E4FF] to-[#00BAF5]",
     hoverColor: "#00BAF5",
   },
   {
-    id: "paid-ads",
-    title: "High-ROAS Paid Ads",
-    tag: "ACQUISITION",
+    id: "social-media",
+    title: "Social Media Marketing",
+    tag: "GROWTH",
     image: "/images/ads.png",
-    hoverTitle: "Maximize ROAS",
+    hoverTitle: "Go Viral",
     gradient: "from-[#FFA6C1] to-[#CD0140]",
     hoverColor: "#CD0140",
   },
   {
-    id: "ai-logic",
-    title: "AI Chatbots & Logic",
-    tag: "LOGIC",
-    image: "/images/ai.png",
-    hoverTitle: "Automate Flows",
-    gradient: "from-[#FFCE7A] to-[#E38900]",
-    hoverColor: "#E38900",
-  },
-  {
-    id: "conversion-opt",
-    title: "Conversion Optimization",
-    tag: "VELOCITY",
-    image: "/images/ads.png",
-    hoverTitle: "Multiply Sales",
-    gradient: "from-[#FFA6C1] to-[#CD0140]",
-    hoverColor: "#CD0140",
-  },
-  {
-    id: "social-amplification",
-    title: "Social Amplification",
+    id: "visual-storytelling",
+    title: "Visual Storytelling",
     tag: "CREATIVE",
     image: "/images/ai.png",
-    hoverTitle: "Go Viral Now",
+    hoverTitle: "Engage Minds",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
-  },
-  {
-    id: "geo-search",
-    title: "Generative Optimization",
-    tag: "SEARCH",
-    image: "/images/seo.png",
-    hoverTitle: "Future Proof",
-    gradient: "from-[#99E4FF] to-[#00BAF5]",
-    hoverColor: "#00BAF5",
-  },
-  {
-    id: "video-production",
-    title: "Video Production",
-    tag: "CINEMA",
-    image: "/images/strategy.png",
-    hoverTitle: "Tell Stories",
-    gradient: "from-[#FFCE7A] to-[#E38900]",
-    hoverColor: "#E38900",
   },
 ]
 
@@ -130,7 +112,8 @@ export function Services() {
 
     return (
       <div 
-        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"}`}
+        id={id}
+        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32`}
         onMouseEnter={() => handleMouseEnter(id)}
         onMouseLeave={handleMouseLeave}
       >
@@ -276,43 +259,36 @@ export function Services() {
         <div className="w-full flex flex-col gap-4 md:gap-6 items-center">
           {/* Row 1 */}
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("STRATEGY")}
-            {renderServiceText("brand-design", "Brand & Design")}
-            {renderParenthesisTag("DESIGN")}
+            {renderParenthesisTag("IDENTITY")}
+            {renderServiceText("brand-design", "Branding & Design")}
+            {renderParenthesisTag("CREATIVE")}
           </div>
 
           {/* Row 2 */}
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("DESIGN")}
-            {renderServiceText("web-experience", "Web Experience")}
-            {renderRowDividerImage("/images/seo.png")}
-            {renderServiceText("seo-architecture", "SEO Architecture")}
-            {renderParenthesisTag("SEARCH")}
+            {renderParenthesisTag("ENGINEERING")}
+            {renderServiceText("web-development", "Website Development")}
+            {renderRowDividerImage("/images/strategy.png")}
+            {renderServiceText("cgi-animation", "CGI Animation")}
+            {renderParenthesisTag("MOTION")}
           </div>
 
           {/* Row 3 */}
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("ACQUISITION")}
-            {renderServiceText("paid-ads", "High-ROAS Paid Ads")}
-            {renderRowDividerImage("/images/ads.png")}
-            {renderServiceText("conversion-opt", "Conversion Optimization")}
-            {renderParenthesisTag("VELOCITY")}
+            {renderParenthesisTag("GROWTH")}
+            {renderServiceText("social-media", "Social Media Marketing")}
+            {renderRowDividerImage("/images/seo.png")}
+            {renderServiceText("pr-management", "PR Management")}
+            {renderParenthesisTag("INFLUENCE")}
           </div>
 
           {/* Row 4 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
-            {renderParenthesisTag("CREATIVE")}
-            {renderServiceText("social-amplification", "Social Amplification")}
-            {renderRowDividerImage("/images/ai.png")}
-            {renderServiceText("ai-logic", "AI Chatbots & Logic")}
-            {renderParenthesisTag("INTELLIGENCE")}
-          </div>
-
-          {/* Row 5 */}
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 w-full max-w-6xl">
             {renderParenthesisTag("CINEMA")}
-            {renderServiceText("video-production", "Video Production")}
-            {renderParenthesisTag("GLOBAL")}
+            {renderServiceText("cinematography", "Cinematography")}
+            {renderRowDividerImage("/images/ai.png")}
+            {renderServiceText("visual-storytelling", "Visual Storytelling")}
+            {renderParenthesisTag("CREATIVE")}
           </div>
         </div>
       </div>
