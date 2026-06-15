@@ -9,7 +9,7 @@ import { ArrowRight, Sparkles, Film, Video, Radio, Sliders, Camera } from "lucid
 // Import custom extracted cinematography components
 import CameraHero from "@/components/cinematography/CameraHero"
 import ProcessTimeline from "@/components/cinematography/ProcessTimeline"
-import StatCounter from "@/components/cinematography/StatCounter"
+import BtsGallery from "@/components/cinematography/BtsGallery"
 
 const WHAT_WE_SHOOT_CARDS = [
   {
@@ -81,20 +81,20 @@ export default function CinematographyClient() {
         <CameraHero />
 
         {/* SECTION 2 — WHAT WE SHOOT */}
-        <section className="relative w-full py-24 md:py-36 bg-[#0a0a0a] border-t border-neutral-900 px-6">
+        <section className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-black/5 px-6">
           <div className="max-w-7xl mx-auto">
             {/* Section Header */}
             <div className="flex flex-col items-center text-center mb-16 md:mb-24">
               <Badge
-                variant="dark"
-                className="mb-4 border-neutral-800 bg-neutral-900 text-white font-mono tracking-widest text-[10px] uppercase"
+                variant="outline"
+                className="mb-4 border-black/10 text-neutral-600 bg-white font-mono tracking-widest text-[10px] uppercase"
               >
                 DELIVERABLES
               </Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight font-anton max-w-2xl">
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0a0a0a] leading-tight font-anton max-w-2xl">
                 COMPREHENSIVE FILM ASSETS
               </h2>
-              <p className="mt-4 text-xs sm:text-sm text-neutral-450 font-sans max-w-md font-semibold leading-relaxed">
+              <p className="mt-4 text-xs sm:text-sm text-[#0a0a0a]/60 font-sans max-w-md font-semibold leading-relaxed">
                 We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads, and social feeds.
               </p>
             </div>
@@ -118,7 +118,7 @@ export default function CinematographyClient() {
                       borderColor: card.color,
                       boxShadow: `0 10px 30px -15px ${card.color}33`,
                     }}
-                    className="p-8 rounded-3xl bg-[#111] border border-neutral-850 transition-all duration-300 relative group overflow-hidden"
+                    className="p-8 rounded-3xl bg-white border border-[#0a0a0a]/5 transition-all duration-300 relative group overflow-hidden shadow-sm"
                   >
                     {/* Hover ambient color glow in background */}
                     <div
@@ -130,20 +130,20 @@ export default function CinematographyClient() {
 
                     <div className="flex justify-between items-start mb-6">
                       {/* Icon wrapper */}
-                      <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center transition-colors group-hover:border-neutral-750">
+                      <div className="w-12 h-12 rounded-2xl bg-neutral-50 border border-neutral-200/65 flex items-center justify-center transition-colors group-hover:border-neutral-300">
                         <IconComp className="w-5 h-5" style={{ color: card.color }} />
                       </div>
                       
                       {/* Index display */}
-                      <span className="font-anton text-lg text-neutral-800 group-hover:text-neutral-700 transition-colors">
+                      <span className="font-anton text-lg text-neutral-200 group-hover:text-neutral-300 transition-colors">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-black text-base md:text-lg uppercase text-white mb-2 tracking-wide group-hover:text-[#00BAF5] transition-colors duration-300">
+                    <h3 className="font-display font-black text-base md:text-lg uppercase text-[#0a0a0a] mb-2 tracking-wide group-hover:text-[#00BAF5] transition-colors duration-300">
                       {card.title}
                     </h3>
-                    <p className="text-neutral-400 text-xs font-sans leading-relaxed font-semibold">
+                    <p className="text-[#0a0a0a]/60 text-xs font-sans leading-relaxed font-semibold">
                       {card.desc}
                     </p>
                   </motion.div>
@@ -156,14 +156,14 @@ export default function CinematographyClient() {
         {/* SECTION 3 — OUR PROCESS */}
         <ProcessTimeline />
 
-        {/* SECTION 4 — WHY GLINT FOX */}
-        <StatCounter />
+        {/* SECTION 4 — BEHIND THE LENS */}
+        <BtsGallery />
 
         {/* SECTION 5 — CTA BANNER */}
-        <section className="relative w-full py-28 md:py-36 bg-[#0a0a0a] border-t border-neutral-900 overflow-hidden px-6 text-center">
+        <section className="relative w-full py-28 md:py-36 bg-[#FAF9F6] border-t border-black/5 overflow-hidden px-6 text-center">
           {/* Subtle noise/grain texture overlay */}
           <div
-            className="absolute inset-0 z-0 opacity-[0.035] pointer-events-none mix-blend-overlay"
+            className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none mix-blend-multiply"
             style={{
               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
             }}
@@ -177,21 +177,21 @@ export default function CinematographyClient() {
             className="relative z-10 max-w-4xl mx-auto flex flex-col items-center"
           >
             <Badge
-              variant="dark"
-              className="mb-6 border-neutral-800 bg-neutral-900 text-white font-mono tracking-widest text-[10px] uppercase"
+              variant="outline"
+              className="mb-6 border-black/10 text-neutral-600 bg-white font-mono tracking-widest text-[10px] uppercase"
             >
               LET'S COLLABORATE
             </Badge>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-tight font-anton">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0a0a0a] tracking-tight leading-tight font-anton">
               Ready to shoot something great?
             </h2>
-            <p className="mt-6 text-sm md:text-base text-neutral-450 font-sans max-w-xl font-semibold leading-relaxed">
+            <p className="mt-6 text-sm md:text-base text-[#0a0a0a]/60 font-sans max-w-xl font-semibold leading-relaxed">
               Let's talk about your next brand film. Partner with our elite cinematography division and command industry attention.
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
-                className="bg-white text-[#0a0a0a] border-white hover:bg-neutral-200 rounded-full font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
+                className="rounded-full font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
                 onClick={() => {
                   window.location.href = "/contact"
                 }}

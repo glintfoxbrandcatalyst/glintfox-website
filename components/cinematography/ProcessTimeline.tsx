@@ -112,7 +112,7 @@ export default function ProcessTimeline() {
                   gsap.fromTo(
                     giantNum,
                     { y: 10, opacity: 0 },
-                    { y: 0, opacity: 0.04, duration: 0.25 }
+                    { y: 0, opacity: 0.03, duration: 0.25 }
                   )
                 },
               })
@@ -134,25 +134,25 @@ export default function ProcessTimeline() {
     <section
       id="process-timeline"
       ref={containerRef}
-      className="relative w-full py-24 md:py-36 bg-[#0a0a0a] text-white px-6 md:px-12 border-t border-neutral-900 overflow-hidden"
+      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] text-[#0a0a0a] px-6 md:px-12 border-t border-black/5 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left column: Badge, Title & Vertical Timeline */}
         <div className="col-span-1 lg:col-span-7 flex flex-col items-start relative">
           <Badge
-            variant="dark"
-            className="mb-6 border-neutral-800 bg-neutral-900 text-white font-mono tracking-widest text-[10px] uppercase"
+            variant="outline"
+            className="mb-6 border-black/10 text-neutral-600 bg-white font-mono tracking-widest text-[10px] uppercase"
           >
             OUR WORKFLOW
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-black uppercase text-white tracking-tight leading-none font-anton mb-16">
+          <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0a0a0a] tracking-tight leading-none font-anton mb-16">
             HOW WE CAPTURE EXCELLENCE
           </h2>
 
           {/* Timeline Wrapper */}
           <div className="relative w-full pl-6 md:pl-10 flex flex-col gap-16 md:gap-24">
             {/* Background static line */}
-            <div className="absolute top-0 bottom-0 left-[18px] w-[2px] bg-neutral-900 rounded-full" />
+            <div className="absolute top-0 bottom-0 left-[18px] w-[2px] bg-[#0a0a0a]/10 rounded-full" />
 
             {/* GSAP Progressive filled line */}
             <div
@@ -170,23 +170,23 @@ export default function ProcessTimeline() {
                 className="relative flex items-start gap-6 group"
               >
                 {/* Timeline node/dot */}
-                <div className="timeline-dot absolute left-[-24px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-[#0a0a0a] border-2 border-neutral-600 group-hover:border-[#E38900] transition-colors duration-300 z-10 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-neutral-700 group-hover:bg-[#E38900] transition-colors duration-300" />
+                <div className="timeline-dot absolute left-[-24px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-[#FAF9F6] border-2 border-neutral-300 group-hover:border-[#E38900] transition-colors duration-300 z-10 flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-neutral-400 group-hover:bg-[#E38900] transition-colors duration-300" />
                 </div>
 
                 {/* Step contents */}
                 <div className="flex flex-col md:flex-row gap-4 items-start pl-4 md:pl-6 w-full">
                   {/* Step number badge */}
-                  <span className="timeline-number font-anton text-2xl md:text-3xl text-neutral-600 tracking-wide font-black mt-[-4px]">
+                  <span className="timeline-number font-anton text-2xl md:text-3xl text-neutral-400 tracking-wide font-black mt-[-4px]">
                     0{idx + 1}
                   </span>
 
                   {/* Step text */}
                   <div className="timeline-content flex flex-col items-start max-w-xl">
-                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-white mb-2 group-hover:text-[#00BAF5] transition-colors duration-300">
+                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-[#0a0a0a] mb-2 group-hover:text-[#00BAF5] transition-colors duration-300">
                       {step.title}
                     </h3>
-                    <p className="text-neutral-450 font-sans text-sm font-semibold leading-relaxed">
+                    <p className="text-[#0a0a0a]/60 font-sans text-sm font-semibold leading-relaxed">
                       {step.desc}
                     </p>
                   </div>
@@ -202,7 +202,7 @@ export default function ProcessTimeline() {
           <div className="relative flex items-center justify-center">
             <span
               ref={giantNumberRef}
-              className="font-anton text-[22vw] leading-none text-white opacity-[0.04] tracking-tighter"
+              className="font-anton text-[22vw] leading-none text-[#0a0a0a] opacity-[0.03] tracking-tighter"
             >
               01
             </span>

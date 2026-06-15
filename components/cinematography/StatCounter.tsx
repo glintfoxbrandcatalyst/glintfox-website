@@ -57,7 +57,7 @@ export default function StatCounter() {
             <div className="font-anton text-6xl md:text-7xl font-black text-[#E38900] tracking-tight leading-none">
               <Counter value={50} suffix="+" />
             </div>
-            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-400 uppercase tracking-widest">
+            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-450 uppercase tracking-widest">
               Brands Filmed
             </p>
           </div>
@@ -70,7 +70,7 @@ export default function StatCounter() {
             <div className="font-anton text-6xl md:text-7xl font-black text-[#00BAF5] tracking-tight leading-none">
               <Counter value={3} suffix="-Day" />
             </div>
-            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-400 uppercase tracking-widest">
+            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-450 uppercase tracking-widest">
               Turnaround
             </p>
           </div>
@@ -85,7 +85,7 @@ export default function StatCounter() {
               <span className="text-neutral-700 font-sans font-light text-5xl md:text-6xl">/</span>
               <Counter value={6} suffix="K" />
             </div>
-            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-400 uppercase tracking-widest">
+            <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-450 uppercase tracking-widest">
               Delivery
             </p>
           </div>
