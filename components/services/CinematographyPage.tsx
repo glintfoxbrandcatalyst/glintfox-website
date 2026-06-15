@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useRef } from "react"
 import { Navbar } from "@/components/layout/Navbar"
 import { Footer } from "@/components/layout/Footer"
 import { motion } from "framer-motion"
@@ -8,7 +8,17 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Play, Film, Camera, Video, Sparkles, ArrowRight, Radio, Focus, Sliders, Volume2 } from "lucide-react"
+import { Play, Film, Camera, Video, Sparkles, ArrowRight, Radio, Sliders } from "lucide-react"
+import dynamic from "next/dynamic"
+
+const CameraWebGL = dynamic(() => import("@/components/cinematography/CameraWebGL"), {
+  ssr: false,
+  loading: () => (
+    <div className="w-full h-full min-h-[350px] md:min-h-[480px] flex items-center justify-center text-xs font-mono tracking-widest text-[#00BAF5] uppercase">
+      Loading 3D Engine...
+    </div>
+  )
+})
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -75,26 +85,6 @@ const BTS_ITEMS = [
 export default function CinematographyPage() {
   const horizontalSectionRef = useRef<HTMLDivElement>(null)
   const horizontalTrackRef = useRef<HTMLDivElement>(null)
-  const viewfinderRef = useRef<HTMLDivElement>(null)
-
-  const [tilt, setTilt] = useState({ x: 0, y: 0 })
-
-  // 3D Parallax Tilt calculation
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const card = viewfinderRef.current
-    if (!card) return
-    const rect = card.getBoundingClientRect()
-    const x = e.clientX - rect.left - rect.width / 2
-    const y = e.clientY - rect.top - rect.height / 2
-    setTilt({
-      x: -(y / rect.height) * 16, // max 16 deg X-rotation
-      y: (x / rect.width) * 16    // max 16 deg Y-rotation
-    })
-  }
-
-  const handleMouseLeaveCard = () => {
-    setTilt({ x: 0, y: 0 })
-  }
 
   useEffect(() => {
     const track = horizontalTrackRef.current
@@ -127,10 +117,10 @@ export default function CinematographyPage() {
       <Navbar />
 
       <main className="flex-grow pt-16 md:pt-20">
-        {/* LIGHT BG: Premium Hero Section with Camera Viewfinder Overlay */}
-        <section className="relative min-h-[90vh] md:h-screen w-full flex items-center justify-center overflow-hidden bg-[#FAF9F6] px-6 py-12">
+        {/* DARK BG: Premium Hero Section with Camera Viewfinder Overlay */}
+        <section className="relative min-h-[90vh] md:h-screen w-full flex items-center justify-center overflow-hidden bg-neutral-950 text-white px-6 py-12 border-b border-neutral-900">
           {/* Subtle grid backdrop */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0a05_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0a05_1px,transparent_1px)] bg-[size:3rem_3rem] pointer-events-none z-0" />
+          <div className="absolute inset-0 bg-[radial-gradient(#ffffff03_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none z-0" />
           
           <div className="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column Text details */}
@@ -140,7 +130,7 @@ export default function CinematographyPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8 }}
               >
-                <Badge variant="accent" className="mb-6 bg-[#0A0A0A] text-white">
+                <Badge variant="dark" className="mb-6 border-neutral-800 bg-neutral-900 text-white">
                   Cinematography Unit
                 </Badge>
               </motion.div>
@@ -149,10 +139,10 @@ export default function CinematographyPage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.15 }}
-                className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton"
+                className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-none text-white font-anton"
               >
                 Visual Poetry. <br />
-                <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFCE7A] via-[#E38900] to-[#CD0140]">
                   Commercial Hook.
                 </span>
               </motion.h1>
@@ -161,7 +151,7 @@ export default function CinematographyPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 font-sans max-w-md leading-relaxed font-semibold"
+                className="mt-6 text-sm md:text-base text-neutral-400 font-sans max-w-md leading-relaxed font-semibold"
               >
                 We craft cinematic brand narratives that engage the senses, build instant credibility, and drive conversions. No stock footage templates. Just custom commercial production.
               </motion.p>
@@ -173,146 +163,18 @@ export default function CinematographyPage() {
                 className="mt-8"
               >
                 <Button 
-                  variant="primary" 
-                  className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
+                  variant="dark" 
+                  className="bg-white text-neutral-950 hover:bg-neutral-200"
                   onClick={() => document.getElementById("process-section")?.scrollIntoView({ behavior: "smooth" })}
                 >
-                  Explore Workflow <Play className="w-4 h-4 text-[#00BAF5]" />
+                  Explore Workflow <Play className="w-4 h-4 text-[#E38900]" />
                 </Button>
               </motion.div>
             </div>
 
             {/* Right Column: Visual 3D Tilt Viewfinder Camera Mockup */}
-            <div 
-              className="lg:col-span-6 w-full relative flex items-center justify-center"
-              style={{ perspective: 1200 }}
-            >
-              <motion.div 
-                ref={viewfinderRef}
-                onMouseMove={handleMouseMove}
-                onMouseLeave={handleMouseLeaveCard}
-                style={{
-                  transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-                  transformStyle: "preserve-3d",
-                  transition: "transform 0.15s ease-out"
-                }}
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 1, delay: 0.2 }}
-                className="w-full aspect-[16/10] bg-[#12141A] border border-black/10 rounded-3xl overflow-hidden shadow-2xl relative select-none group flex items-center justify-center"
-              >
-                {/* Background Grid Pattern within Card */}
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:1.5rem_1.5rem] pointer-events-none z-0" />
-
-                {/* 3D INTERACTIVE PHYSICAL CAMERA */}
-                <div 
-                  className="relative w-64 h-36 flex items-center justify-center pointer-events-none z-10 transition-transform duration-200"
-                  style={{ transformStyle: "preserve-3d" }}
-                >
-                  {/* Camera Body (Background 3D Layer) */}
-                  <div 
-                    className="absolute bg-neutral-800 border-2 border-neutral-750 w-52 h-32 rounded-2xl shadow-2xl flex flex-col justify-between p-3"
-                    style={{
-                      transform: `translateZ(-15px) translate(${tilt.y * 0.15}px, ${-tilt.x * 0.15}px)`,
-                      transformStyle: "preserve-3d"
-                    }}
-                  >
-                    <div className="flex justify-between items-start">
-                      <div className="w-6 h-1.5 bg-neutral-700 rounded-full" />
-                      <div className="flex gap-1 items-center">
-                        <div className="w-3 h-3 rounded-full bg-neutral-700 border border-neutral-650" />
-                        <div className="w-4 h-1.5 bg-red-600 rounded-sm animate-pulse" />
-                      </div>
-                    </div>
-                    <div className="text-[6px] text-neutral-500 font-mono tracking-widest font-bold self-end uppercase">
-                      Glintfox 8K VV
-                    </div>
-                  </div>
-
-                  {/* Lens Mount (Middle 3D Layer) */}
-                  <div 
-                    className="absolute w-28 h-28 rounded-full bg-neutral-850 border border-neutral-700 flex items-center justify-center shadow-lg"
-                    style={{
-                      transform: `translateZ(10px) translate(${tilt.y * 0.3}px, ${-tilt.x * 0.3}px)`,
-                      transformStyle: "preserve-3d"
-                    }}
-                  >
-                    {/* Inner Lens Glass with Flare (Foreground 3D Layer) */}
-                    <div 
-                      className="w-20 h-20 rounded-full bg-gradient-to-tr from-sky-950 via-neutral-900 to-indigo-950 border-2 border-neutral-800 flex items-center justify-center shadow-inner relative overflow-hidden"
-                      style={{
-                        transform: `translateZ(20px) translate(${tilt.y * 0.15}px, ${-tilt.x * 0.15}px)`
-                      }}
-                    >
-                      {/* Lens Reflection Glare */}
-                      <div className="absolute w-10 h-10 bg-white/10 rounded-full -top-1 -left-1 rotate-45 blur-[0.5px] pointer-events-none" />
-                      
-                      {/* Camera Iris center */}
-                      <div className="w-8 h-8 rounded-full bg-neutral-950 border border-neutral-900 flex items-center justify-center">
-                        <div className="w-3.5 h-3.5 rounded-full bg-[#00BAF5]/50 animate-pulse shadow-md shadow-[#00BAF5]/35" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Camera Viewfinder Overlay Elements */}
-                <div 
-                  className="absolute inset-4 border border-white/20 pointer-events-none flex flex-col justify-between p-4 font-mono text-[9px] md:text-[10px] text-white uppercase tracking-wider transition-all duration-300 group-hover:border-white/45 z-20"
-                  style={{ transform: "translateZ(35px)" }}
-                >
-                  {/* Top line row */}
-                  <div className="flex justify-between items-center w-full">
-                    <div className="flex items-center gap-1.5 text-red-500 font-bold">
-                      <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping inline-block" />
-                      ● REC
-                    </div>
-                    <div className="text-[8px] md:text-[9px] text-white/80">RAW 8K 24.00p</div>
-                    <div className="flex items-center gap-1">
-                      BAT 100%
-                      <div className="w-6 h-3 border border-white/40 p-0.5 flex gap-0.5 rounded-sm">
-                        <div className="bg-emerald-500 h-full w-1" />
-                        <div className="bg-emerald-500 h-full w-1" />
-                        <div className="bg-emerald-500 h-full w-1" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Middle Crosshair indicator */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-45 pointer-events-none">
-                    <div className="relative">
-                      {/* Center Cross */}
-                      <div className="w-6 h-[1px] bg-white absolute -left-3" />
-                      <div className="h-6 w-[1px] bg-white absolute -top-3" />
-                      {/* Circle bracket */}
-                      <div className="w-12 h-12 rounded-full border border-white absolute -left-6 -top-6" />
-                    </div>
-                  </div>
-
-                  {/* Corner bracket lines */}
-                  {/* Top Left */}
-                  <div className="absolute top-0 left-0 w-4 h-4 border-t-2 border-l-2 border-white" />
-                  {/* Top Right */}
-                  <div className="absolute top-0 right-0 w-4 h-4 border-t-2 border-r-2 border-white" />
-                  {/* Bottom Left */}
-                  <div className="absolute bottom-0 left-0 w-4 h-4 border-b-2 border-l-2 border-white" />
-                  {/* Bottom Right */}
-                  <div className="absolute bottom-0 right-0 w-4 h-4 border-b-2 border-r-2 border-white" />
-
-                  {/* Bottom parameters row */}
-                  <div className="flex justify-between items-end w-full mt-auto">
-                    <div className="flex items-center gap-1"><Focus className="w-3.5 h-3.5 text-[#00BAF5]" /> F/2.8</div>
-                    <div>ISO 800</div>
-                    <div>1/60</div>
-                    <div className="flex items-center gap-1"><Volume2 className="w-3.5 h-3.5" /> -12dB</div>
-                  </div>
-                </div>
-
-                {/* 3D Depth Card Glass Border Overlay */}
-                <div 
-                  className="absolute inset-0 border border-white/10 rounded-3xl pointer-events-none z-30 group-hover:border-white/20 transition-all duration-300"
-                  style={{ transform: "translateZ(15px)" }}
-                />
-              </motion.div>
+            <div className="lg:col-span-6 w-full relative flex items-center justify-center min-h-[350px] md:min-h-[480px]">
+              <CameraWebGL imageSrc="/camera2.png" glowColor="#00BAF5" lightColor="#4fc3f7" orbitStrength={2} />
             </div>
           </div>
         </section>
