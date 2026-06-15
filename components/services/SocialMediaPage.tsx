@@ -1,8 +1,6 @@
 "use client"
 
 import React from "react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -39,8 +37,6 @@ const CHANNELS = [
 export default function SocialMediaPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#CD0140]/20 selection:text-[#0A0A0A] overflow-x-clip">
-      <Navbar />
-
       <main className="flex-grow pt-16 md:pt-20">
         {/* Floating Post Cards Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden bg-neutral-950 text-white">
@@ -174,7 +170,7 @@ export default function SocialMediaPage() {
           </div>
         </section>
 
-        {/* Platform breakdown matrix */}
+        {/* platform breakdown matrix */}
         <section className="relative w-full py-24 md:py-36 bg-neutral-950 text-white overflow-hidden border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
@@ -297,8 +293,6 @@ export default function SocialMediaPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }

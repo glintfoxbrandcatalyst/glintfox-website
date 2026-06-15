@@ -1,8 +1,6 @@
 "use client"
 
 import React, { useState } from "react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -57,8 +55,6 @@ export default function BrandDesignPage() {
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#7C0170]/30 selection:text-[#0A0A0A] overflow-x-clip">
-      <Navbar />
-
       <main className="flex-grow pt-16 md:pt-20">
         {/* Sticky Sidebar Split Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
@@ -174,7 +170,7 @@ export default function BrandDesignPage() {
           </div>
         </section>
 
-        {/* Swiss Grid Stats */}
+        {/* Swiss Grid Swiss Stats */}
         <section className="relative w-full bg-[#FAF9F6] border-t border-black/5 py-16 md:py-24">
           <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#0A0A0A]/10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0A0A0A]/10">
             <div className="p-8 flex flex-col justify-between h-44">
@@ -234,8 +230,6 @@ export default function BrandDesignPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }

@@ -1,8 +1,6 @@
 "use client"
 
 import React, { useState } from "react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -42,8 +40,6 @@ export default function PrManagementPage() {
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#00BAF5]/20 selection:text-[#0A0A0A] overflow-x-clip">
-      <Navbar />
-
       <main className="flex-grow pt-16 md:pt-20">
         {/* Newspaper Editorial Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-16 md:py-24 border-b border-[#0A0A0A]/10">
@@ -222,8 +218,6 @@ export default function PrManagementPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }

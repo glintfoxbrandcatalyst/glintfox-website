@@ -1,8 +1,6 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -126,8 +124,6 @@ export default function WebDevelopmentPage() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#0B0D13] text-[#F3F4F6] selection:bg-[#00BAF5]/20 selection:text-white overflow-x-clip">
-      <Navbar />
-
       <main className="flex-grow pt-16 md:pt-20">
         {/* Terminal Ide Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
@@ -343,8 +339,6 @@ export default function WebDevelopmentPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }

@@ -1,8 +1,6 @@
 "use client"
 
 import React, { useEffect, useRef } from "react"
-import { Navbar } from "@/components/layout/Navbar"
-import { Footer } from "@/components/layout/Footer"
 import { motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -66,8 +64,6 @@ export default function VisualStorytellingPage() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#7C0170]/20 selection:text-[#0A0A0A] overflow-x-clip">
-      <Navbar />
-
       <main className="flex-grow pt-16 md:pt-20">
         {/* Storybook soft text reveal Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
@@ -268,8 +264,6 @@ export default function VisualStorytellingPage() {
           </div>
         </section>
       </main>
-
-      <Footer />
     </div>
   )
 }
