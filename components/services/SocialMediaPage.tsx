@@ -37,7 +37,7 @@ const CHANNELS = [
 export default function SocialMediaPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#CD0140]/20 selection:text-[#0A0A0A] overflow-x-clip">
-      <main className="flex-grow pt-16 md:pt-20">
+      <main className="flex-grow">
         {/* Floating Post Cards Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden bg-neutral-950 text-white">
           <div className="absolute inset-0 bg-[radial-gradient(#CD01401a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none z-0" />

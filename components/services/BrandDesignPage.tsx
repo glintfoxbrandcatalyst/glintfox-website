@@ -55,7 +55,7 @@ export default function BrandDesignPage() {
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#7C0170]/30 selection:text-[#0A0A0A] overflow-x-clip">
-      <main className="flex-grow pt-16 md:pt-20">
+      <main className="flex-grow">
         {/* Sticky Sidebar Split Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">

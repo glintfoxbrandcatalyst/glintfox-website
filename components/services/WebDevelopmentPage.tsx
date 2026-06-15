@@ -124,7 +124,7 @@ export default function WebDevelopmentPage() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#0B0D13] text-[#F3F4F6] selection:bg-[#00BAF5]/20 selection:text-white overflow-x-clip">
-      <main className="flex-grow pt-16 md:pt-20">
+      <main className="flex-grow">
         {/* Terminal Ide Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
           <div className="absolute inset-0 bg-[linear-gradient(to_right,#00BAF508_1px,transparent_1px),linear-gradient(to_bottom,#00BAF508_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />

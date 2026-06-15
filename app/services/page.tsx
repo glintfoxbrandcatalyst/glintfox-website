@@ -14,7 +14,7 @@ export default function ServicesPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Main Sections */}
-      <main className="flex-grow pt-16 md:pt-20">
+      <main className="flex-grow">
         {/* Services Showcase */}
         <Services />
         

@@ -64,7 +64,7 @@ export default function VisualStorytellingPage() {
 
   return (
     <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#7C0170]/20 selection:text-[#0A0A0A] overflow-x-clip">
-      <main className="flex-grow pt-16 md:pt-20">
+      <main className="flex-grow">
         {/* Storybook soft text reveal Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
           <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-[#7C0170]/5 to-transparent pointer-events-none z-0" />
