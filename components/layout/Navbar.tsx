@@ -20,37 +20,37 @@ const SERVICES_DROPDOWN_DATA = [
   {
     title: "Cinematography",
     description: "Cinematic storytelling, scripting, filming, and production handled end to end.",
-    href: "/services#cinematography",
+    href: "/services/cinematography",
   },
   {
     title: "CGI Animation",
     description: "Premium CGI, 3D motion design, and visual effects to bring your concepts to life.",
-    href: "/services#cgi-animation",
+    href: "/services/cgi-animation",
   },
   {
     title: "Branding & Design",
     description: "Distinct identity creation, brand story architectures, and visual asset rollouts.",
-    href: "/services#brand-design",
+    href: "/services/brand-design",
   },
   {
     title: "Website Development",
     description: "High-performance, modern, and speed-optimized websites built for maximum conversions.",
-    href: "/services#web-development",
+    href: "/services/web-development",
   },
   {
     title: "PR Management",
     description: "Reputation design, press releases, media relations, and authoritative outreach campaigns.",
-    href: "/services#pr-management",
+    href: "/services/pr-management",
   },
   {
     title: "Social Media Marketing",
     description: "Platform growth frameworks, high-impact asset strategies, and active audience management.",
-    href: "/services#social-media",
+    href: "/services/social-media",
   },
   {
     title: "Visual Storytelling",
     description: "Next-gen content, AI integration, and cinematic virtual narratives that drive engagement.",
-    href: "/services#visual-storytelling",
+    href: "/services/visual-storytelling",
   },
 ]
 
@@ -197,9 +197,9 @@ export function Navbar() {
           }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-5xl rounded-full p-[1.2px] relative flex items-center justify-center transition-all duration-300"
-          style={{
-            boxShadow: "0 0 10px rgba(0, 186, 245, 0.5), 0 0 10px 0px rgb(205, 1, 64), 0 0px 10px 0px rgb(227, 137, 0)",
-          }}
+          // style={{
+          //   boxShadow: "0 0 2px rgba(0, 186, 245, 0.5), 0 0 2px 0px rgb(205, 1, 64), 0 0px 2px 0px rgb(227, 137, 0)",
+          // }}
         >
           {/* Inner border mask to allow child overflow dropdowns */}
           <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0">

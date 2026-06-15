@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 
@@ -111,9 +112,10 @@ export function Services() {
     const isImageLeft = idx !== -1 && idx % 2 === 0
 
     return (
-      <div 
+      <Link 
+        href={`/services/${id}`}
         id={id}
-        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32`}
+        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32 cursor-pointer`}
         onMouseEnter={() => handleMouseEnter(id)}
         onMouseLeave={handleMouseLeave}
       >
@@ -204,7 +206,7 @@ export function Services() {
             }}
           />
         </motion.div>
-      </div>
+      </Link>
 
     )
   }
