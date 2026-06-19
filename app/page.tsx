@@ -31,9 +31,7 @@ export default function Home() {
         {/* Scroll-driven Text Highlight Section */}
         <ScrollTextReveal />
 
-        {/* Our Story Pinned Reveal Section */}
-        <OurStory />
-
+     
         {/* Carousel Section */}
         <Carousel />
         
