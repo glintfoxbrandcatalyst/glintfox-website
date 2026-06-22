@@ -16,10 +16,10 @@ const cardsData = [
     id: 1,
     src: "/images/card1_monolith.png",
     alt: "Monolith",
-    width: 160,
-    height: 250,
-    desktopX: -880,
-    animX: -600,
+    width: 170,
+    height: 255,
+    desktopX: -930,
+    animX: -680,
     animScale: 0.85,
     zIndex: 10,
   },
@@ -27,10 +27,10 @@ const cardsData = [
     id: 2,
     src: "/images/card2_neon_bust.png",
     alt: "Neon Bust",
-    width: 220,
-    height: 330,
-    desktopX: -665,
-    animX: -480,
+    width: 240,
+    height: 360,
+    desktopX: -695,
+    animX: -520,
     animScale: 0.85,
     zIndex: 20,
   },
@@ -38,10 +38,10 @@ const cardsData = [
     id: 3,
     src: "/images/card3_astronaut.png",
     alt: "Astronaut",
-    width: 290,
-    height: 435,
-    desktopX: -385,
-    animX: -360,
+    width: 310,
+    height: 465,
+    desktopX: -390,
+    animX: -380,
     animScale: 0.9,
     zIndex: 30,
   },
@@ -49,8 +49,8 @@ const cardsData = [
     id: 4, // Center expanding card
     src: "/images/card4_earth.png",
     alt: "Earth Space",
-    width: 430,
-    height: 620,
+    width: 410,
+    height: 600,
     desktopX: 0,
     animX: 0,
     animScale: 1,
@@ -61,10 +61,10 @@ const cardsData = [
     id: 5,
     src: "/images/card5_mars.png",
     alt: "Mars",
-    width: 290,
-    height: 435,
-    desktopX: 385,
-    animX: 360,
+    width: 310,
+    height: 465,
+    desktopX: 390,
+    animX: 380,
     animScale: 0.9,
     zIndex: 30,
   },
@@ -72,10 +72,10 @@ const cardsData = [
     id: 6,
     src: "/images/card6_crystal.png",
     alt: "Crystal",
-    width: 220,
-    height: 330,
-    desktopX: 665,
-    animX: 480,
+    width: 240,
+    height: 360,
+    desktopX: 695,
+    animX: 520,
     animScale: 0.85,
     zIndex: 20,
   },
@@ -83,10 +83,10 @@ const cardsData = [
     id: 7,
     src: "/images/card7_visor.png",
     alt: "Visor",
-    width: 160,
-    height: 250,
-    desktopX: 880,
-    animX: 600,
+    width: 170,
+    height: 255,
+    desktopX: 930,
+    animX: 680,
     animScale: 0.85,
     zIndex: 10,
   }
@@ -195,29 +195,29 @@ export default function ScrollImageExpand() {
             }
           })
 
-          tl.fromTo(card,
-            {
+          tl.fromTo(card, 
+            { 
               scale: 0.8,
               opacity: 0.4,
               rotateY: 20
             },
-            {
-              scale: 1.05,
-              opacity: 1,
+            { 
+              scale: 1.05, 
+              opacity: 1, 
               rotateY: 0,
-              duration: 0.5,
-              ease: "sine.inOut"
+              duration: 0.5, 
+              ease: "sine.inOut" 
             }
           )
-            .to(card,
-              {
-                scale: 0.8,
-                opacity: 0.4,
-                rotateY: -20,
-                duration: 0.5,
-                ease: "sine.inOut"
-              }
-            )
+          .to(card, 
+            { 
+              scale: 0.8, 
+              opacity: 0.4, 
+              rotateY: -20,
+              duration: 0.5, 
+              ease: "sine.inOut" 
+            }
+          )
         })
       }
 
@@ -236,7 +236,7 @@ export default function ScrollImageExpand() {
         <h2 className="text-3xl md:text-5xl font-black uppercase text-[#0A0A0A] mb-12 text-center">
           Recode Your Digital Presence
         </h2>
-        <div className="w-[380px] h-[570px] rounded-3xl overflow-hidden relative">
+        <div className="w-[410px] h-[600px] rounded-3xl overflow-hidden relative">
           <Image
             src="/images/card4_earth.png"
             alt="Earth Space View"
@@ -341,7 +341,7 @@ export default function ScrollImageExpand() {
       </div>
 
       {/* Desktop Gallery Stage (Absolute positioned to cover full screen) */}
-      <div
+      <div 
         ref={stageRef}
         className="gallery-stage hidden md:flex absolute inset-0 items-center justify-center pointer-events-none"
       >
@@ -350,9 +350,9 @@ export default function ScrollImageExpand() {
             return (
               <React.Fragment key={card.id}>
                 {/* Placeholder to keep layout stable */}
-                <div
-                  style={{ width: `${card.width}px`, height: `${card.height}px` }}
-                  className="shrink-0 pointer-events-none"
+                <div 
+                  style={{ width: `${card.width}px`, height: `${card.height}px` }} 
+                  className="shrink-0 pointer-events-none" 
                 />
                 <div
                   ref={(el) => {
@@ -419,22 +419,22 @@ export default function ScrollImageExpand() {
       <div
         ref={scrollContainerRef}
         style={{
-          paddingLeft: "calc(50vw - 135px)",
-          paddingRight: "calc(50vw - 135px)",
+          paddingLeft: "calc(50vw - 145px)",
+          paddingRight: "calc(50vw - 145px)",
         }}
         className="flex md:hidden w-full overflow-x-auto gap-4 py-8 snap-x snap-mandatory no-scrollbar [perspective:1000px]"
       >
         {cardsData.map((card, idx) => (
           <div
             key={card.id}
-            className="mobile-card w-[270px] h-[405px] shrink-0 snap-center rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 bg-[#FAF9F6] [transform-style:preserve-3d] will-change-transform"
+            className="mobile-card w-[290px] h-[435px] shrink-0 snap-center rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 bg-[#FAF9F6] [transform-style:preserve-3d] will-change-transform"
           >
             <div className="relative w-full h-full">
               <Image
                 src={card.src}
                 alt={card.alt}
                 fill
-                sizes="270px"
+                sizes="290px"
                 className="object-cover pointer-events-none"
               />
             </div>
