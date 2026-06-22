@@ -11,6 +11,9 @@ if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
 }
 
+const MOBILE_CARD_WIDTH = 290
+const MOBILE_CARD_HEIGHT = 435
+
 const cardsData = [
   {
     id: 1,
@@ -137,13 +140,15 @@ export default function ScrollImageExpand() {
           ease: "none",
         }, 0)
 
-        // Header translates up and fades out early
-        tl.to(headerRef.current, {
-          opacity: 0,
-          y: -120,
-          duration: 0.15,
-          ease: "power1.out",
-        }, 0)
+        // Header translates up and fades out early (only animate if rendered)
+        if (headerRef.current) {
+          tl.to(headerRef.current, {
+            opacity: 0,
+            y: -120,
+            duration: 0.15,
+            ease: "power1.out",
+          }, 0)
+        }
 
         // Animate each card outward, scale down, and fade out
         cardsData.forEach((card, idx) => {
@@ -233,9 +238,12 @@ export default function ScrollImageExpand() {
   if (!isMounted) {
     return (
       <section className="relative w-full py-32 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden">
+        {/* Heading commented out to prevent hydration mismatches */}
+        {/* 
         <h2 className="text-3xl md:text-5xl font-black uppercase text-[#0A0A0A] mb-12 text-center">
           Recode Your Digital Presence
         </h2>
+        */}
         <div className="w-[410px] h-[600px] rounded-3xl overflow-hidden relative">
           <Image
             src="/images/card4_earth.png"
@@ -282,52 +290,10 @@ export default function ScrollImageExpand() {
           -ms-overflow-style: none;
           scrollbar-width: none;
         }
-        .gallery-header {
-          position: relative;
-        }
-        @media (min-width: 768px) {
-          .gallery-header {
-            position: absolute !important;
-            top: 60px !important;
-            left: 0;
-            width: 100%;
-          }
-        }
-        @media (min-width: 1024px) {
-          .gallery-header {
-            top: 80px !important;
-          }
-        }
-        @media (min-width: 1440px) {
-          .gallery-header {
-            top: 100px !important;
-          }
-        }
-        /* Prevent header overlap on small screens and heights */
-        @media (min-width: 768px) and (max-height: 800px) {
-          .gallery-heading {
-            font-size: 2rem !important;
-          }
-        }
-        @media (min-width: 768px) and (max-height: 680px) {
-          .gallery-heading {
-            font-size: 1.6rem !important;
-          }
-          .gallery-header {
-            top: 30px !important;
-          }
-        }
-        @media (min-width: 768px) and (max-height: 580px) {
-          .gallery-heading {
-            font-size: 1.35rem !important;
-          }
-          .gallery-header {
-            top: 15px !important;
-          }
-        }
       `}</style>
 
-      {/* Section Heading Header (Fades out early, absolute on desktop to sit cleanly above cards) */}
+      {/* Section Heading Header commented out by user request */}
+      {/*
       <div
         ref={headerRef}
         className="gallery-header w-full text-center px-6 z-40 pt-8 md:pt-0 pb-4 md:pb-0"
@@ -335,10 +301,11 @@ export default function ScrollImageExpand() {
         <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase mb-3 block">
           Brand Evolution
         </span>
-        <h2 className="gallery-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
+        <h2 className="gallery-heading text-2xl sm:text-3xl md:text-3xl lg:text-4xl xl:text-5xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
           Recode Your <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Digital Presence</span>
         </h2>
       </div>
+      */}
 
       {/* Desktop Gallery Stage (Absolute positioned to cover full screen) */}
       <div 
@@ -419,22 +386,26 @@ export default function ScrollImageExpand() {
       <div
         ref={scrollContainerRef}
         style={{
-          paddingLeft: "calc(50vw - 145px)",
-          paddingRight: "calc(50vw - 145px)",
+          paddingLeft: `calc(50vw - ${MOBILE_CARD_WIDTH / 2}px)`,
+          paddingRight: `calc(50vw - ${MOBILE_CARD_WIDTH / 2}px)`,
         }}
         className="flex md:hidden w-full overflow-x-auto gap-4 py-8 snap-x snap-mandatory no-scrollbar [perspective:1000px]"
       >
         {cardsData.map((card, idx) => (
           <div
             key={card.id}
-            className="mobile-card w-[290px] h-[435px] shrink-0 snap-center rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 bg-[#FAF9F6] [transform-style:preserve-3d] will-change-transform"
+            style={{
+              width: `${MOBILE_CARD_WIDTH}px`,
+              height: `${MOBILE_CARD_HEIGHT}px`,
+            }}
+            className="mobile-card shrink-0 snap-center rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 bg-[#FAF9F6] [transform-style:preserve-3d] will-change-transform"
           >
             <div className="relative w-full h-full">
               <Image
                 src={card.src}
                 alt={card.alt}
                 fill
-                sizes="290px"
+                sizes={`${MOBILE_CARD_WIDTH}px`}
                 className="object-cover pointer-events-none"
               />
             </div>
