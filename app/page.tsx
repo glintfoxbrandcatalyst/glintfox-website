@@ -40,7 +40,7 @@ export default function Home() {
         {/* Featured Case Studies */}
         <FeaturedWork />
         {/* Why Us Section */}
-        <ScrollTiltedZoomGallery />
+        {/* <ScrollTiltedZoomGallery /> */}
 
         <WhyUs />
         {/* Testimonials Slider */}
