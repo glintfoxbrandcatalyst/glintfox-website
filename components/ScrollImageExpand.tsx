@@ -282,25 +282,68 @@ export default function ScrollImageExpand() {
           -ms-overflow-style: none;
           scrollbar-width: none;
         }
+        .gallery-header {
+          position: relative;
+        }
+        @media (min-width: 768px) {
+          .gallery-header {
+            position: absolute !important;
+            top: 60px !important;
+            left: 0;
+            width: 100%;
+          }
+        }
+        @media (min-width: 1024px) {
+          .gallery-header {
+            top: 80px !important;
+          }
+        }
+        @media (min-width: 1440px) {
+          .gallery-header {
+            top: 100px !important;
+          }
+        }
+        /* Prevent header overlap on small screens and heights */
+        @media (min-width: 768px) and (max-height: 800px) {
+          .gallery-heading {
+            font-size: 2rem !important;
+          }
+        }
+        @media (min-width: 768px) and (max-height: 680px) {
+          .gallery-heading {
+            font-size: 1.6rem !important;
+          }
+          .gallery-header {
+            top: 30px !important;
+          }
+        }
+        @media (min-width: 768px) and (max-height: 580px) {
+          .gallery-heading {
+            font-size: 1.35rem !important;
+          }
+          .gallery-header {
+            top: 15px !important;
+          }
+        }
       `}</style>
 
-      {/* Section Heading Header (Fades out early, responsive padding/text size to prevent overlap) */}
+      {/* Section Heading Header (Fades out early, absolute on desktop to sit cleanly above cards) */}
       <div
         ref={headerRef}
-        className="w-full text-center px-6 z-40 shrink-0 mb-6 md:mb-0 pt-8 md:pt-16 lg:pt-24 xl:pt-32 pb-4 md:pb-6 lg:pb-8"
+        className="gallery-header w-full text-center px-6 z-40 pt-8 md:pt-0 pb-4 md:pb-0"
       >
         <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase mb-3 block">
           Brand Evolution
         </span>
-        <h2 className="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
+        <h2 className="gallery-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
           Recode Your <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Digital Presence</span>
         </h2>
       </div>
 
-      {/* Desktop Gallery Stage (Flex child taking remaining space) */}
+      {/* Desktop Gallery Stage (Absolute positioned to cover full screen) */}
       <div
         ref={stageRef}
-        className="gallery-stage hidden md:flex flex-grow w-full relative items-center justify-center pointer-events-none"
+        className="gallery-stage hidden md:flex absolute inset-0 items-center justify-center pointer-events-none"
       >
         {cardsData.map((card, idx) => {
           if (card.isCenter) {
