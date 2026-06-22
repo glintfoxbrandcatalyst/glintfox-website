@@ -3,7 +3,7 @@
 import React, { useRef, useState, useEffect } from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowDown, ArrowUpRight } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -15,11 +15,13 @@ export default function ScrollImageExpand() {
   const containerRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
   
-  const leftOuterRef = useRef<HTMLDivElement>(null)
-  const leftInnerRef = useRef<HTMLDivElement>(null)
+  const card1Ref = useRef<HTMLDivElement>(null)
+  const card2Ref = useRef<HTMLDivElement>(null)
+  const card3Ref = useRef<HTMLDivElement>(null)
   const centerCardRef = useRef<HTMLDivElement>(null)
-  const rightInnerRef = useRef<HTMLDivElement>(null)
-  const rightOuterRef = useRef<HTMLDivElement>(null)
+  const card5Ref = useRef<HTMLDivElement>(null)
+  const card6Ref = useRef<HTMLDivElement>(null)
+  const card7Ref = useRef<HTMLDivElement>(null)
   
   const hintRef = useRef<HTMLDivElement>(null)
 
@@ -63,43 +65,55 @@ export default function ScrollImageExpand() {
         ease: "power1.out",
       }, 0)
 
-      // Left Outer Card translates away, rotates, fades and scales down
-      tl.to(leftOuterRef.current, {
-        x: isMobile ? -260 : -680,
+      // Card 1
+      tl.to(card1Ref.current, {
+        x: isMobile ? -150 : -450,
         opacity: 0,
         scale: 0.85,
-        rotate: -15,
         ease: "none",
       }, 0)
 
-      // Left Inner Card
-      tl.to(leftInnerRef.current, {
-        x: isMobile ? -160 : -380,
-        opacity: 0,
-        scale: 0.9,
-        rotate: -8,
-        ease: "none",
-      }, 0)
-
-      // Right Inner Card
-      tl.to(rightInnerRef.current, {
-        x: isMobile ? 160 : 380,
-        opacity: 0,
-        scale: 0.9,
-        rotate: 8,
-        ease: "none",
-      }, 0)
-
-      // Right Outer Card
-      tl.to(rightOuterRef.current, {
-        x: isMobile ? 260 : 680,
+      // Card 2
+      tl.to(card2Ref.current, {
+        x: isMobile ? -120 : -350,
         opacity: 0,
         scale: 0.85,
-        rotate: 15,
         ease: "none",
       }, 0)
 
-      // Center Card expands to fill screen width and height, and border-radius goes to 0
+      // Card 3
+      tl.to(card3Ref.current, {
+        x: isMobile ? -90 : -250,
+        opacity: 0,
+        scale: 0.9,
+        ease: "none",
+      }, 0)
+
+      // Card 5
+      tl.to(card5Ref.current, {
+        x: isMobile ? 90 : 250,
+        opacity: 0,
+        scale: 0.9,
+        ease: "none",
+      }, 0)
+
+      // Card 6
+      tl.to(card6Ref.current, {
+        x: isMobile ? 120 : 350,
+        opacity: 0,
+        scale: 0.85,
+        ease: "none",
+      }, 0)
+
+      // Card 7
+      tl.to(card7Ref.current, {
+        x: isMobile ? 150 : 450,
+        opacity: 0,
+        scale: 0.85,
+        ease: "none",
+      }, 0)
+
+      // Center Card (Card 4) expands to fill screen width and height, and border-radius goes to 0
       tl.to(centerCardRef.current, {
         width: "100vw",
         height: "100vh",
@@ -132,12 +146,12 @@ export default function ScrollImageExpand() {
     return (
       <section className="relative w-full py-32 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden">
         <h2 className="text-3xl md:text-5xl font-black uppercase text-[#0A0A0A] mb-12 text-center">
-          Catalyzing Growth
+          Recode Your Digital Presence
         </h2>
         <div className="w-[320px] h-[480px] rounded-3xl overflow-hidden relative">
           <Image
-            src="/images/nova.png"
-            alt="Nova Editorial"
+            src="/images/card4_earth.png"
+            alt="Earth Space View"
             fill
             className="object-cover"
             priority
@@ -168,10 +182,10 @@ export default function ScrollImageExpand() {
       {/* Gallery Stage */}
       <div className="relative w-full h-full flex items-center justify-center pointer-events-none">
         
-        {/* LEFT OUTER CARD */}
+        {/* CARD 1 (Outermost Left) */}
         <div
-          ref={leftOuterRef}
-          className="absolute shrink-0 w-[100px] h-[150px] md:w-[180px] md:h-[270px] left-[calc(50%-170px)] md:left-[calc(50%-420px)]"
+          ref={card1Ref}
+          className="absolute shrink-0 w-[50px] h-[75px] md:w-[120px] md:h-[180px] left-[calc(50%-315px)] md:left-[calc(50%-720px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-0"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -179,19 +193,39 @@ export default function ScrollImageExpand() {
             className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 pointer-events-auto"
           >
             <Image
-              src="/images/strategy.png"
-              alt="Strategy Card"
+              src="/images/card1_monolith.png"
+              alt="Monolith Card"
               fill
-              sizes="(max-width: 768px) 100px, 180px"
+              sizes="(max-width: 768px) 50px, 120px"
               className="object-cover"
             />
           </motion.div>
         </div>
 
-        {/* LEFT INNER CARD */}
+        {/* CARD 2 (Outer Left) */}
         <div
-          ref={leftInnerRef}
-          className="absolute shrink-0 w-[120px] h-[180px] md:w-[230px] md:h-[340px] left-[calc(50%-110px)] md:left-[calc(50%-270px)] z-10"
+          ref={card2Ref}
+          className="absolute shrink-0 w-[75px] h-[112px] md:w-[180px] md:h-[270px] left-[calc(50%-240px)] md:left-[calc(50%-550px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-10"
+        >
+          <motion.div
+            whileHover={{ scale: 1.05, y: -5 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 pointer-events-auto"
+          >
+            <Image
+              src="/images/card2_neon_bust.png"
+              alt="Neon Bust Card"
+              fill
+              sizes="(max-width: 768px) 75px, 180px"
+              className="object-cover"
+            />
+          </motion.div>
+        </div>
+
+        {/* CARD 3 (Inner Left) */}
+        <div
+          ref={card3Ref}
+          className="absolute shrink-0 w-[105px] h-[158px] md:w-[250px] md:h-[375px] left-[calc(50%-135px)] md:left-[calc(50%-310px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-20"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -199,79 +233,42 @@ export default function ScrollImageExpand() {
             className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl border border-[#0A0A0A]/5 pointer-events-auto"
           >
             <Image
-              src="/images/vertex.png"
-              alt="Vertex Card"
+              src="/images/card3_astronaut.png"
+              alt="Astronaut Card"
               fill
-              sizes="(max-width: 768px) 120px, 230px"
+              sizes="(max-width: 768px) 105px, 250px"
               className="object-cover"
             />
           </motion.div>
         </div>
 
-        {/* CENTER CARD (EXPANDS TO FULL SCREEN) */}
+        {/* CENTER CARD (CARD 4 - EXPANDS TO FULL SCREEN) */}
         {/* Placeholder to keep layout stable */}
-        <div className="w-[160px] h-[240px] md:w-[320px] md:h-[480px] shrink-0 pointer-events-none" />
+        <div className="w-[140px] h-[210px] md:w-[320px] md:h-[480px] shrink-0 pointer-events-none" />
 
         <div
           ref={centerCardRef}
-          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30 w-[160px] h-[240px] md:w-[320px] md:h-[480px] rounded-3xl"
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30 w-[140px] h-[210px] md:w-[320px] md:h-[480px] rounded-3xl"
         >
-          {/* The Image inside Hover Motion container */}
           <motion.div
             whileHover={{ scale: 1.02 }}
             className="relative w-full h-full pointer-events-auto"
           >
             <Image
-              src="/images/nova.png"
-              alt="Nova Editorial"
+              src="/images/card4_earth.png"
+              alt="Earth Space Card"
               fill
               sizes="100vw"
               className="object-cover"
               priority
             />
-
-            {/* Tint overlay that darkens during scroll */}
-            {/* <motion.div
-              style={{ opacity: overlayOpacity }}
-              className="absolute inset-0 bg-black z-10"
-            /> */}
-
-            {/* Immersive Text & CTA Content inside Center Card */}
-            {/* <motion.div
-              style={{ opacity: contentOpacity, y: contentY }}
-              className="absolute inset-0 flex flex-col justify-center items-center text-center z-20 px-6 max-w-4xl mx-auto text-white pointer-events-auto"
-            >
-             <span className="px-4 py-1.5 rounded-full border border-white/20 bg-white/5 text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-6 backdrop-blur-xs">
-                Glintfox Engine
-              </span>
-              
-              <h3 className="text-3xl sm:text-5xl md:text-7xl font-black uppercase tracking-tight leading-none text-white mb-6">
-                RECODE THE RULES OF <br />
-                <span className="text-[#00BAF5]">BRAND MOMENTUM</span>
-              </h3>
-              
-              <p className="text-sm sm:text-base md:text-lg text-white/70 font-sans max-w-2xl leading-relaxed mb-10">
-                We integrate elite creative design, conversion engineering, and automated growth structures to position your company at the absolute peak of your market category.
-              </p>
-
-              <button
-                onClick={() => {
-                  const el = document.getElementById("work")
-                  if (el) el.scrollIntoView({ behavior: "smooth" })
-                }}
-                className="px-8 py-4 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-[#012874] hover:text-white font-bold text-xs md:text-sm tracking-wider uppercase flex items-center gap-2 group transition-all duration-300 hover:scale-105 shadow-[0_10px_30px_rgba(0,186,245,0.25)] active:scale-95 cursor-pointer"
-              >
-                Explore Showcase
-                <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-              </button>
-            </motion.div> */ }
           </motion.div>
         </div>
 
-        {/* RIGHT INNER CARD */}
+        {/* CARD 5 (Inner Right) */}
         <div
-          ref={rightInnerRef}
-          className="absolute shrink-0 w-[120px] h-[180px] md:w-[230px] md:h-[340px] left-[calc(50%-10px)] md:left-[calc(50%+40px)] z-10"
+          ref={card5Ref}
+          className="absolute shrink-0 w-[105px] h-[158px] md:w-[250px] md:h-[375px] left-[calc(50%+135px)] md:left-[calc(50%+310px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-20"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -279,19 +276,19 @@ export default function ScrollImageExpand() {
             className="relative w-full h-full rounded-2xl overflow-hidden shadow-xl border border-[#0A0A0A]/5 pointer-events-auto"
           >
             <Image
-              src="/images/seo.png"
-              alt="SEO Card"
+              src="/images/card5_mars.png"
+              alt="Mars Card"
               fill
-              sizes="(max-width: 768px) 120px, 230px"
+              sizes="(max-width: 768px) 105px, 250px"
               className="object-cover"
             />
           </motion.div>
         </div>
 
-        {/* RIGHT OUTER CARD */}
+        {/* CARD 6 (Outer Right) */}
         <div
-          ref={rightOuterRef}
-          className="absolute shrink-0 w-[100px] h-[150px] md:w-[180px] md:h-[270px] left-[calc(50%+70px)] md:left-[calc(50%+240px)]"
+          ref={card6Ref}
+          className="absolute shrink-0 w-[75px] h-[112px] md:w-[180px] md:h-[270px] left-[calc(50%+240px)] md:left-[calc(50%+550px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-10"
         >
           <motion.div
             whileHover={{ scale: 1.05, y: -5 }}
@@ -299,10 +296,30 @@ export default function ScrollImageExpand() {
             className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 pointer-events-auto"
           >
             <Image
-              src="/images/ads.png"
-              alt="Ads Card"
+              src="/images/card6_crystal.png"
+              alt="Crystal Card"
               fill
-              sizes="(max-width: 768px) 100px, 180px"
+              sizes="(max-width: 768px) 75px, 180px"
+              className="object-cover"
+            />
+          </motion.div>
+        </div>
+
+        {/* CARD 7 (Outermost Right) */}
+        <div
+          ref={card7Ref}
+          className="absolute shrink-0 w-[50px] h-[75px] md:w-[120px] md:h-[180px] left-[calc(50%+315px)] md:left-[calc(50%+720px)] top-1/2 -translate-y-1/2 -translate-x-1/2 z-0"
+        >
+          <motion.div
+            whileHover={{ scale: 1.05, y: -5 }}
+            whileTap={{ scale: 0.98 }}
+            className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 pointer-events-auto"
+          >
+            <Image
+              src="/images/card7_visor.png"
+              alt="Visor Card"
+              fill
+              sizes="(max-width: 768px) 50px, 120px"
               className="object-cover"
             />
           </motion.div>
