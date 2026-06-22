@@ -197,9 +197,15 @@ import React from 'react'
 
 const Hero = () => {
   return (
-   <video className='w-full' autoPlay loop muted>
-  <source src="/web-banner.mp4" type="video/mp4" />
-</video> 
+    <video
+      className="w-full aspect-[1596/954] object-cover bg-[#FAF9F6]"
+      autoPlay
+      loop
+      muted
+      playsInline
+    >
+      <source src="/web-banner.mp4" type="video/mp4" />
+    </video> 
   )
 }
 

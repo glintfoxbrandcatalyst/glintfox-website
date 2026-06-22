@@ -1,6 +1,5 @@
 import React from "react"
 import { Services } from "@/components/Services"
-import { Stats } from "@/components/Stats"
 import { FeaturedWork } from "@/components/FeaturedWork"
 import { WhyUs } from "@/components/WhyUs"
 import { Testimonials } from "@/components/Testimonials"
@@ -8,9 +7,7 @@ import { ContactBanner } from "@/components/ContactBanner"
 import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
-import ScrollTiltedZoomGallery from "@/components/ScrollTiltedZoomGallery"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
-import OurStory from "@/components/OurStory"
 
 
 export default function Home() {

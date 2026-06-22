@@ -38,7 +38,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${outfit.variable} ${anton.variable} h-full scroll-smooth antialiased`}
+      className={`${syne.variable} ${outfit.variable} ${anton.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A]">
         <SmoothScroll />

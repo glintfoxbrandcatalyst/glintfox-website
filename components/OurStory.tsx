@@ -38,7 +38,14 @@ export default function OurStory() {
   useEffect(() => {
     if (!isMounted) return
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add({
+      isMobile: "(max-width: 767px)",
+      isDesktop: "(min-width: 768px)"
+    }, (context) => {
+      const { isMobile } = context.conditions as { isMobile: boolean }
+
       // Create pinned scroll-scrub timeline
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -109,7 +116,6 @@ export default function OurStory() {
         },
         0
       )
-      
 
       // 5. Morph displacement map scale to 0 (dotted circular edge to sharp clean rectangular edges)
       const startFilterScale = isMobile ? 35 : 65
@@ -164,8 +170,8 @@ export default function OurStory() {
     // Recalculate ScrollTrigger parameters on mount
     ScrollTrigger.refresh()
 
-    return () => ctx.revert()
-  }, [isMounted, isMobile])
+    return () => mm.revert()
+  }, [isMounted])
 
   // SSR Fallback (Clean static layout before mounting client-side)
   if (!isMounted) {

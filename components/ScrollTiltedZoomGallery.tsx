@@ -81,7 +81,7 @@ export default function ScrollTiltedZoomGallery() {
   useEffect(() => {
     setIsMounted(true)
     setIsMobile(window.innerWidth < 768)
-    
+
     const handleResize = () => {
       setIsMobile(window.innerWidth < 768)
     }
@@ -92,7 +92,14 @@ export default function ScrollTiltedZoomGallery() {
   useEffect(() => {
     if (!isMounted) return
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add({
+      isMobile: "(max-width: 767px)",
+      isDesktop: "(min-width: 768px)"
+    }, (context) => {
+      const { isMobile } = context.conditions as { isMobile: boolean }
+
       // Set initial states for all cards dynamically
       LOOP_IMAGES.forEach((_, idx) => {
         const card = cardsRef.current[idx]
@@ -118,7 +125,6 @@ export default function ScrollTiltedZoomGallery() {
       // Set initial transform of the track to tilt it and offset to the right
       gsap.set(trackRef.current, {
         rotate: isMobile ? -3 : -5,
-        // skewX: isMobile ? -2 : -4,
         scale: 1.05,
         x: isMobile ? 800 : 1000, // offset further to allow more horizontal scroll of loop images
       })
@@ -137,10 +143,9 @@ export default function ScrollTiltedZoomGallery() {
       })
 
       // STAGE 1: Horizontal scroll of the tilted track (0% to 30% of scroll)
-      // Translate the track horizontally to bring the Zoom Card to center (x: 0).
       tl.to(trackRef.current, {
         x: 0,
-        duration: 1.5, // increased duration for a longer scroll
+        duration: 1.5,
         ease: "none"
       }, 0)
 
@@ -158,7 +163,6 @@ export default function ScrollTiltedZoomGallery() {
       }, 0)
 
       // STAGE 2: Zoom Phase (30% to 55% of scroll)
-      // Keep track in its tilted position (do not straighten)
       tl.to(trackRef.current, {
         x: 0,
         duration: 1,
@@ -190,7 +194,6 @@ export default function ScrollTiltedZoomGallery() {
           x: 0,
           y: 0,
           rotate: isMobile ? 3 : 5, // Counteract parent track rotation
-          // skewX: isMobile ? 2 : 4,   // Counteract parent track skew
           scale: 1,
           opacity: 1,
           duration: 1,
@@ -199,7 +202,6 @@ export default function ScrollTiltedZoomGallery() {
       }
 
       // STAGE 3: Horizontal Scroll to Panel 1 (55% to 80% of scroll)
-      // Slide Zoom Card to the left half, and slide in Panel 1 from the right.
       if (zoomCard) {
         tl.to(zoomCard, {
           width: isMobile ? "100vw" : "50vw",
@@ -221,7 +223,6 @@ export default function ScrollTiltedZoomGallery() {
       }, 2.5)
 
       // STAGE 4: Horizontal Scroll to Panel 2 (80% to 100% of scroll)
-      // Slide Zoom Card and Panel 1 off/left, slide Panel 2 in to full/half view.
       if (zoomCard) {
         tl.to(zoomCard, {
           x: isMobile ? 0 : "-75vw", // slides completely out of screen on left
@@ -250,8 +251,8 @@ export default function ScrollTiltedZoomGallery() {
 
     ScrollTrigger.refresh()
 
-    return () => ctx.revert()
-  }, [isMounted, isMobile])
+    return () => mm.revert()
+  }, [isMounted])
 
   // SSR Fallback (Simple elegant representation before client-side hydration)
   if (!isMounted) {

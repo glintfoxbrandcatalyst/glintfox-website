@@ -23,24 +23,23 @@ export default function ScrollImageExpand() {
   
   const hintRef = useRef<HTMLDivElement>(null)
 
-  const [isMobile, setIsMobile] = useState(false)
   const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
     setIsMounted(true)
-    setIsMobile(window.innerWidth < 768)
-    
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768)
-    }
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
   }, [])
 
   useEffect(() => {
     if (!isMounted) return
 
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+
+    mm.add({
+      isMobile: "(max-width: 767px)",
+      isDesktop: "(min-width: 768px)"
+    }, (context) => {
+      const { isMobile } = context.conditions as { isMobile: boolean }
+
       // 1. Create scrub-based timeline pinned to containerRef
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -125,8 +124,8 @@ export default function ScrollImageExpand() {
     // Force ScrollTrigger to calculate positions immediately on mount
     ScrollTrigger.refresh()
 
-    return () => ctx.revert()
-  }, [isMounted, isMobile])
+    return () => mm.revert()
+  }, [isMounted])
 
   // SSR Fallback (Simple static centered layout for server rendering)
   if (!isMounted) {

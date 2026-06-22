@@ -13,10 +13,11 @@ export default function SmoothScroll() {
   useEffect(() => {
     // Initialize Lenis
     const lenis = new Lenis({
-      duration: 1.6,
+      duration: 1.2,         // Standard natural scrolling duration
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 0.9,
+      wheelMultiplier: 1.0,  // Natural scroll multiplier
+      autoRaf: false,        // Synchronized to GSAP ticker
     })
 
     // Connect Lenis to GSAP ScrollTrigger
@@ -31,8 +32,20 @@ export default function SmoothScroll() {
     gsap.ticker.add(updateRaf)
     gsap.ticker.lagSmoothing(0)
 
+    // Call ScrollTrigger.refresh() on window load to ensure everything is aligned
+    const handleLoad = () => {
+      ScrollTrigger.refresh()
+    }
+
+    if (document.readyState === "complete") {
+      ScrollTrigger.refresh()
+    } else {
+      window.addEventListener("load", handleLoad)
+    }
+
     return () => {
       gsap.ticker.remove(updateRaf)
+      window.removeEventListener("load", handleLoad)
       lenis.destroy()
     }
   }, [])
