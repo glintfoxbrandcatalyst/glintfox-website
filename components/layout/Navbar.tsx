@@ -63,10 +63,6 @@ export function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false)
 
-  // Gooey hover states
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [blobStyle, setBlobStyle] = useState({ left: 0, width: 0, height: 0, opacity: 0 })
-
   // Dropdown states
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null)
@@ -81,22 +77,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  // Sync blob style with active link on mount and pathname change
-  useEffect(() => {
-    if (containerRef.current) {
-      const activeLinkEl = containerRef.current.querySelector(`a[href="${pathname}"]`) as HTMLAnchorElement
-      if (activeLinkEl) {
-        setBlobStyle({
-          left: activeLinkEl.offsetLeft,
-          width: activeLinkEl.offsetWidth,
-          height: activeLinkEl.offsetHeight,
-          opacity: 1
-        })
-      } else {
-        setBlobStyle((prev) => ({ ...prev, opacity: 0 }))
-      }
-    }
-  }, [pathname])
+
 
   // Handle click outside to close dropdown
   useEffect(() => {
@@ -115,13 +96,6 @@ export function Navbar() {
 
   const handleMouseEnter = (e: React.MouseEvent<HTMLAnchorElement>, idx: number, name: string) => {
     setHoveredIdx(idx)
-    const el = e.currentTarget
-    setBlobStyle({
-      left: el.offsetLeft,
-      width: el.offsetWidth,
-      height: el.offsetHeight,
-      opacity: 1
-    })
 
     if (name === "Services") {
       lastHoveredRef.current = Date.now()
@@ -133,19 +107,6 @@ export function Navbar() {
 
   const handleMouseLeave = () => {
     setHoveredIdx(null)
-    if (containerRef.current) {
-      const activeLinkEl = containerRef.current.querySelector(`a[href="${pathname}"]`) as HTMLAnchorElement
-      if (activeLinkEl) {
-        setBlobStyle({
-          left: activeLinkEl.offsetLeft,
-          width: activeLinkEl.offsetWidth,
-          height: activeLinkEl.offsetHeight,
-          opacity: 1
-        })
-      } else {
-        setBlobStyle((prev) => ({ ...prev, opacity: 0 }))
-      }
-    }
     closeDropdown()
   }
 
@@ -236,51 +197,10 @@ export function Navbar() {
               />
             </Link>
             {/* Desktop Nav Links */}
-            <div ref={containerRef} className="hidden md:flex items-center gap-2 relative">
-              {/* Gooey Background Layer */}
-              <div 
-                className="absolute inset-0 pointer-events-none z-0 overflow-visible"
-                style={{ filter: "url(#gooey-menu)" }}
-              >
-                {/* Static Anchor Dots */}
-                <div className="absolute inset-0 flex items-center gap-2">
-                  {NAV_LINKS.map((link) => (
-                    <div
-                      key={link.name}
-                      className="px-4 py-2 text-sm font-bold opacity-0 relative flex justify-center items-center select-none"
-                    >
-                      <span>{link.name}</span>
-                      <div className="absolute w-3 h-3 rounded-full bg-[#00BAF5]/25" />
-                    </div>
-                  ))}
-                </div>
-
-                {/* Moving Viscous Blob */}
-                <motion.div
-                  className="absolute bg-[#00BAF5] rounded-full"
-                  animate={{
-                    left: blobStyle.left,
-                    width: blobStyle.width,
-                    height: blobStyle.height,
-                    opacity: blobStyle.opacity
-                  }}
-                  style={{
-                    top: 0
-                  }}
-                  transition={{
-                    type: "spring",
-                    stiffness: 110,
-                    damping: 20,
-                    mass: 1.4
-                  }}
-                />
-              </div>
-
+            <div className="hidden md:flex items-center gap-2 relative">
               {/* Nav Links */}
               {NAV_LINKS.map((link, idx) => {
                 const isActive = pathname === link.href
-                const isHovered = hoveredIdx === idx
-                const isWhiteText = isHovered || (hoveredIdx === null && isActive)
                 return (
                   <Link
                     key={link.name}
@@ -288,10 +208,10 @@ export function Navbar() {
                     onClick={(e) => handleLinkClick(e, link)}
                     onMouseEnter={(e) => handleMouseEnter(e, idx, link.name)}
                     onMouseLeave={handleMouseLeave}
-                    className="relative px-4 py-2 text-sm font-bold transition-colors duration-500 focus:outline-none z-10 flex items-center gap-1 cursor-pointer"
-                    style={{
-                      color: isWhiteText ? "#FFFFFF" : "rgba(10, 10, 10, 0.65)"
-                    }}
+                    className={cn(
+                      "relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer",
+                      isActive ? "text-[#00BAF5]" : "text-[#0A0A0A]/65 hover:text-[#00BAF5]"
+                    )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
                       {link.name}
@@ -454,15 +374,6 @@ export function Navbar() {
         </div>
       </Sheet>
 
-      {/* Invisible SVG filter for Gooey menu effect */}
-      <svg className="absolute w-0 h-0 pointer-events-none" style={{ position: "absolute", width: 0, height: 0 }}>
-        <defs>
-          <filter id="gooey-menu">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
-            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" />
-          </filter>
-        </defs>
-      </svg>
     </>
   )
 }
