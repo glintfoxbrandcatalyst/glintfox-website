@@ -9,6 +9,7 @@ import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
 import { BrandLogos } from "@/components/BrandLogos"
+import { BrandLogosColored } from "@/components/BrandLogosColored"
 
 
 export default function Home() {
@@ -23,6 +24,7 @@ export default function Home() {
         
         {/* Brand Logos Marquee */}
         <BrandLogos />
+        {/* <BrandLogosColored /> */}
 
         {/* original section left intact in codebase but replaced here by user request */}
         <ScrollImageExpand />
