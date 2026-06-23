@@ -87,7 +87,7 @@ export function Services() {
     // Add a slight delay before triggering hover to prevent accidental glitches when moving mouse quickly
     enterTimeoutRef.current = setTimeout(() => {
       setHoveredId(id)
-    }, 150)
+    }, 80)
   }
 
   const handleMouseLeave = () => {
@@ -97,7 +97,7 @@ export function Services() {
     }
     leaveTimeoutRef.current = setTimeout(() => {
       setHoveredId(null)
-    }, 150)
+    }, 80)
   }
 
   React.useEffect(() => {
