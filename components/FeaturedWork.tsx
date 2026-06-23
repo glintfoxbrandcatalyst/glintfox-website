@@ -168,7 +168,7 @@ export function FeaturedWork() {
 
                   {/* Floating Action Button */}
                   <div className="pointer-events-auto">
-                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-[#00BAF5] group-hover:scale-105 transition-[background-color,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-[#E38900] group-hover:scale-105 transition-[background-color,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
                       <ArrowUpRight className="w-6 h-6" />
                     </div>
                   </div>
@@ -183,9 +183,8 @@ export function FeaturedWork() {
                       return (
                         <span
                           key={pIdx}
-                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${
-                            isFirst ? "opacity-100" : isHovered ? "opacity-100 translate-x-0" : "md:opacity-0 md:-translate-x-2 md:pointer-events-none"
-                          }`}
+                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${isFirst ? "opacity-100" : isHovered ? "opacity-100 translate-x-0" : "md:opacity-0 md:-translate-x-2 md:pointer-events-none"
+                            }`}
                         >
                           {pill}
                         </span>
@@ -201,11 +200,10 @@ export function FeaturedWork() {
 
                     {/* Expandable Text Body */}
                     <div
-                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${
-                        isHovered
+                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isHovered
                           ? "max-h-[120px] opacity-90 mt-3 translate-y-0"
                           : "max-h-0 opacity-0 mt-0 translate-y-2 pointer-events-none"
-                      }`}
+                        }`}
                       style={{ willChange: "max-height, opacity, transform" }}
                     >
                       <p className="text-sm md:text-base text-white/75 font-sans leading-relaxed max-w-lg drop-shadow-sm">

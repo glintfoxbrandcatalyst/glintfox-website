@@ -31,7 +31,7 @@ export default function BlogPage() {
   const posts = getAllPosts()
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Background Subtle Cyber grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0a03_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0a03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
@@ -46,7 +46,7 @@ export default function BlogPage() {
               INSIGHTS & INTEL
             </Badge>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-[#0A0A0A] leading-tight font-anton max-w-4xl">
-              THE <span className="text-[#00BAF5]">JOURNAL</span>
+              THE <span className="text-[#E38900]">JOURNAL</span>
             </h1>
             <p className="mt-6 text-sm sm:text-base text-[#0A0A0A]/60 font-sans max-w-xl font-semibold leading-relaxed">
               Explore our latest thoughts on motion design, digital identity, headless architecture, and organic growth pipelines.
@@ -66,7 +66,7 @@ export default function BlogPage() {
                   variants={cardVariants}
                   whileHover={{
                     y: -8,
-                    borderColor: "#00BAF5",
+                    borderColor: "#E38900",
                     boxShadow: "0 15px 35px -15px rgba(0, 186, 245, 0.2)",
                   }}
                   className="w-full bg-white border border-[#0a0a0a]/5 rounded-3xl p-6 transition-all duration-300 relative flex flex-col justify-between overflow-hidden shadow-sm"
@@ -97,7 +97,7 @@ export default function BlogPage() {
                     </div>
 
                     {/* Title & Excerpt */}
-                    <h3 className="font-display font-black text-xl lg:text-2xl uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#00BAF5] transition-colors duration-300 mb-3 leading-snug">
+                    <h3 className="font-display font-black text-xl lg:text-2xl uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300 mb-3 leading-snug">
                       {post.title}
                     </h3>
                     <p className="text-[#0a0a0a]/65 text-xs sm:text-sm font-sans leading-relaxed font-medium mb-8">
@@ -107,11 +107,11 @@ export default function BlogPage() {
 
                   {/* Bottom Action */}
                   <div className="flex items-center justify-between pt-4 border-t border-[#0a0a0a]/5">
-                    <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#00BAF5] transition-colors uppercase">
+                    <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#E38900] transition-colors uppercase">
                       Read Article
                     </span>
                     <motion.div
-                      className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#00BAF5] group-hover:border-[#00BAF5] transition-all duration-300"
+                      className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#E38900] group-hover:border-[#E38900] transition-all duration-300"
                     >
                       <ArrowRight className="w-4 h-4 text-[#0a0a0a]/60 group-hover:text-white transition-colors" />
                     </motion.div>

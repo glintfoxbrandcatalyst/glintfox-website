@@ -123,22 +123,22 @@ export default function WebDevelopmentPage() {
   }
 
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#0B0D13] text-[#F3F4F6] selection:bg-[#00BAF5]/20 selection:text-white overflow-x-clip">
+    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#0B0D13] text-[#F3F4F6] selection:bg-[#E38900]/20 selection:text-white overflow-x-clip">
       <main className="flex-grow">
         {/* Terminal Ide Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#00BAF508_1px,transparent_1px),linear-gradient(to_bottom,#00BAF508_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#E3890008_1px,transparent_1px),linear-gradient(to_bottom,#E3890008_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
             {/* Typographic details */}
             <div className="lg:col-span-6 flex flex-col items-start text-left">
-              <Badge variant="dark" className="mb-6 border-[#00BAF5]/30 bg-[#00BAF5]/5 text-[#00BAF5]">
+              <Badge variant="dark" className="mb-6 border-[#E38900]/30 bg-[#E38900]/5 text-[#E38900]">
                 Engineering
               </Badge>
 
               <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight leading-none text-white font-anton">
                 Performance <br />
-                <span className="text-transparent" style={{ WebkitTextStroke: "1px #00BAF5" }}>
+                <span className="text-transparent" style={{ WebkitTextStroke: "1px #E38900" }}>
                   By Default.
                 </span>
               </h1>
@@ -148,9 +148,9 @@ export default function WebDevelopmentPage() {
               </p>
 
               <div className="mt-8 flex items-center gap-4">
-                <Button 
+                <Button
                   variant="primary"
-                  className="bg-[#00BAF5] text-[#0B0D13] border-[#00BAF5] hover:bg-transparent hover:text-white"
+                  className="bg-[#E38900] text-[#0B0D13] border-[#E38900] hover:bg-transparent hover:text-white"
                   onClick={() => document.getElementById("tech-breakdown")?.scrollIntoView({ behavior: "smooth" })}
                 >
                   Inspect Architecture
@@ -169,14 +169,14 @@ export default function WebDevelopmentPage() {
                     <span className="w-3.5 h-3.5 rounded-full bg-green-500/80" />
                   </div>
                   <span className="text-xs font-bold text-gray-500 font-sans flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-[#00BAF5]" /> index.json — Glintfox Config
+                    <Terminal className="w-3.5 h-3.5 text-[#E38900]" /> index.json — Glintfox Config
                   </span>
                   <div className="w-8" />
                 </div>
                 {/* Code body */}
                 <div className="p-6 md:p-8 font-mono text-xs sm:text-sm text-green-400 min-h-[260px] select-none whitespace-pre-wrap leading-relaxed">
                   {typedCode}
-                  <span className="animate-pulse bg-[#00BAF5] w-2 h-4 inline-block ml-0.5" />
+                  <span className="animate-pulse bg-[#E38900] w-2 h-4 inline-block ml-0.5" />
                 </div>
               </div>
             </div>
@@ -198,11 +198,10 @@ export default function WebDevelopmentPage() {
                     <button
                       key={p.id}
                       onClick={() => handleSidebarClick(p.id)}
-                      className={`text-left py-3 px-5 rounded-2xl border transition-all text-xs font-bold tracking-wider uppercase font-sans flex items-center justify-between cursor-pointer ${
-                        activePanel === p.id
-                          ? "bg-[#00BAF5]/10 border-[#00BAF5] text-[#00BAF5]"
+                      className={`text-left py-3 px-5 rounded-2xl border transition-all text-xs font-bold tracking-wider uppercase font-sans flex items-center justify-between cursor-pointer ${activePanel === p.id
+                          ? "bg-[#E38900]/10 border-[#E38900] text-[#E38900]"
                           : "border-transparent text-gray-500 hover:text-gray-300"
-                      }`}
+                        }`}
                     >
                       <span className="flex items-center gap-2">
                         {React.createElement(p.icon, { className: "w-4 h-4" })}
@@ -225,8 +224,8 @@ export default function WebDevelopmentPage() {
                       className="p-8 md:p-12 bg-[#131722]/60 border border-gray-800 rounded-3xl flex flex-col gap-6 scroll-mt-32"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-12 h-12 rounded-xl bg-[#00BAF5]/10 flex items-center justify-center border border-[#00BAF5]/20">
-                          <Icon className="w-5 h-5 text-[#00BAF5]" />
+                        <div className="w-12 h-12 rounded-xl bg-[#E38900]/10 flex items-center justify-center border border-[#E38900]/20">
+                          <Icon className="w-5 h-5 text-[#E38900]" />
                         </div>
                         <h3 className="text-xl md:text-2xl font-black uppercase text-white">
                           {p.title}
@@ -236,7 +235,7 @@ export default function WebDevelopmentPage() {
                         {p.desc}
                       </p>
                       {/* Code Snippet Preview */}
-                      <div className="bg-[#0B0D13] rounded-2xl p-5 border border-gray-800 font-mono text-[11px] md:text-xs text-[#00BAF5]/80 whitespace-pre">
+                      <div className="bg-[#0B0D13] rounded-2xl p-5 border border-gray-800 font-mono text-[11px] md:text-xs text-[#E38900]/80 whitespace-pre">
                         {p.code}
                       </div>
                     </div>
@@ -261,12 +260,12 @@ export default function WebDevelopmentPage() {
 
             <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
               {TECH_STACK.map((tech, idx) => (
-                <div 
+                <div
                   key={idx}
-                  className="bg-[#131722] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between group hover:border-[#00BAF5]/30 transition-colors"
+                  className="bg-[#131722] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between group hover:border-[#E38900]/30 transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-4 h-4 text-[#00BAF5] opacity-60 group-hover:opacity-100 transition-opacity" />
+                    <Sparkles className="w-4 h-4 text-[#E38900] opacity-60 group-hover:opacity-100 transition-opacity" />
                     <h4 className="font-display font-black text-sm uppercase text-white">
                       {tech.name}
                     </h4>
@@ -315,12 +314,12 @@ export default function WebDevelopmentPage() {
 
         {/* IDE Neon Styled CTA Block */}
         <section className="relative w-full py-28 bg-[#0B0D13] border-t border-gray-900 text-center px-6 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#00BAF5]/5 blur-[120px] rounded-full pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#E38900]/5 blur-[120px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-none font-anton">
               BUILD FUTURE WEB <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #00BAF5" }}>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px #E38900" }}>
                 EXPERIENCES TODAY.
               </span>
             </h2>
@@ -328,9 +327,9 @@ export default function WebDevelopmentPage() {
               Don't settle for slow loading speeds and obsolete templates. Code custom-engineered React platforms built to scale.
             </p>
             <div className="mt-10">
-              <Button 
-                variant="primary" 
-                className="bg-[#00BAF5] text-[#0B0D13] border-[#00BAF5] hover:bg-transparent hover:text-white"
+              <Button
+                variant="primary"
+                className="bg-[#E38900] text-[#0B0D13] border-[#E38900] hover:bg-transparent hover:text-white"
                 onClick={() => window.location.href = "/contact"}
               >
                 Initiate Code Audit <Code2 className="w-4 h-4" />

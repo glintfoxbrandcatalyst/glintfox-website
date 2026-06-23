@@ -1,27 +1,20 @@
 import type { Metadata } from "next";
-import { Syne, Outfit, Anton } from "next/font/google";
+import { Bricolage_Grotesque, Oswald } from "next/font/google";
 import "./globals.css";
 import SmokeCursor from "@/components/SmokeCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
-const syne = Syne({
-  variable: "--font-display",
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
   display: "swap",
 });
 
-const outfit = Outfit({
-  variable: "--font-sans",
+const oswald = Oswald({
+  variable: "--font-oswald",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const anton = Anton({
-  variable: "--font-anton",
-  subsets: ["latin"],
-  weight: "400",
   display: "swap",
 });
 
@@ -38,9 +31,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${syne.variable} ${outfit.variable} ${anton.variable} h-full antialiased`}
+      className={`${bricolage.variable} ${oswald.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A]">
+      <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#E38900]/30 selection:text-[#0A0A0A]">
         <SmoothScroll />
         <Navbar />
         {children}

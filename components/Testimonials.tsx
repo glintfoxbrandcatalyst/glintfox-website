@@ -86,7 +86,7 @@ export function Testimonials() {
               </p>
               <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#00BAF5] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
@@ -112,7 +112,7 @@ export function Testimonials() {
               </p>
               <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#00BAF5] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>

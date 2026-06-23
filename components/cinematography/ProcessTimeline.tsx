@@ -183,7 +183,7 @@ export default function ProcessTimeline() {
 
                   {/* Step text */}
                   <div className="timeline-content flex flex-col items-start max-w-xl">
-                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-[#0a0a0a] mb-2 group-hover:text-[#00BAF5] transition-colors duration-300">
+                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-[#0a0a0a] mb-2 group-hover:text-[#E38900] transition-colors duration-300">
                       {step.title}
                     </h3>
                     <p className="text-[#0a0a0a]/60 font-sans text-sm font-semibold leading-relaxed">

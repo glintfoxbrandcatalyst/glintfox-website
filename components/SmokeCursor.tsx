@@ -85,7 +85,7 @@ export function SmokeCursor() {
           "#012874",
           "#E38900",
           "#828282",
-          "#00BAF5"
+          "#E38900"
         ],
         transparent: true,          // transparent background so site content shows through
         bloom: false,               // no neon bloom glow
@@ -164,7 +164,7 @@ export function SmokeCursor() {
             const isGray = Math.random() < 0.55
             const randomHex = isGray
               ? ["#6E6E6E", "#A6A6A6", "#444444", "#828282"][Math.floor(Math.random() * 4)]
-              : ["#012874", "#E38900", "#00BAF5"][Math.floor(Math.random() * 3)]
+              : ["#012874", "#E38900", "#E38900"][Math.floor(Math.random() * 3)]
             const rgb = hexToRgb(randomHex)
 
             // Soften overall brightness/opacity of the smoke color to prevent it from blowing out.
@@ -314,7 +314,7 @@ export function SmokeCursor() {
       {/* Custom Cursor Dot */}
       <div
         ref={cursorDotRef}
-        className="fixed pointer-events-none z-[10000] hidden md:block opacity-0 w-2.5 h-2.5 bg-[#00BAF5] rounded-full border border-white/60 dark:border-[#0A0A0A]/60 shadow-sm"
+        className="fixed pointer-events-none z-[10000] hidden md:block opacity-0 w-2.5 h-2.5 bg-[#E38900] rounded-full border border-white/60 dark:border-[#0A0A0A]/60 shadow-sm"
         style={{
           left: 0,
           top: 0,

@@ -10,7 +10,7 @@ const founders = [
     role: "Co-Founder & Growth Architect",
     image: "/bilal-potrait.jpeg",
     bio: "The strategist behind the scale. Bilal engineers the ruthless, data-driven systems that turn creative vision into measurable revenue. His deep expertise in performance marketing ensures every campaign hits the apex of its potential.",
-    color: "#00BAF5", // Cyan
+    color: "#E38900", // Cyan
   },
   {
     name: "Munazza",
@@ -27,7 +27,7 @@ export default function Founders() {
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 gap-8">
           <div className="max-w-2xl">
-            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-4 block">
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
               The Architects
             </span>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-none tracking-tight">
@@ -42,7 +42,7 @@ export default function Founders() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-16">
           {founders.map((founder, idx) => (
-            <motion.div 
+            <motion.div
               key={founder.name}
               initial={{ opacity: 0, y: 50 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -60,9 +60,9 @@ export default function Founders() {
                   sizes="(max-width: 768px) 100vw, 50vw"
                   className="object-cover object-top filter scale-100 group-hover:scale-105 transition-all duration-700 ease-in-out"
                 />
-                
+
                 {/* Decorative border that appears on hover */}
-                <div 
+                <div
                   className="absolute inset-0 border-[3px] rounded-3xl z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{ borderColor: founder.color }}
                 ></div>
@@ -75,7 +75,7 @@ export default function Founders() {
                     <h3 className="text-3xl md:text-4xl font-black uppercase tracking-wide mb-2 text-[#0A0A0A]">
                       {founder.name}
                     </h3>
-                    <p 
+                    <p
                       className="text-xs md:text-sm font-bold tracking-widest uppercase"
                       style={{ color: founder.color }}
                     >

@@ -17,7 +17,7 @@ const BTS_ITEMS = [
     title: "Studio Rigging",
     tag: "In Studio",
     desc: "Elite ARRI cinema camera packages coupled with heavy-duty studio rigging and professional overhead DMX-controlled light softboxes.",
-    color: "#00BAF5",
+    color: "#E38900",
   },
   {
     image: "/bts-monitoring.png",
@@ -104,7 +104,7 @@ export default function BtsGallery() {
                 />
                 {/* Dark color gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />
-                
+
                 {/* Category tag */}
                 <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-widest bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/10">
                   {item.tag}

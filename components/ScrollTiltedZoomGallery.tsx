@@ -35,16 +35,16 @@ const ZOOM_INDEX = IMAGES.length + IMAGES.findIndex(img => img.src === "/images/
 const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
   const diff = idx - zoomIndex
   const isZoomCard = idx === zoomIndex
-  
+
   // Rotation: 0 (all images parallel to each other and track tilt)
   const rotate = 0
-  
+
   // Y-offset: 0 (keeps all images in a straight row along the track's tilt)
   const yOffset = 0
-  
+
   const scale = 1.0
   const opacity = isZoomCard ? 1.0 : (0.9 - Math.min(Math.abs(diff) * 0.08, 0.4))
-  
+
   return { rotate, yOffset, scale, opacity }
 }
 
@@ -67,7 +67,7 @@ export default function ScrollTiltedZoomGallery() {
   const trackRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLDivElement>(null)
   const hintRef = useRef<HTMLDivElement>(null)
-  
+
   // Dynamic card ref array supporting any number of cards
   const cardsRef = useRef<(HTMLDivElement | null)[]>([])
 
@@ -105,7 +105,7 @@ export default function ScrollTiltedZoomGallery() {
         const card = cardsRef.current[idx]
         if (!card) return
         const config = getCardConfig(idx, ZOOM_INDEX, isMobile)
-        
+
         let initialX = 0
         if (!isMobile) {
           initialX = (idx - ZOOM_INDEX) * 300 // tighter spacing to reduce the gap
@@ -176,7 +176,7 @@ export default function ScrollTiltedZoomGallery() {
         if (idx === ZOOM_INDEX) return
         const card = cardsRef.current[idx]
         if (!card) return
-        
+
         tl.to(card, {
           opacity: 0,
           duration: 1,
@@ -215,7 +215,7 @@ export default function ScrollTiltedZoomGallery() {
 
       tl.to(panel1Ref.current, {
         x: isMobile ? 0 : "-100vw", // slides in from right to cover the full screen
-        y: isMobile ? "-100vh" : 0, 
+        y: isMobile ? "-100vh" : 0,
         duration: 1,
         ease: "power2.inOut"
       }, 2.5)
@@ -272,7 +272,7 @@ export default function ScrollTiltedZoomGallery() {
         ref={headerRef}
         className="absolute top-20 md:top-28 text-center z-40 px-6 max-w-none pointer-events-none"
       >
-        <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-3 block">
+        <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-3 block">
           Our Journey
         </span>
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
@@ -292,16 +292,15 @@ export default function ScrollTiltedZoomGallery() {
         {LOOP_IMAGES.map((img, idx) => {
           const dim = getCardDimensions(idx, isMobile)
           const isZoomCard = idx === ZOOM_INDEX
-          
+
           return (
             <div
               key={img.id}
               ref={(el) => { cardsRef.current[idx] = el }}
-              className={`absolute overflow-hidden pointer-events-auto transition-shadow duration-300 ${
-                isZoomCard 
-                  ? "rounded-none shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30" 
+              className={`absolute overflow-hidden pointer-events-auto transition-shadow duration-300 ${isZoomCard
+                  ? "rounded-none shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30"
                   : "rounded-none shadow-lg border border-[#0A0A0A]/5 opacity-90 z-20"
-              }`}
+                }`}
               style={{
                 width: dim.w,
                 height: dim.h,
@@ -339,7 +338,7 @@ export default function ScrollTiltedZoomGallery() {
       >
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
           <div>
-            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-4 block">
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
               Milestone 01 / The Genesis
             </span>
             <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
@@ -352,16 +351,16 @@ export default function ScrollTiltedZoomGallery() {
             <div className="flex items-center gap-4">
               <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
               <div className="w-8 h-[1px] bg-[#0A0A0A]/20"></div>
-              <ArrowRight className="w-4 h-4 text-[#00BAF5] animate-pulse" />
+              <ArrowRight className="w-4 h-4 text-[#E38900] animate-pulse" />
             </div>
           </div>
-          
+
           <div className="grid grid-cols-1 gap-6">
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
               <p className="text-[#0A0A0A]/60 text-base leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
             </div>
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
               <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
             </div>
@@ -381,9 +380,9 @@ export default function ScrollTiltedZoomGallery() {
       >
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
           <div className="order-2 md:order-1 flex flex-col gap-8">
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#00BAF5]/50 transition-colors">
+            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
               <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">$50M+</span>
-              <span className="text-sm font-bold text-[#00BAF5] uppercase tracking-widest">Client Revenue Generated</span>
+              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Client Revenue Generated</span>
             </div>
             <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
               <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">Top 1%</span>
@@ -403,11 +402,11 @@ export default function ScrollTiltedZoomGallery() {
               From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
             </p>
 
-            <button 
+            <button
               onClick={() => {
                 window.location.href = "/services"
               }}
-              className="px-8 py-4 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-white hover:scale-105 transition-all duration-300 font-black text-sm tracking-widest uppercase flex items-center gap-3 group cursor-pointer shadow-[0_0_30px_rgba(0,186,245,0.3)] w-fit"
+              className="px-8 py-4 rounded-full bg-[#E38900] text-[#0A0A0A] hover:bg-white hover:scale-105 transition-all duration-300 font-black text-sm tracking-widest uppercase flex items-center gap-3 group cursor-pointer shadow-[0_0_30px_rgba(0,186,245,0.3)] w-fit"
             >
               Explore Our Services
               <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />

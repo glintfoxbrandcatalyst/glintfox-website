@@ -159,17 +159,17 @@ export function Navbar() {
           }}
           transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-5xl rounded-full p-[1.2px] relative flex items-center justify-center transition-all duration-300"
-          // style={{
-          //   boxShadow: "0 0 2px rgba(0, 186, 245, 0.5), 0 0 2px 0px rgb(205, 1, 64), 0 0px 2px 0px rgb(227, 137, 0)",
-          // }}
+        // style={{
+        //   boxShadow: "0 0 2px rgba(0, 186, 245, 0.5), 0 0 2px 0px rgb(205, 1, 64), 0 0px 2px 0px rgb(227, 137, 0)",
+        // }}
         >
           {/* Inner border mask to allow child overflow dropdowns */}
           <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none z-0">
             {/* Rotating Conic Gradient Border */}
-            <motion.div 
+            <motion.div
               className="absolute w-[110%] aspect-square left-1/2 top-1/2"
               style={{
-                background: "conic-gradient(from 0deg, #00BAF5, #CD0140, #7C0170, #E38900, #00BAF5)",
+                background: "conic-gradient(from 0deg, #E38900, #CD0140, #7C0170, #E38900, #E38900)",
                 x: "-50%",
                 y: "-50%",
               }}
@@ -210,7 +210,7 @@ export function Navbar() {
                     onMouseLeave={handleMouseLeave}
                     className={cn(
                       "relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer",
-                      isActive ? "text-[#00BAF5]" : "text-[#0A0A0A]/65 hover:text-[#00BAF5]"
+                      isActive ? "text-[#E38900]" : "text-[#0A0A0A]/65 hover:text-[#E38900]"
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
@@ -267,7 +267,7 @@ export function Navbar() {
                       className="group flex flex-col gap-1 focus:outline-none"
                       onClick={() => setIsDropdownOpen(false)}
                     >
-                      <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#00BAF5] transition-colors duration-300">
+                      <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
                         {srv.title}
                       </h4>
                       <p className="font-sans text-xs text-[#0A0A0A]/60 leading-relaxed font-semibold">
@@ -280,7 +280,7 @@ export function Navbar() {
                 <div className="mt-8 pt-6 border-t border-[#0A0A0A]/10 flex justify-end">
                   <Link
                     href="/services"
-                    className="font-display font-black text-xs uppercase tracking-wider text-[#00BAF5] hover:text-[#0A0A0A] transition-colors duration-300 flex items-center gap-1 group/btn"
+                    className="font-display font-black text-xs uppercase tracking-wider text-[#E38900] hover:text-[#0A0A0A] transition-colors duration-300 flex items-center gap-1 group/btn"
                     onClick={() => setIsDropdownOpen(false)}
                   >
                     View All Services
@@ -302,19 +302,19 @@ export function Navbar() {
                   <div key={link.name} className="flex flex-col gap-4">
                     <button
                       onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-                      className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#00BAF5] text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
+                      className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#E38900] text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
                     >
                       {link.name}
                       <ChevronDown className={cn("w-6 h-6 transition-transform duration-300", isMobileServicesOpen && "rotate-180")} />
                     </button>
-                    
+
                     <AnimatePresence>
                       {isMobileServicesOpen && (
                         <motion.div
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-[#00BAF5]/20"
+                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-[#E38900]/20"
                           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         >
                           {SERVICES_DROPDOWN_DATA.map((srv) => (
@@ -325,7 +325,7 @@ export function Navbar() {
                                 setIsMobileMenuOpen(false)
                                 setIsMobileServicesOpen(false)
                               }}
-                              className="font-sans text-lg font-semibold text-[#0A0A0A]/70 hover:text-[#00BAF5] transition-colors"
+                              className="font-sans text-lg font-semibold text-[#0A0A0A]/70 hover:text-[#E38900] transition-colors"
                             >
                               {srv.title}
                             </Link>
@@ -336,7 +336,7 @@ export function Navbar() {
                               setIsMobileMenuOpen(false)
                               setIsMobileServicesOpen(false)
                             }}
-                            className="font-sans text-lg font-bold text-[#00BAF5] hover:text-[#0A0A0A] transition-colors"
+                            className="font-sans text-lg font-bold text-[#E38900] hover:text-[#0A0A0A] transition-colors"
                           >
                             View All Services
                           </Link>
@@ -351,7 +351,7 @@ export function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleScrollTo(e, link.href)}
-                  className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#00BAF5] hover:-translate-x-1 transition-all duration-300"
+                  className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#E38900] hover:-translate-x-1 transition-all duration-300"
                 >
                   {link.name}
                 </Link>

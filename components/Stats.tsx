@@ -16,7 +16,7 @@ function StatItem({ target, prefix, suffix, label }: { target: number; prefix: s
     const node = numberRef.current
     if (!node) return
     const counter = { val: 0 }
-    
+
     const trigger = gsap.to(counter, {
       val: target,
       duration: 2.2,
@@ -36,7 +36,7 @@ function StatItem({ target, prefix, suffix, label }: { target: number; prefix: s
   }, [target])
   return (
     <div className="flex flex-col items-center md:items-start text-center md:text-left py-6 md:py-0">
-      <div className="flex items-baseline justify-center md:justify-start font-display text-5xl sm:text-6xl md:text-7xl font-black text-[#00BAF5] tracking-tight">
+      <div className="flex items-baseline justify-center md:justify-start font-display text-5xl sm:text-6xl md:text-7xl font-black text-[#E38900] tracking-tight">
         <span>{prefix}</span>
         <span ref={numberRef}>0</span>
         <span className="text-[#E38900]">{suffix}</span>

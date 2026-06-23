@@ -55,14 +55,14 @@ const CARDS = [
     category: "Automation Systems",
     description: "Implementing custom intelligent systems, agentic workflows, and automated communication pipelines.",
   },
-   {
+  {
     id: 8,
     image: "/images/ai.png",
     title: "AI Chatbots & Logic",
     category: "Automation Systems",
     description: "Implementing custom intelligent systems, agentic workflows, and automated communication pipelines.",
   },
-   {
+  {
     id: 9,
     image: "/images/ai.png",
     title: "AI Chatbots & Logic",
@@ -76,7 +76,7 @@ const CARDS = [
     category: "Automation Systems",
     description: "Implementing custom intelligent systems, agentic workflows, and automated communication pipelines.",
   },
-   {
+  {
     id: 11,
     image: "/images/ai.png",
     title: "AI Chatbots & Logic",
@@ -90,7 +90,7 @@ export default function Carousel() {
   const [isSnapping, setIsSnapping] = useState(false)
   const [radius, setRadius] = useState(520)
   const [cardDimensions, setCardDimensions] = useState({ width: 260, height: 350, activeWidth: 380, activeHeight: 400 })
-  
+
   const rotation = useMotionValue(0)
 
   // Responsive 3D cylinder radius and card size adjustment (wider radius & dynamic sizing)
@@ -204,7 +204,7 @@ export default function Carousel() {
   }
 
   return (
-    <section 
+    <section
       onClick={handleClose}
       className="relative w-full py-16 md:py-32 bg-[#0A0A0A] text-white overflow-hidden flex flex-col items-center justify-center cursor-default"
       style={{
@@ -217,9 +217,9 @@ export default function Carousel() {
         backgroundPosition: "center center",
       }}
     >
-    
+
       {/* 3D Scene Wrapper */}
-      <div 
+      <div
         className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] flex items-center justify-center"
         style={{ perspective: 1200 }}
       >
@@ -233,7 +233,7 @@ export default function Carousel() {
           {CARDS.map((card, idx) => {
             const step = 360 / CARDS.length
             const baseAngle = idx * step
-            
+
             // Calculate 3D push offset for neighboring cards to make room for the expanded active card inline
             let angleOffset = 0
             if (activeIndex !== null) {
@@ -293,18 +293,18 @@ export default function Carousel() {
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-                  
+
                   {/* Title overlay (visible when not expanded) */}
                   <AnimatePresence>
                     {!isActive && (
-                      <motion.div 
+                      <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.3 }}
                         className="absolute bottom-4 left-4 right-4 pointer-events-none"
                       >
-                        <p className="text-[10px] md:text-xs font-bold text-[#00BAF5] tracking-wider uppercase mb-1">
+                        <p className="text-[10px] md:text-xs font-bold text-[#E38900] tracking-wider uppercase mb-1">
                           {card.category}
                         </p>
                         <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
@@ -331,14 +331,14 @@ export default function Carousel() {
                             e.stopPropagation()
                             handleClose()
                           }}
-                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#00BAF5] hover:border-[#00BAF5]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
+                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#E38900] hover:border-[#E38900]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
                           aria-label="Close details"
                         >
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                         </button>
 
                         <div className="flex-grow overflow-y-auto pr-1 no-scrollbar">
-                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-1.5 block">
+                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-1.5 block">
                             {card.category}
                           </span>
                           <h3 className="font-display text-sm sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
@@ -348,13 +348,13 @@ export default function Carousel() {
                             {card.description}
                           </p>
                         </div>
-                        
+
                         <div className="mt-2.5 pt-2.5 border-t border-white/10 shrink-0">
-                          <button 
+                          <button
                             onClick={(e) => {
                               e.stopPropagation()
                             }}
-                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#012874] hover:text-white active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
+                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#E38900] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#012874] hover:text-white active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
                           >
                             View Case Study
                             <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
@@ -371,7 +371,7 @@ export default function Carousel() {
       </div>
 
       {/* Manual Navigation Chevrons */}
-      <div 
+      <div
         onClick={(e) => e.stopPropagation()}
         className="flex items-center justify-center gap-6 md:mt-20 mt-0 z-30"
       >

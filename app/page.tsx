@@ -14,14 +14,14 @@ import { BrandLogosColored } from "@/components/BrandLogosColored"
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Main Sections */}
       <main className="flex-grow">
 
-        
+
         {/* Hero Section */}
         <Hero />
-        
+
         {/* Brand Logos Marquee */}
         <BrandLogos />
         {/* <BrandLogosColored /> */}
@@ -35,10 +35,10 @@ export default function Home() {
         {/* Scroll-driven Text Highlight Section */}
         <ScrollTextReveal />
 
-     
+
         {/* Carousel Section */}
         <Carousel />
-        
+
         {/* Stats Section */}
         {/* <Stats /> */}
         {/* Featured Case Studies */}

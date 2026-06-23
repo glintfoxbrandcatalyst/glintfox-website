@@ -40,7 +40,7 @@ const SERVICES_CATALOG = [
     tag: "ENGINEERING",
     image: "/images/connectivity.png",
     desc: "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
-    color: "#00BAF5",
+    color: "#E38900",
     icon: Terminal,
   },
   {
@@ -96,14 +96,14 @@ const cardVariants = {
 
 export default function ServicesPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
-      
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
+
       {/* Background Subtle Cyber grid (brand layout theme) */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0a03_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0a03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
       <main className="flex-grow pt-28 md:pt-36 pb-24 md:pb-36 relative z-10 px-6">
         <div className="max-w-7xl mx-auto">
-          
+
           {/* Header section */}
           <div className="flex flex-col items-center text-center mb-20 md:mb-28">
             <Badge
@@ -185,7 +185,7 @@ export default function ServicesPage() {
                         >
                           <IconComponent className="w-5 h-5" style={{ color: srv.color }} />
                         </div>
-                        <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#00BAF5] transition-colors duration-300">
+                        <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
                           {srv.title}
                         </h3>
                       </div>
@@ -198,11 +198,11 @@ export default function ServicesPage() {
 
                     {/* Bottom Action Trigger */}
                     <div className="flex items-center justify-between pt-4 border-t border-[#0a0a0a]/5">
-                      <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#00BAF5] transition-colors uppercase">
+                      <span className="text-[10px] sm:text-xs font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#E38900] transition-colors uppercase">
                         Explore Department
                       </span>
                       <motion.div
-                        className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#00BAF5] group-hover:border-[#00BAF5] transition-all duration-300"
+                        className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#E38900] group-hover:border-[#E38900] transition-all duration-300"
                       >
                         <ArrowRight className="w-4 h-4 text-[#0a0a0a]/60 group-hover:text-white transition-colors" />
                       </motion.div>

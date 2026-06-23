@@ -80,7 +80,7 @@ export default function VisualStorytellingPage() {
               </Badge>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.15 }}
@@ -107,7 +107,7 @@ export default function VisualStorytellingPage() {
               transition={{ duration: 0.6, delay: 0.45 }}
               className="mt-10"
             >
-              <Button 
+              <Button
                 variant="primary"
                 className="bg-[#0A0A0A] text-white hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => document.getElementById("parallax-section")?.scrollIntoView({ behavior: "smooth" })}
@@ -124,14 +124,13 @@ export default function VisualStorytellingPage() {
             {PARALLAX_BLOCKS.map((block, idx) => {
               const isEven = idx % 2 === 0
               return (
-                <div 
+                <div
                   key={idx}
                   className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
                 >
                   {/* Text panel */}
-                  <div className={`lg:col-span-5 flex flex-col items-start ${
-                    isEven ? "lg:order-1" : "lg:order-2"
-                  }`}>
+                  <div className={`lg:col-span-5 flex flex-col items-start ${isEven ? "lg:order-1" : "lg:order-2"
+                    }`}>
                     <Badge variant="outline" className="mb-4 border-[#7C0170]/30 text-[#7C0170]">
                       {block.tag}
                     </Badge>
@@ -144,16 +143,15 @@ export default function VisualStorytellingPage() {
                   </div>
 
                   {/* Parallax Image Block */}
-                  <div className={`lg:col-span-7 flex justify-center ${
-                    isEven ? "lg:order-2" : "lg:order-1"
-                  }`}>
-                    <div 
+                  <div className={`lg:col-span-7 flex justify-center ${isEven ? "lg:order-2" : "lg:order-1"
+                    }`}>
+                    <div
                       data-speed={block.speed}
                       className="parallax-item w-full aspect-[16/10] rounded-[48px] overflow-hidden bg-neutral-100 border border-black/5 relative shadow-xl"
                     >
-                      <img 
-                        src={block.image} 
-                        alt="" 
+                      <img
+                        src={block.image}
+                        alt=""
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
                       />
                     </div>
@@ -176,7 +174,7 @@ export default function VisualStorytellingPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {DOMAINS.map((domain, idx) => (
-                <div 
+                <div
                   key={idx}
                   className="bg-white border border-black/5 rounded-[32px] p-8 flex flex-col justify-between hover:shadow-lg transition-shadow"
                 >
@@ -215,7 +213,7 @@ export default function VisualStorytellingPage() {
             </div>
 
             <div className="flex flex-col items-center md:items-start">
-              <Compass className="w-8 h-8 text-[#00BAF5] mb-4" />
+              <Compass className="w-8 h-8 text-[#E38900] mb-4" />
               <span className="font-anton text-5xl font-black text-white tracking-tight">8.8x</span>
               <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
                 Audience emotional affinity scale
@@ -253,8 +251,8 @@ export default function VisualStorytellingPage() {
               Partner with our award-winning narrative directors. We design stories that command visual and cultural attention.
             </p>
             <div className="mt-10">
-              <Button 
-                variant="primary" 
+              <Button
+                variant="primary"
                 className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >

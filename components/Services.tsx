@@ -51,8 +51,8 @@ const SERVICES_DATA = [
     tag: "INFLUENCE",
     image: "/images/seo.png",
     hoverTitle: "Command Press",
-    gradient: "from-[#99E4FF] to-[#00BAF5]",
-    hoverColor: "#00BAF5",
+    gradient: "from-[#99E4FF] to-[#E38900]",
+    hoverColor: "#E38900",
   },
   {
     id: "social-media",
@@ -116,7 +116,7 @@ export function Services() {
     const isImageLeft = idx !== -1 && idx % 2 === 0
 
     return (
-      <Link 
+      <Link
         href={`/services/${id}`}
         id={id}
         className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32 cursor-default`}
@@ -127,7 +127,7 @@ export function Services() {
           onMouseLeave={handleMouseLeave}
           className="relative font-anton text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium uppercase tracking-wide cursor-default select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-12 md:h-16 lg:h-20 antialiased whitespace-nowrap"
           animate={{
-            color: isHovered ? (srv.hoverColor || "#00BAF5") : "#001b36",
+            color: isHovered ? (srv.hoverColor || "#E38900") : "#001b36",
             scale: isHovered ? 1.02 : 1
           }}
           transition={{
@@ -150,9 +150,8 @@ export function Services() {
                   y: "100%",
                   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
-                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-medium ${
-                  isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
-                }`}
+                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-medium ${isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
+                  }`}
               >
                 {srv.hoverTitle || label}
               </motion.span>

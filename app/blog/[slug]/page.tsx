@@ -25,18 +25,18 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
   const relatedPosts = allPosts.filter((p) => p.slug !== slug).slice(0, 3)
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Background Subtle Cyber grid */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#0a0a0a03_1px,transparent_1px),linear-gradient(to_bottom,#0a0a0a03_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
       <main className="flex-grow pt-28 md:pt-36 pb-24 md:pb-36 relative z-10 px-6">
         <div className="max-w-7xl mx-auto">
-          
+
           {/* Back Button */}
           <div className="mb-8 md:mb-12">
-            <Link 
-              href="/blog" 
-              className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#0a0a0a]/60 hover:text-[#00BAF5] transition-colors uppercase group"
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#0a0a0a]/60 hover:text-[#E38900] transition-colors uppercase group"
             >
               <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
               Back to Journal
@@ -62,11 +62,11 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                 {post.author}
               </span>
             </div>
-            
+
             <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-[#0A0A0A] leading-[1.1] font-anton max-w-5xl mb-6">
               {post.title}
             </h1>
-            
+
             <p className="text-lg md:text-xl text-[#0a0a0a]/70 font-sans font-medium max-w-3xl leading-relaxed">
               {post.excerpt}
             </p>
@@ -84,7 +84,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
           {/* Content Area */}
           <div className="max-w-3xl mx-auto mb-24 md:mb-32">
             <BlogContentReveal>
-              <div className="prose prose-neutral prose-lg prose-headings:font-display prose-headings:font-black prose-headings:uppercase prose-headings:tracking-wide prose-h2:text-3xl prose-h3:text-2xl prose-a:text-[#00BAF5] hover:prose-a:text-[#0089b5] prose-img:rounded-2xl max-w-none">
+              <div className="prose prose-neutral prose-lg prose-headings:font-display prose-headings:font-black prose-headings:uppercase prose-headings:tracking-wide prose-h2:text-3xl prose-h3:text-2xl prose-a:text-[#E38900] hover:prose-a:text-[#0089b5] prose-img:rounded-2xl max-w-none">
                 <ReactMarkdown remarkPlugins={[remarkGfm]}>
                   {post.content}
                 </ReactMarkdown>
@@ -98,15 +98,15 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
               <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
                 <div>
                   <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-[#0A0A0A] font-anton">
-                    More <span className="text-[#00BAF5]">Insights</span>
+                    More <span className="text-[#E38900]">Insights</span>
                   </h3>
                   <p className="mt-2 text-sm text-[#0a0a0a]/60 font-sans font-semibold">
                     Continue reading our latest publications.
                   </p>
                 </div>
-                <Link 
+                <Link
                   href="/blog"
-                  className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#0a0a0a] hover:text-[#00BAF5] transition-colors uppercase group"
+                  className="inline-flex items-center gap-2 text-xs font-bold tracking-widest text-[#0a0a0a] hover:text-[#E38900] transition-colors uppercase group"
                 >
                   View All Posts
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -119,7 +119,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                     <motion.div
                       whileHover={{
                         y: -8,
-                        borderColor: "#00BAF5",
+                        borderColor: "#E38900",
                         boxShadow: "0 15px 35px -15px rgba(0, 186, 245, 0.2)",
                       }}
                       className="w-full bg-white border border-[#0a0a0a]/5 rounded-3xl p-6 transition-all duration-300 relative flex flex-col justify-between overflow-hidden shadow-sm"
@@ -135,7 +135,7 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
                         </div>
 
                         {/* Title & Excerpt */}
-                        <h4 className="font-display font-black text-lg uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#00BAF5] transition-colors duration-300 mb-2 leading-snug">
+                        <h4 className="font-display font-black text-lg uppercase tracking-wide text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300 mb-2 leading-snug">
                           {relatedPost.title}
                         </h4>
                         <p className="text-[#0a0a0a]/65 text-xs font-sans leading-relaxed font-medium mb-6 line-clamp-2">
@@ -145,11 +145,11 @@ export default async function SingleBlogPage({ params }: SingleBlogPageProps) {
 
                       {/* Bottom Action */}
                       <div className="flex items-center justify-between pt-4 border-t border-[#0a0a0a]/5">
-                        <span className="text-[10px] font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#00BAF5] transition-colors uppercase">
+                        <span className="text-[10px] font-bold tracking-widest text-[#0a0a0a]/40 group-hover:text-[#E38900] transition-colors uppercase">
                           Read Article
                         </span>
                         <motion.div
-                          className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#00BAF5] group-hover:border-[#00BAF5] transition-all duration-300"
+                          className="w-8 h-8 rounded-full border border-black/5 flex items-center justify-center bg-neutral-50 group-hover:bg-[#E38900] group-hover:border-[#E38900] transition-all duration-300"
                         >
                           <ArrowRight className="w-4 h-4 text-[#0a0a0a]/60 group-hover:text-white transition-colors" />
                         </motion.div>

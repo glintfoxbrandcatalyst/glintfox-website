@@ -22,7 +22,7 @@ const WHAT_WE_SHOOT_CARDS = [
     icon: Film,
     title: "Brand Ads",
     desc: "High-impact narrative commercials crafted to scale brand equity.",
-    color: "#00BAF5",
+    color: "#E38900",
   },
   {
     icon: Video,
@@ -34,7 +34,7 @@ const WHAT_WE_SHOOT_CARDS = [
     icon: Radio,
     title: "Event Coverage",
     desc: "High-fidelity coverage capturing key moments, speakers, and energy.",
-    color: "#00BAF5",
+    color: "#E38900",
   },
   {
     icon: Sliders,
@@ -75,7 +75,7 @@ const cardVariants = {
 
 export default function CinematographyClient() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#00BAF5]/30 selection:text-white overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#E38900]/30 selection:text-white overflow-x-clip">
       <main className="flex-grow">
         {/* SECTION 1 — HERO */}
         <CameraHero />
@@ -133,14 +133,14 @@ export default function CinematographyClient() {
                       <div className="w-12 h-12 rounded-2xl bg-neutral-50 border border-neutral-200/65 flex items-center justify-center transition-colors group-hover:border-neutral-300">
                         <IconComp className="w-5 h-5" style={{ color: card.color }} />
                       </div>
-                      
+
                       {/* Index display */}
                       <span className="font-anton text-lg text-neutral-200 group-hover:text-neutral-300 transition-colors">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-black text-base md:text-lg uppercase text-[#0a0a0a] mb-2 tracking-wide group-hover:text-[#00BAF5] transition-colors duration-300">
+                    <h3 className="font-display font-black text-base md:text-lg uppercase text-[#0a0a0a] mb-2 tracking-wide group-hover:text-[#E38900] transition-colors duration-300">
                       {card.title}
                     </h3>
                     <p className="text-[#0a0a0a]/60 text-xs font-sans leading-relaxed font-semibold">

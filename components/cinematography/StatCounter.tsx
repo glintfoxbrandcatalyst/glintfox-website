@@ -67,7 +67,7 @@ export default function StatCounter() {
 
           {/* Stat 2: 3-Day Turnaround */}
           <div className="flex flex-col items-center py-6 md:py-4 md:px-8 border-t border-b border-neutral-900/60 md:border-0">
-            <div className="font-anton text-6xl md:text-7xl font-black text-[#00BAF5] tracking-tight leading-none">
+            <div className="font-anton text-6xl md:text-7xl font-black text-[#E38900] tracking-tight leading-none">
               <Counter value={3} suffix="-Day" />
             </div>
             <p className="mt-4 text-[10px] md:text-xs font-bold text-neutral-450 uppercase tracking-widest">

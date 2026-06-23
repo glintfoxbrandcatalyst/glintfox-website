@@ -39,7 +39,7 @@ export default function PrManagementPage() {
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0]
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#00BAF5]/20 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#E38900]/20 selection:text-[#0A0A0A] overflow-x-clip">
       <main className="flex-grow">
         {/* Newspaper Editorial Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-16 md:py-24 border-b border-[#0A0A0A]/10">
@@ -67,12 +67,12 @@ export default function PrManagementPage() {
             </p>
 
             <div className="mt-10">
-              <Button 
+              <Button
                 variant="primary"
                 className="bg-[#0A0A0A] text-white hover:bg-transparent hover:text-[#0A0A0A] uppercase text-xs tracking-wider"
                 onClick={() => window.location.href = "/contact"}
               >
-                Submit Pitch Request <Send className="w-4 h-4 text-[#00BAF5]" />
+                Submit Pitch Request <Send className="w-4 h-4 text-[#E38900]" />
               </Button>
             </div>
           </div>
@@ -99,11 +99,10 @@ export default function PrManagementPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
-                    className={`pb-4 px-2 text-xs md:text-sm font-bold tracking-wider uppercase font-sans flex items-center gap-2 cursor-pointer transition-all border-b-2 ${
-                      isActive
-                        ? "border-[#00BAF5] text-[#00BAF5]"
+                    className={`pb-4 px-2 text-xs md:text-sm font-bold tracking-wider uppercase font-sans flex items-center gap-2 cursor-pointer transition-all border-b-2 ${isActive
+                        ? "border-[#E38900] text-[#E38900]"
                         : "border-transparent text-neutral-500 hover:text-neutral-300"
-                    }`}
+                      }`}
                   >
                     <Icon className="w-4 h-4" />
                     {tab.title}
@@ -125,7 +124,7 @@ export default function PrManagementPage() {
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-12 h-12 rounded-xl bg-neutral-800 flex items-center justify-center border border-neutral-700">
-                      {React.createElement(currentTab.icon, { className: "w-5 h-5 text-[#00BAF5]" })}
+                      {React.createElement(currentTab.icon, { className: "w-5 h-5 text-[#E38900]" })}
                     </div>
                     <h3 className="text-2xl font-black uppercase text-white">
                       {currentTab.title}
@@ -153,7 +152,7 @@ export default function PrManagementPage() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-l md:border-l-0 md:border-t border-[#0A0A0A]/10 pt-8 md:pt-12 pl-6 md:pl-0">
               {STEPS.map((s, idx) => (
                 <div key={idx} className="relative flex flex-col items-start">
-                  <span className="font-anton text-4xl font-black text-[#00BAF5] leading-none mb-4">
+                  <span className="font-anton text-4xl font-black text-[#E38900] leading-none mb-4">
                     {s.step}
                   </span>
                   <h3 className="font-display font-black text-sm uppercase text-[#0A0A0A] tracking-wide mb-3">
@@ -172,9 +171,9 @@ export default function PrManagementPage() {
         <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             <div>
-              <span className="font-anton text-6xl font-black text-[#00BAF5] tracking-tight">150+</span>
+              <span className="font-anton text-6xl font-black text-[#E38900] tracking-tight">150+</span>
               <h4 className="mt-3 text-xs font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <FileText className="w-4 h-4 text-[#00BAF5]" /> Editorial Placements
+                <FileText className="w-4 h-4 text-[#E38900]" /> Editorial Placements
               </h4>
             </div>
 
@@ -207,8 +206,8 @@ export default function PrManagementPage() {
               Don't leave your public image to chance. Let our elite media placement desk establish your market authority.
             </p>
             <div className="mt-10">
-              <Button 
-                variant="primary" 
+              <Button
+                variant="primary"
                 className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >

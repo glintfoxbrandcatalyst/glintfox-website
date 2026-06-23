@@ -77,12 +77,12 @@ export default function BrandDesignPage() {
               </p>
 
               <div className="mt-8">
-                <Button 
+                <Button
                   variant="primary"
                   className="bg-[#0A0A0A] text-white hover:bg-transparent hover:text-[#0A0A0A]"
                   onClick={() => window.location.href = "/contact"}
                 >
-                  Initiate Design Audit <PenTool className="w-4 h-4 text-[#00BAF5]" />
+                  Initiate Design Audit <PenTool className="w-4 h-4 text-[#E38900]" />
                 </Button>
               </div>
             </div>
@@ -93,9 +93,9 @@ export default function BrandDesignPage() {
                 <div key={idx} className="group flex flex-col">
                   {/* Photo frame */}
                   <div className="w-full aspect-[16/10] rounded-3xl overflow-hidden bg-neutral-100 border border-[#0A0A0A]/5 relative shadow-md">
-                    <img 
-                      src={work.image} 
-                      alt={work.title} 
+                    <img
+                      src={work.image}
+                      alt={work.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
@@ -133,7 +133,7 @@ export default function BrandDesignPage() {
               {BREAKDOWN_ITEMS.map((item) => {
                 const isOpen = expandedId === item.id
                 return (
-                  <div 
+                  <div
                     key={item.id}
                     className="border border-neutral-800 rounded-3xl p-6 md:p-8 bg-neutral-900/60 overflow-hidden cursor-pointer select-none transition-colors duration-300 hover:bg-neutral-900"
                     onClick={() => setExpandedId(isOpen ? null : item.id)}
@@ -143,7 +143,7 @@ export default function BrandDesignPage() {
                         <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-[#E38900] scale-110" : "text-neutral-500"}`} />
                         {item.title}
                       </h3>
-                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-[#00BAF5]">
+                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-[#E38900]">
                         {isOpen ? "Collapse" : "Expand"}
                       </span>
                     </div>
@@ -175,7 +175,7 @@ export default function BrandDesignPage() {
           <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#0A0A0A]/10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0A0A0A]/10">
             <div className="p-8 flex flex-col justify-between h-44">
               <span className="text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase font-sans flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-[#00BAF5]" /> Portfolio Assets
+                <Briefcase className="w-3.5 h-3.5 text-[#E38900]" /> Portfolio Assets
               </span>
               <div>
                 <span className="font-anton text-5xl font-black text-[#0A0A0A]">35+</span>
@@ -219,8 +219,8 @@ export default function BrandDesignPage() {
               Partner with our award-winning identity unit. We design modern brand identities built to dominate tomorrow's markets.
             </p>
             <div className="mt-12">
-              <Button 
-                variant="primary" 
+              <Button
+                variant="primary"
                 className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >

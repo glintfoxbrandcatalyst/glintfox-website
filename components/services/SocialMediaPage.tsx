@@ -54,7 +54,7 @@ export default function SocialMediaPage() {
               </Badge>
             </motion.div>
 
-            <motion.h1 
+            <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.15 }}
@@ -81,7 +81,7 @@ export default function SocialMediaPage() {
               transition={{ duration: 0.6, delay: 0.45 }}
               className="mt-8"
             >
-              <Button 
+              <Button
                 variant="dark"
                 className="bg-[#CD0140] border-[#CD0140] hover:bg-transparent text-white"
                 onClick={() => document.getElementById("stack-section")?.scrollIntoView({ behavior: "smooth" })}
@@ -93,7 +93,7 @@ export default function SocialMediaPage() {
             {/* Flying Mockup Elements - Desktop preview */}
             <div className="hidden xl:block">
               {/* Flying card 1 */}
-              <motion.div 
+              <motion.div
                 initial={{ x: -150, opacity: 0, rotate: -15 }}
                 animate={{ x: -280, opacity: 0.85, rotate: -6 }}
                 transition={{ duration: 1.2, delay: 0.4, ease: "easeOut" }}
@@ -117,7 +117,7 @@ export default function SocialMediaPage() {
               </motion.div>
 
               {/* Flying card 2 */}
-              <motion.div 
+              <motion.div
                 initial={{ x: 150, opacity: 0, rotate: 15 }}
                 animate={{ x: 280, opacity: 0.85, rotate: 6 }}
                 transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
@@ -148,7 +148,7 @@ export default function SocialMediaPage() {
             {/* Sticky Container */}
             <div className="relative flex flex-col gap-12">
               {STACK_CARDS.map((card, idx) => (
-                <div 
+                <div
                   key={idx}
                   className={`sticky top-28 border rounded-3xl p-8 md:p-12 shadow-2xl min-h-[280px] flex flex-col justify-between overflow-hidden ${card.color}`}
                 >
@@ -182,7 +182,7 @@ export default function SocialMediaPage() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {CHANNELS.map((chan, idx) => (
-                <div 
+                <div
                   key={idx}
                   className="bg-neutral-900 border border-neutral-850 rounded-3xl p-8 flex flex-col justify-between hover:border-[#CD0140]/40 transition-colors"
                 >
@@ -232,12 +232,12 @@ export default function SocialMediaPage() {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold uppercase tracking-wide font-sans flex items-center gap-1.5">
-                    <BarChart3 className="w-4 h-4 text-[#00BAF5]" /> Average Click-Through-Rate (CTR)
+                    <BarChart3 className="w-4 h-4 text-[#E38900]" /> Average Click-Through-Rate (CTR)
                   </span>
                   <span className="font-anton text-lg font-black text-[#0A0A0A]">5.8%</span>
                 </div>
                 <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#00BAF5] rounded-full" style={{ width: "70%" }} />
+                  <div className="h-full bg-[#E38900] rounded-full" style={{ width: "70%" }} />
                 </div>
               </div>
 
@@ -282,8 +282,8 @@ export default function SocialMediaPage() {
               Don't post aimless updates. Formulate a structured organic growth engine that converts followers into brand loyalists.
             </p>
             <div className="mt-10">
-              <Button 
-                variant="dark" 
+              <Button
+                variant="dark"
                 className="bg-white text-[#0A0A0A] border-white hover:bg-[#CD0140] hover:text-white hover:border-[#CD0140]"
                 onClick={() => window.location.href = "/contact"}
               >

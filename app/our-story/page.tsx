@@ -14,27 +14,27 @@ export const metadata = {
 
 export default function OurStoryPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#00BAF5]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Main Sections */}
       <main className="flex-grow">
         {/* Pinned reveal layout fits perfectly as the top section */}
         <OurStory />
-        
+
         {/* The Origin and Ethos */}
         <StoryNarrative />
 
         {/* The Timeline and Evolution */}
-        <ScrollTiltedZoomGallery/>
+        <ScrollTiltedZoomGallery />
 
         {/* Meet the Founders */}
         <Founders />
-        
+
         {/* Core methodology accordions */}
         <WhyUs />
-        
+
         {/* Let's show the performance stats */}
         <Stats />
-        
+
         {/* Audit booking request */}
         <ContactBanner />
       </main>

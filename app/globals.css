@@ -6,10 +6,8 @@
   --foreground: #0A0A0A;
   --brand-primary: #012874;
   --brand-secondary: #E38900;
-  --brand-accent: #00BAF5;
+  --brand-accent: #E38900;
   --brand-accent-hover: #00a6e0;
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
 }
 
 
@@ -21,9 +19,9 @@
   --color-brand-accent: var(--brand-accent);
   --color-accent: var(--brand-accent);
   --color-accent-hover: var(--brand-accent-hover);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-anton: var(--font-anton);
+  --font-display: var(--font-oswald);
+  --font-sans: var(--font-bricolage);
+  --font-oswald: var(--font-oswald);
 }
 
 @layer base {
@@ -34,7 +32,9 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display), system-ui, sans-serif;
-    font-weight: 800;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -67,7 +67,7 @@
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #00BAF5;
+  background: #E38900;
 }
 
 @media (pointer: fine) {
