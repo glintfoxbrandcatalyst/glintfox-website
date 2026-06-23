@@ -76,30 +76,34 @@ const SERVICES_DATA = [
 
 export function Services() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const timeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+  const leaveTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
+  const enterTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
 
   const handleMouseEnter = (id: string) => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
-      timeoutRef.current = null
+    if (leaveTimeoutRef.current) {
+      clearTimeout(leaveTimeoutRef.current)
+      leaveTimeoutRef.current = null
     }
-    setHoveredId(id)
+    // Add a slight delay before triggering hover to prevent accidental glitches when moving mouse quickly
+    enterTimeoutRef.current = setTimeout(() => {
+      setHoveredId(id)
+    }, 150)
   }
 
   const handleMouseLeave = () => {
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current)
+    if (enterTimeoutRef.current) {
+      clearTimeout(enterTimeoutRef.current)
+      enterTimeoutRef.current = null
     }
-    timeoutRef.current = setTimeout(() => {
+    leaveTimeoutRef.current = setTimeout(() => {
       setHoveredId(null)
-    }, 100)
+    }, 150)
   }
 
   React.useEffect(() => {
     return () => {
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current)
-      }
+      if (leaveTimeoutRef.current) clearTimeout(leaveTimeoutRef.current)
+      if (enterTimeoutRef.current) clearTimeout(enterTimeoutRef.current)
     }
   }, [])
 
@@ -115,13 +119,13 @@ export function Services() {
       <Link 
         href={`/services/${id}`}
         id={id}
-        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32 cursor-pointer`}
-        onMouseEnter={() => handleMouseEnter(id)}
-        onMouseLeave={handleMouseLeave}
+        className={`relative flex items-center ${isHovered ? "z-20" : "z-0"} scroll-mt-32 cursor-default`}
       >
         <motion.span
           layout
-          className="font-anton text-xl sm:text-2xl md:text-3xl lg:text-5xl font-black uppercase tracking-wide cursor-pointer select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-10 md:h-12 antialiased whitespace-nowrap"
+          onMouseEnter={() => handleMouseEnter(id)}
+          onMouseLeave={handleMouseLeave}
+          className="relative font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-wide cursor-default select-none inline-flex items-center justify-center overflow-hidden h-10 sm:h-14 md:h-20 lg:h-24 antialiased whitespace-nowrap"
           animate={{
             color: isHovered ? (srv.hoverColor || "#00BAF5") : "#0A0A0A",
             scale: isHovered ? 1.02 : 1
@@ -137,16 +141,16 @@ export function Services() {
             {isHovered ? (
               <motion.span
                 key="hovered"
-                initial={{ y: 30, opacity: 0 }}
+                initial={{ y: 50, opacity: 0 }}
                 animate={{
                   y: 0,
                   opacity: 1,
-                  transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
+                  transition: { type: "spring", stiffness: 300, damping: 15 }
                 }}
                 exit={{
-                  y: 30,
+                  y: 50,
                   opacity: 0,
-                  transition: { duration: 0.5, ease: [0.33, 1, 0.68, 1] }
+                  transition: { type: "spring", stiffness: 300, damping: 15 }
                 }}
                 className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-black ${
                   isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
@@ -157,16 +161,16 @@ export function Services() {
             ) : (
               <motion.span
                 key="normal"
-                initial={{ y: -30, opacity: 0 }}
+                initial={{ y: -50, opacity: 0 }}
                 animate={{
                   y: 0,
                   opacity: 1,
-                  transition: { duration: 0.35, ease: [0.33, 1, 0.68, 1] }
+                  transition: { type: "spring", stiffness: 300, damping: 15 }
                 }}
                 exit={{
-                  y: -30,
+                  y: -50,
                   opacity: 0,
-                  transition: { duration: 0.3, ease: [0.33, 1, 0.68, 1] }
+                  transition: { type: "spring", stiffness: 300, damping: 15 }
                 }}
                 className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
               >
