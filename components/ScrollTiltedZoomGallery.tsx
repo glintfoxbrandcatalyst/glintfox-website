@@ -165,6 +165,8 @@ export default function ScrollTiltedZoomGallery() {
       // STAGE 2: Zoom Phase (30% to 55% of scroll)
       tl.to(trackRef.current, {
         x: 0,
+        rotate: 0, // Reset track rotation to align perfectly flush with the window
+        scale: 1,  // Reset track scale
         duration: 1,
         ease: "power2.inOut"
       }, 1.5)
@@ -193,7 +195,7 @@ export default function ScrollTiltedZoomGallery() {
           borderRadius: 0,
           x: 0,
           y: 0,
-          rotate: isMobile ? 3 : 5, // Counteract parent track rotation
+          rotate: 0, // Parent rotation is now 0, so no need to counteract
           scale: 1,
           opacity: 1,
           duration: 1,
