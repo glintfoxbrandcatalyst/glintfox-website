@@ -125,9 +125,9 @@ export function Services() {
           layout
           onMouseEnter={() => handleMouseEnter(id)}
           onMouseLeave={handleMouseLeave}
-          className="relative font-anton text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase tracking-wide cursor-default select-none inline-flex items-center justify-center overflow-hidden h-10 sm:h-14 md:h-20 lg:h-24 antialiased whitespace-nowrap"
+          className="relative font-anton text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-medium uppercase tracking-wide cursor-default select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-12 md:h-16 lg:h-20 antialiased whitespace-nowrap"
           animate={{
-            color: isHovered ? (srv.hoverColor || "#00BAF5") : "#0A0A0A",
+            color: isHovered ? (srv.hoverColor || "#00BAF5") : "#001b36",
             scale: isHovered ? 1.02 : 1
           }}
           transition={{
@@ -150,7 +150,7 @@ export function Services() {
                   y: "100%",
                   transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
-                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-black ${
+                className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-medium ${
                   isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
                 }`}
               >
@@ -166,9 +166,9 @@ export function Services() {
                 }}
                 exit={{
                   y: "-100%",
-                  transition: { type: "spring", stiffness: 350, damping: 25 }
+                  transition: { type: "spring", stiffness: 200, damping: 15 }
                 }}
-                className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
+                className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-medium"
               >
                 {label}
               </motion.span>
