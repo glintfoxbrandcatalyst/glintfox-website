@@ -258,16 +258,16 @@ export function Services() {
         </div>
 
         {/* Kinetic Typographic Stack */}
-        <div className="w-full flex flex-col gap-4 md:gap-6 items-center">
+        <div className="w-full flex flex-col gap-0 items-center">
           {/* Row 1 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("IDENTITY")}
             {renderServiceText("brand-design", "Branding & Design")}
             {renderParenthesisTag("CREATIVE")}
           </div>
 
           {/* Row 2 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("ENGINEERING")}
             {renderServiceText("web-development", "Website Development")}
             {renderRowDividerImage("/images/strategy.png")}
@@ -276,7 +276,7 @@ export function Services() {
           </div>
 
           {/* Row 3 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 border-b border-black/5 w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("GROWTH")}
             {renderServiceText("social-media", "Social Media Marketing")}
             {renderRowDividerImage("/images/seo.png")}
@@ -285,7 +285,7 @@ export function Services() {
           </div>
 
           {/* Row 4 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center py-2 md:py-3 w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("CINEMA")}
             {renderServiceText("cinematography", "Cinematography")}
             {renderRowDividerImage("/images/ai.png")}
