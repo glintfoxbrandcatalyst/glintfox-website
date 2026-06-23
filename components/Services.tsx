@@ -279,12 +279,15 @@ export function Services() {
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("GROWTH")}
             {renderServiceText("social-media", "Social Media Marketing")}
-            {renderRowDividerImage("/images/seo.png")}
+          </div>
+
+          {/* Row 4 */}
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderServiceText("pr-management", "PR Management")}
             {renderParenthesisTag("INFLUENCE")}
           </div>
 
-          {/* Row 4 */}
+          {/* Row 5 */}
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("CINEMA")}
             {renderServiceText("cinematography", "Cinematography")}
