@@ -208,7 +208,6 @@ export default function ScrollTiltedZoomGallery() {
         tl.to(zoomCard, {
           x: isMobile ? 0 : "-100vw", // Image slides completely out left
           y: isMobile ? "-100vh" : 0,
-          opacity: 0,
           duration: 1,
           ease: "power2.inOut"
         }, 2.5)
