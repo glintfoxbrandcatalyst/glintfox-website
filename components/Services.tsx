@@ -144,7 +144,7 @@ export function Services() {
                 initial={{ y: "100%" }}
                 animate={{
                   y: "0%",
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+                  transition: { type: "spring", stiffness: 200, damping: 15 }
                 }}
                 exit={{
                   y: "100%",
@@ -166,7 +166,7 @@ export function Services() {
                 }}
                 exit={{
                   y: "-100%",
-                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
+                  transition: { type: "spring", stiffness: 350, damping: 25 }
                 }}
                 className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
               >
