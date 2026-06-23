@@ -106,7 +106,7 @@ export default function ScrollTextReveal() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full py-32 md:py-48 lg:py-56 bg-[#FAF9F6] overflow-hidden flex items-center justify-center px-6 md:px-12"
+      className="relative w-full py-32 md:py-48 lg:py-26 bg-[#FAF9F6] overflow-hidden flex items-center justify-center px-6 md:px-12"
       style={{
         backgroundImage: `
           radial-gradient(circle at center, transparent 40%, #FAF9F6 95%),
