@@ -8,6 +8,7 @@ import Hero from "@/components/Hero"
 import Carousel from "@/components/Carousel"
 import ScrollImageExpand from "@/components/ScrollImageExpand"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
+import { BrandLogos } from "@/components/BrandLogos"
 
 
 export default function Home() {
@@ -19,6 +20,10 @@ export default function Home() {
         
         {/* Hero Section */}
         <Hero />
+        
+        {/* Brand Logos Marquee */}
+        <BrandLogos />
+
         {/* original section left intact in codebase but replaced here by user request */}
         <ScrollImageExpand />
 
