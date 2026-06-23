@@ -303,7 +303,6 @@ export default function ScrollImageExpand() {
                   className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.25)] rounded-3xl"
                 >
                   <motion.div
-                    whileHover={{ scale: 1.02 }}
                     className="relative w-full h-full pointer-events-auto"
                   >
                     <Image
@@ -335,8 +334,6 @@ export default function ScrollImageExpand() {
               className="absolute shrink-0 top-1/2 -translate-y-1/2 -translate-x-1/2"
             >
               <motion.div
-                whileHover={{ scale: 1.05, y: -5 }}
-                whileTap={{ scale: 0.98 }}
                 className="relative w-full h-full rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 pointer-events-auto"
               >
                 <Image
@@ -356,7 +353,7 @@ export default function ScrollImageExpand() {
       {isMobile && <MobileCarousel />}
 
       {/* Scroll Indicator Hint at bottom (Fades out as user scrolls, Desktop only) */}
-      <div
+      {/* <div
         ref={hintRef}
         className="hidden md:flex absolute bottom-10 flex-col items-center gap-2 text-[#0A0A0A]/40 z-20 pointer-events-none"
       >
@@ -369,7 +366,7 @@ export default function ScrollImageExpand() {
         >
           <ArrowDown className="w-4 h-4 text-[#0A0A0A]/60" />
         </motion.div>
-      </div>
+      </div> */}
     </div>
   )
 }
