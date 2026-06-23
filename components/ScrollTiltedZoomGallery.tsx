@@ -206,44 +206,31 @@ export default function ScrollTiltedZoomGallery() {
       // STAGE 3: Horizontal Scroll to Panel 1 (55% to 80% of scroll)
       if (zoomCard) {
         tl.to(zoomCard, {
-          width: isMobile ? "100vw" : "50vw",
-          marginLeft: isMobile ? "-50vw" : "-50vw",
-          x: isMobile ? 0 : "-25vw", // shifts center to the left 25% of screen width
-          y: isMobile ? "-25vh" : 0, // on mobile, slide up slightly to make room
-          height: isMobile ? "50vh" : "100vh",
-          marginTop: isMobile ? "-25vh" : "-50vh",
+          x: isMobile ? 0 : "-100vw", // Image slides completely out left
+          y: isMobile ? "-100vh" : 0,
+          opacity: 0,
           duration: 1,
           ease: "power2.inOut"
         }, 2.5)
       }
 
       tl.to(panel1Ref.current, {
-        x: isMobile ? 0 : "-50vw", // slides in to cover the right 50%
-        y: isMobile ? "-50vh" : 0, // slides up on mobile
+        x: isMobile ? 0 : "-100vw", // slides in from right to cover the full screen
+        y: isMobile ? "-100vh" : 0, 
         duration: 1,
         ease: "power2.inOut"
       }, 2.5)
 
       // STAGE 4: Horizontal Scroll to Panel 2 (80% to 100% of scroll)
-      if (zoomCard) {
-        tl.to(zoomCard, {
-          x: isMobile ? 0 : "-75vw", // slides completely out of screen on left
-          y: isMobile ? "-75vh" : 0,
-          opacity: isMobile ? 0 : 1,
-          duration: 1,
-          ease: "power2.inOut"
-        }, 3.5)
-      }
-
       tl.to(panel1Ref.current, {
-        x: isMobile ? 0 : "-100vw", // slides to the left half of the screen
-        y: isMobile ? "-100vh" : 0,
+        x: isMobile ? 0 : "-200vw", // slides out left
+        y: isMobile ? "-200vh" : 0,
         duration: 1,
         ease: "power2.inOut"
       }, 3.5)
 
       tl.to(panel2Ref.current, {
-        x: isMobile ? 0 : "-100vw", // slides in from right to cover the screen/right half
+        x: isMobile ? 0 : "-100vw", // slides in from right to cover the full screen
         y: isMobile ? "-100vh" : 0,
         duration: 1,
         ease: "power2.inOut"
@@ -341,89 +328,92 @@ export default function ScrollTiltedZoomGallery() {
         })}
       </div>
 
-      {/* STAGE 3 PANEL: Slide-in details panel (Right half on desktop, bottom half on mobile) */}
+      {/* STAGE 3 PANEL: Slide-in details panel */}
       <div
         ref={panel1Ref}
-        className="absolute w-full h-full md:w-[50vw] md:h-screen bg-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-30"
+        className="absolute w-full h-screen bg-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-30"
         style={{
           left: isMobile ? "0" : "100vw",
           top: isMobile ? "100vh" : "0",
           willChange: "transform",
         }}
       >
-        <div className="max-w-2xl">
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-4 block">
-            Milestone 01 / The Genesis
-          </span>
-          <h3 className="font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
-            Forging a <br />
-            New Standard
-          </h3>
-          <p className="text-[#0A0A0A]/80 font-sans text-base sm:text-lg leading-relaxed mb-8 font-medium">
-            GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
-          </p>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
-            <div className="p-5 rounded-2xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
-              <h4 className="font-black text-lg text-[#0A0A0A] uppercase tracking-wide mb-2">The Vision</h4>
-              <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
-            </div>
-            <div className="p-5 rounded-2xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
-              <h4 className="font-black text-lg text-[#0A0A0A] uppercase tracking-wide mb-2">The Foundation</h4>
-              <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+        <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+          <div>
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-4 block">
+              Milestone 01 / The Genesis
+            </span>
+            <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
+              Forging a <br />
+              New Standard
+            </h3>
+            <p className="text-[#0A0A0A]/80 font-sans text-base sm:text-xl leading-relaxed font-medium mb-8">
+              GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
+            </p>
+            <div className="flex items-center gap-4">
+              <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
+              <div className="w-8 h-[1px] bg-[#0A0A0A]/20"></div>
+              <ArrowRight className="w-4 h-4 text-[#00BAF5] animate-pulse" />
             </div>
           </div>
-
-          <div className="flex items-center gap-4">
-            <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
-            <div className="w-8 h-[1px] bg-[#0A0A0A]/20"></div>
-            <ArrowRight className="w-4 h-4 text-[#00BAF5] animate-pulse" />
+          
+          <div className="grid grid-cols-1 gap-6">
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+              <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
+              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
+            </div>
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+              <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
+              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+            </div>
           </div>
         </div>
       </div>
 
-      {/* STAGE 4 PANEL: Second Slide-in panel (Full screen, highly engaging dark contrast) */}
+      {/* STAGE 4 PANEL: Second Slide-in panel */}
       <div
         ref={panel2Ref}
-        className="absolute w-full h-full md:w-[50vw] md:h-screen bg-[#0A0A0A] text-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-35"
+        className="absolute w-full h-screen bg-[#0A0A0A] text-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-35"
         style={{
-          left: isMobile ? "0" : "150vw", // sits right next to panel 1
-          top: isMobile ? "150vh" : "0",
+          left: isMobile ? "0" : "100vw", // sits offscreen right initially
+          top: isMobile ? "100vh" : "0",
           willChange: "transform",
         }}
       >
-        <div className="max-w-2xl">
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
-            Milestone 02 / The Evolution
-          </span>
-          <h3 className="font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-none mb-6">
-            Scaling to <br />
-            The Apex
-          </h3>
-          <p className="text-white/80 font-sans text-base sm:text-lg leading-relaxed mb-8 font-medium">
-            From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 mb-10">
-            <div className="flex-1 flex flex-col justify-center items-start border-l-2 border-[#00BAF5] pl-6">
-              <span className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-1">$50M+</span>
-              <span className="text-xs font-bold text-white/50 uppercase tracking-widest">Client Revenue Generated</span>
+        <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
+          <div className="order-2 md:order-1 flex flex-col gap-8">
+            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#00BAF5]/50 transition-colors">
+              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">$50M+</span>
+              <span className="text-sm font-bold text-[#00BAF5] uppercase tracking-widest">Client Revenue Generated</span>
             </div>
-            <div className="flex-1 flex flex-col justify-center items-start border-l-2 border-[#E38900] pl-6">
-              <span className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-1">Top 1%</span>
-              <span className="text-xs font-bold text-white/50 uppercase tracking-widest">SEO Dominance & ROAS</span>
+            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
+              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">Top 1%</span>
+              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">SEO Dominance & ROAS</span>
             </div>
           </div>
 
-          <button 
-            onClick={() => {
-              window.location.href = "/services"
-            }}
-            className="px-6 py-3.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-white hover:scale-105 transition-all duration-300 font-bold text-xs tracking-wider uppercase flex items-center gap-2 group cursor-pointer shadow-[0_0_20px_rgba(0,186,245,0.4)]"
-          >
-            Explore Our Services
-            <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </button>
+          <div className="order-1 md:order-2">
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+              Milestone 02 / The Evolution
+            </span>
+            <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-white leading-none mb-6">
+              Scaling to <br />
+              The Apex
+            </h3>
+            <p className="text-white/80 font-sans text-base sm:text-xl leading-relaxed mb-10 font-medium">
+              From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
+            </p>
+
+            <button 
+              onClick={() => {
+                window.location.href = "/services"
+              }}
+              className="px-8 py-4 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-white hover:scale-105 transition-all duration-300 font-black text-sm tracking-widest uppercase flex items-center gap-3 group cursor-pointer shadow-[0_0_30px_rgba(0,186,245,0.3)] w-fit"
+            >
+              Explore Our Services
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+            </button>
+          </div>
         </div>
       </div>
 
