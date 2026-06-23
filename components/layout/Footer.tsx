@@ -4,6 +4,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Separator } from "@/components/ui/separator"
 import { ArrowUp } from "lucide-react"
+import Image from "next/image"
 
 export function Footer() {
   const pathname = usePathname()
@@ -46,10 +47,16 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12">
           {/* Column 1: Logo & Info */}
           <div className="col-span-1 md:col-span-6 flex flex-col justify-between">
-            <div>
-              <span className="font-display text-2xl font-black tracking-tight text-[#0A0A0A]">
-                GLINTFOX<span className="text-[#E38900]">.</span>
-              </span>
+            <div className="flex flex-col items-start">
+              <Link href="/" className="inline-block" onClick={(e) => handleScrollTo(e, "/")}>
+                <Image 
+                  src="/logoblack.png" 
+                  alt="GlintFox Logo" 
+                  width={150} 
+                  height={50} 
+                  className="object-contain"
+                />
+              </Link>
               <p className="mt-4 text-base text-[#0A0A0A]/60 max-w-sm font-sans leading-relaxed">
                 A high-fidelity growth engineering and digital marketing studio. We partner with fast-growing brands to dominate modern search engines and paid channels.
               </p>
@@ -94,6 +101,24 @@ export function Footer() {
             <ul className="flex flex-col gap-4">
               <li>
                 <Link
+                  href="/"
+                  onClick={(e) => handleScrollTo(e, "/")}
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
+                >
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/our-story"
+                  onClick={(e) => handleScrollTo(e, "/our-story")}
+                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
+                >
+                  Our Story
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/services"
                   onClick={(e) => handleScrollTo(e, "/services")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
@@ -103,29 +128,20 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#work"
-                  onClick={(e) => handleScrollTo(e, "/#work")}
+                  href="/blog"
+                  onClick={(e) => handleScrollTo(e, "/blog")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
-                  Selected Work
+                  Blog
                 </Link>
               </li>
               <li>
                 <Link
-                  href="/#why-us"
-                  onClick={(e) => handleScrollTo(e, "/#why-us")}
+                  href="/contact"
+                  onClick={(e) => handleScrollTo(e, "/contact")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
                 >
-                  Why Partner
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#testimonials"
-                  onClick={(e) => handleScrollTo(e, "/#testimonials")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#00BAF5] hover:translate-x-1 inline-block transition-all"
-                >
-                  Testimonials
+                  Contact
                 </Link>
               </li>
             </ul>
@@ -140,23 +156,23 @@ export function Footer() {
                 <span className="block text-xs font-bold text-[#0A0A0A]/40 uppercase tracking-wider mb-0.5">
                   General Inquiries
                 </span>
-                <a href="mailto:hello@glintfox.com" className="hover:text-[#00BAF5] transition-colors">
-                  hello@glintfox.com
+                <a href="mailto:info@glintfoxbrandcatalyst.com" className="hover:text-[#00BAF5] transition-colors">
+                  info@glintfoxbrandcatalyst.com
                 </a>
               </li>
               <li>
                 <span className="block text-xs font-bold text-[#0A0A0A]/40 uppercase tracking-wider mb-0.5">
-                  Growth Strategy
+                  Direct Line
                 </span>
-                <a href="mailto:scale@glintfox.com" className="hover:text-[#00BAF5] transition-colors">
-                  scale@glintfox.com
+                <a href="tel:+923318999256" className="hover:text-[#00BAF5] transition-colors">
+                  +92 331 8999256
                 </a>
               </li>
               <li>
                 <span className="block text-xs font-bold text-[#0A0A0A]/40 uppercase tracking-wider mb-0.5">
                   Studio Location
                 </span>
-                <span>London, United Kingdom</span>
+                <span>Z Signature By Z house, DHA Phase 6,<br/>Karachi, Pakistan</span>
               </li>
             </ul>
           </div>
