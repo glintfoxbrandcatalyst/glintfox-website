@@ -46,7 +46,7 @@ export default function BlogPage() {
               INSIGHTS & INTEL
             </Badge>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-[#0A0A0A] leading-tight font-anton max-w-4xl">
-              THE <span className="text-[#00BAF5]">JOURNAL</span>.
+              THE <span className="text-[#00BAF5]">JOURNAL</span>
             </h1>
             <p className="mt-6 text-sm sm:text-base text-[#0A0A0A]/60 font-sans max-w-xl font-semibold leading-relaxed">
               Explore our latest thoughts on motion design, digital identity, headless architecture, and organic growth pipelines.
