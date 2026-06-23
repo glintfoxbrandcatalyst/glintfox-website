@@ -12,13 +12,13 @@ if (typeof window !== "undefined") {
 }
 
 const IMAGES = [
-  { id: 1, src: "/images/strategy.png", alt: "Strategy & Identity" },
-  { id: 3, src: "/images/connectivity.png", alt: "Connectivity Platform" },
-  { id: 4, src: "/images/vertex.png", alt: "Vertex Framework" },
-  { id: 2, src: "/images/nova.png", alt: "Nova Editorial" }, // Target Zoom Image (vintage computer)
-  { id: 5, src: "/images/seo.png", alt: "SEO Engineering" },
-  { id: 6, src: "/images/apex.png", alt: "SEO Engineering" },
-  { id: 7, src: "/images/ai.png", alt: "SEO Engineering" },
+  { id: 1, src: "/images/glintfox_timeline_1.png", alt: "Strategy & Identity Brainstorming" },
+  { id: 3, src: "/images/glintfox_timeline_2.png", alt: "Data Driven Analytics" },
+  { id: 4, src: "/images/glintfox_timeline_3.png", alt: "Creative Direction & Brand Identity" },
+  { id: 2, src: "/images/glintfox_zoom_main.png", alt: "The GlintFox Catalyst" }, // Target Zoom Image
+  { id: 5, src: "/images/glintfox_timeline_1.png", alt: "Team Collaboration" },
+  { id: 6, src: "/images/glintfox_timeline_2.png", alt: "Exponential Growth Chart" },
+  { id: 7, src: "/images/glintfox_timeline_3.png", alt: "Visual Branding Review" },
 ]
 
 // Duplicate the array on both sides to build a seamless looping track
@@ -29,7 +29,7 @@ const LOOP_IMAGES = [
 ]
 
 // Dynamically locate the zoom target index within the middle copy
-const ZOOM_INDEX = IMAGES.length + IMAGES.findIndex(img => img.src === "/images/nova.png")
+const ZOOM_INDEX = IMAGES.length + IMAGES.findIndex(img => img.src === "/images/glintfox_zoom_main.png")
 
 // Dynamically compute card initial values based on its position relative to the zoom target
 const getCardConfig = (idx: number, zoomIndex: number, isMobile: boolean) => {
@@ -263,8 +263,8 @@ export default function ScrollTiltedZoomGallery() {
         </h2>
         <div className="w-[320px] h-[480px] rounded-none overflow-hidden relative">
           <Image
-            src="/images/nova.png"
-            alt="Nova Editorial"
+            src="/images/glintfox_zoom_main.png"
+            alt="GlintFox Catalyst"
             fill
             className="object-cover"
             priority
@@ -284,11 +284,11 @@ export default function ScrollTiltedZoomGallery() {
         ref={headerRef}
         className="absolute top-20 md:top-28 text-center z-40 px-6 max-w-none pointer-events-none"
       >
-        <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase mb-3 block">
-          Creative Process
+        <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-3 block">
+          Our Journey
         </span>
         <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
-          How Ideas <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Take Shape</span>
+          The GlintFox <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Catalyst</span>
         </h2>
       </div>
 
@@ -349,21 +349,33 @@ export default function ScrollTiltedZoomGallery() {
           willChange: "transform",
         }}
       >
-        <div className="max-w-xl">
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#6366F1] uppercase mb-4 block">
-            Phase 01 / Vision & Form
+        <div className="max-w-2xl">
+          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#00BAF5] uppercase mb-4 block">
+            Milestone 01 / The Genesis
           </span>
           <h3 className="font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
-            Designing <br />
-            With Purpose
+            Forging a <br />
+            New Standard
           </h3>
-          <p className="text-[#0A0A0A]/70 font-sans text-sm sm:text-base leading-relaxed mb-8">
-            We reject the generic. Every brand experience is built from raw concepts, sculpted with strategic precision, and engineered to leave a permanent impression. We structure layouts that hold attention and trigger deep action.
+          <p className="text-[#0A0A0A]/80 font-sans text-base sm:text-lg leading-relaxed mb-8 font-medium">
+            GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
           </p>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+            <div className="p-5 rounded-2xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+              <h4 className="font-black text-lg text-[#0A0A0A] uppercase tracking-wide mb-2">The Vision</h4>
+              <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
+            </div>
+            <div className="p-5 rounded-2xl bg-neutral-50 border border-black/5 hover:border-[#00BAF5]/30 transition-colors">
+              <h4 className="font-black text-lg text-[#0A0A0A] uppercase tracking-wide mb-2">The Foundation</h4>
+              <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+            </div>
+          </div>
+
           <div className="flex items-center gap-4">
             <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
             <div className="w-8 h-[1px] bg-[#0A0A0A]/20"></div>
-            <ArrowRight className="w-4 h-4 text-[#6366F1] animate-pulse" />
+            <ArrowRight className="w-4 h-4 text-[#00BAF5] animate-pulse" />
           </div>
         </div>
       </div>
@@ -378,25 +390,36 @@ export default function ScrollTiltedZoomGallery() {
           willChange: "transform",
         }}
       >
-        <div className="max-w-xl">
+        <div className="max-w-2xl">
           <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
-            Phase 02 / Impact & Scale
+            Milestone 02 / The Evolution
           </span>
           <h3 className="font-display font-black text-3xl sm:text-5xl md:text-6xl uppercase tracking-tight text-white leading-none mb-6">
-            Recoding <br />
-            Momentum
+            Scaling to <br />
+            The Apex
           </h3>
-          <p className="text-white/70 font-sans text-sm sm:text-base leading-relaxed mb-8">
-            Behind every beautiful canvas lies elite conversion engineering. We integrate custom-tailored automated growth pathways and high-performance WebGL frameworks to catapult your brand velocity straight to the top.
+          <p className="text-white/80 font-sans text-base sm:text-lg leading-relaxed mb-8 font-medium">
+            From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
           </p>
+
+          <div className="flex flex-col sm:flex-row gap-6 mb-10">
+            <div className="flex-1 flex flex-col justify-center items-start border-l-2 border-[#00BAF5] pl-6">
+              <span className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-1">$50M+</span>
+              <span className="text-xs font-bold text-white/50 uppercase tracking-widest">Client Revenue Generated</span>
+            </div>
+            <div className="flex-1 flex flex-col justify-center items-start border-l-2 border-[#E38900] pl-6">
+              <span className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-1">Top 1%</span>
+              <span className="text-xs font-bold text-white/50 uppercase tracking-widest">SEO Dominance & ROAS</span>
+            </div>
+          </div>
+
           <button 
             onClick={() => {
-              const el = document.getElementById("our-story")
-              if (el) el.scrollIntoView({ behavior: "smooth" })
+              window.location.href = "/services"
             }}
-            className="px-6 py-3.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-[#012874] hover:text-white transition-all duration-300 font-bold text-xs tracking-wider uppercase flex items-center gap-2 group cursor-pointer"
+            className="px-6 py-3.5 rounded-full bg-[#00BAF5] text-[#0A0A0A] hover:bg-white hover:scale-105 transition-all duration-300 font-bold text-xs tracking-wider uppercase flex items-center gap-2 group cursor-pointer shadow-[0_0_20px_rgba(0,186,245,0.4)]"
           >
-            Our Story
+            Explore Our Services
             <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </button>
         </div>

@@ -3,6 +3,7 @@ import OurStory from "@/components/OurStory"
 import { Stats } from "@/components/Stats"
 import { WhyUs } from "@/components/WhyUs"
 import { ContactBanner } from "@/components/ContactBanner"
+import ScrollTiltedZoomGallery from "@/components/ScrollTiltedZoomGallery"
 
 export const metadata = {
   title: "Our Story | Glintfox Brand Catalyst",
@@ -22,6 +23,7 @@ export default function OurStoryPage() {
         
         {/* Core methodology accordions */}
         <WhyUs />
+        <ScrollTiltedZoomGallery/>
         
         {/* Audit booking request */}
         <ContactBanner />
