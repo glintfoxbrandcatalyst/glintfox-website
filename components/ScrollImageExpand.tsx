@@ -23,7 +23,7 @@ export const cardsData = [
     width: 170,
     height: 255,
     desktopX: -930,
-    animX: -680,
+    animX: "-40vw",
     animScale: 0.85,
     zIndex: 10,
   },
@@ -34,7 +34,7 @@ export const cardsData = [
     width: 240,
     height: 360,
     desktopX: -695,
-    animX: -520,
+    animX: "-40vw",
     animScale: 0.85,
     zIndex: 20,
   },
@@ -45,7 +45,7 @@ export const cardsData = [
     width: 310,
     height: 465,
     desktopX: -390,
-    animX: -380,
+    animX: "-40vw",
     animScale: 0.9,
     zIndex: 30,
   },
@@ -68,7 +68,7 @@ export const cardsData = [
     width: 310,
     height: 465,
     desktopX: 390,
-    animX: 380,
+    animX: "40vw",
     animScale: 0.9,
     zIndex: 30,
   },
@@ -79,7 +79,7 @@ export const cardsData = [
     width: 240,
     height: 360,
     desktopX: 695,
-    animX: 520,
+    animX: "40vw",
     animScale: 0.85,
     zIndex: 20,
   },
@@ -90,7 +90,7 @@ export const cardsData = [
     width: 170,
     height: 255,
     desktopX: 930,
-    animX: 680,
+    animX: "40vw",
     animScale: 0.85,
     zIndex: 10,
   }
@@ -132,7 +132,7 @@ export default function ScrollImageExpand() {
           scrollTrigger: {
             trigger: containerRef.current,
             start: "top top",
-            end: "+=200%", // pinned scroll distance
+            end: "+=150%", // pinned scroll distance
             scrub: 0.5,      // smooth scrubbing
             pin: true,
             pinSpacing: true,
