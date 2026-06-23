@@ -141,16 +141,14 @@ export function Services() {
             {isHovered ? (
               <motion.span
                 key="hovered"
-                initial={{ y: 50, opacity: 0 }}
+                initial={{ y: "100%" }}
                 animate={{
-                  y: 0,
-                  opacity: 1,
-                  transition: { type: "spring", stiffness: 300, damping: 15 }
+                  y: "0%",
+                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
                 exit={{
-                  y: 50,
-                  opacity: 0,
-                  transition: { type: "spring", stiffness: 300, damping: 15 }
+                  y: "100%",
+                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
                 className={`flex items-center justify-center h-full antialiased whitespace-nowrap bg-gradient-to-b ${srv.gradient || "from-[#FA95F0] to-[#7C0170]"} bg-clip-text text-transparent font-black ${
                   isImageLeft ? "pl-0 sm:pl-[152px]" : "pr-0 sm:pr-[152px]"
@@ -161,16 +159,14 @@ export function Services() {
             ) : (
               <motion.span
                 key="normal"
-                initial={{ y: -50, opacity: 0 }}
+                initial={{ y: "-100%" }}
                 animate={{
-                  y: 0,
-                  opacity: 1,
-                  transition: { type: "spring", stiffness: 300, damping: 15 }
+                  y: "0%",
+                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
                 exit={{
-                  y: -50,
-                  opacity: 0,
-                  transition: { type: "spring", stiffness: 300, damping: 15 }
+                  y: "-100%",
+                  transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] }
                 }}
                 className="flex items-center justify-center h-full antialiased whitespace-nowrap text-inherit font-black"
               >
