@@ -6,15 +6,16 @@ import { motion } from "framer-motion"
 import { ArrowDown } from "lucide-react"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
+import MobileCarousel from "./MobileCarousel"
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-const MOBILE_CARD_WIDTH = 290
-const MOBILE_CARD_HEIGHT = 435
+export const MOBILE_CARD_WIDTH = 290;
+export const MOBILE_CARD_HEIGHT = 435;
 
-const cardsData = [
+export const cardsData = [
   {
     id: 1,
     src: "/images/card1_monolith.png",
@@ -104,10 +105,15 @@ export default function ScrollImageExpand() {
   const cardRefs = useRef<(HTMLDivElement | null)[]>([])
 
   const [isMounted, setIsMounted] = useState(false)
+  const [isMobile, setIsMobile] = useState(false) // Track mobile view
 
   useEffect(() => {
-    setIsMounted(true)
-  }, [])
+    setIsMounted(true);
+    const updateMobile = () => setIsMobile(window.innerWidth <= 767);
+    updateMobile();
+    window.addEventListener('resize', updateMobile);
+    return () => window.removeEventListener('resize', updateMobile);
+  }, []);
 
   useEffect(() => {
     if (!isMounted) return
@@ -186,45 +192,7 @@ export default function ScrollImageExpand() {
         }, 0)
       }
 
-      if (isMobile && scrollContainerRef.current) {
-        const cards = gsap.utils.toArray<HTMLElement>(".mobile-card")
-        cards.forEach((card) => {
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: card,
-              scroller: scrollContainerRef.current,
-              horizontal: true,
-              start: "left right", // when the left of the card is at the right of the container
-              end: "right left",   // when the right of the card is at the left of the container
-              scrub: true,
-            }
-          })
-
-          tl.fromTo(card, 
-            { 
-              scale: 0.8,
-              opacity: 0.4,
-              rotateY: 20
-            },
-            { 
-              scale: 1.05, 
-              opacity: 1, 
-              rotateY: 0,
-              duration: 0.5, 
-              ease: "sine.inOut" 
-            }
-          )
-          .to(card, 
-            { 
-              scale: 0.8, 
-              opacity: 0.4, 
-              rotateY: -20,
-              duration: 0.5, 
-              ease: "sine.inOut" 
-            }
-          )
-        })
-      }
+      // Removed mobile animation logic from here since the scroll container is inside MobileCarousel.
 
     }, containerRef)
 
@@ -233,6 +201,8 @@ export default function ScrollImageExpand() {
 
     return () => mm.revert()
   }, [isMounted])
+
+
 
   // SSR Fallback (Simple static centered layout for server rendering)
   if (!isMounted) {
@@ -308,7 +278,7 @@ export default function ScrollImageExpand() {
       */}
 
       {/* Desktop Gallery Stage (Absolute positioned to cover full screen) */}
-      <div 
+      <div
         ref={stageRef}
         className="gallery-stage hidden md:flex absolute inset-0 items-center justify-center pointer-events-none"
       >
@@ -317,9 +287,9 @@ export default function ScrollImageExpand() {
             return (
               <React.Fragment key={card.id}>
                 {/* Placeholder to keep layout stable */}
-                <div 
-                  style={{ width: `${card.width}px`, height: `${card.height}px` }} 
-                  className="shrink-0 pointer-events-none" 
+                <div
+                  style={{ width: `${card.width}px`, height: `${card.height}px` }}
+                  className="shrink-0 pointer-events-none"
                 />
                 <div
                   ref={(el) => {
@@ -382,36 +352,8 @@ export default function ScrollImageExpand() {
         })}
       </div>
 
-      {/* Mobile Swipeable Gallery (Horizontal snap list with scroll-based 3D coverflow scale effect) */}
-      <div
-        ref={scrollContainerRef}
-        style={{
-          paddingLeft: `calc(50vw - ${MOBILE_CARD_WIDTH / 2}px)`,
-          paddingRight: `calc(50vw - ${MOBILE_CARD_WIDTH / 2}px)`,
-        }}
-        className="flex md:hidden w-full overflow-x-auto gap-4 py-8 snap-x snap-mandatory no-scrollbar [perspective:1000px]"
-      >
-        {cardsData.map((card, idx) => (
-          <div
-            key={card.id}
-            style={{
-              width: `${MOBILE_CARD_WIDTH}px`,
-              height: `${MOBILE_CARD_HEIGHT}px`,
-            }}
-            className="mobile-card shrink-0 snap-center rounded-2xl overflow-hidden shadow-lg border border-[#0A0A0A]/5 bg-[#FAF9F6] [transform-style:preserve-3d] will-change-transform"
-          >
-            <div className="relative w-full h-full">
-              <Image
-                src={card.src}
-                alt={card.alt}
-                fill
-                sizes={`${MOBILE_CARD_WIDTH}px`}
-                className="object-cover pointer-events-none"
-              />
-            </div>
-          </div>
-        ))}
-      </div>
+      {/* Mobile Carousel Component */}
+      {isMobile && <MobileCarousel />}
 
       {/* Scroll Indicator Hint at bottom (Fades out as user scrolls, Desktop only) */}
       <div
