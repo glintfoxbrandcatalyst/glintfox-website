@@ -51,7 +51,7 @@ export default function OurStory() {
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: "+=400%", // slowed down scroll speed significantly to make mask expansion smoother
+          end: "+=250%", // sped up scroll speed
           scrub: 1,      // smooth scrubbing
           pin: true,
           pinSpacing: true,
@@ -196,11 +196,11 @@ export default function OurStory() {
       className="relative w-full h-screen bg-[#FAF9F6] overflow-hidden flex flex-col justify-center items-center"
     >
       {/* Top Editorial Subheader */}
-      <div className="absolute top-20 md:top-28 text-center z-10 pointer-events-none">
+      {/* <div className="absolute top-20 md:top-28 text-center z-10 pointer-events-none">
         <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase block">
           Get to Know Us
         </span>
-      </div>
+      </div> */}
 
       {/* Inner animation wrapper with relative stacking context */}
       <div className="relative w-full max-w-7xl px-4 flex flex-col items-center justify-center z-10">
@@ -272,7 +272,7 @@ export default function OurStory() {
               </defs>
 
               <image
-                href="/images/team_story.png"
+                href="/team.jpg"
                 width="100%"
                 height="100%"
                 preserveAspectRatio="xMidYMid slice"

@@ -4,6 +4,8 @@ import { Stats } from "@/components/Stats"
 import { WhyUs } from "@/components/WhyUs"
 import { ContactBanner } from "@/components/ContactBanner"
 import ScrollTiltedZoomGallery from "@/components/ScrollTiltedZoomGallery"
+import Founders from "@/components/Founders"
+import StoryNarrative from "@/components/StoryNarrative"
 
 export const metadata = {
   title: "Our Story | Glintfox Brand Catalyst",
@@ -18,12 +20,20 @@ export default function OurStoryPage() {
         {/* Pinned reveal layout fits perfectly as the top section */}
         <OurStory />
         
-        {/* Let's show the performance stats */}
-        <Stats />
+        {/* The Origin and Ethos */}
+        <StoryNarrative />
+
+        {/* The Timeline and Evolution */}
+        <ScrollTiltedZoomGallery/>
+
+        {/* Meet the Founders */}
+        <Founders />
         
         {/* Core methodology accordions */}
         <WhyUs />
-        <ScrollTiltedZoomGallery/>
+        
+        {/* Let's show the performance stats */}
+        <Stats />
         
         {/* Audit booking request */}
         <ContactBanner />
