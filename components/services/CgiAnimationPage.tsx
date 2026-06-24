@@ -15,21 +15,24 @@ const ALTERNATING_PANELS = [
     title: "Simulated Physics & Fluid Dynamics",
     tag: "SIMULATION",
     desc: "From high-velocity liquids to crumbling physical objects, we simulate complex real-world forces to create jaw-dropping CGI assets.",
-    image: "/images/ai.png",
+    image: "",
+    video: "/cgi-2.mp4",
     color: "from-fuchsia-500 to-purple-700"
   },
   {
     title: "Photorealistic 3D Product Renders",
     tag: "RENDERING",
     desc: "Showcase your hardware or luxury goods with industrial-grade micro-textures, ray-traced reflections, and flawless studio lighting presets.",
-    image: "/images/vertex.png",
+    image: "",
+    video: "/cgi-3.mp4",
     color: "from-pink-500 to-rose-700"
   },
   {
     title: "Character Design & Organic Motion",
     tag: "CHARACTER",
     desc: "Custom organic modeling, skeletal rigging, and high-fidelity keyframe animation that breathes personality into digital protagonists.",
-    image: "/images/strategy.png",
+    image: "",
+    video: "/cgi-4.mp4",
     color: "from-purple-500 to-indigo-700"
   }
 ]
@@ -139,7 +142,7 @@ export default function CgiAnimationPage() {
                 className="absolute w-64 h-76 bg-white border border-[#0A0A0A]/8 rounded-3xl p-6 shadow-2xl z-20 left-4 top-4"
               >
                 <div className="w-full h-40 rounded-2xl overflow-hidden bg-neutral-900 border border-black/5 mb-4">
-                  <img src="/images/ai.png" alt="" className="w-full h-full object-cover" />
+                  <video src="/cgi-2.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-[#0A0A0A] flex items-center gap-1">
                   <Box className="w-3.5 h-3.5 text-[#7C0170]" />
@@ -163,7 +166,7 @@ export default function CgiAnimationPage() {
                 className="absolute w-56 h-64 bg-white border border-[#0A0A0A]/8 rounded-3xl p-5 shadow-2xl z-10 right-4 bottom-4"
               >
                 <div className="w-full h-32 rounded-xl overflow-hidden bg-neutral-900 border border-black/5 mb-4">
-                  <img src="/images/vertex.png" alt="" className="w-full h-full object-cover" />
+                  <video src="/cgi-3.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-[#0A0A0A] flex items-center gap-1">
                   <Cpu className="w-3.5 h-3.5 text-[#FA95F0]" />
@@ -209,11 +212,22 @@ export default function CgiAnimationPage() {
                     <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-black/5 aspect-[16/10]">
                       {/* Gradient Backdrop Accent */}
                       <div className={`absolute inset-0 bg-gradient-to-tr ${panel.color} opacity-85 z-0`} />
-                      <img 
-                        src={panel.image} 
-                        alt="" 
-                        className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90 transition-transform duration-700 hover:scale-105"
-                      />
+                      {panel.video ? (
+                        <video 
+                          src={panel.video} 
+                          autoPlay 
+                          loop 
+                          muted 
+                          playsInline
+                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                      ) : (
+                        <img 
+                          src={panel.image} 
+                          alt="" 
+                          className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90 transition-transform duration-700 hover:scale-105"
+                        />
+                      )}
                     </div>
                   </div>
                 </div>

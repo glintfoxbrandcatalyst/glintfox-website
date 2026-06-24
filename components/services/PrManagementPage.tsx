@@ -4,82 +4,97 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, ArrowRight } from "lucide-react"
+import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, ArrowRight, Globe, TrendingUp, MessageSquare, Camera } from "lucide-react"
 
 const TABS = [
   {
+    id: "digital-pr",
+    title: "Talent Representation",
+    desc: "We secure high-profile features in top fashion and entertainment publications, ensuring actors, actresses, and models stay relevant in a fast-paced industry.",
+    icon: Users
+  },
+  {
     id: "media",
-    title: "Media Relations",
-    desc: "We place your brand story directly inside high-authority news publications (Forbes, Bloomberg, TechCrunch, etc.). Our deep journalist network ensures organic coverage, editorial write-ups, and interview features.",
-    icon: Newspaper
+    title: "Red Carpet & Media",
+    desc: "From film premieres to international fashion weeks, we manage red carpet presence, press junkets, and exclusive interviews with tier-1 celebrity media.",
+    icon: Camera
+  },
+  {
+    id: "leadership",
+    title: "Brand Endorsements",
+    desc: "We align talent with luxury houses and lifestyle brands, brokering lucrative endorsement deals and curating a premium public image.",
+    icon: Award
   },
   {
     id: "reputation",
-    title: "Reputation Design",
-    desc: "Strategic narrative control, defensive SEO setups, and authoritative bio architectures across critical indexable outlets. We curate how the public and potential investors perceive your team.",
+    title: "Crisis & Reputation",
+    desc: "Discreet and strategic narrative control. We protect public figures from tabloid fallout and manage how fans and studios perceive your personal brand.",
     icon: ShieldAlert
-  },
-  {
-    id: "crisis",
-    title: "Crisis Mitigation",
-    desc: "Rapid response messaging, media training guidelines, and targeted publication outreach designed to defuse negative press cycles and redirect brand conversations under high-stress conditions.",
-    icon: Users
   }
 ]
 
 const STEPS = [
-  { step: "01", title: "Narrative Discovery", desc: "Audit existing press assets, define competitive angles, and script pitch architectures." },
-  { step: "02", name: "Journalist Seeding", desc: "Targeted outreach to specialized beat writers under embargo conditions." },
-  { step: "03", name: "Publication Capture", desc: "Coordinating interviews, checking copy facts, and managing live publications." },
-  { step: "04", name: "Amplification Run", desc: "Distributing coverage badges across owned channels to maximize credibility factors." }
+  { step: "01", title: "Image Architecture", desc: "Audit existing press coverage, define unique talent angles, and develop a comprehensive media strategy." },
+  { step: "02", name: "Industry Seeding", desc: "Targeted outreach to casting directors, fashion editors, and entertainment journalists." },
+  { step: "03", name: "Media Capture", desc: "Coordinating photoshoots, securing magazine covers, and managing live television appearances." },
+  { step: "04", name: "Brand Amplification", desc: "Leveraging press hits to secure long-term brand partnerships and elevate industry status." }
 ]
 
 export default function PrManagementPage() {
-  const [activeTab, setActiveTab] = useState("media")
+  const [activeTab, setActiveTab] = useState("digital-pr")
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0]
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#E38900]/20 selection:text-[#0A0A0A] overflow-x-clip">
       <main className="flex-grow">
         {/* Newspaper Editorial Hero */}
-        <section className="relative max-w-7xl mx-auto px-6 py-16 md:py-24 border-b border-[#0A0A0A]/10">
-          {/* Top Date Banner */}
-          <div className="w-full flex justify-between items-center border-b-2 border-double border-[#0A0A0A]/20 pb-2 mb-8 text-[10px] md:text-xs font-bold tracking-widest font-sans text-[#0A0A0A]/60 uppercase">
-            <span>GLINTFOX AUTHORITY REPORT</span>
-            <span>VOL. 09 // NO. 24</span>
-            <span>LONDON — NEW YORK</span>
-          </div>
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden border-b border-[#0A0A0A]/10">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#0A0A0A08_1px,transparent_1px),linear-gradient(to_bottom,#0A0A0A08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
+          
+          <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
+            {/* Top Date Banner */}
+            <div className="w-full max-w-4xl flex justify-between items-center border-b-2 border-double border-[#0A0A0A]/20 pb-2 mb-12 text-[10px] md:text-xs font-bold tracking-widest font-sans text-[#0A0A0A]/60 uppercase">
+              <span>GLINTFOX AUTHORITY REPORT</span>
+              <span>VOL. 09 // NO. 24</span>
+              <span>LONDON — NEW YORK</span>
+            </div>
 
-          <div className="text-center flex flex-col items-center">
-            <Badge variant="outline" className="mb-6 border-[#0A0A0A]/20 text-[#0A0A0A]">
-              PR Management
+            <Badge variant="outline" className="mb-6 border-[#0A0A0A]/20 text-[#0A0A0A] bg-white/50 backdrop-blur-md">
+              Talent PR & Management
             </Badge>
 
-            <h1 className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-5xl">
-              Command The Press. <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                Own The Narrative.
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-6xl mix-blend-multiply">
+              Command <br />
+              <span className="text-transparent" style={{ WebkitTextStroke: "2px #0A0A0A" }}>
+                The Spotlight.
               </span>
             </h1>
 
-            <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans max-w-xl font-semibold">
-              We engineer strategic media coverage, crisis protection frameworks, and authoritative press campaigns that position founders as industry benchmark leaders.
+            <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
+              We engineer strategic media coverage, secure high-fashion editorials, and manage public reputations for elite actors, actresses, and models worldwide.
             </p>
 
-            <div className="mt-10">
+            <div className="mt-10 flex items-center justify-center gap-4">
               <Button
                 variant="primary"
-                className="bg-[#0A0A0A] text-white hover:bg-transparent hover:text-[#0A0A0A] uppercase text-xs tracking-wider"
+                className="bg-[#0A0A0A] text-white hover:bg-[#E38900] transition-colors uppercase text-xs tracking-wider"
                 onClick={() => window.location.href = "/contact"}
               >
-                Submit Pitch Request <Send className="w-4 h-4 text-[#E38900]" />
+                Submit Pitch Request <Send className="w-4 h-4 ml-2" />
+              </Button>
+              <Button
+                variant="ghost"
+                className="border-[#0A0A0A]/20 text-[#0A0A0A] hover:bg-[#0A0A0A]/5 uppercase text-xs tracking-wider"
+                onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
+              >
+                Explore Capabilities
               </Button>
             </div>
           </div>
         </section>
 
         {/* Capabilities Sliding Tab Deck */}
-        <section className="relative w-full py-24 md:py-36 bg-neutral-950 text-white overflow-hidden">
+        <section id="capabilities" className="relative w-full py-24 md:py-36 bg-neutral-950 text-white overflow-hidden">
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="dark" className="mb-4 border-neutral-800 bg-neutral-900">
@@ -170,24 +185,24 @@ export default function PrManagementPage() {
         {/* Newspaper Bold Stats */}
         <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div>
-              <span className="font-anton text-6xl font-black text-[#E38900] tracking-tight">150+</span>
-              <h4 className="mt-3 text-xs font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <FileText className="w-4 h-4 text-[#E38900]" /> Editorial Placements
+            <div className="group">
+              <span className="font-anton text-6xl md:text-8xl font-black text-[#E38900] tracking-tight group-hover:scale-110 transition-transform inline-block">150+</span>
+              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
+                <Camera className="w-4 h-4 text-[#E38900]" /> Red Carpet Events
               </h4>
             </div>
 
-            <div>
-              <span className="font-anton text-6xl font-black text-[#E38900] tracking-tight">85%</span>
-              <h4 className="mt-3 text-xs font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <CheckCircle className="w-4 h-4 text-[#E38900]" /> Pitch Capture Rate
+            <div className="group">
+              <span className="font-anton text-6xl md:text-8xl font-black text-[#E38900] tracking-tight group-hover:scale-110 transition-transform inline-block">85%</span>
+              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
+                <CheckCircle className="w-4 h-4 text-[#E38900]" /> Casting Success Rate
               </h4>
             </div>
 
-            <div>
-              <span className="font-anton text-6xl font-black text-[#CD0140] tracking-tight">12M+</span>
-              <h4 className="mt-3 text-xs font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <Award className="w-4 h-4 text-[#CD0140]" /> Reader Reach Pool
+            <div className="group">
+              <span className="font-anton text-6xl md:text-8xl font-black text-[#CD0140] tracking-tight group-hover:scale-110 transition-transform inline-block">50+</span>
+              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
+                <Award className="w-4 h-4 text-[#CD0140]" /> Global Brand Deals
               </h4>
             </div>
           </div>
@@ -203,7 +218,7 @@ export default function PrManagementPage() {
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Don't leave your public image to chance. Let our elite media placement desk establish your market authority.
+              Don't leave your public image to chance. Let our elite talent management desk establish your star power.
             </p>
             <div className="mt-10">
               <Button

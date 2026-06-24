@@ -15,7 +15,7 @@ const PARALLAX_BLOCKS = [
     title: "Cinematic Visual Essays",
     tag: "NARRATIVE",
     desc: "We weave brand stories into short, narrative-driven visual essays. We focus on natural lighting, raw human interactions, and authentic dialogue structures.",
-    image: "/images/team_story.png",
+    image: "/team.jpg",
     speed: 30
   },
   {
