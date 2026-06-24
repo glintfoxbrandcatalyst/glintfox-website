@@ -27,7 +27,7 @@ const LINES = [
       { text: "DESIGN,", highlight: true }
     ]
   },
-  
+
 ]
 
 export default function ScrollTextReveal() {
@@ -61,7 +61,7 @@ export default function ScrollTextReveal() {
       if (spans && spans.length > 0) {
         spans.forEach((span, index) => {
           const isHighlight = span.classList.contains("highlight")
-          
+
           tl.to(span, {
             opacity: 1,
             color: isHighlight ? "#6366F1" : "#0A0A0A", // Violet highlight or solid black
@@ -79,23 +79,16 @@ export default function ScrollTextReveal() {
 
   if (!isMounted) {
     return (
-      <section className="relative w-full py-32 md:py-48 lg:py-56 bg-[#FAF9F6] flex items-center justify-center px-6 md:px-12">
-        <div className="w-full max-w-[1400px] mx-auto text-center">
-          <div className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-col gap-2 md:gap-4 justify-center items-center w-full">
-            {LINES.map((line, lineIdx) => (
-              <div
-                key={lineIdx}
-                className="flex flex-wrap sm:flex-nowrap justify-center w-full text-center"
+      <section className="relative w-full py-16 md:py-24 lg:py-32 bg-[#FAF9F6] flex items-center justify-center px-6 md:px-12">
+        <div className="w-full max-w-[1400px] mx-auto flex justify-center text-center">
+          <div className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-wrap justify-center items-center w-full max-w-6xl">
+            {LINES.flatMap(line => line.words).map((word, wordIdx) => (
+              <span
+                key={wordIdx}
+                className="inline-block mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2 text-[#0A0A0A] opacity-15"
               >
-                {line.words.map((word, wordIdx) => (
-                  <span
-                    key={wordIdx}
-                    className="inline-block mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2 text-[#0A0A0A] opacity-15"
-                  >
-                    {word.text}
-                  </span>
-                ))}
-              </div>
+                {word.text}
+              </span>
             ))}
           </div>
         </div>
@@ -106,7 +99,7 @@ export default function ScrollTextReveal() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full py-32 md:py-48 lg:py-26 bg-[#FAF9F6] overflow-hidden flex items-center justify-center px-6 md:px-12"
+      className="relative w-full py-6 md:py-24 lg:py-32 bg-[#FAF9F6] overflow-hidden flex items-center justify-center px-6 md:px-12"
       style={{
         backgroundImage: `
           radial-gradient(circle at center, transparent 40%, #FAF9F6 95%),
@@ -117,38 +110,30 @@ export default function ScrollTextReveal() {
         backgroundPosition: "center center",
       }}
     >
-      <div className="w-full max-w-[1400px] mx-auto text-center z-10">
+      <div className="w-full max-w-[1400px] mx-auto flex justify-center text-center z-10">
         <div
           ref={textRef}
-          className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-col gap-2 md:gap-4 justify-center items-center w-full"
+          className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-wrap justify-center items-center w-full max-w-6xl"
         >
-          {LINES.map((line, lineIdx) => (
-            <div
-              key={lineIdx}
-              className="flex flex-wrap sm:flex-nowrap justify-center w-full text-center"
+          {LINES.flatMap(line => line.words).map((word, wordIdx) => (
+            <span
+              key={wordIdx}
+              className="inline-block whitespace-nowrap mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2"
             >
-              {line.words.map((word, wordIdx) => (
+              {word.text.split("").map((char, charIdx) => (
                 <span
-                  key={wordIdx}
-                  className="inline-block whitespace-nowrap mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2"
+                  key={charIdx}
+                  className={`reveal-letter inline-block opacity-0 text-[#0A0A0A] select-none ${word.highlight ? "highlight" : ""
+                    }`}
+                  style={{
+                    transformStyle: "preserve-3d",
+                    willChange: "opacity, color",
+                  }}
                 >
-                  {word.text.split("").map((char, charIdx) => (
-                    <span
-                      key={charIdx}
-                      className={`reveal-letter inline-block opacity-0 text-[#0A0A0A] select-none ${
-                        word.highlight ? "highlight" : ""
-                      }`}
-                      style={{
-                        transformStyle: "preserve-3d",
-                        willChange: "opacity, color",
-                      }}
-                    >
-                      {char}
-                    </span>
-                  ))}
+                  {char}
                 </span>
               ))}
-            </div>
+            </span>
           ))}
         </div>
       </div>

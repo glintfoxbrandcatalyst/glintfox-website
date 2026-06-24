@@ -55,7 +55,7 @@ export function Testimonials() {
     <section
       ref={sectionRef}
       id="testimonials"
-      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-[#0A0A0A]/5 overflow-hidden"
+      className="relative w-full py-4 md:py-20 bg-[#FAF9F6]  overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16">
         {/* Section Header */}
@@ -73,27 +73,27 @@ export function Testimonials() {
       </div>
       {/* Infinite Testimonial Slider */}
       <div className="w-full py-4 overflow-hidden relative">
-        <div className="animate-marquee whitespace-nowrap flex gap-8 select-none">
+        <div className="animate-marquee whitespace-nowrap flex gap-4 sm:gap-8 select-none">
           {/* Testimonials Batch 1 */}
           {TESTIMONIALS.map((t, idx) => (
             <div
               key={`t1-${idx}`}
-              className="inline-block w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-8 md:p-10 rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
+              className="inline-block w-[240px] sm:w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-4 sm:p-8 md:p-10 rounded-xl sm:rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
             >
-              <Quote className="w-8 h-8 text-[#E38900] absolute top-6 right-8 opacity-40" />
-              <p className="text-[#0A0A0A]/80 text-base md:text-lg leading-relaxed mb-6 font-medium italic font-sans">
+              <Quote className="w-4 h-4 sm:w-8 sm:h-8 text-[#E38900] absolute top-4 right-4 sm:top-6 sm:right-8 opacity-40" />
+              <p className="text-[#0A0A0A]/80 text-[12px] sm:text-base md:text-lg leading-relaxed mb-3 sm:mb-6 font-medium italic font-sans">
                 "{t.quote}"
               </p>
-              <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
+              <div className="flex items-center gap-2 sm:gap-4 border-t border-[#0A0A0A]/5 pt-3 sm:pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-[9px] sm:text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
-                  <h4 className="font-display font-black text-[#0A0A0A] leading-none text-base">
+                  <h4 className="font-display font-black text-[#0A0A0A] leading-none text-[12px] sm:text-base">
                     {t.name}
                   </h4>
-                  <span className="text-xs font-semibold text-[#0A0A0A]/40 mt-1 block">
+                  <span className="text-[9px] sm:text-xs font-semibold text-[#0A0A0A]/40 mt-1 block">
                     {t.role}
                   </span>
                 </div>
@@ -104,22 +104,22 @@ export function Testimonials() {
           {TESTIMONIALS.map((t, idx) => (
             <div
               key={`t2-${idx}`}
-              className="inline-block w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-8 md:p-10 rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
+              className="inline-block w-[240px] sm:w-[380px] md:w-[450px] shrink-0 bg-white border border-[#0A0A0A]/10 p-4 sm:p-8 md:p-10 rounded-xl sm:rounded-3xl relative shadow-sm hover:border-[#0A0A0A]/20 transition-colors whitespace-normal"
             >
-              <Quote className="w-8 h-8 text-[#E38900] absolute top-6 right-8 opacity-40" />
-              <p className="text-[#0A0A0A]/80 text-base md:text-lg leading-relaxed mb-6 font-medium italic font-sans">
+              <Quote className="w-4 h-4 sm:w-8 sm:h-8 text-[#E38900] absolute top-4 right-4 sm:top-6 sm:right-8 opacity-40" />
+              <p className="text-[#0A0A0A]/80 text-[12px] sm:text-base md:text-lg leading-relaxed mb-3 sm:mb-6 font-medium italic font-sans">
                 "{t.quote}"
               </p>
-              <div className="flex items-center gap-4 border-t border-[#0A0A0A]/5 pt-4">
+              <div className="flex items-center gap-2 sm:gap-4 border-t border-[#0A0A0A]/5 pt-3 sm:pt-4">
                 {/* Avatar Placeholder */}
-                <div className="w-12 h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-sm">
+                <div className="w-8 h-8 sm:w-12 sm:h-12 rounded-full bg-[#0A0A0A] text-[#E38900] flex items-center justify-center font-display font-black text-[9px] sm:text-sm">
                   {t.name.split(" ").map((n) => n[0]).join("")}
                 </div>
                 <div>
-                  <h4 className="font-display font-black text-[#0A0A0A] leading-none text-base">
+                  <h4 className="font-display font-black text-[#0A0A0A] leading-none text-[12px] sm:text-base">
                     {t.name}
                   </h4>
-                  <span className="text-xs font-semibold text-[#0A0A0A]/40 mt-1 block">
+                  <span className="text-[9px] sm:text-xs font-semibold text-[#0A0A0A]/40 mt-1 block">
                     {t.role}
                   </span>
                 </div>

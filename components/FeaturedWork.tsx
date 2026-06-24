@@ -1,14 +1,8 @@
 "use client"
-import React, { useEffect, useRef, useState } from "react"
+import React, { useState } from "react"
 import Image from "next/image"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { ArrowUpRight } from "lucide-react"
-
-if (typeof window !== "undefined") {
-  gsap.registerPlugin(ScrollTrigger)
-}
 
 const PROJECTS = [
   {
@@ -44,49 +38,16 @@ const PROJECTS = [
 ]
 
 export function FeaturedWork() {
-  const sectionRef = useRef<HTMLDivElement>(null)
-  const headerRef = useRef<HTMLDivElement>(null)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-    const handleResize = () => setIsMobile(window.innerWidth < 768)
-    window.addEventListener("resize", handleResize)
-    return () => window.removeEventListener("resize", handleResize)
-  }, [])
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Heading reveal
-      gsap.fromTo(
-        headerRef.current,
-        { y: 50, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: headerRef.current,
-            start: "top 80%",
-            toggleActions: "play none none none",
-          },
-        }
-      )
-    }, sectionRef)
-    return () => ctx.revert()
-  }, [])
 
   return (
     <section
-      ref={sectionRef}
       id="work"
-      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-[#0A0A0A]/5 px-6 md:px-12"
+      className="relative w-full py-14 md:py-26 bg-[#FAF9F6] border-t border-[#0A0A0A]/5 px-6 md:px-12"
     >
       <div className="max-w-7xl mx-auto">
         {/* Section Header */}
-        <div ref={headerRef} className="max-w-3xl mb-16 md:mb-24">
+        <div className="max-w-3xl mb-16 md:mb-24">
           <Badge variant="accent" className="mb-4">
             Featured Cases
           </Badge>
@@ -116,13 +77,11 @@ export function FeaturedWork() {
                 key={idx}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className={`relative rounded-[32px] overflow-hidden cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col group ${isMobile ? "h-[450px]" : "h-full"}`}
+                className={`relative rounded-[32px] overflow-hidden cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col group h-[480px] md:h-full flex-none md:[flex-grow:var(--fg)] md:flex-shrink md:basis-0`}
                 style={{
-                  flexGrow: isMobile ? 0 : flexGrow,
-                  flexShrink: isMobile ? 0 : 1,
-                  flexBasis: isMobile ? "auto" : "0%",
+                  "--fg": flexGrow,
                   willChange: "flex-grow",
-                }}
+                } as React.CSSProperties}
               >
                 {/* Background Image */}
                 <div className="absolute inset-0 z-0">
@@ -143,7 +102,7 @@ export function FeaturedWork() {
                 </div>
 
                 {/* Top Header Row */}
-                <div className="absolute top-0 left-0 right-0 p-6 md:p-8 flex justify-between items-center z-10 pointer-events-none">
+                <div className="w-full p-6 md:p-8 flex justify-between items-start z-10 pointer-events-none shrink-0">
                   <div className="drop-shadow-md">
                     {proj.headerType === "script" && (
                       <span className="font-serif italic capitalize text-white text-3xl md:text-4.5xl font-light">
@@ -183,7 +142,7 @@ export function FeaturedWork() {
                       return (
                         <span
                           key={pIdx}
-                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${isFirst || isMobile || isHovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none"
+                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${isFirst || isHovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none max-md:opacity-100 max-md:translate-x-0 max-md:pointer-events-auto"
                             }`}
                         >
                           {pill}
@@ -200,9 +159,9 @@ export function FeaturedWork() {
 
                     {/* Expandable Text Body */}
                     <div
-                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isHovered || isMobile
+                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isHovered
                           ? "max-h-[150px] opacity-90 mt-3 translate-y-0"
-                          : "max-h-0 opacity-0 mt-0 translate-y-2 pointer-events-none"
+                          : "max-h-0 opacity-0 mt-0 translate-y-2 pointer-events-none max-md:max-h-[150px] max-md:opacity-90 max-md:mt-3 max-md:translate-y-0 max-md:pointer-events-auto"
                         }`}
                       style={{ willChange: "max-height, opacity, transform" }}
                     >

@@ -51,7 +51,7 @@ export function WhyUs() {
     <section
       ref={sectionRef}
       id="why-us"
-      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-[#0A0A0A]/5 px-6 md:px-12"
+      className="relative w-full py-6 md:py-10 bg-[#FAF9F6] px-6 md:px-12"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
         {/* Left Column: Sticky Title */}

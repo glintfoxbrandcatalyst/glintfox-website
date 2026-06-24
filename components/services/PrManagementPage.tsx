@@ -53,11 +53,11 @@ export default function PrManagementPage() {
           
           <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
             {/* Top Date Banner */}
-            <div className="w-full max-w-4xl flex justify-between items-center border-b-2 border-double border-[#0A0A0A]/20 pb-2 mb-12 text-[10px] md:text-xs font-bold tracking-widest font-sans text-[#0A0A0A]/60 uppercase">
+            {/* <div className="w-full max-w-4xl flex justify-between items-center border-b-2 border-double border-[#0A0A0A]/20 pb-2 mb-12 text-[10px] md:text-xs font-bold tracking-widest font-sans text-[#0A0A0A]/60 uppercase">
               <span>GLINTFOX AUTHORITY REPORT</span>
               <span>VOL. 09 // NO. 24</span>
               <span>LONDON — NEW YORK</span>
-            </div>
+            </div> */}
 
             <Badge variant="outline" className="mb-6 border-[#0A0A0A]/20 text-[#0A0A0A] bg-white/50 backdrop-blur-md">
               Talent PR & Management

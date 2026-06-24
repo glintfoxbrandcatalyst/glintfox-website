@@ -222,7 +222,7 @@ export function Services() {
     return (
       <motion.div
         whileHover={{ scale: 1.1, rotate: 2 }}
-        className="w-12 h-7 sm:w-16 sm:h-9 md:w-20 md:h-11 rounded-full overflow-hidden border border-black/10 shadow-sm mx-2 sm:mx-3 flex-shrink-0 select-none self-center bg-neutral-100 cursor-pointer hidden sm:flex"
+        className="w-10 h-6 sm:w-16 sm:h-9 md:w-20 md:h-11 rounded-full overflow-hidden border border-black/10 shadow-sm mx-1 sm:mx-3 flex-shrink-0 select-none self-center bg-neutral-100 cursor-pointer flex"
       >
         <img
           src={src}
@@ -236,7 +236,7 @@ export function Services() {
   return (
     <section
       id="services"
-      className="relative w-full py-24 md:py-36 bg-[#FAF9F6] overflow-hidden px-4 sm:px-6 md:px-12 border-t border-black/5"
+      className="relative w-full py-14 md:py-16 bg-[#FAF9F6] overflow-hidden px-4 sm:px-6 md:px-12 border-t border-black/5"
     >
       <div className="max-w-7xl mx-auto flex flex-col items-center">
         {/* Header Block */}
@@ -257,16 +257,16 @@ export function Services() {
         </div>
 
         {/* Kinetic Typographic Stack */}
-        <div className="w-full flex flex-col gap-0 items-center">
+        <div className="w-full flex flex-col gap-2 sm:gap-0 items-center">
           {/* Row 1 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("IDENTITY")}
             {renderServiceText("brand-design", "Branding & Design")}
             {renderParenthesisTag("CREATIVE")}
           </div>
 
           {/* Row 2 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("ENGINEERING")}
             {renderServiceText("web-development", "Website Development")}
             {renderRowDividerImage("/images/strategy.png")}
@@ -275,19 +275,19 @@ export function Services() {
           </div>
 
           {/* Row 3 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("GROWTH")}
             {renderServiceText("social-media", "Social Media Marketing")}
           </div>
 
           {/* Row 4 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderServiceText("pr-management", "PR Management")}
             {renderParenthesisTag("INFLUENCE")}
           </div>
 
           {/* Row 5 */}
-          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-2 sm:gap-x-4 gap-y-2 text-center w-full max-w-6xl">
+          <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("CINEMA")}
             {renderServiceText("cinematography", "Cinematography")}
             {renderRowDividerImage("/images/ai.png")}
