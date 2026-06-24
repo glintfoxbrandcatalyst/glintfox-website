@@ -27,13 +27,7 @@ export function ContactBanner() {
       <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#E38900]/5 rounded-full blur-[100px] pointer-events-none z-0" /> */}
       <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
         {/* Left Side: Call to Action */}
-        <motion.div
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-1 lg:col-span-6"
-        >
+        <div className="col-span-1 lg:col-span-6">
           <Badge variant="outline" className="mb-4 border-black/10 text-[#0a0a0a]/60 bg-white font-mono tracking-widest text-[10px] uppercase px-4 py-1.5">
             Connect
           </Badge>
@@ -62,15 +56,9 @@ export function ContactBanner() {
               </span>
             </div>
           </div>
-        </motion.div>
+        </div>
         {/* Right Side: Form Card */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="col-span-1 lg:col-span-6 bg-white/40 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 md:p-12 rounded-3xl"
-        >
+        <div className="col-span-1 lg:col-span-6 bg-white/40 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 md:p-12 rounded-3xl">
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
               <motion.form
@@ -172,7 +160,7 @@ export function ContactBanner() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

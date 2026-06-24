@@ -18,7 +18,6 @@ export default function Home() {
       {/* Main Sections */}
       <main className="flex-grow">
 
-
         {/* Hero Section */}
         <Hero />
 
@@ -39,18 +38,18 @@ export default function Home() {
         {/* Carousel Section */}
         <Carousel />
 
-        {/* Stats Section */}
-        {/* <Stats /> */}
         {/* Featured Case Studies */}
         <FeaturedWork />
-        {/* Why Us Section */}
-        {/* <ScrollTiltedZoomGallery /> */}
 
+        {/* Why Us Section */}
         <WhyUs />
+
         {/* Testimonials Slider */}
         <Testimonials />
+
         {/* Interactive Contact Banner */}
         <ContactBanner />
+        
       </main>
     </div>
   )

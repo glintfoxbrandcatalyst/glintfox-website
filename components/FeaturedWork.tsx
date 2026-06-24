@@ -102,25 +102,25 @@ export function FeaturedWork() {
         </div>
 
         {/* Horizontal Accordion Layout */}
-        <div className="flex flex-col md:flex-row gap-6 w-full min-h-[500px] md:h-[620px] items-stretch">
+        <div className="flex flex-col md:flex-row gap-6 w-full md:h-[620px] items-stretch">
           {PROJECTS.map((proj, idx) => {
             const isHovered = hoveredIndex === idx
             const flexGrow = hoveredIndex === null
               ? 1
               : isHovered
-                ? (isMobile ? 1.5 : 2.2)
-                : (isMobile ? 0.8 : 0.6)
+                ? 2.2
+                : 0.6
 
             return (
               <div
                 key={idx}
                 onMouseEnter={() => setHoveredIndex(idx)}
                 onMouseLeave={() => setHoveredIndex(null)}
-                className="relative rounded-[32px] overflow-hidden cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col group"
+                className={`relative rounded-[32px] overflow-hidden cursor-pointer transition-[flex-grow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] select-none bg-[#0A0A0A] border border-[#0A0A0A]/5 shadow-sm flex flex-col group ${isMobile ? "h-[450px]" : "h-full"}`}
                 style={{
-                  flexGrow: flexGrow,
-                  flexShrink: 1,
-                  flexBasis: "0%",
+                  flexGrow: isMobile ? 0 : flexGrow,
+                  flexShrink: isMobile ? 0 : 1,
+                  flexBasis: isMobile ? "auto" : "0%",
                   willChange: "flex-grow",
                 }}
               >
@@ -183,7 +183,7 @@ export function FeaturedWork() {
                       return (
                         <span
                           key={pIdx}
-                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${isFirst ? "opacity-100" : isHovered ? "opacity-100 translate-x-0" : "md:opacity-0 md:-translate-x-2 md:pointer-events-none"
+                          className={`px-3.5 py-1.5 text-xs font-semibold rounded-full border border-white/10 bg-white/10 backdrop-blur-md text-white transition-all duration-500 whitespace-nowrap ${isFirst || isMobile || isHovered ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-2 pointer-events-none"
                             }`}
                         >
                           {pill}
@@ -200,8 +200,8 @@ export function FeaturedWork() {
 
                     {/* Expandable Text Body */}
                     <div
-                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isHovered
-                          ? "max-h-[120px] opacity-90 mt-3 translate-y-0"
+                      className={`transition-[max-height,opacity,transform,margin-top] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] overflow-hidden ${isHovered || isMobile
+                          ? "max-h-[150px] opacity-90 mt-3 translate-y-0"
                           : "max-h-0 opacity-0 mt-0 translate-y-2 pointer-events-none"
                         }`}
                       style={{ willChange: "max-height, opacity, transform" }}
