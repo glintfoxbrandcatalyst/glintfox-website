@@ -6,7 +6,7 @@ import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Terminal, Shield, Cpu, Code2, Layers, Search, Sparkles, ChevronRight } from "lucide-react"
+import { Terminal, Shield, Cpu, Code2, Layers, Search, Sparkles, ChevronRight, ShoppingCart, Smartphone } from "lucide-react"
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -37,14 +37,14 @@ const PANELS = [
   },
   {
     id: "cms",
-    title: "Headless Content Management",
+    title: "WordPress Content Management",
     icon: Layers,
-    desc: "Decouple your content from presentation. We build clean architectures integrating sanity, Strapi, or Contentful so your marketing teams edit effortlessly without breaking layouts.",
-    code: `const headless = {
-  api: "GraphQL",
-  cms: "Sanity.io",
-  revalidation: "On-Demand",
-  editorAccess: "Granted"
+    desc: "Empower your team with custom-built WordPress solutions. We develop robust, secure, and highly optimized WordPress themes and plugins tailored specifically to your business needs.",
+    code: `const wordpress = {
+  architecture: "Custom Theme",
+  cms: "WordPress",
+  performance: "Optimized",
+  editorAccess: "Full Control"
 };`
   },
   {
@@ -58,16 +58,43 @@ const PANELS = [
   sitemapAuto: true,
   robotIndex: "follow"
 };`
+  },
+  {
+    id: "ecommerce",
+    title: "Shopify & E-Commerce",
+    icon: ShoppingCart,
+    desc: "We build scalable, conversion-optimized e-commerce platforms using Shopify Plus and custom headless storefronts, turning browsers into buyers.",
+    code: `const ecommerce = {
+  platform: "Shopify Plus",
+  architecture: "Headless",
+  conversionRate: "Optimized",
+  payments: "Integrated"
+};`
+  },
+  {
+    id: "mobile",
+    title: "Mobile App Engineering",
+    icon: Smartphone,
+    desc: "From iOS to Android, we engineer seamless mobile experiences using modern frameworks, ensuring high performance and native feel across all devices.",
+    code: `const mobile = {
+  platforms: ["iOS", "Android"],
+  frameworks: ["React Native", "Flutter"],
+  performance: "Native-like",
+  updates: "Over-the-Air"
+};`
   }
 ]
 
 const TECH_STACK = [
-  { name: "Next.js 16", type: "Framework" },
-  { name: "React 19", type: "UI Library" },
+  { name: "Next.js 16", type: "Web Framework" },
+  { name: "React Native / Flutter", type: "Mobile Apps" },
+  { name: "Shopify Plus", type: "E-Commerce" },
   { name: "Tailwind CSS v4", type: "Styling" },
+  { name: "WordPress", type: "CMS" },
   { name: "TypeScript", type: "Types" },
-  { name: "GSAP / Framer Motion", type: "Animation" },
-  { name: "Lenis", type: "Smooth Scroll" }
+  { name: "React 19", type: "UI Library" },
+  { name: "GSAP / Motion", type: "Animation" },
+  { name: "Node.js", type: "Backend" }
 ]
 
 export default function WebDevelopmentPage() {
@@ -79,12 +106,12 @@ export default function WebDevelopmentPage() {
   useEffect(() => {
     const code = `{
   "agency": "Glintfox",
-  "service": "Engineering",
-  "tech": ["NextJS", "React19", "Tailwind4"],
-  "core_web_vitals": {
-    "LCP": "0.6s",
-    "FID": "12ms",
-    "CLS": 0.01
+  "service": "Engineering & Apps",
+  "capabilities": ["Web", "Shopify", "Mobile", "CMS"],
+  "core_metrics": {
+    "speed": "100/100",
+    "conversion": "Maximized",
+    "scalability": "Infinite"
   },
   "optimization": "Scale_Ready"
 }`
@@ -144,7 +171,7 @@ export default function WebDevelopmentPage() {
               </h1>
 
               <p className="mt-6 text-sm md:text-base text-gray-400 leading-relaxed font-sans font-semibold max-w-lg">
-                We build headless, custom-engineered React web systems with clean layout structure, lightning-fast Core Web Vitals, and secure cloud pipelines. We don't do generic web design. We build high-conversion engines.
+                We build high-performance React web systems, scalable Shopify e-commerce platforms, custom WordPress architectures, and seamless mobile applications. We don't do generic design—we build high-conversion engines across all platforms.
               </p>
 
               <div className="mt-8 flex items-center gap-4">
@@ -318,13 +345,13 @@ export default function WebDevelopmentPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-none font-anton">
-              BUILD FUTURE WEB <br />
+              BUILD FUTURE DIGITAL <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #E38900" }}>
                 EXPERIENCES TODAY.
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-gray-400 font-sans max-w-md font-semibold leading-relaxed">
-              Don't settle for slow loading speeds and obsolete templates. Code custom-engineered React platforms built to scale.
+              Don't settle for slow loading speeds and obsolete templates. Code custom-engineered platforms, mobile apps, and Shopify experiences built to scale.
             </p>
             <div className="mt-10">
               <Button
