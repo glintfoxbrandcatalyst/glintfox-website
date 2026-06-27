@@ -20,7 +20,7 @@ export function ContactBanner() {
   return (
     <section
       id="contact"
-      className="relative w-full pb-14 md:pb-20 md:pt-10 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden px-6 md:px-12"
+      className="relative w-full pb-14 md:pb-20 md:pt-10 bg-[#FAF9F6] text-[#0A0A0A] px-6 md:px-12"
     >
       {/* Decorative gradient overlay */}
       {/* <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#E38900]/10 rounded-full blur-[150px] pointer-events-none z-0" />
@@ -58,7 +58,7 @@ export function ContactBanner() {
           </div>
         </div>
         {/* Right Side: Form Card */}
-        <div className="col-span-1 lg:col-span-6 bg-white/40 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 md:p-12 rounded-3xl">
+        <div className="col-span-1 lg:col-span-6 bg-white/40 backdrop-blur-md md:backdrop-blur-xl border border-white shadow-[0_8px_30px_rgb(0,0,0,0.06)] p-8 md:p-12 rounded-3xl">
           <AnimatePresence mode="wait">
             {!isSubmitted ? (
               <motion.form

@@ -10,7 +10,7 @@ export const metadata = {
 
 export default function ContactPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-[100dvh] w-full flex flex-col bg-[#FAF9F6] selection:bg-[#E38900]/30 selection:text-[#0A0A0A] overflow-x-clip">
       {/* Main Sections */}
       <main className="flex-grow pt-24 md:pt-32">
 
@@ -18,7 +18,7 @@ export default function ContactPage() {
         <ContactBanner />
 
         {/* Embedded Map Section */}
-        <section className="relative w-full  pb-20 md:pb-28 bg-[#FAF9F6] text-[#0A0A0A]overflow-hidden px-6">
+        <section className="relative w-full pb-20 md:pb-28 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden px-6">
           <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-[#E38900]/5 rounded-full blur-[100px] pointer-events-none z-0" />
 
           <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
