@@ -65,7 +65,7 @@ export default function PrManagementPage() {
 
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-6xl mix-blend-multiply">
               Command <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "2px #0A0A0A" }}>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
                 The Spotlight.
               </span>
             </h1>
@@ -74,17 +74,17 @@ export default function PrManagementPage() {
               We engineer strategic media coverage, secure high-fashion editorials, and manage public reputations for elite actors, actresses, and models worldwide.
             </p>
 
-            <div className="mt-10 flex items-center justify-center gap-4">
+            <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
               <Button
                 variant="primary"
-                className="bg-[#0A0A0A] text-white hover:bg-[#E38900] transition-colors uppercase text-xs tracking-wider"
+                className="w-full md:w-auto bg-[#0A0A0A] text-white hover:bg-[#E38900] transition-colors uppercase text-xs tracking-wider"
                 onClick={() => window.location.href = "/contact"}
               >
                 Submit Pitch Request <Send className="w-4 h-4 ml-2" />
               </Button>
               <Button
                 variant="ghost"
-                className="border-[#0A0A0A]/20 text-[#0A0A0A] hover:bg-[#0A0A0A]/5 uppercase text-xs tracking-wider"
+                className="w-full md:w-auto border-[#0A0A0A]/20 text-[#0A0A0A] hover:bg-[#0A0A0A]/5 uppercase text-xs tracking-wider"
                 onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Explore Capabilities
@@ -106,7 +106,7 @@ export default function PrManagementPage() {
             </div>
 
             {/* Tab Selection */}
-            <div className="flex border-b border-neutral-800 justify-center gap-4 md:gap-8 mb-12">
+            <div className="flex border-b border-neutral-800 justify-center gap-4 md:gap-8 mb-12 flex-wrap md:flex-nowrap">
               {TABS.map((tab) => {
                 const Icon = tab.icon
                 const isActive = activeTab === tab.id

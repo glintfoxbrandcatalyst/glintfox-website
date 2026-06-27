@@ -149,15 +149,9 @@ export function Navbar() {
 
   return (
     <>
-      <div className="fixed top-0 left-0 right-0 z-50 flex justify-center px-4 md:px-8">
-        <motion.div
+      <div className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4 md:px-8">
+        <div
           ref={navbarRef}
-          initial={{ y: -50, opacity: 0 }}
-          animate={{
-            y: 24,
-            opacity: 1,
-          }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
           className="w-full max-w-5xl rounded-full p-[1.2px] relative flex items-center justify-center transition-all duration-300"
         // style={{
         //   boxShadow: "0 0 2px rgba(0, 186, 245, 0.5), 0 0 2px 0px rgb(205, 1, 64), 0 0px 2px 0px rgb(227, 137, 0)",
@@ -197,7 +191,7 @@ export function Navbar() {
               />
             </Link>
             {/* Desktop Nav Links */}
-            <div className="hidden md:flex items-center gap-2 relative">
+            <div className="hidden lg:flex items-center gap-2 relative">
               {/* Nav Links */}
               {NAV_LINKS.map((link, idx) => {
                 const isActive = pathname === link.href
@@ -228,7 +222,7 @@ export function Navbar() {
               <Button
                 variant="primary"
                 size="sm"
-                className="hidden md:inline-flex"
+                className="hidden lg:inline-flex"
                 onClick={() => {
                   router.push("/contact")
                 }}
@@ -238,7 +232,7 @@ export function Navbar() {
               {/* Mobile Hamburger Menu */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="md:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
+                className="lg:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
                 aria-label="Open menu"
               >
                 <Menu className="w-6 h-6 text-[#0A0A0A]" />
@@ -290,7 +284,7 @@ export function Navbar() {
               </motion.div>
             )}
           </AnimatePresence>
-        </motion.div>
+        </div>
       </div>
       {/* Mobile Drawer */}
       <Sheet isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)}>
