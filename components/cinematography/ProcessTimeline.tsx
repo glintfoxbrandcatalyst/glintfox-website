@@ -112,7 +112,7 @@ export default function ProcessTimeline() {
                   gsap.fromTo(
                     giantNum,
                     { y: 10, opacity: 0 },
-                    { y: 0, opacity: 0.03, duration: 0.25 }
+                    { y: 0, opacity: 0.20, duration: 0.25 }
                   )
                 },
               })
@@ -202,7 +202,7 @@ export default function ProcessTimeline() {
           <div className="relative flex items-center justify-center">
             <span
               ref={giantNumberRef}
-              className="font-anton text-[22vw] leading-none text-[#0a0a0a] opacity-[0.03] tracking-tighter"
+              className="font-anton text-[22vw] leading-none text-[#0a0a0a] opacity-20 tracking-tighter"
             >
               01
             </span>
