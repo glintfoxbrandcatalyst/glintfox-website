@@ -51,7 +51,7 @@ const SERVICES_DATA = [
     tag: "INFLUENCE",
     image: "/images/seo.png",
     hoverTitle: "Command Press",
-    gradient: "from-[#99E4FF] to-[#E38900]",
+    gradient: "from-[#FFCE7A] to-[#E38900]",
     hoverColor: "#E38900",
   },
   {
