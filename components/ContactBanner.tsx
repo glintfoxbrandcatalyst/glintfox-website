@@ -36,7 +36,7 @@ export function ContactBanner() {
             <span className="text-[#E38900]">Your Strategy.</span>
           </h2>
           <p className="text-[#0A0A0A]/70 text-lg leading-relaxed font-sans max-w-lg mb-8 font-medium">
-            Book a complimentary 30-minute growth audit with our lead architects. We'll analyze your search visibility, competitor ad spent, and conversion leaks. No obligations, pure value.
+            Reach out to our experts and discover how we can elevate your brand's digital presence. We're ready to discuss your goals, tackle your challenges, and create a tailored strategy for growth.
           </p>
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
@@ -44,7 +44,7 @@ export function ContactBanner() {
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A]/80">
-                100% Custom Competitor Insights
+                Strategic Brand Scaling
               </span>
             </div>
             <div className="flex items-center gap-3">
@@ -52,7 +52,7 @@ export function ContactBanner() {
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A]/80">
-                Detailed SEO Action Blueprint
+                Data-Driven Execution
               </span>
             </div>
           </div>
