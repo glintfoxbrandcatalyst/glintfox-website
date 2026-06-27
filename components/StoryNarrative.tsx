@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react"
 
 export default function StoryNarrative() {
   return (
-    <section className="w-full py-24 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden">
+    <section className="w-full py-10 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16 md:gap-24">
 
         {/* Section 1: The Hook */}

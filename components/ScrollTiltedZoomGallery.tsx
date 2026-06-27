@@ -90,28 +90,20 @@ export default function ScrollTiltedZoomGallery() {
   }, [])
 
   useEffect(() => {
-    if (!isMounted) return
+    if (!isMounted || isMobile) return
 
     const mm = gsap.matchMedia()
 
     mm.add({
-      isMobile: "(max-width: 767px)",
       isDesktop: "(min-width: 768px)"
-    }, (context) => {
-      const { isMobile } = context.conditions as { isMobile: boolean }
-
+    }, () => {
       // Set initial states for all cards dynamically
       LOOP_IMAGES.forEach((_, idx) => {
         const card = cardsRef.current[idx]
         if (!card) return
-        const config = getCardConfig(idx, ZOOM_INDEX, isMobile)
+        const config = getCardConfig(idx, ZOOM_INDEX, false)
 
-        let initialX = 0
-        if (!isMobile) {
-          initialX = (idx - ZOOM_INDEX) * 300 // tighter spacing to reduce the gap
-        } else {
-          initialX = (idx - ZOOM_INDEX) * 120
-        }
+        let initialX = (idx - ZOOM_INDEX) * 300 // tighter spacing to reduce the gap
 
         gsap.set(card, {
           x: initialX,
@@ -124,9 +116,9 @@ export default function ScrollTiltedZoomGallery() {
 
       // Set initial transform of the track to tilt it and offset to the right
       gsap.set(trackRef.current, {
-        rotate: isMobile ? -3 : -5,
+        rotate: -5,
         scale: 1.05,
-        x: isMobile ? 800 : 1000, // offset further to allow more horizontal scroll of loop images
+        x: 1000,
       })
 
       // 1. Master timeline pinned to containerRef
@@ -206,31 +198,31 @@ export default function ScrollTiltedZoomGallery() {
       // STAGE 3: Horizontal Scroll to Panel 1 (55% to 80% of scroll)
       if (zoomCard) {
         tl.to(zoomCard, {
-          x: isMobile ? 0 : "-100vw", // Image slides completely out left
-          y: isMobile ? "-100vh" : 0,
+          x: "-100vw", // Image slides completely out left
+          y: 0,
           duration: 1,
           ease: "power2.inOut"
         }, 2.5)
       }
 
       tl.to(panel1Ref.current, {
-        x: isMobile ? 0 : "-100vw", // slides in from right to cover the full screen
-        y: isMobile ? "-100vh" : 0,
+        x: "-100vw", // slides in from right to cover the full screen
+        y: 0,
         duration: 1,
         ease: "power2.inOut"
       }, 2.5)
 
       // STAGE 4: Horizontal Scroll to Panel 2 (80% to 100% of scroll)
       tl.to(panel1Ref.current, {
-        x: isMobile ? 0 : "-200vw", // slides out left
-        y: isMobile ? "-200vh" : 0,
+        x: "-200vw", // slides out left
+        y: 0,
         duration: 1,
         ease: "power2.inOut"
       }, 3.5)
 
       tl.to(panel2Ref.current, {
-        x: isMobile ? 0 : "-100vw", // slides in from right to cover the full screen
-        y: isMobile ? "-100vh" : 0,
+        x: "-100vw", // slides in from right to cover the full screen
+        y: 0,
         duration: 1,
         ease: "power2.inOut"
       }, 3.5)
@@ -240,7 +232,7 @@ export default function ScrollTiltedZoomGallery() {
     ScrollTrigger.refresh()
 
     return () => mm.revert()
-  }, [isMounted])
+  }, [isMounted, isMobile])
 
   // SSR Fallback (Simple elegant representation before client-side hydration)
   if (!isMounted) {
@@ -259,6 +251,100 @@ export default function ScrollTiltedZoomGallery() {
           />
         </div>
       </section>
+    )
+  }
+
+  if (isMobile) {
+    return (
+      <div className="w-full flex flex-col bg-[#FAF9F6]">
+        {/* Header & Main Image */}
+        <section className="relative w-full py-10 px-6 flex flex-col items-center justify-center">
+          <div className="text-center mb-10">
+            <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-3 block">
+              Our Journey
+            </span>
+            <h2 className="text-4xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
+              The GlintFox <br/><span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Catalyst</span>
+            </h2>
+          </div>
+          <div className="w-full h-[400px] rounded-3xl overflow-hidden relative shadow-lg">
+            <Image
+              src="/images/glintfox_zoom_main.png"
+              alt="GlintFox Catalyst"
+              fill
+              className="object-cover"
+              priority
+            />
+          </div>
+        </section>
+
+        {/* Panel 1 */}
+        <section className="w-full  px-6 py-10">
+          <div className="flex flex-col gap-10">
+            <div>
+              <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+                Milestone 01 / The Genesis
+              </span>
+              <h3 className="font-display font-black text-4xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
+                Forging a <br />
+                New Standard
+              </h3>
+              <p className="text-[#0A0A0A]/80 font-sans text-base leading-relaxed font-medium">
+                GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              <div className="p-6 rounded-3xl bg-neutral-50 border border-black/5 shadow-sm">
+                <h4 className="font-black text-xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
+                <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
+              </div>
+              <div className="p-6 rounded-3xl bg-neutral-50 border border-black/5 shadow-sm">
+                <h4 className="font-black text-xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
+                <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Panel 2 */}
+        <section className="w-full bg-[#0A0A0A] text-white px-6 py-20">
+          <div className="flex flex-col gap-12">
+            <div>
+              <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+                Milestone 02 / The Evolution
+              </span>
+              <h3 className="font-display font-black text-4xl uppercase tracking-tight text-white leading-none mb-6">
+                Scaling to <br />
+                The Apex
+              </h3>
+              <p className="text-white/80 font-sans text-base leading-relaxed mb-8 font-medium">
+                From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
+              </p>
+              <button
+                onClick={() => {
+                  window.location.href = "/services"
+                }}
+                className="px-6 py-4 rounded-full bg-[#E38900] text-[#0A0A0A] font-black text-xs tracking-widest uppercase flex items-center gap-3 w-fit hover:bg-white transition-colors"
+              >
+                Explore Our Services
+                <ArrowUpRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <span className="text-5xl font-black text-white tracking-tighter mb-2 block">$50M+</span>
+                <span className="text-xs font-bold text-[#E38900] uppercase tracking-widest">Client Revenue Generated</span>
+              </div>
+              <div className="p-6 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm">
+                <span className="text-5xl font-black text-white tracking-tighter mb-2 block">Top 1%</span>
+                <span className="text-xs font-bold text-[#E38900] uppercase tracking-widest">SEO Dominance & ROAS</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
     )
   }
 

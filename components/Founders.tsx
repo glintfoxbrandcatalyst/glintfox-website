@@ -23,9 +23,9 @@ const founders = [
 
 export default function Founders() {
   return (
-    <section className="relative w-full py-24 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden border-t border-[#0A0A0A]/5">
+    <section className="relative w-full py-14 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden border-t border-[#0A0A0A]/5">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row justify-between items-end mb-16 md:mb-24 gap-8">
+        <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 md:mb-24 gap-8 text-center md:text-left">
           <div className="max-w-2xl">
             <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
               The Architects

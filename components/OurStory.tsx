@@ -188,7 +188,7 @@ export default function OurStory() {
 
   if (isMobile) {
     return (
-      <section id="our-story" className="relative w-full py-20 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden px-6">
+      <section id="our-story" className="relative w-full pt-20 pb-8 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden px-6">
         <div className="text-center mb-6">
           <span className="text-[10px] font-bold tracking-widest text-[#0A0A0A]/40 uppercase block">
             Get to Know Us
