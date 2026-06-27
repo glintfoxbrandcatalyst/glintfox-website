@@ -36,16 +36,13 @@ export default function OurStory() {
   }, [])
 
   useEffect(() => {
-    if (!isMounted) return
+    if (!isMounted || isMobile) return
 
     const mm = gsap.matchMedia()
 
     mm.add({
-      isMobile: "(max-width: 767px)",
       isDesktop: "(min-width: 768px)"
-    }, (context) => {
-      const { isMobile } = context.conditions as { isMobile: boolean }
-
+    }, () => {
       // Create pinned scroll-scrub timeline
       const tl = gsap.timeline({
         scrollTrigger: {
@@ -63,7 +60,7 @@ export default function OurStory() {
       tl.fromTo(leftTextRef.current,
         { x: 0 },
         {
-          x: isMobile ? "-40vw" : "-45vw",
+          x: "-45vw",
           ease: "none",
         },
         0
@@ -79,7 +76,7 @@ export default function OurStory() {
       tl.fromTo(rightTextRef.current,
         { x: 0 },
         {
-          x: isMobile ? "40vw" : "45vw",
+          x: "45vw",
           ease: "none",
         },
         0
@@ -99,7 +96,7 @@ export default function OurStory() {
       )
 
       // 4. Animate the mask circle (revealing window) from small circle to full size circle
-      const startSize = isMobile ? 50 : 80
+      const startSize = 80
       tl.fromTo(maskCircleRef.current,
         {
           attr: { r: startSize / 2 }
@@ -118,7 +115,7 @@ export default function OurStory() {
       )
 
       // 5. Morph displacement map scale to 0 (dotted circular edge to sharp clean rectangular edges)
-      const startFilterScale = isMobile ? 35 : 65
+      const startFilterScale = 65
       tl.fromTo(displacementRef.current,
         {
           attr: { scale: startFilterScale }
@@ -171,7 +168,7 @@ export default function OurStory() {
     ScrollTrigger.refresh()
 
     return () => mm.revert()
-  }, [isMounted])
+  }, [isMounted, isMobile])
 
   // SSR Fallback (Clean static layout before mounting client-side)
   if (!isMounted) {
@@ -184,6 +181,34 @@ export default function OurStory() {
         </div>
         <div className="flex items-center justify-center font-anton text-[#0A0A0A] text-[12vw] uppercase leading-none select-none">
           OUR STORY
+        </div>
+      </section>
+    )
+  }
+
+  if (isMobile) {
+    return (
+      <section id="our-story" className="relative w-full py-20 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden px-6">
+        <div className="text-center mb-6">
+          <span className="text-[10px] font-bold tracking-widest text-[#0A0A0A]/40 uppercase block">
+            Get to Know Us
+          </span>
+        </div>
+        <div className="flex items-center justify-center font-anton text-[#0A0A0A] text-[16vw] uppercase leading-none select-none mb-10">
+          OUR STORY
+        </div>
+        
+        <div className="w-full h-[50vh] relative rounded-[30px] overflow-hidden shadow-lg mb-10">
+          <Image src="/team.jpg" alt="Our Team" fill className="object-cover" />
+        </div>
+
+        <div className="text-center w-full max-w-md py-6 px-6 shadow-lg shadow-[#4949498e]/20 border border-[#0A0A0A]/10 rounded-[40px] bg-[#FAF9F6] backdrop-blur-sm">
+          <span className="text-[10px] font-bold text-[#0A0A0A]/80 tracking-widest uppercase mb-2 block">
+            Who We Are
+          </span>
+          <p className="text-sm font-semibold text-[#0A0A0A]/80 font-sans leading-relaxed">
+            We are a collective of digital innovators, creative minds, and growth engineers dedicated to scaling your brand momentum and recoding your digital impact.
+          </p>
         </div>
       </section>
     )
