@@ -51,7 +51,7 @@ export const cardsData = [
   },
   {
     id: 4, // Center expanding card
-    src: "/images/card4_earth.png",
+    src: "/image.png",
     alt: "Earth Space",
     width: 410,
     height: 600,
