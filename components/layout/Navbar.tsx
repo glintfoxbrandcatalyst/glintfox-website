@@ -19,38 +19,43 @@ const NAV_LINKS = [
 
 const SERVICES_DROPDOWN_DATA = [
   {
-    title: "Cinematography",
-    description: "Cinematic storytelling, scripting, filming, and production handled end to end.",
+    title: "Video Campaigns & Production",
+    description: "end-to-end ad and brand video creation, from concept to final cut.",
     href: "/services/cinematography",
   },
   {
-    title: "CGI Animation",
-    description: "Premium CGI, 3D motion design, and visual effects to bring your concepts to life.",
+    title: "Cinematography & CGI Production",
+    description: "cinematic film shoots and photorealistic 3D/CGI visuals for premium campaigns.",
     href: "/services/cgi-animation",
   },
   {
-    title: "Branding & Design",
-    description: "Distinct identity creation, brand story architectures, and visual asset rollouts.",
+    title: "Branding & Visual Identity",
+    description: "logos, brand systems, guidelines, and brand storytelling.",
     href: "/services/brand-design",
   },
   {
-    title: "Website Development",
-    description: "High-performance, modern, and speed-optimized websites built for maximum conversions.",
+    title: "Web Development & Digital Experience",
+    description: "high-performance websites built for conversion.",
     href: "/services/web-development",
   },
   {
-    title: "PR Management",
-    description: "Reputation design, press releases, media relations, and authoritative outreach campaigns.",
+    title: "PR Management & Media Relations",
+    description: "press outreach, editorial features, reputation-building campaigns.",
     href: "/services/pr-management",
   },
   {
-    title: "Social Media Marketing",
-    description: "Platform growth frameworks, high-impact asset strategies, and active audience management.",
+    title: "Social Media Growth & Strategy",
+    description: "content calendars, organic growth loops, paid campaign management.",
     href: "/services/social-media",
   },
   {
-    title: "Visual Storytelling",
-    description: "Next-gen content, AI integration, and cinematic virtual narratives that drive engagement.",
+    title: "Influencer & Creator Partnerships",
+    description: "creator sourcing, UGC, and performance-based collaborations.",
+    href: "/services/visual-storytelling",
+  },
+  {
+    title: "DVC Marketing",
+    description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
     href: "/services/visual-storytelling",
   },
 ]

@@ -13,7 +13,7 @@ const SERVICES_DATA = [
     id: "cinematography",
     title: "Cinematography",
     tag: "CINEMA",
-    image: "/images/strategy.png",
+    image: "/home-service-section-6.jpg",
     hoverTitle: "Tell Stories",
     gradient: "from-[#FFCE7A] to-[#E38900]",
     hoverColor: "#E38900",
@@ -22,7 +22,7 @@ const SERVICES_DATA = [
     id: "cgi-animation",
     title: "CGI Animation",
     tag: "MOTION",
-    image: "/images/ai.png",
+    image: "/home-service-section-7.jpg",
     hoverTitle: "Simulate Worlds",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
@@ -31,7 +31,7 @@ const SERVICES_DATA = [
     id: "brand-design",
     title: "Branding & Design",
     tag: "IDENTITY",
-    image: "/images/strategy.png",
+    image: "/home-service-section-1.jpg",
     hoverTitle: "Create Identity",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
@@ -40,7 +40,7 @@ const SERVICES_DATA = [
     id: "web-development",
     title: "Website Development",
     tag: "ENGINEERING",
-    image: "/images/strategy.png",
+    image: "/home-service-section-2.jpg",
     hoverTitle: "Scale Digital",
     gradient: "from-[#7CA4FF] to-[#012874]",
     hoverColor: "#012874",
@@ -49,7 +49,7 @@ const SERVICES_DATA = [
     id: "pr-management",
     title: "PR Management",
     tag: "INFLUENCE",
-    image: "/images/seo.png",
+    image: "/home-service-section-3.jpg",
     hoverTitle: "Command Press",
     gradient: "from-[#FFCE7A] to-[#E38900]",
     hoverColor: "#E38900",
@@ -58,7 +58,7 @@ const SERVICES_DATA = [
     id: "social-media",
     title: "Social Media Marketing",
     tag: "GROWTH",
-    image: "/images/ads.png",
+    image: "/home-service-section-4.jpg",
     hoverTitle: "Go Viral",
     gradient: "from-[#FFA6C1] to-[#CD0140]",
     hoverColor: "#CD0140",
@@ -67,7 +67,7 @@ const SERVICES_DATA = [
     id: "visual-storytelling",
     title: "Visual Storytelling",
     tag: "CREATIVE",
-    image: "/images/ai.png",
+    image: "/home-service-section-5.jpg",
     hoverTitle: "Engage Minds",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
@@ -269,7 +269,7 @@ export function Services() {
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("ENGINEERING")}
             {renderServiceText("web-development", "Website Development")}
-            {renderRowDividerImage("/images/strategy.png")}
+            {renderRowDividerImage("/home-service-section-6.jpg")}
             {renderServiceText("cgi-animation", "CGI Animation")}
             {renderParenthesisTag("MOTION")}
           </div>
@@ -290,7 +290,7 @@ export function Services() {
           <div className="flex flex-wrap md:flex-nowrap items-center justify-center gap-x-1 sm:gap-x-4 gap-y-1 sm:gap-y-2 text-center w-full max-w-6xl">
             {renderParenthesisTag("CINEMA")}
             {renderServiceText("cinematography", "Cinematography")}
-            {renderRowDividerImage("/images/ai.png")}
+            {renderRowDividerImage("/home-service-section-7.jpg")}
             {renderServiceText("visual-storytelling", "Visual Storytelling")}
             {renderParenthesisTag("CREATIVE")}
           </div>
