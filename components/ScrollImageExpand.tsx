@@ -18,7 +18,7 @@ export const MOBILE_CARD_HEIGHT = 435;
 export const cardsData = [
   {
     id: 1,
-    src: "/images/card1_monolith.png",
+    src: "/home-section-2-1.png",
     alt: "Monolith",
     width: 170,
     height: 255,
@@ -29,7 +29,7 @@ export const cardsData = [
   },
   {
     id: 2,
-    src: "/images/card2_neon_bust.png",
+    src: "/home-section-2-4.jpg",
     alt: "Neon Bust",
     width: 240,
     height: 360,
@@ -40,7 +40,7 @@ export const cardsData = [
   },
   {
     id: 3,
-    src: "/images/card3_astronaut.png",
+    src: "/home-section-2-3.jpg",
     alt: "Astronaut",
     width: 310,
     height: 465,
@@ -63,7 +63,7 @@ export const cardsData = [
   },
   {
     id: 5,
-    src: "/images/card5_mars.png",
+    src: "/home-section-2-5.jpg",
     alt: "Mars",
     width: 310,
     height: 465,
@@ -74,7 +74,7 @@ export const cardsData = [
   },
   {
     id: 6,
-    src: "/images/card6_crystal.png",
+    src: "/home-section-2-6.jpg",
     alt: "Crystal",
     width: 240,
     height: 360,
@@ -85,7 +85,7 @@ export const cardsData = [
   },
   {
     id: 7,
-    src: "/images/card7_visor.png",
+    src: "/images/ads.png",
     alt: "Visor",
     width: 170,
     height: 255,
