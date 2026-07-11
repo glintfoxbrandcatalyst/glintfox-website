@@ -9,7 +9,7 @@ const Hero = () => {
       muted
       playsInline
     >
-      <source src="/web-banner.mp4" type="video/mp4" />
+      <source src="/web-banner2.mp4" type="video/mp4" />
     </video> 
   )
 }
