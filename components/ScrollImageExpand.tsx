@@ -18,7 +18,7 @@ export const MOBILE_CARD_HEIGHT = 435;
 export const cardsData = [
   {
     id: 1,
-    src: "/home-section-2-1.png",
+    src: "/home-section-2-7.png",
     alt: "Monolith",
     width: 170,
     height: 255,
