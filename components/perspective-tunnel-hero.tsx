@@ -125,7 +125,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
             }}
             className="pointer-events-auto absolute left-1/2 top-1/2 aspect-[4/5] will-change-transform select-none cursor-pointer"
         >
-            <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-900 shadow-2xl shadow-neutral-950/20 dark:shadow-black/90 ring-1 ring-black/10 dark:ring-white/15 transition-all duration-500 hover:ring-[#E38900]/70 dark:hover:ring-[#E38900]/70 hover    :shadow-[#E38900]/25">
+            <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-900 shadow-2xl shadow-neutral-950/20 dark:shadow-black/90 ring-1 ring-black/10 dark:ring-white/15 transition-all duration-500 hover:ring-neutral-400/70 dark:hover:ring-white/40 hover:shadow-neutral-950/30">
                 <img
                     src={card.item.src}
                     alt={card.item.title}
@@ -211,20 +211,19 @@ export default function PerspectiveTunnelHero() {
                     transformStyle: "preserve-3d",
                 }}
             >
-            {/* Immersive Background Grid & Glow */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#1e1b4b_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-70 dark:opacity-65" />
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(227,137,0,0.12)_0%,transparent_70%)] dark:bg-[radial-gradient(circle_at_center,rgba(227,137,0,0.18)_0%,transparent_75%)]" />
+            {/* Immersive Background Grid (Neutral, No Tint) */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-70 dark:opacity-65" />
 
-            {/* Depth Ring Guides */}
-            <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-[#E38900]/20 dark:border-[#E38900]/25" />
-            <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-neutral-300/60 dark:border-white/10" />
+            {/* Depth Ring Guides (Commented out) */}
+            {/* <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-neutral-300/40 dark:border-white/10" />
+            <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-neutral-300/60 dark:border-white/10" /> */}
 
             {/* Central Anchor Typography */}
             <motion.div
                 style={{ scale: titleScale, opacity: titleOpacity }}
                 className="pointer-events-none z-0 flex flex-col items-center text-center px-6 max-w-2xl"
             >
-                <p className="text-xs font-mono uppercase tracking-[0.4em] text-[#E38900] mb-4 font-semibold">
+                <p className="text-xs font-mono uppercase tracking-[0.4em] text-neutral-500 dark:text-neutral-400 mb-4 font-semibold">
                     Kinetic Brand Catalyst
                 </p>
                 <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-950 via-neutral-800 to-neutral-400 dark:from-white dark:via-white dark:to-white/40 bg-clip-text text-transparent">
@@ -243,7 +242,7 @@ export default function PerspectiveTunnelHero() {
                 className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400"
             >
                 <span>Scroll to Explore</span>
-                <div className="h-6 w-px bg-gradient-to-b from-[#E38900] to-transparent" />
+                <div className="h-6 w-px bg-gradient-to-b from-neutral-400 dark:from-neutral-500 to-transparent" />
             </motion.div>
 
 
