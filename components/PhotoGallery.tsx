@@ -1,9 +1,8 @@
-// --- Component ---
 "use client";
 
 import { Ref, forwardRef, useState, useEffect } from "react";
 import Image, { ImageProps } from "next/image";
-import { motion, useMotionValue } from "framer-motion";
+import { motion, useMotionValue, type Variants } from "framer-motion";
 
 import { cn } from "@/components/utils";
 import { Button } from "@/components/ui/button";
@@ -37,7 +36,7 @@ export const PhotoGallery = ({
   }, [animationDelay]);
 
   // Animation variants for the container
-  const containerVariants = {
+  const containerVariants: Variants = {
     hidden: { opacity: 1 },
     visible: {
       opacity: 1,
@@ -49,21 +48,21 @@ export const PhotoGallery = ({
   };
 
   // Animation variants for each photo
-  const photoVariants = {
-    hidden: () => ({
+  const photoVariants: Variants = {
+    hidden: {
       x: 0,
       y: 0,
       rotate: 0,
       scale: 1,
       // Keep the same z-index throughout animation
-    }),
-    visible: (custom: { x: any; y: any; order: number }) => ({
+    },
+    visible: (custom: { x: string; y: string; order: number }) => ({
       x: custom.x,
       y: custom.y,
       rotate: 0, // No rotation
       scale: 1,
       transition: {
-        type: "spring",
+        type: "spring" as const,
         stiffness: 70,
         damping: 12,
         mass: 1,
