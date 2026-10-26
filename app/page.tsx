@@ -10,6 +10,7 @@ import ScrollImageExpand from "@/components/ScrollImageExpand"
 import ScrollTextReveal from "@/components/ScrollTextReveal"
 import { BrandLogos } from "@/components/BrandLogos"
 import { BrandLogosColored } from "@/components/BrandLogosColored"
+import Hero2 from "@/components/home/Hero2"
 
 
 export default function Home() {
@@ -19,8 +20,8 @@ export default function Home() {
       <main className="flex-grow">
 
         {/* Hero Section */}
-        <Hero />
-
+        {/* <Hero /> */}
+<Hero2/>
         {/* Brand Logos Marquee */}
         <BrandLogos />
         {/* <BrandLogosColored /> */}
