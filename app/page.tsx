@@ -22,6 +22,7 @@ export default function Home() {
         {/* Hero Section */}
         {/* <Hero /> */}
 <Hero2/>
+
         {/* Brand Logos Marquee */}
         <BrandLogos />
         {/* <BrandLogosColored /> */}
