@@ -5,6 +5,7 @@ import SmokeCursor from "@/components/SmokeCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
+import Header from "@/components/layout/Header";
 
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -35,7 +36,8 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] font-sans selection:bg-[#E38900]/30 selection:text-[#0A0A0A]">
         <SmoothScroll />
-        <Navbar />
+        {/* <Navbar /> */}
+        <Header/>
         {children}
         <Footer />
         {/* <SmokeCursor /> */}

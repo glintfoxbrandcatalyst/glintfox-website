@@ -125,7 +125,7 @@ function TunnelCard({ card, progress, pointer, total, stage }: TunnelCardProps) 
             }}
             className="pointer-events-auto absolute left-1/2 top-1/2 aspect-[4/5] will-change-transform select-none cursor-pointer"
         >
-            <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-900 shadow-2xl shadow-neutral-950/20 dark:shadow-black/90 ring-1 ring-black/10 dark:ring-white/15 transition-all duration-500 hover:ring-neutral-400/70 dark:hover:ring-white/40 hover:shadow-neutral-950/30">
+            <div className="group relative h-full w-full overflow-hidden rounded-2xl bg-neutral-100 shadow-2xl shadow-neutral-950/15 ring-1 ring-black/10 transition-all duration-500 hover:ring-neutral-400/70 hover:shadow-neutral-950/25">
                 <img
                     src={card.item.src}
                     alt={card.item.title}
@@ -201,37 +201,33 @@ export default function PerspectiveTunnelHero() {
     return (
         <div
             ref={containerRef}
-            className="relative h-[240vh] w-full"
+            className="relative h-[240vh] w-full bg-white z-0"
         >
             <div
                 ref={stageRef}
-                className="sticky top-0 h-[100svh] w-full overflow-hidden bg-neutral-50 dark:bg-neutral-950 text-neutral-900 dark:text-white select-none flex items-center justify-center"
+                className="sticky top-0 h-[100svh] w-full overflow-hidden bg-white text-neutral-900 select-none flex items-center justify-center z-0"
                 style={{
                     perspective: stage.isMobile ? "900px" : "1200px",
                     transformStyle: "preserve-3d",
                 }}
             >
-            {/* Immersive Background Grid (Neutral, No Tint) */}
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] dark:bg-[radial-gradient(#262626_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-70 dark:opacity-65" />
-
-            {/* Depth Ring Guides (Commented out) */}
-            {/* <div className="pointer-events-none absolute h-[48vmin] w-[48vmin] rounded-full border border-neutral-300/40 dark:border-white/10" />
-            <div className="pointer-events-none absolute h-[76vmin] w-[76vmin] rounded-full border border-dashed border-neutral-300/60 dark:border-white/10" /> */}
+            {/* Immersive Background Grid (Neutral, Pure White Base) */}
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:28px_28px] [mask-image:radial-gradient(ellipse_70%_70%_at_50%_50%,#000_60%,transparent_100%)] opacity-70" />
 
             {/* Central Anchor Typography */}
             <motion.div
                 style={{ scale: titleScale, opacity: titleOpacity }}
                 className="pointer-events-none z-0 flex flex-col items-center text-center px-6 max-w-2xl"
             >
-                <p className="text-xs font-mono uppercase tracking-[0.4em] text-neutral-500 dark:text-neutral-400 mb-4 font-semibold">
+                <p className="text-xs font-mono uppercase tracking-[0.4em] text-neutral-500 mb-4 font-semibold">
                     Kinetic Brand Catalyst
                 </p>
-                <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-950 via-neutral-800 to-neutral-400 dark:from-white dark:via-white dark:to-white/40 bg-clip-text text-transparent">
+                <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-950 via-neutral-800 to-neutral-400 bg-clip-text text-transparent">
                     CATALYZE
                     <br />
                     THE FUTURE.
                 </h1>
-                <p className="mt-4 max-w-[42ch] text-sm sm:text-base font-light text-neutral-600 dark:text-neutral-400">
+                <p className="mt-4 max-w-[42ch] text-sm sm:text-base font-light text-neutral-600">
                     We fuse cinematic storytelling, bespoke digital experiences, and aggressive growth strategy to propel ambitious brands.
                 </p>
             </motion.div>
@@ -239,10 +235,10 @@ export default function PerspectiveTunnelHero() {
             {/* Scroll Prompt */}
             <motion.div
                 style={{ opacity: promptOpacity }}
-                className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-neutral-500 dark:text-neutral-400"
+                className="pointer-events-none absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 text-xs font-mono uppercase tracking-[0.3em] text-neutral-500"
             >
                 <span>Scroll to Explore</span>
-                <div className="h-6 w-px bg-gradient-to-b from-neutral-400 dark:from-neutral-500 to-transparent" />
+                <div className="h-6 w-px bg-gradient-to-b from-neutral-400 to-transparent" />
             </motion.div>
 
 
