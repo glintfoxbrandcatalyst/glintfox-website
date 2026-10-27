@@ -195,7 +195,7 @@ export default function PerspectiveTunnelHero() {
     const pointer = useCameraParallax(!reduce);
 
     const titleScale = useTransform(smoothProgress, [0, 0.5, 1], [0.7, 1, 1.35]);
-    const titleOpacity = useTransform(smoothProgress, [0, 0.12, 0.85, 1], [0.25, 1, 1, 0]);
+    const titleOpacity = useTransform(smoothProgress, [0, 1], [1, 1]);
     const promptOpacity = useTransform(smoothProgress, [0, 0.12], [1, 0]);
 
     return (
