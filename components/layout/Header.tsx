@@ -163,11 +163,11 @@ export const Header = () => {
           {/* Logo */}
           <Link href="/" className="flex items-center focus:outline-none">
             <Image
-              src="/logoblack.png"
+              src="/logov2.png"
               alt="Glintfox Logo"
-              width={160}
-              height={56}
-              className="h-7 md:h-8 w-auto object-contain"
+              width={200}
+              height={130}
+              className="h-10 md:h-18 w-auto object-contain"
               priority
             />
           </Link>
