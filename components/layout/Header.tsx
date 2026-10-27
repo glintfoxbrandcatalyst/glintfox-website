@@ -159,117 +159,127 @@ export const Header = () => {
           isScrolled ? " bg-[#ffffff38] " : "bg-white/80"
         )}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 h-14 md:h-16 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center focus:outline-none">
-            <Image
-              src="/logov2.png"
-              alt="Glintfox Logo"
-              width={200}
-              height={130}
-              className="h-10 md:h-18 w-auto object-contain"
-              priority
-            />
-          </Link>
+        <div className="max-w-7xl mx-auto px-6 md:px-12">
+          <div className="relative flex items-center justify-between h-14 md:h-16">
+            {/* Logo */}
+            <Link href="/" className="flex items-center focus:outline-none">
+              <Image
+                src="/logov2.png"
+                alt="Glintfox Logo"
+                width={200}
+                height={130}
+                className="h-10 md:h-18 w-auto object-contain"
+                priority
+              />
+            </Link>
 
-          {/* Desktop Nav Links */}
-          <div className="hidden lg:flex items-center gap-2 relative">
-            {NAV_LINKS.map((link, idx) => {
-              const isActive = pathname === link.href
-              return (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleLinkClick(e, link)}
-                  onMouseEnter={(e) => handleMouseEnter(e, idx, link.name)}
-                  onMouseLeave={handleMouseLeave}
-                  className={cn(
-                    "relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer",
-                    isActive ? "text-[#E38900]" : "text-[#0A0A0A]/65 hover:text-[#E38900]"
-                  )}
-                >
-                  <span className="relative z-10 flex items-center gap-1">
-                    {link.name}
-                    {link.name === "Services" && (
-                      <ChevronDown className={cn("w-3 h-3 transition-transform duration-300", isDropdownOpen && "rotate-180")} />
+            {/* Desktop Nav Links */}
+            <div className="hidden lg:flex items-center gap-2 relative">
+              {NAV_LINKS.map((link, idx) => {
+                const isActive = pathname === link.href
+                return (
+                  <Link
+                    key={link.name}
+                    href={link.href}
+                    onClick={(e) => handleLinkClick(e, link)}
+                    onMouseEnter={(e) => handleMouseEnter(e, idx, link.name)}
+                    onMouseLeave={handleMouseLeave}
+                    className={cn(
+                      "relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer",
+                      isActive ? "text-[#E38900]" : "text-[#0A0A0A]/65 hover:text-[#E38900]"
                     )}
-                  </span>
-                </Link>
-              )
-            })}
-          </div>
+                  >
+                    <span className="relative z-10 flex items-center gap-1">
+                      {link.name}
+                      {link.name === "Services" && (
+                        <ChevronDown className={cn("w-3 h-3 transition-transform duration-300", isDropdownOpen && "rotate-180")} />
+                      )}
+                    </span>
+                  </Link>
+                )
+              })}
+            </div>
 
-          {/* Right Action */}
-          <div className="flex items-center gap-4">
-            <Button
-              variant="primary"
-              size="sm"
-              className="hidden lg:inline-flex"
-              onClick={() => {
-                router.push("/contact")
-              }}
-            >
-              Let's Talk
-            </Button>
+            {/* Right Action */}
+            <div className="flex items-center gap-4">
+              <Button
+                variant="primary"
+                size="sm"
+                className="hidden lg:inline-flex"
+                onClick={() => {
+                  router.push("/contact")
+                }}
+              >
+                Let's Talk
+              </Button>
 
-            {/* Mobile Hamburger Menu */}
-            <button
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
-              aria-label="Open menu"
-            >
-              <Menu className="w-6 h-6 text-[#0A0A0A]" />
-            </button>
+              {/* Mobile Hamburger Menu */}
+              <button
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="lg:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
+                aria-label="Open menu"
+              >
+                <Menu className="w-6 h-6 text-[#0A0A0A]" />
+              </button>
+            </div>
+
+            {/* Desktop Mega Dropdown */}
+            <AnimatePresence>
+              {isDropdownOpen && (
+                <motion.div
+                  className="hidden lg:block absolute top-[calc(100%+8px)] left-0 right-0 z-40 pointer-events-none"
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                >
+                  <div
+                    className="w-full relative pointer-events-auto"
+                    onMouseEnter={openDropdown}
+                    onMouseLeave={closeDropdown}
+                  >
+                    {/* Invisible Hover Bridge */}
+                    <div className="absolute -top-4 left-0 right-0 h-4 bg-transparent" />
+
+                    {/* Centered Dropdown Card matching Logo-to-Button width */}
+                    <div className="w-full bg-white/85 backdrop-blur-2xl border border-[#0A0A0A]/10 shadow-2xl rounded-3xl p-8 md:p-10">
+                      {/* 2-Column Grid */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                        {SERVICES_DROPDOWN_DATA.map((srv) => (
+                          <Link
+                            key={srv.title}
+                            href={srv.href}
+                            className="group flex flex-col gap-1 focus:outline-none"
+                            onClick={() => setIsDropdownOpen(false)}
+                          >
+                            <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
+                              {srv.title}
+                            </h4>
+                            <p className="font-sans text-xs text-[#0A0A0A]/60 leading-relaxed font-semibold">
+                              {srv.description}
+                            </p>
+                          </Link>
+                        ))}
+                      </div>
+
+                      {/* Footer View All Link */}
+                      <div className="mt-8 pt-6 border-t border-[#0A0A0A]/10 flex justify-end">
+                        <Link
+                          href="/services"
+                          className="font-display font-black text-xs uppercase tracking-wider text-[#E38900] hover:text-[#0A0A0A] transition-colors duration-300 flex items-center gap-1 group/btn"
+                          onClick={() => setIsDropdownOpen(false)}
+                        >
+                          View All Services
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
         </div>
-
-        {/* Desktop Mega Dropdown */}
-        <AnimatePresence>
-          {isDropdownOpen && (
-            <motion.div
-              className="absolute top-full left-0 right-0 w-full bg-white border-b border-[#0A0A0A]/10 shadow-xl z-40"
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              onMouseEnter={openDropdown}
-              onMouseLeave={closeDropdown}
-            >
-              <div className="max-w-7xl mx-auto px-6 md:px-12 py-8 md:py-10">
-                {/* 2-Column Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
-                  {SERVICES_DROPDOWN_DATA.map((srv) => (
-                    <Link
-                      key={srv.title}
-                      href={srv.href}
-                      className="group flex flex-col gap-1 focus:outline-none"
-                      onClick={() => setIsDropdownOpen(false)}
-                    >
-                      <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
-                        {srv.title}
-                      </h4>
-                      <p className="font-sans text-xs text-[#0A0A0A]/60 leading-relaxed font-semibold">
-                        {srv.description}
-                      </p>
-                    </Link>
-                  ))}
-                </div>
-
-                {/* Footer View All Link */}
-                <div className="mt-8 pt-6 border-t border-[#0A0A0A]/10 flex justify-end">
-                  <Link
-                    href="/services"
-                    className="font-display font-black text-xs uppercase tracking-wider text-[#E38900] hover:text-[#0A0A0A] transition-colors duration-300 flex items-center gap-1 group/btn"
-                    onClick={() => setIsDropdownOpen(false)}
-                  >
-                    View All Services
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/btn:translate-x-0.5" />
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </header>
 
       {/* Mobile Drawer */}
