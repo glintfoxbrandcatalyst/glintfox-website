@@ -155,8 +155,8 @@ export const Header = () => {
       <header
         ref={headerRef}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-md border-b border-[#0A0A0A]/10 transition-all duration-200",
-          isScrolled ? "shadow-sm bg-white/90" : "bg-white/80"
+          "fixed top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-[#0A0A0A]/10 transition-all duration-200 shadow-sm",
+          isScrolled ? " bg-[#ffffff38] " : "bg-white/80"
         )}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12 h-14 md:h-16 flex items-center justify-between">
