@@ -177,6 +177,7 @@ export const Header = () => {
             <div className="hidden lg:flex items-center gap-2 relative">
               {NAV_LINKS.map((link, idx) => {
                 const isActive = pathname === link.href
+                const isServicesOpen = link.name === "Services" && isDropdownOpen
                 return (
                   <Link
                     key={link.name}
@@ -185,8 +186,12 @@ export const Header = () => {
                     onMouseEnter={(e) => handleMouseEnter(e, idx, link.name)}
                     onMouseLeave={handleMouseLeave}
                     className={cn(
-                      "relative px-4 py-2 text-sm font-bold transition-colors duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer",
-                      isActive ? "text-[#E38900]" : "text-[#0A0A0A]/65 hover:text-[#E38900]"
+                      "relative px-4 py-2 text-sm font-bold transition-all duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer rounded-full",
+                      isServicesOpen
+                        ? "bg-white text-[#E38900] shadow-sm"
+                        : isActive
+                        ? "text-[#E38900]"
+                        : "text-[#0A0A0A]/65 hover:text-[#E38900]"
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
@@ -242,14 +247,14 @@ export const Header = () => {
                     <div className="absolute -top-4 left-0 right-0 h-4 bg-transparent" />
 
                     {/* Centered Dropdown Card matching Logo-to-Button width */}
-                    <div className="w-full bg-white/85 backdrop-blur-2xl border border-[#0A0A0A]/10 shadow-2xl rounded-3xl p-8 md:p-10">
+                    <div className="w-full bg-white border border-[#0A0A0A]/10 shadow-2xl rounded-3xl p-8 md:p-10">
                       {/* 2-Column Grid */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                         {SERVICES_DROPDOWN_DATA.map((srv) => (
                           <Link
                             key={srv.title}
                             href={srv.href}
-                            className="group flex flex-col gap-1 focus:outline-none"
+                            className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-[#FAF9F6] transition-colors duration-200 focus:outline-none"
                             onClick={() => setIsDropdownOpen(false)}
                           >
                             <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
