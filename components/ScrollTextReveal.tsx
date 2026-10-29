@@ -12,22 +12,22 @@ const LINES = [
   {
     words: [
       { text: "WE", highlight: false },
-      { text: "TRANSFORM", highlight: false },
-      { text: "AMBITIOUS", highlight: false },
+      { text: "MAKE", highlight: false },
       { text: "BRANDS", highlight: false },
-      { text: "INTO", highlight: false }
-    ]
-  },
-  {
-    words: [
-      { text: "UNFORGETTABLE", highlight: false },
-      { text: "EXPERIENCES", highlight: false },
-      { text: "THROUGH", highlight: false },
-      { text: "STRATEGIC", highlight: true },
-      { text: "DESIGN,", highlight: true }
+      { text: "PEOPLE", highlight: false },
+      { text: "ACTUALLY", highlight: false },
+      { text: "REMEMBER", highlight: false }
     ]
   },
 
+  {
+    words: [
+      { text: "THEN", highlight: false },
+      { text: "WE", highlight: false },
+      { text: "CREATE", highlight: true },
+      { text: "DEMAND", highlight: true },
+    ]
+  },
 ]
 
 export default function ScrollTextReveal() {
@@ -82,13 +82,17 @@ export default function ScrollTextReveal() {
       <section className="relative w-full py-16 md:py-24 lg:py-32 bg-[#FAF9F6] flex items-center justify-center px-6 md:px-12">
         <div className="w-full max-w-[1400px] mx-auto flex justify-center text-center">
           <div className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-wrap justify-center items-center w-full max-w-6xl">
-            {LINES.flatMap(line => line.words).map((word, wordIdx) => (
-              <span
-                key={wordIdx}
-                className="inline-block mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2 text-[#0A0A0A] opacity-15"
-              >
-                {word.text}
-              </span>
+            {LINES.map((line, lineIdx) => (
+              <div key={lineIdx} className="flex w-full flex-wrap justify-center">
+                {line.words.map((word, wordIdx) => (
+                  <span
+                    key={wordIdx}
+                    className="inline-block mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2 text-[#0A0A0A] opacity-15"
+                  >
+                    {word.text}
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
         </div>
@@ -115,25 +119,29 @@ export default function ScrollTextReveal() {
           ref={textRef}
           className="font-display text-[clamp(1.25rem,2.8vw,3.25rem)] font-black uppercase tracking-tight leading-snug flex flex-wrap justify-center items-center w-full max-w-6xl"
         >
-          {LINES.flatMap(line => line.words).map((word, wordIdx) => (
-            <span
-              key={wordIdx}
-              className="inline-block whitespace-nowrap mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2"
-            >
-              {word.text.split("").map((char, charIdx) => (
+          {LINES.map((line, lineIdx) => (
+            <div key={lineIdx} className="flex w-full flex-wrap justify-center">
+              {line.words.map((word, wordIdx) => (
                 <span
-                  key={charIdx}
-                  className={`reveal-letter inline-block opacity-0 text-[#0A0A0A] select-none ${word.highlight ? "highlight" : ""
-                    }`}
-                  style={{
-                    transformStyle: "preserve-3d",
-                    willChange: "opacity, color",
-                  }}
+                  key={wordIdx}
+                  className="inline-block whitespace-nowrap mr-2.5 sm:mr-3 md:mr-4 mb-1.5 sm:mb-2"
                 >
-                  {char}
+                  {word.text.split("").map((char, charIdx) => (
+                    <span
+                      key={charIdx}
+                      className={`reveal-letter inline-block opacity-0 text-[#0A0A0A] select-none ${word.highlight ? "highlight" : ""
+                        }`}
+                      style={{
+                        transformStyle: "preserve-3d",
+                        willChange: "opacity, color",
+                      }}
+                    >
+                      {char}
+                    </span>
+                  ))}
                 </span>
               ))}
-            </span>
+            </div>
           ))}
         </div>
       </div>
