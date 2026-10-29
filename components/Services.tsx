@@ -245,14 +245,13 @@ export function Services() {
             Services
           </Badge>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight">
-            Engineered to Scale. <br />
+            Everything your brand <br />
             <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-              Built to Dominate.
+              needs to grow
             </span>
           </h2>
           <p className="mt-6 text-base md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-xl">
-            We don't deal in impressions. We build data-backed growth frameworks that drive customer
-            acquisitions, repeat sales, and market authority.
+           We offer digital marketing services in Pakistan, from search to cinematic video. You work with one team, with no hand offs
           </p>
         </div>
 

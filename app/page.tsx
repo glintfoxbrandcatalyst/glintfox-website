@@ -28,13 +28,13 @@ export default function Home() {
         {/* <BrandLogosColored /> */}
 
         {/* original section left intact in codebase but replaced here by user request */}
-        <ScrollImageExpand />
 
         {/* Services Section */}
         <Services />
 
         {/* Scroll-driven Text Highlight Section */}
         <ScrollTextReveal />
+        <ScrollImageExpand />
 
 
         {/* Carousel Section */}
