@@ -219,8 +219,8 @@ export default function PerspectiveTunnelHero() {
                 style={{ scale: titleScale, opacity: titleOpacity }}
                 className="pointer-events-none z-0 flex flex-col items-center text-center px-6 max-w-2xl"
             >
-                <p className="text-xs font-mono uppercase tracking-[0.4em] text-neutral-500 mb-4 font-semibold">
-                    Kinetic Brand Catalyst
+                <p className="text-xs font-mono uppercase tracking-wide text-neutral-500 mb-4 font-semibold">
+                    Cinematic creative that actually converts 
                 </p>
                 <h1 className="text-5xl sm:text-7xl md:text-8xl font-bold tracking-tighter leading-[0.9] bg-gradient-to-b from-neutral-950 via-neutral-800 to-neutral-400 bg-clip-text text-transparent">
                     CATALYZE
