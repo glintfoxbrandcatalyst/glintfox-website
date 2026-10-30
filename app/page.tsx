@@ -34,7 +34,7 @@ export default function Home() {
 
         {/* Scroll-driven Text Highlight Section */}
         <ScrollTextReveal />
-        <ScrollImageExpand />
+        {/* <ScrollImageExpand /> */}
 
 
         {/* Carousel Section */}
