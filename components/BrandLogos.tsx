@@ -33,7 +33,9 @@ const logos = [
   "the-mansion.png",
   "vescaro.png",
   "yamata.png",
-  "z-and-s.png"
+  "z-and-s.png",
+  "silo.png",
+  "suriya.png"
 ];
 
 // These logos have a solid background, so brightness-0 turns the whole background black.

@@ -64,11 +64,11 @@ const SERVICES_DATA = [
     hoverColor: "#CD0140",
   },
   {
-    id: "visual-storytelling",
-    title: "Visual Storytelling",
-    tag: "CREATIVE",
+    id: "dvc-marketing",
+    title: "DVC Marketing",
+    tag: "VIDEO ADS",
     image: "/home-service-section-3.jpg",
-    hoverTitle: "Engage Minds",
+    hoverTitle: "Scale Reach",
     gradient: "from-[#FA95F0] to-[#7C0170]",
     hoverColor: "#7C0170",
   },
@@ -290,8 +290,8 @@ export function Services() {
             {renderParenthesisTag("CINEMA")}
             {renderServiceText("cinematography", "Cinematography")}
             {renderRowDividerImage("/home-service-section-7.jpg")}
-            {renderServiceText("visual-storytelling", "Visual Storytelling")}
-            {renderParenthesisTag("CREATIVE")}
+            {renderServiceText("dvc-marketing", "DVC Marketing")}
+            {renderParenthesisTag("VIDEO ADS")}
           </div>
         </div>
       </div>

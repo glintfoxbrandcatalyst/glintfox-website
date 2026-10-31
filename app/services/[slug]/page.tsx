@@ -6,7 +6,7 @@ import BrandDesignPage from "@/components/services/BrandDesignPage"
 import WebDevelopmentPage from "@/components/services/WebDevelopmentPage"
 import PrManagementPage from "@/components/services/PrManagementPage"
 import SocialMediaPage from "@/components/services/SocialMediaPage"
-import VisualStorytellingPage from "@/components/services/VisualStorytellingPage"
+import DvcMarketingPage from "@/components/services/DvcMarketingPage"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -20,7 +20,7 @@ export async function generateStaticParams() {
     { slug: "web-development" },
     { slug: "pr-management" },
     { slug: "social-media" },
-    { slug: "visual-storytelling" },
+    { slug: "dvc-marketing" },
   ]
 }
 
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps) {
     "web-development": "High-Performance Website Development",
     "pr-management": "PR & Authority Media Management",
     "social-media": "Social Media Marketing & Platform Growth",
-    "visual-storytelling": "Visual Storytelling & Narrative Design",
+    "dvc-marketing": "DVC Marketing & Digital Video Commercials",
   }
 
   const title = titles[slug] || "Specialized Services"
@@ -60,8 +60,9 @@ export default async function ServiceCategoryPage({ params }: PageProps) {
       return <PrManagementPage />
     case "social-media":
       return <SocialMediaPage />
+    case "dvc-marketing":
     case "visual-storytelling":
-      return <VisualStorytellingPage />
+      return <DvcMarketingPage />
     default:
       notFound()
   }

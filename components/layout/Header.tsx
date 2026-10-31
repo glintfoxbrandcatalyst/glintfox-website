@@ -51,7 +51,7 @@ const SERVICES_DROPDOWN_DATA = [
   {
     title: "DVC Marketing",
     description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
-    href: "/services/visual-storytelling",
+    href: "/services/dvc-marketing",
   },
 ]
 

@@ -62,12 +62,12 @@ const SERVICES_CATALOG = [
     icon: Share2,
   },
   {
-    id: "visual-storytelling",
-    title: "Visual Storytelling",
-    tag: "CREATIVE",
-    image: "/images/nova.png",
-    desc: "Creative copy directions, content orchestrations, scriptwriting, and digital brand experiences.",
-    color: "#7C0170",
+    id: "dvc-marketing",
+    title: "DVC Marketing",
+    tag: "VIDEO ADS",
+    image: "/services/carousel/dvc-carousel.jpg",
+    desc: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
+    color: "#E38900",
     icon: Compass,
   },
 ]
