@@ -11,19 +11,19 @@ const BRAND_WORK = [
     title: "Nova Retail Group",
     scope: "Visual System, Packaging, Story",
     desc: "A complete overhaul of Nova's premium retail identity, featuring dynamic typographic lockups, sustainable high-end packaging designs, and a cohesive tone-of-voice manual.",
-    image: "/images/nova.png"
+    image: "/Brand_strategy.jpeg"
   },
   {
     title: "Apex Ventures",
     scope: "Brand Architecture & Web Assets",
     desc: "Designed an authoritative visual framework for a modern venture firm. Included custom logomarks, stationery layouts, and interactive brand presentation slide decks.",
-    image: "/images/connectivity.png"
+    image: "/visual_identity.jpeg"
   },
   {
     title: "Signature Stays",
     scope: "Identity, Signage, Spatial Design",
     desc: "High-end brand implementation for a boutique luxury resort brand. Standardized signature logos, custom metal signage templates, and room visual collateral.",
-    image: "/images/signature_stays.png"
+    image: "/brand_experience.jpeg"
   }
 ]
 
