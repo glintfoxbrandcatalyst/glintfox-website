@@ -60,8 +60,8 @@ const CARDS = [
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [isSnapping, setIsSnapping] = useState(false)
-  const [radius, setRadius] = useState(440)
-  const [cardDimensions, setCardDimensions] = useState({ width: 260, height: 350, activeWidth: 380, activeHeight: 400 })
+  const [radius, setRadius] = useState(390)
+  const [cardDimensions, setCardDimensions] = useState({ width: 300, height: 400, activeWidth: 420, activeHeight: 450 })
 
   const rotation = useMotionValue(0)
 
@@ -69,28 +69,28 @@ export default function Carousel() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setRadius(170)
+        setRadius(200)
         setCardDimensions({
-          width: 140,
-          height: 195,
-          activeWidth: 240,
-          activeHeight: 320
+          width: 165,
+          height: 230,
+          activeWidth: 265,
+          activeHeight: 350
         })
       } else if (window.innerWidth < 1024) {
-        setRadius(250)
+        setRadius(285)
         setCardDimensions({
-          width: 200,
-          height: 270,
-          activeWidth: 290,
-          activeHeight: 310
+          width: 230,
+          height: 310,
+          activeWidth: 330,
+          activeHeight: 360
         })
       } else {
-        setRadius(340)
+        setRadius(390)
         setCardDimensions({
-          width: 260,
-          height: 350,
-          activeWidth: 380,
-          activeHeight: 400
+          width: 300,
+          height: 400,
+          activeWidth: 420,
+          activeHeight: 450
         })
       }
     }
@@ -192,7 +192,7 @@ export default function Carousel() {
 
       {/* 3D Scene Wrapper */}
       <div
-        className="relative w-full h-[380px] sm:h-[440px] md:h-[520px] flex items-center justify-center"
+        className="relative w-full h-[410px] sm:h-[480px] md:h-[560px] flex items-center justify-center"
         style={{ perspective: 1200 }}
       >
         <motion.div
@@ -260,7 +260,7 @@ export default function Carousel() {
                     src={card.image}
                     alt={card.title}
                     fill
-                    sizes="(max-width: 640px) 140px, (max-width: 1024px) 200px, 260px"
+                    sizes="(max-width: 640px) 165px, (max-width: 1024px) 230px, 300px"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
                     priority
                   />

@@ -302,6 +302,7 @@ export default function OurStory() {
                 height="100%"
                 preserveAspectRatio="xMidYMid slice"
                 mask="url(#team-mask)"
+                className="grayscale"
               />
             </svg>
           </div>
