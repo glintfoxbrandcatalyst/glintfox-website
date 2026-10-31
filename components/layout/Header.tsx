@@ -19,14 +19,14 @@ const NAV_LINKS = [
 
 const SERVICES_DROPDOWN_DATA = [
   {
-    title: "Video Campaigns & Production",
-    description: "end-to-end ad and brand video creation, from concept to final cut.",
-    href: "/services/cinematography",
+    title: "CGI Creation",
+    description: "photorealistic 3D product renders, simulated dynamics, and custom CGI visuals for premium campaigns.",
+    href: "/services/cgi-animation",
   },
   {
-    title: "Cinematography & CGI Production",
-    description: "cinematic film shoots and photorealistic 3D/CGI visuals for premium campaigns.",
-    href: "/services/cgi-animation",
+    title: "Cinematography & Videography",
+    description: "end-to-end commercial film shoots, high-definition videography, and cinematic storytelling from concept to final cut.",
+    href: "/services/cinematography",
   },
   {
     title: "Branding & Visual Identity",
@@ -47,11 +47,6 @@ const SERVICES_DROPDOWN_DATA = [
     title: "Social Media Growth & Strategy",
     description: "content calendars, organic growth loops, paid campaign management.",
     href: "/services/social-media",
-  },
-  {
-    title: "Influencer & Creator Partnerships",
-    description: "creator sourcing, UGC, and performance-based collaborations.",
-    href: "/services/visual-storytelling",
   },
   {
     title: "DVC Marketing",

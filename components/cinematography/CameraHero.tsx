@@ -74,12 +74,12 @@ export default function CameraHero() {
           {/* CENTER AUTOFOCUS RETICLE */}
           <div className="absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 w-8 h-6 sm:w-14 sm:h-10 md:w-20 md:h-14 flex items-center justify-center">
             {/* 4 Red Corner Ticks */}
-            <span className="absolute top-0 left-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-t-[1.5px] border-l-[1.5px] border-[#D91B1B]" />
-            <span className="absolute top-0 right-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-t-[1.5px] border-r-[1.5px] border-[#D91B1B]" />
-            <span className="absolute bottom-0 left-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-b-[1.5px] border-l-[1.5px] border-[#D91B1B]" />
-            <span className="absolute bottom-0 right-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-b-[1.5px] border-r-[1.5px] border-[#D91B1B]" />
+            <span className="absolute top-0 left-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-t-[1.5px] border-l-[1.5px] border-[#F87171]/65" />
+            <span className="absolute top-0 right-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-t-[1.5px] border-r-[1.5px] border-[#F87171]/65" />
+            <span className="absolute bottom-0 left-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-b-[1.5px] border-l-[1.5px] border-[#F87171]/65" />
+            <span className="absolute bottom-0 right-0 w-2 h-2 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 border-b-[1.5px] border-r-[1.5px] border-[#F87171]/65" />
             {/* Center Red Dot */}
-            <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-full bg-[#E11D1D] shadow-[0_0_8px_rgba(225,29,29,0.8)]" />
+            <span className="w-1.5 h-1.5 sm:w-2.5 sm:h-2.5 md:w-3 md:h-3 rounded-full bg-[#F87171]/75 shadow-[0_0_6px_rgba(248,113,113,0.45)]" />
           </div>
 
           {/* BOTTOM ROW */}
