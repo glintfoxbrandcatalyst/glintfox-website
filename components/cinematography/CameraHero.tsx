@@ -6,31 +6,20 @@ import { motion } from "framer-motion"
 
 export default function CameraHero() {
   return (
-    // <section className="relative w-full bg-[#0a0a0a] text-white overflow-hidden pt-14 md:pt-16">
-    //   {/* Full-width 16:9 container matching image aspect ratio: zero left/right gaps and zero cropping */}
-    //   <div className="relative w-full aspect-video flex flex-col items-center justify-start">
-    //     <Image
-    //       src="/bts-vid/videography-herov3.jpeg"
-    //       alt="Cinematography Hero"
-    //       fill
-    //       priority
-    //       sizes="100vw"
-    //       className="object-cover object-center select-none pointer-events-none"
-    //     />
-   <section className="relative w-full bg-black text-white overflow-hidden pt-14 md:pt-16 flex items-center justify-center">
-      {/* Aspect-ratio locked container so the entire viewfinder frame is visible without cropping */}
-      <div className="relative w-full aspect-video max-h-[calc(100vh-3.5rem)] md:max-h-[calc(100vh-4rem)] flex flex-col items-center justify-start">
+    <section className="relative w-full bg-black text-white overflow-hidden pt-14 md:pt-16">
+      <div className="relative w-full">
         <Image
-          src="/bts-vid/videography-herov3 (Edited).jpeg"
+          src="/bts-vid/videography-herov4.jpeg"
           alt="Cinematography Hero"
-          fill
+          width={2520}
+          height={1080}
           priority
           sizes="100vw"
-          className="object-contain object-center select-none pointer-events-none"
+          className="w-full h-auto block select-none pointer-events-none"
         />
 
         {/* Top Overlay Typography matching reference */}
-        <div className="relative z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 pt-[6%] sm:pt-[5%] md:pt-[4.5%] flex flex-col items-center">
+        <div className="absolute inset-0 z-10 w-full max-w-6xl mx-auto px-6 sm:px-12 pt-[6%] sm:pt-[5%] md:pt-[4.5%] flex flex-col items-center justify-start">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
