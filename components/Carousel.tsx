@@ -60,7 +60,7 @@ const CARDS = [
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [isSnapping, setIsSnapping] = useState(false)
-  const [radius, setRadius] = useState(520)
+  const [radius, setRadius] = useState(440)
   const [cardDimensions, setCardDimensions] = useState({ width: 260, height: 350, activeWidth: 380, activeHeight: 400 })
 
   const rotation = useMotionValue(0)
@@ -69,7 +69,7 @@ export default function Carousel() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setRadius(250)
+        setRadius(170)
         setCardDimensions({
           width: 140,
           height: 195,
@@ -77,7 +77,7 @@ export default function Carousel() {
           activeHeight: 320
         })
       } else if (window.innerWidth < 1024) {
-        setRadius(380)
+        setRadius(250)
         setCardDimensions({
           width: 200,
           height: 270,
@@ -85,7 +85,7 @@ export default function Carousel() {
           activeHeight: 310
         })
       } else {
-        setRadius(520)
+        setRadius(340)
         setCardDimensions({
           width: 260,
           height: 350,
@@ -215,9 +215,9 @@ export default function Carousel() {
               if (diff < -N / 2) diff += N
 
               if (diff > 0) {
-                angleOffset = 11 / diff // push right cards
+                angleOffset = 15 / diff // push right cards
               } else if (diff < 0) {
-                angleOffset = -11 / Math.abs(diff) // push left cards
+                angleOffset = -15 / Math.abs(diff) // push left cards
               }
             }
 
