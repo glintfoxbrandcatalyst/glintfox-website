@@ -12,17 +12,13 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 const IMAGES = [
-    { src: "https://cdn.21st.dev/assets/mirror/c3/c3fbd2afa140223999a441b32ed986f61d473930002708df805a81532a326aac.jpg", title: "Video Campaigns & Production" },
-    { src: "/cinematic.png", title: "Cinematography & CGI Production" },
-    { src: "/brandv2.jpg", title: "Branding & Visual Identity" },
-    // { src: "https://cdn.21st.dev/assets/mirror/ac/ac5ac700b188d7ef16ee9dab868098b59f15c440db3f71d4e8c03262a3287577.jpg", title: "Web Development & Digital Experience" },
-    { src: "/webv4.jpg", title: "Web Development & Digital Experience" },
-    { src: "/pr.jpeg", title: "PR Management & Media Relations" },
-    // { src: "https://cdn.21st.dev/assets/mirror/f2/f28b370a5dcbf76240f1504579c4b05fc0ff0bb990a42aff8dc2f73a5dc46072.jpg", title: "Social Media Growth & Strategy" },
-    { src: "/socialmediav2.jpg", title: "Social Media Growth & Strategy" },
-    { src: "https://cdn.21st.dev/assets/mirror/f2/f26a1eac85704dda924820392dedfb72d51d8261d35354f83b35d683617295f3.jpg", title: "Influencer & Creator Partnerships" },
-    // { src: "https://cdn.21st.dev/assets/mirror/77/7755d23eaaa0aa5b403343f44afa7a29b2d06d3065fe54c602b14ba01d00f2aa.jpg", title: "DVC Marketing" },
-     { src: "/dvcv2.jpg", title: "DVC Marketing" },
+    { src: "/services/hero/cgi.jpg", title: "CGI Creation" },
+    { src: "/services/hero/cinematic.png", title: "Cinematography & Vidography" },
+    { src: "/services/hero/brandv3.jpg", title: "Branding & Visual Identity" },
+    { src: "/services/hero/webv4.jpg", title: "Web Development & Digital Experience" },
+    { src: "/services/hero/pr.jpeg", title: "PR Management & Media Relations" },
+    { src: "/services/hero/socialmediav2.jpg", title: "Social Media Growth & Strategy" },
+    { src: "/services/hero/dvcv2.jpg", title: "DVC Marketing" },
 
 ];
 
