@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect } from "react"
+import { usePathname } from "next/navigation"
 import Lenis from "lenis"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
@@ -10,6 +11,8 @@ if (typeof window !== "undefined") {
 }
 
 export default function SmoothScroll() {
+  const pathname = usePathname()
+
   useEffect(() => {
     // Initialize Lenis
     const lenis = new Lenis({
@@ -49,6 +52,63 @@ export default function SmoothScroll() {
       lenis.destroy()
     }
   }, [])
+
+  // Global scroll-scrub parallax effect on text and section headers across the site
+  useEffect(() => {
+    let ctx: gsap.Context | null = null
+
+    const timer = setTimeout(() => {
+      ctx = gsap.context(() => {
+        const selectors = [
+          "main section h2",
+          "main section h2 + p",
+          "main section h3",
+          "main section blockquote",
+        ]
+
+        const elements = gsap.utils.toArray<HTMLElement>(selectors.join(", "))
+
+        elements.forEach((el, idx) => {
+          // Skip elements inside pinned timelines, 3D carousels, or custom parallax blocks
+          if (
+            el.closest(".pin-spacer") ||
+            el.closest("#story") ||
+            el.closest("#process-timeline") ||
+            el.closest(".parallax-item") ||
+            el.closest("[style*='preserve-3d']")
+          ) {
+            return
+          }
+
+          const tag = el.tagName.toLowerCase()
+          const speed = tag === "h2" ? 24 : tag === "p" ? 16 : idx % 2 === 0 ? 18 : -14
+
+          gsap.fromTo(
+            el,
+            { y: speed },
+            {
+              y: -speed,
+              ease: "none",
+              scrollTrigger: {
+                trigger: el,
+                scrub: 0.6,
+                start: "top 95%",
+                end: "bottom 5%",
+                invalidateOnRefresh: true,
+              },
+            }
+          )
+        })
+
+        ScrollTrigger.refresh()
+      })
+    }, 120)
+
+    return () => {
+      clearTimeout(timer)
+      ctx?.revert()
+    }
+  }, [pathname])
 
   return null
 }
