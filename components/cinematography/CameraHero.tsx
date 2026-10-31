@@ -137,17 +137,17 @@ export default function CameraHero() {
         </div>
 
         {/* Top Overlay Typography matching reference */}
-        <div className="absolute inset-0 z-10 w-full px-6 sm:px-12 md:px-16 lg:px-24 pt-[12%] sm:pt-[11%] md:pt-[10%] flex flex-col items-end justify-start pointer-events-none">
+        <div className="absolute inset-0 z-10 w-full px-4 sm:px-12 md:px-16 lg:px-24 pt-[14%] sm:pt-[11%] md:pt-[10%] flex flex-col items-end justify-start pointer-events-none">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="inline-flex flex-col items-end text-right"
           >
-            <p className="mb-1 sm:mb-2 font-sans font-extrabold uppercase text-white text-[9px] sm:text-sm md:text-lg lg:text-xl tracking-[0.12em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
+            <p className="mb-0.5 sm:mb-2 font-sans font-extrabold uppercase text-white text-[7px] xs:text-[9px] sm:text-sm md:text-lg lg:text-xl tracking-[0.12em] drop-shadow-[0_2px_10px_rgba(0,0,0,0.85)]">
               ART OF
             </p>
-            <h1 className="font-display font-black uppercase text-[#FFC400] text-2xl sm:text-4xl md:text-5xl lg:text-5xl xl:text-6xl tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] text-right">
+            <h1 className="font-display font-black uppercase text-[#FFC400] text-sm sm:text-3xl md:text-5xl lg:text-5xl xl:text-6xl tracking-tight leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.75)] text-right">
               CINEMATOGRAPHY
             </h1>
           </motion.div>

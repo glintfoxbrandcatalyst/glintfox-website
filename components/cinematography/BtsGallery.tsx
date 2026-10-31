@@ -6,25 +6,25 @@ import { Badge } from "@/components/ui/badge"
 
 const BTS_ITEMS = [
   {
-    image: "/bts-gimbal-run.png",
+    image: "/bts-vid/bts-vid-equip2.jpeg",
     title: "Gimbal Stabilization",
     tag: "On Location",
     desc: "Rigorous stabilizer setups capturing high-speed tracking shots, dynamic camera runs, and clean cinematic movement under any conditions.",
     color: "#E38900",
   },
   {
-    image: "/bts-studio-rig.png",
+    image: "/bts-vid/bts-vid-equip3.jpeg",
     title: "Studio Rigging",
     tag: "In Studio",
     desc: "Elite ARRI cinema camera packages coupled with heavy-duty studio rigging and professional overhead DMX-controlled light softboxes.",
-    color: "#E38900",
+    color: "#CD0140",
   },
   {
-    image: "/bts-monitoring.png",
+    image: "/bts-vid/bts-vid-equip1.jpeg",
     title: "Post & Monitoring",
     tag: "In Suite",
     desc: "Precise on-set field monitoring with color-calibrated LUTs and modular control panels to guarantee exact grading outcomes.",
-    color: "#CD0140",
+    color: "#E38900",
   },
 ]
 
