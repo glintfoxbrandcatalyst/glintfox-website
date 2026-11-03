@@ -2,7 +2,7 @@
 
 import React from "react"
 import { motion } from "framer-motion"
-import { ArrowRight } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 
 export default function StoryNarrative() {
   return (
@@ -27,7 +27,7 @@ export default function StoryNarrative() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] tracking-tight"
           >
-            We got tired of <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>cookie-cutter</span> agencies treating brands like templates.
+            We got tired of <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>cookie-cutter</span> agencies and templates.
           </motion.h2>
         </div>
 
@@ -41,7 +41,7 @@ export default function StoryNarrative() {
               transition={{ duration: 0.8 }}
               className="text-xl md:text-3xl font-medium leading-tight"
             >
-              GlintFox wasn't born in a corporate boardroom. It was forged in the trenches of performance marketing and creative strategy.
+              We started GlintFox because brands deserve more than a template, and clients deserve numbers they can trust.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, scaleX: 0 }}
@@ -60,7 +60,7 @@ export default function StoryNarrative() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="text-base md:text-xl text-[#0A0A0A]/70 leading-relaxed font-sans"
             >
-              We looked around and saw an industry saturated with vanity metrics, generic designs, and agencies that cared more about their retainers than their clients' actual growth. We knew there had to be a better way—a way to merge breathtaking, cinematic aesthetics with ruthless, data-driven conversion architectures.
+              Too many agencies hand you a template and a report full of numbers that do not matter. We wanted something better: cinematic creative that looks and feels like your brand, backed by data you can check. We could not find that in one place, so we built it ourselves.
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -69,7 +69,7 @@ export default function StoryNarrative() {
               transition={{ duration: 0.8, delay: 0.4 }}
               className="text-base md:text-xl text-[#0A0A0A]/70 leading-relaxed font-sans"
             >
-              So, we built it. We engineered a collective of growth-obsessed minds dedicated to one singular mission: forging digital identities that command attention, build unshakable trust, and relentlessly drive revenue.
+              So we built one team. Munazza leads the creative. Bilal leads the growth. There are no hand-offs, so your idea reaches the screen the way we pitched it, and every frame is built to bring you real customers. You talk to one team, from first call to final cut.
             </motion.p>
 
             <motion.div
@@ -77,10 +77,18 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-6 flex items-center gap-4"
+              className="mt-6 flex items-center gap-3 text-[#0A0A0A]/60"
             >
-              <span className="text-sm font-black uppercase tracking-widest text-[#0A0A0A]">This is our ethos</span>
-              <ArrowRight className="w-5 h-5 text-[#E38900]" />
+              <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-[#0A0A0A]/70">
+                Scroll to explore our journey
+              </span>
+              <motion.div
+                animate={{ y: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                className="w-8 h-8 rounded-full border border-[#0A0A0A]/15 flex items-center justify-center text-[#E38900]"
+              >
+                <ArrowDown className="w-4 h-4" />
+              </motion.div>
             </motion.div>
           </div>
         </div>

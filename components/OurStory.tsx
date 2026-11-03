@@ -317,11 +317,11 @@ export default function OurStory() {
             transform: "translateY(30px)",
           }}
         >
-          <span className="text-[10px] md:text-xs font-bold text-[#0A0A0A]/80 tracking-widest uppercase mb-2 block">
+          <span className="text-[10px] md:text-xs font-bold text-black tracking-widest uppercase mb-2 block">
             Who We Are
           </span>
-          <p className="text-sm md:text-base font-semibold text-[#0A0A0A]/80 font-sans leading-relaxed">
-            We are a collective of digital innovators, creative minds, and growth engineers dedicated to scaling your brand momentum and recoding your digital impact.
+          <p className="text-sm md:text-base font-semibold text-black font-sans leading-relaxed">
+            We’re a digital marketing agency in Karachi that exists because brands deserve better than templates. We join cinematic creative with hard data to get you real customers.
           </p>
         </div>
       </div>
