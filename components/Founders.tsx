@@ -7,14 +7,14 @@ import { motion } from "framer-motion"
 const founders = [
   {
     name: "Bilal",
-    role: "Co-Founder & Growth Architect",
+    role: "Founder & Growth Architect",
     image: "/bilal-potrait.jpeg",
     bio: "The strategist behind the scale. Bilal engineers the ruthless, data-driven systems that turn creative vision into measurable revenue. His deep expertise in performance marketing ensures every campaign hits the apex of its potential.",
     color: "#E38900", // Cyan
   },
   {
     name: "Munazza",
-    role: "Co-Founder & Creative Director",
+    role: "Founder & Creative Director",
     image: "/munazza-potrait.jpeg",
     bio: "The visionary behind the aesthetic. Munazza crafts the cinematic, trust-building identities that set GlintFox clients apart. Her eye for design merges art with conversion psychology to create truly unforgettable brands.",
     color: "#E38900", // Orange
