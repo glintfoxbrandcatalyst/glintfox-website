@@ -3,7 +3,7 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, CheckCircle, Sparkles } from "lucide-react"
+import { ArrowRight, ChartColumnBig, CheckCircle, Shapes, Sparkles, Workflow } from "lucide-react"
 export function ContactBanner() {
   const [formData, setFormData] = useState({ name: "", email: "", message: "", interest: "seo" })
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -32,24 +32,26 @@ export function ContactBanner() {
             Connect
           </Badge>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight mb-6">
-            Let's Ignite <br />
-            <span className="text-[#E38900]">Your Strategy.</span>
+            Get Your<br />
+            <span className="text-[#E38900]">Free Audit.</span>
           </h2>
           <p className="text-[#0A0A0A]/70 text-lg leading-relaxed font-sans max-w-lg mb-8 font-medium">
-            Reach out to our experts and discover how we can elevate your brand's digital presence. We're ready to discuss your goals, tackle your challenges, and create a tailored strategy for growth.
+            Tell us about your brand and your goals. We’ll review your marketing and send you a free growth audit with clear next steps, so you know where to start.
           </p>
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <div className="w-6 h-6 rounded-full bg-[#E38900]/10 flex items-center justify-center text-[#E38900]">
-                <Sparkles className="w-3.5 h-3.5" />
-              </div>
+                {/* <Sparkles className="w-3.5 h-3.5" /> */}
+                 <Workflow />
+               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A]/80">
                 Strategic Brand Scaling
               </span>
             </div>
             <div className="flex items-center gap-3">
               <div className="w-6 h-6 rounded-full bg-[#E38900]/10 flex items-center justify-center text-[#E38900]">
-                <Sparkles className="w-3.5 h-3.5" />
+                {/* <Sparkles className="w-3.5 h-3.5" /> */}
+                <ChartColumnBig />
               </div>
               <span className="text-sm font-bold uppercase tracking-wider text-[#0A0A0A]/80">
                 Data-Driven Execution
