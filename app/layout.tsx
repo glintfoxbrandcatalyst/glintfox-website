@@ -20,8 +20,9 @@ const oswald = Oswald({
 });
 
 export const metadata: Metadata = {
-  title: "Glintfox Brand Catalyst | Kinetic Digital Marketing Agency",
-  description: "A premium digital agency specializing in SEO, Paid Ads, Social Media, Web Design, and Brand Strategy that drives exponential growth.",
+  title: "GlintFox | Digital Marketing Agency in Karachi, Pakistan",
+  description:
+    "GlintFox is one team for SEO, paid ads, web, branding and cinematic video in Karachi. Get a free growth audit and see where to start.",
 };
 
 export default function RootLayout({
