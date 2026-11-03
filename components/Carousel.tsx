@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react"
 import Image from "next/image"
-import { motion, AnimatePresence, useMotionValue, animate } from "framer-motion"
+import { motion, AnimatePresence, useMotionValue, useTransform, animate, MotionValue } from "framer-motion"
 import { ChevronLeft, ChevronRight, X, ArrowUpRight } from "lucide-react"
 
 const CARDS = [
@@ -106,6 +106,199 @@ const CARDS = [
     description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
   },
 ]
+
+interface CardItem {
+  id: number
+  image: string
+  title: string
+  category: string
+  description: string
+}
+
+interface CarouselCardProps {
+  card: CardItem
+  idx: number
+  cardAngle: number
+  radius: number
+  rotation: MotionValue<number>
+  isActive: boolean
+  isAnyActive: boolean
+  cardDimensions: {
+    width: number
+    height: number
+    activeWidth: number
+    activeHeight: number
+  }
+  onCardClick: (idx: number) => void
+  onClose: () => void
+}
+
+function CarouselCard({
+  card,
+  idx,
+  cardAngle,
+  radius,
+  rotation,
+  isActive,
+  isAnyActive,
+  cardDimensions,
+  onCardClick,
+  onClose,
+}: CarouselCardProps) {
+  // Dynamic 3D cylindrical transform that curves the outer/last visible cards smoothly inward around the barrel ends
+  const transform = useTransform(rotation, (r) => {
+    const liveDeg = ((((cardAngle + r) % 360) + 540) % 360) - 180
+    const absLive = Math.abs(liveDeg)
+    const sign = liveDeg >= 0 ? 1 : -1
+
+    // Progressive inward wrap at the outer edges (> 28deg) so receding cards tuck inward along a rounded barrel
+    const edgeProgress = Math.min(1, Math.max(0, (absLive - 28) / 52))
+    const curvedProgress = Math.pow(edgeProgress, 1.4)
+
+    // Pull receding card inward in Z and X so it curves inside behind the carousel rather than sticking out flat
+    const radialPull = curvedProgress * (radius * 0.18)
+    const inwardShiftX = -sign * Math.pow(edgeProgress, 1.8) * (cardDimensions.width * 0.38)
+    const scaleY = 1 - curvedProgress * 0.12
+
+    // Keep face angle smoothly curving inward without snapping past 90deg too early
+    const faceBend = sign * curvedProgress * 12 - (absLive > 52 ? sign * ((absLive - 52) * 0.55) : 0)
+
+    return `rotateY(${cardAngle}deg) translateZ(${radius - radialPull}px) translateX(${inwardShiftX}px) rotateY(${faceBend}deg) scaleY(${scaleY})`
+  })
+
+  // Compensate for 3D horizontal foreshortening at steep angles so the receding card's corners stay deeply rounded
+  const dynamicBorderRadius = useTransform(rotation, (r) => {
+    const liveDeg = ((((cardAngle + r) % 360) + 540) % 360) - 180
+    const absLive = Math.abs(liveDeg)
+    const edgeProgress = Math.min(1, Math.max(0, (absLive - 25) / 50))
+    const hRadius = Math.round(32 + Math.pow(edgeProgress, 1.3) * 110)
+    const vRadius = Math.round(32 + Math.pow(edgeProgress, 1.3) * 64)
+    return `${hRadius}px / ${vRadius}px`
+  })
+
+  const cardOpacity = useTransform(rotation, (r) => {
+    const liveDeg = ((((cardAngle + r) % 360) + 540) % 360) - 180
+    const absLive = Math.abs(liveDeg)
+    if (absLive > 82) return 0
+    const baseOpacity = isAnyActive ? (isActive ? 1 : 0.8) : 1
+    if (absLive > 64) {
+      return baseOpacity * Math.max(0, 1 - (absLive - 64) / 18)
+    }
+    return baseOpacity
+  })
+
+  return (
+    <motion.div
+      onClick={(e) => {
+        e.stopPropagation()
+        onCardClick(idx)
+      }}
+      className="absolute cursor-pointer overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
+      style={{
+        transformStyle: "preserve-3d",
+        backfaceVisibility: "hidden",
+        transform,
+        borderRadius: dynamicBorderRadius,
+        opacity: cardOpacity,
+      }}
+      animate={{
+        width: isActive ? cardDimensions.activeWidth : cardDimensions.width,
+        height: isActive ? cardDimensions.activeHeight : cardDimensions.height,
+        scale: 1,
+        zIndex: isActive ? 50 : 10,
+      }}
+      transition={{
+        type: "spring",
+        stiffness: 120,
+        damping: 18,
+        mass: 0.9,
+      }}
+    >
+      {/* Image */}
+      <div className="relative w-full h-full">
+        <Image
+          src={card.image}
+          alt={card.title}
+          fill
+          sizes="(max-width: 640px) 165px, (max-width: 1024px) 230px, 300px"
+          className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
+          priority
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
+
+        {/* Title overlay (visible when not expanded) */}
+        <AnimatePresence>
+          {!isActive && (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="absolute bottom-4 left-4 right-4 pointer-events-none"
+            >
+              <p className="text-[10px] md:text-xs font-bold text-[#E38900] tracking-wider uppercase mb-1">
+                {card.category}
+              </p>
+              <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
+                {card.title}
+              </h4>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Details Overlay (visible when expanded directly on top of card) */}
+        <AnimatePresence>
+          {isActive && (
+            <motion.div
+              onClick={(e) => e.stopPropagation()}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4 }}
+              className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-20 p-4 sm:p-6 md:p-8 flex flex-col justify-between text-left"
+            >
+              {/* Circle Close Button at Top Right */}
+              <button
+                onClick={(e) => {
+                  e.stopPropagation()
+                  onClose()
+                }}
+                className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#E38900] hover:border-[#E38900]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
+                aria-label="Close details"
+              >
+                <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              </button>
+
+              <div className="flex-grow overflow-y-auto pr-1 no-scrollbar">
+                <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-1.5 block">
+                  {card.category}
+                </span>
+                <h3 className="font-display text-sm sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
+                  {card.title}
+                </h3>
+                <p className="text-[10px] sm:text-xs md:text-sm text-white/70 font-sans leading-relaxed">
+                  {card.description}
+                </p>
+              </div>
+
+              <div className="mt-2.5 pt-2.5 border-t border-white/10 shrink-0">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation()
+                  }}
+                  className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#E38900] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#012874] hover:text-white active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
+                >
+                  View Case Study
+                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </button>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+    </motion.div>
+  )
+}
 
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
@@ -281,116 +474,19 @@ export default function Carousel() {
             const isAnyActive = activeIndex !== null
 
             return (
-              <motion.div
+              <CarouselCard
                 key={card.id}
-                onClick={(e) => {
-                  e.stopPropagation()
-                  handleCardClick(idx)
-                }}
-                className="absolute cursor-pointer rounded-[26px] md:rounded-[34px] overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
-                style={{
-                  transformStyle: "preserve-3d",
-                  backfaceVisibility: "hidden",
-                }}
-                animate={{
-                  width: isActive ? cardDimensions.activeWidth : cardDimensions.width,
-                  height: isActive ? cardDimensions.activeHeight : cardDimensions.height,
-                  // Position card in a 3D cylinder at consistent radius so the gap stays exact
-                  transform: `rotateY(${cardAngle}deg) translateZ(${radius}px)`,
-                  scale: 1,
-                  opacity: isAnyActive ? (isActive ? 1 : 0.8) : 1,
-                  zIndex: isActive ? 50 : 10,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 120,
-                  damping: 18,
-                  mass: 0.9,
-                }}
-              >
-                {/* Image */}
-                <div className="relative w-full h-full">
-                  <Image
-                    src={card.image}
-                    alt={card.title}
-                    fill
-                    sizes="(max-width: 640px) 165px, (max-width: 1024px) 230px, 300px"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105"
-                    priority
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-80" />
-
-                  {/* Title overlay (visible when not expanded) */}
-                  <AnimatePresence>
-                    {!isActive && (
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="absolute bottom-4 left-4 right-4 pointer-events-none"
-                      >
-                        <p className="text-[10px] md:text-xs font-bold text-[#E38900] tracking-wider uppercase mb-1">
-                          {card.category}
-                        </p>
-                        <h4 className="text-sm md:text-base font-black font-display text-white uppercase leading-tight truncate">
-                          {card.title}
-                        </h4>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
-                  {/* Details Overlay (visible when expanded directly on top of card) */}
-                  <AnimatePresence>
-                    {isActive && (
-                      <motion.div
-                        onClick={(e) => e.stopPropagation()}
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        transition={{ duration: 0.4 }}
-                        className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent z-20 p-4 sm:p-6 md:p-8 flex flex-col justify-between text-left"
-                      >
-                        {/* Circle Close Button at Top Right */}
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation()
-                            handleClose()
-                          }}
-                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#E38900] hover:border-[#E38900]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
-                          aria-label="Close details"
-                        >
-                          <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        </button>
-
-                        <div className="flex-grow overflow-y-auto pr-1 no-scrollbar">
-                          <span className="text-[9px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-1.5 block">
-                            {card.category}
-                          </span>
-                          <h3 className="font-display text-sm sm:text-xl md:text-2xl font-black uppercase tracking-tight text-white mb-2 leading-tight pr-6">
-                            {card.title}
-                          </h3>
-                          <p className="text-[10px] sm:text-xs md:text-sm text-white/70 font-sans leading-relaxed">
-                            {card.description}
-                          </p>
-                        </div>
-
-                        <div className="mt-2.5 pt-2.5 border-t border-white/10 shrink-0">
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation()
-                            }}
-                            className="w-full py-1.5 sm:py-2.5 rounded-full bg-[#E38900] text-[#0A0A0A] font-bold text-[10px] sm:text-xs md:text-sm hover:scale-102 hover:bg-[#012874] hover:text-white active:scale-98 transition-all duration-300 shadow-md flex items-center justify-center gap-1.5"
-                          >
-                            View Case Study
-                            <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                          </button>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-              </motion.div>
+                card={card}
+                idx={idx}
+                cardAngle={cardAngle}
+                radius={radius}
+                rotation={rotation}
+                isActive={isActive}
+                isAnyActive={isAnyActive}
+                cardDimensions={cardDimensions}
+                onCardClick={handleCardClick}
+                onClose={handleClose}
+              />
             )
           })}
         </motion.div>
