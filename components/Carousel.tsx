@@ -55,13 +55,63 @@ const CARDS = [
     category: "Video Distribution",
     description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
   },
+
+  {
+    id: 8,
+    image: "/services/carousel/cinematography-carousel.jpg",
+    title: "Cinematography & Videography",
+    category: "Cinema & Film",
+    description: "End-to-end commercial film shoots, high-definition videography, and cinematic storytelling from concept to final cut.",
+  },
+  {
+    id: 9,
+    image: "/services/carousel/branding-carousel.jpg",
+    title: "Branding & Visual Identity",
+    category: "Identity & Design",
+    description: "Logos, brand systems, guidelines, and brand storytelling.",
+  },
+  {
+    id: 10,
+    image: "/services/carousel/web-carousel.jpg",
+    title: "Web Development & Digital Experience",
+    category: "Engineering",
+    description: "High-performance websites built for conversion.",
+  },
+  {
+    id: 11,
+    image: "/services/carousel/pr-carousel.jpg",
+    title: "PR Management & Media Relations",
+    category: "Media & Influence",
+    description: "Press outreach, editorial features, reputation-building campaigns.",
+  },
+  {
+    id: 12,
+    image: "/services/carousel/branding-carousel.jpg",
+    title: "Social Media Growth & Strategy",
+    category: "Social Growth",
+    description: "Content calendars, organic growth loops, paid campaign management.",
+  },
+  {
+    id: 13,
+    image: "/services/carousel/cgi-carousel.jpg",
+    title: "CGI Creation",
+    category: "CGI",
+    description: "3D product animations, realistic CGI renders, 360-degree product visuals, and AI-generated product imagery.",
+  },
+  {
+    id: 14,
+    image: "/services/carousel/dvc-carousel.jpg",
+    title: "DVC Marketing",
+    category: "Video Distribution",
+    description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
+  },
 ]
 
 export default function Carousel() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null)
   const [isSnapping, setIsSnapping] = useState(false)
-  const [radius, setRadius] = useState(390)
-  const [cardDimensions, setCardDimensions] = useState({ width: 300, height: 400, activeWidth: 420, activeHeight: 450 })
+  const [radius, setRadius] = useState(610)
+  const [cardDimensions, setCardDimensions] = useState({ width: 235, height: 360, activeWidth: 340, activeHeight: 400 })
 
   const rotation = useMotionValue(0)
 
@@ -69,28 +119,28 @@ export default function Carousel() {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setRadius(200)
+        setRadius(295)
         setCardDimensions({
-          width: 165,
-          height: 230,
-          activeWidth: 265,
-          activeHeight: 350
+          width: 115,
+          height: 195,
+          activeWidth: 200,
+          activeHeight: 280
         })
       } else if (window.innerWidth < 1024) {
-        setRadius(285)
+        setRadius(445)
         setCardDimensions({
-          width: 230,
-          height: 310,
-          activeWidth: 330,
-          activeHeight: 360
+          width: 175,
+          height: 275,
+          activeWidth: 265,
+          activeHeight: 325
         })
       } else {
-        setRadius(390)
+        setRadius(610)
         setCardDimensions({
-          width: 300,
-          height: 400,
-          activeWidth: 420,
-          activeHeight: 450
+          width: 235,
+          height: 360,
+          activeWidth: 340,
+          activeHeight: 400
         })
       }
     }
@@ -197,6 +247,7 @@ export default function Carousel() {
       >
         <motion.div
           style={{
+            z: -120,
             rotateY: rotation,
             transformStyle: "preserve-3d",
           }}
@@ -206,7 +257,7 @@ export default function Carousel() {
             const step = 360 / CARDS.length
             const baseAngle = idx * step
 
-            // Calculate 3D push offset for neighboring cards to make room for the expanded active card inline
+            // Shift neighboring cards by the exact half-width expansion in 3D X-space so all gaps remain identical when a card opens
             let angleOffset = 0
             if (activeIndex !== null) {
               const N = CARDS.length
@@ -214,10 +265,14 @@ export default function Carousel() {
               if (diff > N / 2) diff -= N
               if (diff < -N / 2) diff += N
 
-              if (diff > 0) {
-                angleOffset = 15 / diff // push right cards
-              } else if (diff < 0) {
-                angleOffset = -15 / Math.abs(diff) // push left cards
+              const absDiff = Math.abs(diff)
+              if (absDiff > 0 && absDiff <= 3) {
+                const deltaX = (cardDimensions.activeWidth - cardDimensions.width) / 2
+                const baseRad = (absDiff * step * Math.PI) / 180
+                const targetSin = Math.min(0.98, Math.sin(baseRad) + deltaX / radius)
+                const newAngleDeg = (Math.asin(targetSin) * 180) / Math.PI
+                const pushAngle = newAngleDeg - absDiff * step
+                angleOffset = diff > 0 ? pushAngle : -pushAngle
               }
             }
 
@@ -232,7 +287,7 @@ export default function Carousel() {
                   e.stopPropagation()
                   handleCardClick(idx)
                 }}
-                className="absolute cursor-pointer rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
+                className="absolute cursor-pointer rounded-[26px] md:rounded-[34px] overflow-hidden border border-white/10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
                 style={{
                   transformStyle: "preserve-3d",
                   backfaceVisibility: "hidden",
@@ -240,9 +295,8 @@ export default function Carousel() {
                 animate={{
                   width: isActive ? cardDimensions.activeWidth : cardDimensions.width,
                   height: isActive ? cardDimensions.activeHeight : cardDimensions.height,
-                  // Position card in a 3D cylinder
-                  // If active, keep depth similar (radius + 10 to avoid clipping) to keep height exact
-                  transform: `rotateY(${cardAngle}deg) translateZ(${isActive ? radius + 10 : radius}px)`,
+                  // Position card in a 3D cylinder at consistent radius so the gap stays exact
+                  transform: `rotateY(${cardAngle}deg) translateZ(${radius}px)`,
                   scale: 1,
                   opacity: isAnyActive ? (isActive ? 1 : 0.8) : 1,
                   zIndex: isActive ? 50 : 10,
