@@ -7,20 +7,20 @@ import { Accordion } from "@/components/ui/accordion"
 gsap.registerPlugin(ScrollTrigger)
 const WHY_POINTS = [
   {
-    title: "Data-First Growth Architecture",
-    content: "We don't rely on gut feelings or generic guides. Every campaign, content strategy, and UX path is designed around granular conversion data, audience intent metrics, and search intelligence.",
+    title: "Creative that converts",
+    content: "We join cinematic creative with hard data, so every video, design and campaign has a clear job to do. We plan each piece around what you want visitors to do next, then check it against the data.",
   },
   {
-    title: "Frictionless Speed & Agility",
-    content: "The digital market shifts weekly. Our team operates in agile sprints, shipping landing pages, launch strategies, and optimization tests in days rather than quarters. We outpace your competitors.",
+    title: "One team, no hand-offs",
+    content: "Strategy, design, development and video all sit under one roof, so your message stays consistent and nothing gets lost between agencies. You talk to one team that knows your brand from first brief to final delivery.",
   },
   {
-    title: "Uncompromising Creative Execution",
-    content: "A conversion rate is only as good as the brand perception behind it. We combine raw technical efficiency with premium, high-end editorial aesthetics to build brand equity that justifies higher prices.",
+    title: "Honest numbers",
+    content: "We report the numbers that matter to your business, not ones that only look good. You always know where you stand, what we changed and why, and what we plan to try next, in plain words.",
   },
   {
-    title: "Radical Transparency & Integrations",
-    content: "Say goodbye to vague monthly PDFs. You get full access to live Looker Studio dashboard performance, Slack channels with your lead growth architects, and fully documented workflows.",
+    title: "Built for your brand",
+    content: "We don’t use templates. Every plan starts with your goals, your audience and your market, so the work fits your brand instead of looking like everyone else’s. We start by learning what makes you different. ",
   },
 ]
 export function WhyUs() {
@@ -59,15 +59,14 @@ export function WhyUs() {
           <Badge variant="accent" className="mb-4">
             Why Us
           </Badge>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight">
-            Our Edge. <br />
+          <h2 className="text-4xl sm:text-5xl md:text-5xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight">
+            Why brands <br />
             <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-              Your Catalyst.
+              choose us to grow.
             </span>
           </h2>
           <p className="mt-6 text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-sm">
-            We operate as an extension of your growth team, taking complete ownership of your search
-            visibility, content engagement, and digital acquisition channels.
+            We’re a performance marketing agency in Pakistan that treats every brand as its own story. You get creative that earns attention and data you trust.
           </p>
         </div>
         {/* Right Column: Accordions */}
