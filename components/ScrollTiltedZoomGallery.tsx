@@ -428,11 +428,11 @@ export default function ScrollTiltedZoomGallery() {
               Milestone 01 / The Genesis
             </span>
             <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
-              Forging a <br />
-              New Standard
+              Two founders,<br />
+              one team
             </h3>
             <p className="text-[#0A0A0A]/80 font-sans text-base sm:text-xl leading-relaxed font-medium mb-8">
-              GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
+             GlintFox began in Karachi with two founders and one idea. Bilal brings the data and Munazza brings the creative eye. We built an agency where strategy, design and production sit together, so your brand never gets passed around.
             </p>
             <div className="flex items-center gap-4">
               <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
@@ -444,11 +444,11 @@ export default function ScrollTiltedZoomGallery() {
           <div className="grid grid-cols-1 gap-6">
             <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
-              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
+              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Creative that converts. One team makes the work and measures it, so every idea has to earn its place.</p>
             </div>
             <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
-              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">We built the studio around one rule: no hand-offs. Strategy, creative and production stay under one roof in Karachi.</p>
             </div>
           </div>
         </div>
@@ -467,12 +467,12 @@ export default function ScrollTiltedZoomGallery() {
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
           <div className="order-2 md:order-1 flex flex-col gap-8">
             <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
-              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">$50M+</span>
-              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Client Revenue Generated</span>
+              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">9</span>
+              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Services under one roof</span>
             </div>
             <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
-              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">Top 1%</span>
-              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">SEO Dominance & ROAS</span>
+              <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">3</span>
+              <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Ad platforms we run: Google, Meta, TikTok</span>
             </div>
           </div>
 
@@ -481,11 +481,11 @@ export default function ScrollTiltedZoomGallery() {
               Milestone 02 / The Evolution
             </span>
             <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-white leading-none mb-6">
-              Scaling to <br />
-              The Apex
+             Growing,  <br />
+            still one team
             </h3>
             <p className="text-white/80 font-sans text-base sm:text-xl leading-relaxed mb-10 font-medium">
-              From crafting singular brand identities to engineering full-force digital ecosystems. We evolved into a true catalyst, managing millions in ad spend and securing top-tier search dominance.
+              Today we work from our office in DHA Phase 6, Karachi. SEO, paid ads, web, CGI animation and commercial video all sit under one roof, so your campaign stays consistent from first idea to final cut.
             </p>
 
             <button

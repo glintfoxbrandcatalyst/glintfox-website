@@ -1,7 +1,7 @@
 import React from "react"
 import OurStory from "@/components/OurStory"
 import { Stats } from "@/components/Stats"
-import { WhyUs } from "@/components/WhyUs"
+import { WhyUs } from "@/components/our-story/WhyUs"
 import { ContactBanner } from "@/components/ContactBanner"
 import ScrollTiltedZoomGallery from "@/components/ScrollTiltedZoomGallery"
 import Founders from "@/components/Founders"
