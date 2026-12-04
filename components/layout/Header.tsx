@@ -58,6 +58,7 @@ const SERVICES_DROPDOWN_DATA = [
 export const Header = () => {
   const router = useRouter()
   const pathname = usePathname()
+  const isHome = pathname === "/"
   const [isScrolled, setIsScrolled] = useState(false)
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -150,8 +151,13 @@ export const Header = () => {
       <header
         ref={headerRef}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full bg-white/80 backdrop-blur-xl border-b border-[#0A0A0A]/10 transition-all duration-200 shadow-sm",
-          isScrolled ? " bg-[#ffffff38] " : "bg-white/80"
+          "fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-xl border-b transition-all duration-200",
+          isHome
+            ? "bg-[#050507]/80 border-white/10 shadow-none"
+            : cn(
+                "bg-white/80 border-[#0A0A0A]/10 shadow-sm",
+                isScrolled ? "bg-[#ffffff38]" : "bg-white/80"
+              )
         )}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -159,7 +165,7 @@ export const Header = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center focus:outline-none">
               <Image
-                src="/logov2.png"
+                src={isHome ? "/logo.png" : "/logov2.png"}
                 alt="Glintfox Logo"
                 width={200}
                 height={130}
@@ -183,10 +189,16 @@ export const Header = () => {
                     className={cn(
                       "relative px-4 py-2 text-sm font-bold transition-all duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer rounded-full",
                       isServicesOpen
-                        ? "bg-white text-[#E38900] shadow-sm"
+                        ? isHome
+                          ? "bg-white/10 text-[#FFA41B]"
+                          : "bg-white text-[#E38900] shadow-sm"
                         : isActive
-                        ? "text-[#E38900]"
-                        : "text-[#0A0A0A]/65 hover:text-[#E38900]"
+                          ? isHome
+                            ? "text-white"
+                            : "text-[#E38900]"
+                          : isHome
+                            ? "text-white/70 hover:text-[#FFA41B]"
+                            : "text-[#0A0A0A]/65 hover:text-[#E38900]"
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
@@ -219,7 +231,7 @@ export const Header = () => {
                 className="lg:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
                 aria-label="Open menu"
               >
-                <Menu className="w-6 h-6 text-[#0A0A0A]" />
+                <Menu className={cn("w-6 h-6", isHome ? "text-white" : "text-[#0A0A0A]")} />
               </button>
             </div>
 
