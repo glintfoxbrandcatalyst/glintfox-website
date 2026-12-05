@@ -50,25 +50,35 @@ const cardVariants = {
   },
 }
 
+const HEADING_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
 export default function BtsGallery() {
   return (
     <section
       id="bts-gallery"
-      className="relative w-full py-24 md:py-36 bg-[#0a0a0a] text-white border-t border-neutral-900 overflow-hidden px-6"
+      className="relative w-full py-24 md:py-36 bg-background text-white border-t border-border overflow-hidden px-6"
     >
       {/* Background radial ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#E38900]/5 blur-[120px] rounded-full pointer-events-none select-none z-0" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#AB3200]/12 blur-[120px] rounded-full pointer-events-none select-none z-0" />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-16 md:mb-24">
           <Badge
             variant="dark"
-            className="mb-6 border-neutral-800 bg-neutral-900 text-white font-mono tracking-widest text-[10px] uppercase"
+            className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
             BEHIND THE SCENES
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight font-anton max-w-2xl">
+          <h2
+            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
+            style={{
+              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
+              backgroundSize: "140px 140px, 100% 100%",
+              backgroundBlendMode: "overlay, normal",
+              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
+            }}
+          >
             PRODUCTION ENVIRONMENT
           </h2>
           <p className="mt-4 text-xs sm:text-sm text-neutral-450 font-sans max-w-md font-semibold leading-relaxed">

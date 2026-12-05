@@ -6,7 +6,7 @@ import { motion } from "framer-motion"
 
 export default function CameraHero() {
   return (
-    <section className="relative w-full bg-black text-white overflow-hidden pt-14 md:pt-16">
+    <section className="relative w-full bg-background text-white overflow-hidden pt-14 md:pt-16">
       <div className="relative w-full">
         <Image
           src="/new-images/services/cinematography/cinematography-header.png"
@@ -18,10 +18,14 @@ export default function CameraHero() {
           className="w-full h-auto block select-none pointer-events-none"
         />
 
-        {/* Subtle bottom vignette for legibility */}
+        {/* Deep seamless bottom fade to merge hero into next section */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+          className="pointer-events-none absolute inset-x-0 -bottom-px h-[62%]"
+          style={{
+            background:
+              "linear-gradient(to top, var(--background) 0%, var(--background) 12%, rgba(5, 5, 7, 0.85) 36%, rgba(5, 5, 7, 0.36) 66%, transparent 100%)",
+          }}
         />
 
         {/* Bottom-Centered Hero Typography */}

@@ -11,6 +11,8 @@ import CameraHero from "@/components/cinematography/CameraHero"
 import ProcessTimeline from "@/components/cinematography/ProcessTimeline"
 import BtsGallery from "@/components/cinematography/BtsGallery"
 
+const HEADING_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
 const WHAT_WE_SHOOT_CARDS = [
   {
     icon: Sparkles,
@@ -81,7 +83,7 @@ export default function CinematographyClient() {
         <CameraHero />
 
         {/* SECTION 2 — WHAT WE SHOOT */}
-        <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-[#AB3200]/30 px-6 overflow-hidden">
+        <section className="relative w-full py-24 md:py-36 bg-background px-6 overflow-hidden">
           <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[520px] rounded-full bg-[#AB3200]/20 blur-[130px]" />
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
@@ -92,9 +94,17 @@ export default function CinematographyClient() {
               >
                 DELIVERABLES
               </Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight font-anton max-w-2xl">
-                COMPREHENSIVE FILM ASSETS
-              </h2>
+            <h2
+            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
+            style={{
+              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
+              backgroundSize: "140px 140px, 100% 100%",
+              backgroundBlendMode: "overlay, normal",
+              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
+            }}
+          >
+            COMPREHENSIVE FILM ASSETS
+          </h2>
               <p className="mt-4 text-xs sm:text-sm text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
                 We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads and social feeds.
               </p>
