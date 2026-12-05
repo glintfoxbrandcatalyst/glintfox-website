@@ -73,7 +73,7 @@ const SERVICES: ServiceCardItem[] = [
     title: "CGI Creation",
     href: "/services/cgi-animation",
     tags: ["3D Product Films", "FOOH Campaigns", "Motion Worlds", "VFX"],
-    art: "liquid",
+    art: "cube",
     accentColor: "#22d3ee",
     secondaryColor: "#0284c7",
     glowBackground: [
