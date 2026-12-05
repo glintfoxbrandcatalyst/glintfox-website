@@ -164,7 +164,7 @@ export const Header = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center focus:outline-none">
               <Image
-                src={isHome ? "/logo.png" : "/logov2.png"}
+                src="/logo-white.png"
                 alt="Glintfox Logo"
                 width={200}
                 height={130}

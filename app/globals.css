@@ -203,24 +203,6 @@ html.lenis, html.lenis body {
   animation-play-state: paused;
 }
 
-.home-site-footer {
-  background: #050507 !important;
-  color: rgba(255, 255, 255, 0.72) !important;
-  border-color: rgba(255, 255, 255, 0.1) !important;
-}
-
-.home-site-footer :is(p, h4, li, span, a, button) {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.home-site-footer :is(a, button):hover {
-  color: #ffa41b;
-}
-
-.home-site-footer [role="separator"] {
-  background: rgba(255, 255, 255, 0.1);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .agency-marquee-left,
   .agency-marquee-right {
