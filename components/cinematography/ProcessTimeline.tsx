@@ -10,11 +10,11 @@ gsap.registerPlugin(ScrollTrigger)
 const STEPS = [
   {
     title: "Building the Narrative",
-    desc: "Every production begins with a clear direction. We develop the storyline, define the visual style, and establish creative objectives to shape a focused cinematic experience.",
+    desc: "Every production begins with a clear direction. We develop the storyline, define the visual style and establish creative objectives to shape a focused cinematic experience.",
   },
   {
     title: "Preparing the Shoot",
-    desc: "We bring the production plan together through detailed storyboarding, location scouting, talent coordination, shooting schedules, and camera and stabilization equipment planning.",
+    desc: "We bring the production plan together through detailed storyboarding, location scouting, talent coordination, shooting schedules and camera and stabilization equipment planning.",
   },
   {
     title: "Shoot Day",
@@ -22,7 +22,7 @@ const STEPS = [
   },
   {
     title: "Edit & Delivery",
-    desc: "We refine every frame through precise editing, custom color grading, professional sound design, and motion graphics, delivering polished 4K and 6K films for multiple platforms.",
+    desc: "We refine every frame through precise editing, custom color grading, professional sound design and motion graphics, delivering polished 4K and 6K films for multiple platforms.",
   },
 ]
 

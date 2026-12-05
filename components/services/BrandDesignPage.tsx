@@ -22,7 +22,7 @@ const BRAND_WORK = [
   {
     title: "Brand Experience",
     scope: "Packaging, digital and brand applications",
-    desc: "Taking the identity beyond the logo and into every brand interaction, bringing it to life across packaging, digital platforms, and brand applications.",
+    desc: "Taking the identity beyond the logo and into every brand interaction, bringing it to life across packaging, digital platforms and brand applications.",
     image: "/brand_experience.jpeg"
   }
 ]
@@ -31,22 +31,22 @@ const BREAKDOWN_ITEMS = [
   {
     id: "strategy",
     title: "Brand Strategy & Positioning",
-    desc: "Understand the brand's purpose, audience, market, competitors, and positioning. Establish a clear strategic foundation that defines what the business stands for and why customers should choose it."
+    desc: "Understand the brand's purpose, audience, market, competitors and positioning. Establish a clear strategic foundation that defines what the business stands for and why customers should choose it."
   },
   {
     id: "identity",
     title: "Brand Personality & Direction",
-    desc: "Define the brand's character, values, voice, and creative direction. Establish a distinctive personality that shapes how the brand communicates, connects with its audience, and expresses itself."
+    desc: "Define the brand's character, values, voice and creative direction. Establish a distinctive personality that shapes how the brand communicates, connects with its audience and expresses itself."
   },
   {
     id: "collateral",
     title: "Visual Identity Systems",
-    desc: "Develop a cohesive visual language through logos, typography, colours, graphic elements, and imagery. Create a recognizable identity that communicates the brand's character across every visual touchpoint."
+    desc: "Develop a cohesive visual language through logos, typography, colours, graphic elements and imagery. Create a recognizable identity that communicates the brand's character across every visual touchpoint."
   },
   {
     id: "guidelines",
     title: "Brand Applications & Guidelines",
-    desc: "Bring the identity into everyday use through packaging, stationery, digital assets, and marketing materials. Establish clear guidelines to maintain visual consistency across all brand communications."
+    desc: "Bring the identity into everyday use through packaging, stationery, digital assets and marketing materials. Establish clear guidelines to maintain visual consistency across all brand communications."
   }
 ]
 
@@ -73,8 +73,8 @@ export default function BrandDesignPage() {
                 </span>
               </h1>
 
-              <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium max-w-sm">
-                We transform business ideas into distinctive brands through strategic thinking, original creative direction, and purposeful design. Every identity is built to express its own character and stand apart.
+              <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans font-semibold max-w-sm">
+               We transform business ideas into distinctive brands through strategic thinking, original creative direction and purposeful design. Every identity is built to express its own character and stand apart.
               </p>
 
               <div className="mt-8">
@@ -215,8 +215,8 @@ export default function BrandDesignPage() {
             <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-foreground tracking-tighter leading-none">
               Ready to Be Recognized?
             </h2>
-            <p className="mt-8 text-sm md:text-base text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
-              Your brand deserves an identity that feels original, communicates with purpose, and stands apart. Let&apos;s build a visual presence that people remember.
+            <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
+              Your brand deserves an identity that feels original, communicates with purpose and stands apart. Let’s build a visual presence that people remember.
             </p>
             <div className="mt-12">
               <Button
