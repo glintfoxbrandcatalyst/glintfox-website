@@ -188,7 +188,7 @@ export default function DvcMarketingPage() {
               {DOMAINS.map((domain, idx) => (
                 <div
                   key={idx}
-                  className="bg-surface/90 border border-border rounded-[32px] p-8 flex flex-col justify-between hover:border-brand-accent/40 transition-colors"
+                  className="bg-surface/90 border border-border rounded-[32px] p-8 flex flex-col justify-between hover:border-accent-hover/50 transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <Sparkles className="w-4 h-4 text-brand-accent" />

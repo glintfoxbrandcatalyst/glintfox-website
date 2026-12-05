@@ -442,11 +442,11 @@ export default function ScrollTiltedZoomGallery() {
           </div>
 
           <div className="grid grid-cols-1 gap-6">
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-accent-hover/40 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
               <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Creative that converts. One team makes the work and measures it, so every idea has to earn its place.</p>
             </div>
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-[#E38900]/30 transition-colors">
+            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-accent-hover/40 transition-colors">
               <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
               <p className="text-[#0A0A0A]/60 text-base leading-relaxed">We built the studio around one rule: no hand-offs. Strategy, creative and production stay under one roof in Karachi.</p>
             </div>
@@ -466,11 +466,11 @@ export default function ScrollTiltedZoomGallery() {
       >
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
           <div className="order-2 md:order-1 flex flex-col gap-8">
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
+            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-accent-hover/50 transition-colors">
               <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">9</span>
               <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Services under one roof</span>
             </div>
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-[#E38900]/50 transition-colors">
+            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-sm hover:border-accent-hover/50 transition-colors">
               <span className="text-5xl md:text-7xl font-black text-white tracking-tighter mb-2 block">3</span>
               <span className="text-sm font-bold text-[#E38900] uppercase tracking-widest">Ad platforms we run: Google, Meta, TikTok</span>
             </div>

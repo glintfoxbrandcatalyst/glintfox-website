@@ -109,14 +109,15 @@ export default function CinematographyClient() {
             >
               {WHAT_WE_SHOOT_CARDS.map((card, idx) => {
                 const IconComp = card.icon
+                const hoverColor = card.color === "#E38900" ? "#3A82A4" : card.color
                 return (
                   <motion.div
                     key={idx}
                     variants={cardVariants}
                     whileHover={{
                       y: -6,
-                      borderColor: card.color,
-                      boxShadow: `0 16px 38px -15px ${card.color}40`,
+                      borderColor: hoverColor,
+                      boxShadow: `0 16px 38px -15px ${hoverColor}40`,
                     }}
                     className="p-8 rounded-3xl bg-surface/90 border border-border transition-all duration-300 relative group overflow-hidden shadow-lg"
                   >
@@ -124,7 +125,7 @@ export default function CinematographyClient() {
                     <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-[0.07] transition-opacity duration-300 pointer-events-none"
                       style={{
-                        background: `radial-gradient(circle at center, ${card.color} 0%, transparent 70%)`,
+                        background: `radial-gradient(circle at center, ${hoverColor} 0%, transparent 70%)`,
                       }}
                     />
 
@@ -140,7 +141,7 @@ export default function CinematographyClient() {
                       </span>
                     </div>
 
-                    <h3 className="font-display font-black text-base md:text-lg uppercase text-foreground mb-2 tracking-wide group-hover:text-brand-accent transition-colors duration-300">
+                    <h3 className="font-display font-black text-base md:text-lg uppercase text-foreground mb-2 tracking-wide group-hover:text-accent-hover transition-colors duration-300">
                       {card.title}
                     </h3>
                     <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">

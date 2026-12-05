@@ -22,13 +22,13 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
           className={cn(
             "relative overflow-hidden font-heading font-semibold rounded-full tracking-wide inline-flex items-center justify-center transition-all duration-300 outline-none cursor-pointer focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-background",
             variant === "primary" &&
-              "bg-foreground text-background border border-foreground hover:bg-brand-accent hover:border-brand-accent hover:text-background shadow-lg",
+              "bg-foreground text-background border border-foreground hover:bg-accent-hover hover:border-accent-hover hover:text-white shadow-lg",
             variant === "secondary" &&
-              "bg-brand-accent text-background border border-brand-accent hover:bg-transparent hover:text-brand-accent shadow-md",
+              "bg-brand-accent text-background border border-brand-accent hover:bg-accent-hover hover:border-accent-hover hover:text-white shadow-md",
             variant === "ghost" &&
-              "bg-transparent text-foreground border border-border-strong hover:border-foreground hover:bg-surface-glass",
+              "bg-transparent text-foreground border border-border-strong hover:border-accent-hover hover:text-accent-hover hover:bg-surface-glass",
             variant === "dark" &&
-              "bg-surface text-foreground border border-border-strong hover:border-brand-accent hover:text-brand-accent shadow-md",
+              "bg-surface text-foreground border border-border-strong hover:border-accent-hover hover:text-accent-hover shadow-md",
             size === "sm" && "px-6 py-2.5 text-sm",
             size === "md" && "px-8 py-3.5 text-base",
             size === "lg" && "px-10 py-4.5 text-lg",

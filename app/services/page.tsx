@@ -132,14 +132,15 @@ export default function ServicesPage() {
           >
             {SERVICES_CATALOG.map((srv, idx) => {
               const IconComponent = srv.icon
+              const hoverColor = srv.color === "#E38900" ? "#3A82A4" : srv.color
               return (
                 <Link key={srv.id} href={`/services/${srv.id}`} className="group flex">
                   <motion.div
                     variants={cardVariants}
                     whileHover={{
                       y: -8,
-                      borderColor: srv.color,
-                      boxShadow: `0 20px 45px -15px ${srv.color}40`,
+                      borderColor: hoverColor,
+                      boxShadow: `0 20px 45px -15px ${hoverColor}40`,
                     }}
                     className="w-full bg-surface/90 backdrop-blur-xl border border-border rounded-3xl p-6 transition-all duration-300 relative flex flex-col justify-between overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
                   >
@@ -147,7 +148,7 @@ export default function ServicesPage() {
                     <div
                       className="absolute inset-0 opacity-0 group-hover:opacity-[0.08] transition-opacity duration-300 pointer-events-none"
                       style={{
-                        background: `radial-gradient(circle at center, ${srv.color} 0%, transparent 70%)`,
+                        background: `radial-gradient(circle at center, ${hoverColor} 0%, transparent 70%)`,
                       }}
                     />
 
@@ -185,7 +186,7 @@ export default function ServicesPage() {
                         >
                           <IconComponent className="w-5 h-5" style={{ color: srv.color }} />
                         </div>
-                        <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-foreground group-hover:text-brand-accent transition-colors duration-300">
+                        <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-foreground group-hover:text-accent-hover transition-colors duration-300">
                           {srv.title}
                         </h3>
                       </div>
@@ -198,13 +199,13 @@ export default function ServicesPage() {
 
                     {/* Bottom Action Trigger */}
                     <div className="flex items-center justify-between pt-4 border-t border-border">
-                      <span className="text-[10px] sm:text-xs font-bold tracking-widest text-foreground-muted group-hover:text-brand-accent transition-colors uppercase">
+                      <span className="text-[10px] sm:text-xs font-bold tracking-widest text-foreground-muted group-hover:text-accent-hover transition-colors uppercase">
                         Explore Department
                       </span>
                       <motion.div
-                        className="w-8 h-8 rounded-full border border-border flex items-center justify-center bg-surface-glass group-hover:bg-brand-accent group-hover:border-brand-accent transition-all duration-300"
+                        className="w-8 h-8 rounded-full border border-border flex items-center justify-center bg-surface-glass group-hover:bg-accent-hover group-hover:border-accent-hover transition-all duration-300"
                       >
-                        <ArrowRight className="w-4 h-4 text-foreground-secondary group-hover:text-background transition-colors" />
+                        <ArrowRight className="w-4 h-4 text-foreground-secondary group-hover:text-white transition-colors" />
                       </motion.div>
                     </div>
                   </motion.div>

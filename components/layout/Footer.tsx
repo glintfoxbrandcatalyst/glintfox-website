@@ -120,7 +120,7 @@ export function Footer() {
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-[#FFA41B]/60 hover:bg-[#FFA41B]/15 hover:text-[#FFA41B]"
+                  className="group flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-accent-hover/60 hover:bg-accent-hover/15 hover:text-accent-hover"
                   aria-label={social.name}
                 >
                   <social.icon className="h-5 w-5 transition-transform duration-300 group-hover:scale-110" />
@@ -139,7 +139,7 @@ export function Footer() {
                 <Link
                   href="/"
                   onClick={(e) => handleScrollTo(e, "/")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-[#FFA41B]"
+                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
                 >
                   Home
                 </Link>
@@ -148,7 +148,7 @@ export function Footer() {
                 <Link
                   href="/our-story"
                   onClick={(e) => handleScrollTo(e, "/our-story")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-[#FFA41B]"
+                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
                 >
                   Our Story
                 </Link>
@@ -157,7 +157,7 @@ export function Footer() {
                 <Link
                   href="/services"
                   onClick={(e) => handleScrollTo(e, "/services")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-[#FFA41B]"
+                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
                 >
                   Services
                 </Link>
@@ -166,7 +166,7 @@ export function Footer() {
                 <Link
                   href="/contact"
                   onClick={(e) => handleScrollTo(e, "/contact")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-[#FFA41B]"
+                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
                 >
                   Contact
                 </Link>
@@ -186,7 +186,7 @@ export function Footer() {
                 </span>
                 <a
                   href="mailto:info@glintfoxbrandcatalyst.com"
-                  className="transition-colors hover:text-[#FFA41B]"
+                  className="transition-colors hover:text-accent-hover"
                 >
                   info@glintfoxbrandcatalyst.com
                 </a>
@@ -197,7 +197,7 @@ export function Footer() {
                 </span>
                 <a
                   href="tel:+923318999256"
-                  className="transition-colors hover:text-[#FFA41B]"
+                  className="transition-colors hover:text-accent-hover"
                 >
                   +92 331 8999256
                 </a>
@@ -224,7 +224,7 @@ export function Footer() {
 
           <button
             onClick={handleScrollToTop}
-            className="group mt-4 flex cursor-pointer items-center gap-2 text-white/70 transition-colors hover:text-[#FFA41B] md:mt-0"
+            className="group mt-4 flex cursor-pointer items-center gap-2 text-white/70 transition-colors hover:text-accent-hover md:mt-0"
           >
             <span>Back to top</span>
             <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />

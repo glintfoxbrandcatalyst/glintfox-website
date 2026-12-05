@@ -16,7 +16,7 @@ export function AccordionItem({ title, children, isOpen = false, onClick }: Acco
     <div className="border-b border-border py-5">
       <button
         onClick={onClick}
-        className="w-full flex items-center justify-between text-left font-display text-lg md:text-xl font-bold text-foreground hover:text-brand-accent transition-colors focus:outline-none"
+        className="w-full flex items-center justify-between text-left font-display text-lg md:text-xl font-bold text-foreground hover:text-accent-hover transition-colors focus:outline-none"
       >
         <span>{title}</span>
         <motion.div

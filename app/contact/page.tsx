@@ -32,7 +32,7 @@ export default function ContactPage() {
 
               <div className="flex flex-col gap-4 w-full">
                 {/* Address */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-brand-accent/40 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
                   <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <MapPin className="w-5 h-5" />
                   </div>
@@ -45,26 +45,26 @@ export default function ContactPage() {
                 </div>
 
                 {/* Email */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-brand-accent/40 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
                   <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col justify-center">
                     <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">Inquiries</h4>
-                    <a href="mailto:info@glintfoxbrandcatalyst.com" className="text-sm font-medium text-foreground hover:text-brand-accent transition-colors">
+                    <a href="mailto:info@glintfoxbrandcatalyst.com" className="text-sm font-medium text-foreground hover:text-accent-hover transition-colors">
                       info@glintfoxbrandcatalyst.com
                     </a>
                   </div>
                 </div>
 
                 {/* Phone */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-brand-accent/40 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
+                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
                   <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
                     <Phone className="w-5 h-5" />
                   </div>
                   <div className="flex flex-col justify-center">
                     <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">Direct Line</h4>
-                    <a href="tel:+923318999256" className="text-sm font-medium text-foreground hover:text-brand-accent transition-colors">
+                    <a href="tel:+923318999256" className="text-sm font-medium text-foreground hover:text-accent-hover transition-colors">
                       +92 331 8999256
                     </a>
                   </div>

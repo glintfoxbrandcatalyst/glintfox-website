@@ -289,7 +289,7 @@ export default function WebDevelopmentPage() {
               {TECH_STACK.map((tech, idx) => (
                 <div
                   key={idx}
-                  className="bg-[#131722] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between group hover:border-[#E38900]/30 transition-colors"
+                  className="bg-[#131722] border border-gray-800 rounded-2xl p-6 flex flex-col justify-between group hover:border-accent-hover/50 transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-4">
                     <Sparkles className="w-4 h-4 text-[#E38900] opacity-60 group-hover:opacity-100 transition-opacity" />

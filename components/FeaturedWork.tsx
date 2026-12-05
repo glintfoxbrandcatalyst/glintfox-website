@@ -127,7 +127,7 @@ export function FeaturedWork() {
 
                   {/* Floating Action Button */}
                   <div className="pointer-events-auto">
-                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-[#E38900] group-hover:scale-105 transition-[background-color,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
+                    <div className="w-12 h-12 rounded-full bg-white flex items-center justify-center text-[#0A0A0A] shadow-md group-hover:bg-accent-hover group-hover:text-white group-hover:scale-105 transition-[background-color,transform] duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)]">
                       <ArrowUpRight className="w-6 h-6" />
                     </div>
                   </div>

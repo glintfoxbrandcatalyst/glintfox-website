@@ -187,7 +187,7 @@ export const Header = () => {
                         ? "bg-white/10 text-brand-accent"
                         : isActive
                           ? "text-foreground"
-                          : "text-foreground-secondary hover:text-brand-accent"
+                          : "text-foreground-secondary hover:text-accent-hover"
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
@@ -253,7 +253,7 @@ export const Header = () => {
                             className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-surface-glass transition-colors duration-200 focus:outline-none"
                             onClick={() => setIsDropdownOpen(false)}
                           >
-                            <h4 className="font-display font-black text-sm uppercase tracking-wider text-foreground group-hover:text-brand-accent transition-colors duration-300">
+                            <h4 className="font-display font-black text-sm uppercase tracking-wider text-foreground group-hover:text-accent-hover transition-colors duration-300">
                               {srv.title}
                             </h4>
                             <p className="font-sans text-xs text-foreground-muted leading-relaxed font-medium">
@@ -293,7 +293,7 @@ export const Header = () => {
                   <div key={link.name} className="flex flex-col gap-4">
                     <button
                       onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-                      className="font-display text-3xl font-bold text-foreground hover:text-brand-accent text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
+                      className="font-display text-3xl font-bold text-foreground hover:text-accent-hover text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
                     >
                       {link.name}
                       <ChevronDown className={cn("w-6 h-6 transition-transform duration-300", isMobileServicesOpen && "rotate-180")} />
@@ -316,7 +316,7 @@ export const Header = () => {
                                 setIsMobileMenuOpen(false)
                                 setIsMobileServicesOpen(false)
                               }}
-                              className="font-sans text-lg font-semibold text-foreground-secondary hover:text-brand-accent transition-colors"
+                              className="font-sans text-lg font-semibold text-foreground-secondary hover:text-accent-hover transition-colors"
                             >
                               {srv.title}
                             </Link>
@@ -342,7 +342,7 @@ export const Header = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleScrollTo(e, link.href)}
-                  className="font-display text-3xl font-bold text-foreground hover:text-brand-accent hover:-translate-x-1 transition-all duration-300"
+                  className="font-display text-3xl font-bold text-foreground hover:text-accent-hover hover:-translate-x-1 transition-all duration-300"
                 >
                   {link.name}
                 </Link>

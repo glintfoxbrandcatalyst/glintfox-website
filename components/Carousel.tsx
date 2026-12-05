@@ -356,7 +356,7 @@ export default function Carousel() {
                             e.stopPropagation()
                             handleClose()
                           }}
-                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-[#E38900] hover:border-[#E38900]/40 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
+                          className="absolute top-4 right-4 w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-white/15 flex items-center justify-center text-white/50 hover:text-accent-hover hover:border-accent-hover/50 bg-black/50 hover:bg-black/70 active:scale-90 transition-all duration-300 z-30"
                           aria-label="Close details"
                         >
                           <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
