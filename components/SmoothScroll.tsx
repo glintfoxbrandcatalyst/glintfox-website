@@ -69,12 +69,16 @@ export default function SmoothScroll() {
         const elements = gsap.utils.toArray<HTMLElement>(selectors.join(", "))
 
         elements.forEach((el, idx) => {
-          // Skip elements inside pinned timelines, 3D carousels, or custom parallax blocks
+          // Skip elements inside pinned timelines, 3D carousels, marquees, or card stacks
           if (
             el.closest(".pin-spacer") ||
             el.closest("#story") ||
             el.closest("#process-timeline") ||
+            el.closest("#testimonials") ||
+            el.closest("#services") ||
+            el.closest(".agency-marquee-wrap") ||
             el.closest(".parallax-item") ||
+            el.closest("[data-no-scroll-parallax]") ||
             el.closest("[style*='preserve-3d']")
           ) {
             return
