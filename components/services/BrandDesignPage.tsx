@@ -54,35 +54,34 @@ export default function BrandDesignPage() {
   const [expandedId, setExpandedId] = useState<string | null>("strategy")
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#7C0170]/30 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-brand-accent/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Sticky Sidebar Split Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
             {/* Left Sticky Sidebar */}
             <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col items-start">
-              <Badge variant="accent" className="mb-6 bg-neutral-900 text-white">
+              <Badge variant="outline" className="mb-6">
                 Branding & Design
               </Badge>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-[#0A0A0A]">
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-foreground">
                 Create Identity. <br />
-                <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+                <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
                   Define Difference.
                 </span>
               </h1>
 
-              <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans font-semibold max-w-sm">
-               We transform business ideas into distinctive brands through strategic thinking, original creative direction, and purposeful design. Every identity is built to express its own character and stand apart.
+              <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium max-w-sm">
+                We transform business ideas into distinctive brands through strategic thinking, original creative direction, and purposeful design. Every identity is built to express its own character and stand apart.
               </p>
 
               <div className="mt-8">
                 <Button
                   variant="primary"
-                  className="bg-[#0A0A0A] text-white hover:bg-transparent hover:text-[#0A0A0A]"
                   onClick={() => window.location.href = "/contact"}
                 >
-                  Initiate Design Audit <PenTool className="w-4 h-4 text-[#E38900]" />
+                  Initiate Design Audit <PenTool className="w-4 h-4" />
                 </Button>
               </div>
             </div>
@@ -92,22 +91,22 @@ export default function BrandDesignPage() {
               {BRAND_WORK.map((work, idx) => (
                 <div key={idx} className="group flex flex-col">
                   {/* Photo frame */}
-                  <div className="w-full aspect-[16/10] rounded-3xl overflow-hidden bg-neutral-100 border border-[#0A0A0A]/5 relative shadow-md">
+                  <div className="w-full aspect-[16/10] rounded-3xl overflow-hidden bg-surface border border-border relative shadow-xl">
                     <img
                       src={work.image}
                       alt={work.title}
                       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="mt-6 flex justify-between items-baseline border-b border-[#0A0A0A]/10 pb-4">
-                    <h3 className="font-display font-black text-lg sm:text-xl uppercase text-[#0A0A0A]">
+                  <div className="mt-6 flex justify-between items-baseline border-b border-border pb-4">
+                    <h3 className="font-display font-black text-lg sm:text-xl uppercase text-foreground">
                       {work.title}
                     </h3>
-                    <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-[#0A0A0A]/40 font-sans uppercase">
+                    <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-foreground-muted font-sans uppercase">
                       {work.scope}
                     </span>
                   </div>
-                  <p className="mt-4 text-xs sm:text-sm text-[#0A0A0A]/60 leading-relaxed font-sans font-semibold">
+                  <p className="mt-4 text-xs sm:text-sm text-foreground-secondary leading-relaxed font-sans font-medium">
                     {work.desc}
                   </p>
                 </div>
@@ -170,61 +169,57 @@ export default function BrandDesignPage() {
           </div>
         </section>
 
-        {/* Swiss Grid Swiss Stats */}
-        <section className="relative w-full bg-[#FAF9F6] border-t border-black/5 py-16 md:py-24">
-          <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#0A0A0A]/10 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#0A0A0A]/10">
+        {/* Swiss Grid Stats */}
+        <section className="relative w-full bg-background-elevated border-t border-border py-16 md:py-24">
+          <div className="max-w-6xl mx-auto px-6 border-l border-r border-border grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
             <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase font-sans flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-[#E38900]" /> Portfolio Assets
+              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5 text-brand-accent" /> Portfolio Assets
               </span>
               <div>
-                <span className="font-anton text-5xl font-black text-[#0A0A0A]">35+</span>
-                <p className="text-[10px] text-[#0A0A0A]/60 font-sans font-bold uppercase mt-1">Identities Registered</p>
+                <span className="font-anton text-5xl font-black text-foreground">35+</span>
+                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Identities Registered</p>
               </div>
             </div>
 
             <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase font-sans flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-[#E38900]" /> Visual Quality
+              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
+                <Award className="w-3.5 h-3.5 text-brand-accent" /> Visual Quality
               </span>
               <div>
-                <span className="font-anton text-5xl font-black text-[#0A0A0A]">100%</span>
-                <p className="text-[10px] text-[#0A0A0A]/60 font-sans font-bold uppercase mt-1">Custom Typography</p>
+                <span className="font-anton text-5xl font-black text-foreground">100%</span>
+                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Custom Typography</p>
               </div>
             </div>
 
             <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase font-sans flex items-center gap-1.5">
+              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
                 <Eye className="w-3.5 h-3.5 text-[#CD0140]" /> Industry Authority
               </span>
               <div>
-                <span className="font-anton text-5xl font-black text-[#0A0A0A]">8.4x</span>
-                <p className="text-[10px] text-[#0A0A0A]/60 font-sans font-bold uppercase mt-1">Logo recognition factor</p>
+                <span className="font-anton text-5xl font-black text-foreground">8.4x</span>
+                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Logo recognition factor</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* CTA Minimal Typography Block */}
-        <section className="relative w-full py-28 md:py-40 bg-[#FAF9F6] border-t border-black/5 text-center px-6">
+        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <Badge variant="outline" className="mb-6 border-black/10 text-neutral-600">LET'S CREATE SOMETHING DISTINCTIVE</Badge>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-[#0A0A0A] tracking-tighter leading-none">
-              Ready to Be Recognized? 
-              {/* <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                LEGACY TODAY.
-              </span> */}
+            <Badge variant="outline" className="mb-6">LET&apos;S CREATE SOMETHING DISTINCTIVE</Badge>
+            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-foreground tracking-tighter leading-none">
+              Ready to Be Recognized?
             </h2>
-            <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Your brand deserves an identity that feels original, communicates with purpose, and stands apart. Let’s build a visual presence that people remember.
+            <p className="mt-8 text-sm md:text-base text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
+              Your brand deserves an identity that feels original, communicates with purpose, and stands apart. Let&apos;s build a visual presence that people remember.
             </p>
             <div className="mt-12">
               <Button
                 variant="primary"
-                className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >
-                Let's Talk <ArrowRight className="w-4 h-4" />
+                Let&apos;s Talk <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

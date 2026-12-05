@@ -2,21 +2,50 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #FAF9F6;
-  --foreground: #0A0A0A;
+  color-scheme: dark;
+
+  /* Core Dark Theme Surfaces */
+  --background: #050507;
+  --background-elevated: #0a0c12;
+  --surface: #0e1118;
+  --surface-hover: #141923;
+  --surface-glass: rgba(255, 255, 255, 0.045);
+
+  /* Typography & Foregrounds */
+  --foreground: #f8fafc;
+  --foreground-secondary: rgba(248, 250, 252, 0.78);
+  --foreground-muted: rgba(248, 250, 252, 0.56);
+  --foreground-subtle: rgba(248, 250, 252, 0.38);
+
+  /* Borders & Dividers */
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.2);
+
+  /* Brand Accents */
   --brand-primary: #012874;
-  --brand-secondary: #E38900;
-  --brand-accent: #E38900;
-  --brand-accent-hover: #00a6e0;
+  --brand-secondary: #ffa41b;
+  --brand-accent: #ffa41b;
+  --brand-accent-hover: #00b4ff;
+  --brand-cyan: #00b4ff;
 }
 
 
 @theme {
   --color-background: var(--background);
+  --color-background-elevated: var(--background-elevated);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-glass: var(--surface-glass);
   --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-foreground-subtle: var(--foreground-subtle);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-brand-primary: var(--brand-primary);
   --color-brand-secondary: var(--brand-secondary);
   --color-brand-accent: var(--brand-accent);
+  --color-brand-cyan: var(--brand-cyan);
   --color-accent: var(--brand-accent);
   --color-accent-hover: var(--brand-accent-hover);
   --font-display: var(--font-oswald);
@@ -76,14 +105,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAF9F6;
+  background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: #1C1C1C;
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #E38900;
+  background: var(--brand-accent);
 }
 
 @media (pointer: fine) {
@@ -140,8 +169,8 @@ html.lenis, html.lenis body {
 
 .agency-home {
   isolation: isolate;
-  background: #050507;
-  color: #f8fafc;
+  background: var(--background);
+  color: var(--foreground);
 }
 
 .agency-home .glass-panel {

@@ -45,46 +45,39 @@ export default function PrManagementPage() {
   const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0]
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#E38900]/20 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-brand-accent/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Newspaper Editorial Hero */}
-        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden border-b border-[#0A0A0A]/10">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,#0A0A0A08_1px,transparent_1px),linear-gradient(to_bottom,#0A0A0A08_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
-          
-          <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
-            {/* Top Date Banner */}
-            {/* <div className="w-full max-w-4xl flex justify-between items-center border-b-2 border-double border-[#0A0A0A]/20 pb-2 mb-12 text-[10px] md:text-xs font-bold tracking-widest font-sans text-[#0A0A0A]/60 uppercase">
-              <span>GLINTFOX AUTHORITY REPORT</span>
-              <span>VOL. 09 // NO. 24</span>
-              <span>LONDON — NEW YORK</span>
-            </div> */}
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden border-b border-border">
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
 
-            <Badge variant="outline" className="mb-6 border-[#0A0A0A]/20 text-[#0A0A0A] bg-white/50 backdrop-blur-md">
+          <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
+            <Badge variant="outline" className="mb-6">
               PR MANAGEMENT & MEDIA RELATIONS
             </Badge>
 
-            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-6xl mix-blend-multiply">
+            <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-6xl">
               Where Influence<br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
                 Meets Impact.
               </span>
             </h1>
 
-            <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
+            <p className="mt-8 text-sm md:text-lg text-foreground-secondary leading-relaxed font-sans max-w-2xl font-medium">
               We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility, and establish lasting industry credibility.
             </p>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
               <Button
                 variant="primary"
-                className="w-full md:w-auto bg-[#0A0A0A] text-white hover:bg-[#E38900] transition-colors uppercase text-xs tracking-wider"
+                className="w-full md:w-auto uppercase text-xs tracking-wider"
                 onClick={() => window.location.href = "/contact"}
               >
                 Submit Pitch Request <Send className="w-4 h-4 ml-2" />
               </Button>
               <Button
                 variant="ghost"
-                className="w-full md:w-auto border-[#0A0A0A]/20 text-[#0A0A0A] hover:bg-[#0A0A0A]/5 uppercase text-xs tracking-wider"
+                className="w-full md:w-auto uppercase text-xs tracking-wider"
                 onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Explore Capabilities
@@ -155,25 +148,25 @@ export default function PrManagementPage() {
         </section>
 
         {/* Structured Outreach Roadmap Column Layout */}
-        <section className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-black/5">
+        <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">Roadmap</Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0A0A0A] tracking-tight leading-tight">
+              <Badge variant="outline" className="mb-4">Roadmap</Badge>
+              <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-tight">
                 How we build influence
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-l md:border-l-0 md:border-t border-[#0A0A0A]/10 pt-8 md:pt-12 pl-6 md:pl-0">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-8 border-l md:border-l-0 md:border-t border-border pt-8 md:pt-12 pl-6 md:pl-0">
               {STEPS.map((s, idx) => (
                 <div key={idx} className="relative flex flex-col items-start">
-                  <span className="font-anton text-4xl font-black text-[#E38900] leading-none mb-4">
+                  <span className="font-anton text-4xl font-black text-brand-accent leading-none mb-4">
                     {s.step}
                   </span>
-                  <h3 className="font-display font-black text-sm uppercase text-[#0A0A0A] tracking-wide mb-3">
+                  <h3 className="font-display font-black text-sm uppercase text-foreground tracking-wide mb-3">
                     {s.title || s.name}
                   </h3>
-                  <p className="text-[#0A0A0A]/60 text-xs font-sans leading-relaxed font-semibold">
+                  <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
                     {s.desc}
                   </p>
                 </div>
@@ -209,21 +202,20 @@ export default function PrManagementPage() {
         </section>
 
         {/* Trust-Focused CTA Block */}
-        <section className="relative w-full py-28 md:py-40 bg-[#FAF9F6] border-t border-black/5 text-center px-6">
+        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-[#0A0A0A] tracking-tight leading-none font-anton">
-             Shape How the World  <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+            <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
+              Shape How the World <br />
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
                 Sees You.
               </span>
             </h2>
-            <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention, and connects your story with the right audience.
+            <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
+              Ready to strengthen your public image and expand your media presence? Let&apos;s create a PR strategy that builds credibility, earns meaningful attention, and connects your story with the right audience.
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
-                className="bg-[#0A0A0A] text-white border-black hover:bg-transparent hover:text-[#0A0A0A]"
                 onClick={() => window.location.href = "/contact"}
               >
                 Start Your PR Journey <ArrowRight className="w-4 h-4" />

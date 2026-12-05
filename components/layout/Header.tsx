@@ -57,7 +57,6 @@ const SERVICES_DROPDOWN_DATA = [
 export const Header = () => {
   const router = useRouter()
   const pathname = usePathname()
-  const isHome = pathname === "/"
   const [isScrolled, setIsScrolled] = useState(false)
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -151,12 +150,9 @@ export const Header = () => {
         ref={headerRef}
         className={cn(
           "fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-xl border-b transition-all duration-200",
-          isHome
-            ? "bg-[#050507]/80 border-white/10 shadow-none"
-            : cn(
-                "bg-white/80 border-[#0A0A0A]/10 shadow-sm",
-                isScrolled ? "bg-[#ffffff38]" : "bg-white/80"
-              )
+          isScrolled
+            ? "bg-background/90 border-border shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
+            : "bg-background/75 border-border/80"
         )}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -188,16 +184,10 @@ export const Header = () => {
                     className={cn(
                       "relative px-4 py-2 text-sm font-bold transition-all duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer rounded-full",
                       isServicesOpen
-                        ? isHome
-                          ? "bg-white/10 text-[#FFA41B]"
-                          : "bg-white text-[#E38900] shadow-sm"
+                        ? "bg-white/10 text-brand-accent"
                         : isActive
-                          ? isHome
-                            ? "text-white"
-                            : "text-[#E38900]"
-                          : isHome
-                            ? "text-white/70 hover:text-[#FFA41B]"
-                            : "text-[#0A0A0A]/65 hover:text-[#E38900]"
+                          ? "text-foreground"
+                          : "text-foreground-secondary hover:text-brand-accent"
                     )}
                   >
                     <span className="relative z-10 flex items-center gap-1">
@@ -227,10 +217,10 @@ export const Header = () => {
               {/* Mobile Hamburger Menu */}
               <button
                 onClick={() => setIsMobileMenuOpen(true)}
-                className="lg:hidden p-2 rounded-full hover:bg-[#0A0A0A]/5 transition-colors cursor-pointer"
+                className="lg:hidden p-2 rounded-full hover:bg-surface-glass transition-colors cursor-pointer"
                 aria-label="Open menu"
               >
-                <Menu className={cn("w-6 h-6", isHome ? "text-white" : "text-[#0A0A0A]")} />
+                <Menu className="w-6 h-6 text-foreground" />
               </button>
             </div>
 
@@ -253,20 +243,20 @@ export const Header = () => {
                     <div className="absolute -top-4 left-0 right-0 h-4 bg-transparent" />
 
                     {/* Centered Dropdown Card matching Logo-to-Button width */}
-                    <div className="w-full bg-white border border-[#0A0A0A]/10 shadow-2xl rounded-3xl p-8 md:p-10">
+                    <div className="w-full bg-background-elevated/95 backdrop-blur-2xl border border-border-strong shadow-[0_24px_70px_rgba(0,0,0,0.7)] rounded-3xl p-8 md:p-10">
                       {/* 2-Column Grid */}
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                         {SERVICES_DROPDOWN_DATA.map((srv) => (
                           <Link
                             key={srv.title}
                             href={srv.href}
-                            className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-[#FAF9F6] transition-colors duration-200 focus:outline-none"
+                            className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-surface-glass transition-colors duration-200 focus:outline-none"
                             onClick={() => setIsDropdownOpen(false)}
                           >
-                            <h4 className="font-display font-black text-sm uppercase tracking-wider text-[#0A0A0A] group-hover:text-[#E38900] transition-colors duration-300">
+                            <h4 className="font-display font-black text-sm uppercase tracking-wider text-foreground group-hover:text-brand-accent transition-colors duration-300">
                               {srv.title}
                             </h4>
-                            <p className="font-sans text-xs text-[#0A0A0A]/60 leading-relaxed font-semibold">
+                            <p className="font-sans text-xs text-foreground-muted leading-relaxed font-medium">
                               {srv.description}
                             </p>
                           </Link>
@@ -274,10 +264,10 @@ export const Header = () => {
                       </div>
 
                       {/* Footer View All Link */}
-                      <div className="mt-8 pt-6 border-t border-[#0A0A0A]/10 flex justify-end">
+                      <div className="mt-8 pt-6 border-t border-border flex justify-end">
                         <Link
                           href="/services"
-                          className="font-display font-black text-xs uppercase tracking-wider text-[#E38900] hover:text-[#0A0A0A] transition-colors duration-300 flex items-center gap-1 group/btn"
+                          className="font-display font-black text-xs uppercase tracking-wider text-brand-accent hover:text-foreground transition-colors duration-300 flex items-center gap-1 group/btn"
                           onClick={() => setIsDropdownOpen(false)}
                         >
                           View All Services
@@ -303,7 +293,7 @@ export const Header = () => {
                   <div key={link.name} className="flex flex-col gap-4">
                     <button
                       onClick={() => setIsMobileServicesOpen(!isMobileServicesOpen)}
-                      className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#E38900] text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
+                      className="font-display text-3xl font-bold text-foreground hover:text-brand-accent text-left transition-colors duration-300 flex items-center gap-2 cursor-pointer focus:outline-none"
                     >
                       {link.name}
                       <ChevronDown className={cn("w-6 h-6 transition-transform duration-300", isMobileServicesOpen && "rotate-180")} />
@@ -315,7 +305,7 @@ export const Header = () => {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-[#E38900]/20"
+                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-brand-accent/30"
                           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         >
                           {SERVICES_DROPDOWN_DATA.map((srv) => (
@@ -326,7 +316,7 @@ export const Header = () => {
                                 setIsMobileMenuOpen(false)
                                 setIsMobileServicesOpen(false)
                               }}
-                              className="font-sans text-lg font-semibold text-[#0A0A0A]/70 hover:text-[#E38900] transition-colors"
+                              className="font-sans text-lg font-semibold text-foreground-secondary hover:text-brand-accent transition-colors"
                             >
                               {srv.title}
                             </Link>
@@ -337,7 +327,7 @@ export const Header = () => {
                               setIsMobileMenuOpen(false)
                               setIsMobileServicesOpen(false)
                             }}
-                            className="font-sans text-lg font-bold text-[#E38900] hover:text-[#0A0A0A] transition-colors"
+                            className="font-sans text-lg font-bold text-brand-accent hover:text-foreground transition-colors"
                           >
                             View All Services
                           </Link>
@@ -352,14 +342,14 @@ export const Header = () => {
                   key={link.name}
                   href={link.href}
                   onClick={(e) => handleScrollTo(e, link.href)}
-                  className="font-display text-3xl font-bold text-[#0A0A0A] hover:text-[#E38900] hover:-translate-x-1 transition-all duration-300"
+                  className="font-display text-3xl font-bold text-foreground hover:text-brand-accent hover:-translate-x-1 transition-all duration-300"
                 >
                   {link.name}
                 </Link>
               )
             })}
           </div>
-          <div className="mt-auto pt-8 border-t border-[#0A0A0A]/10">
+          <div className="mt-auto pt-8 border-t border-border">
             <Button
               variant="primary"
               size="md"

@@ -11,13 +11,13 @@ const STACK_CARDS = [
     step: "PHASE 01",
     title: "Platform Positioning & Voice",
     desc: "We align your corporate values with platform-specific dialects. We design your visual grids, template assets, and hook structures.",
-    color: "bg-white text-[#0A0A0A] border-black/5"
+    color: "bg-surface text-foreground border-border-strong"
   },
   {
     step: "PHASE 02",
     title: "Cinematic Content Sprints",
     desc: "We deploy on-site crews to batch-produce high-fidelity vertical hooks, micro-narratives, and founder interviews in a single afternoon.",
-    color: "bg-neutral-900 text-white border-neutral-850"
+    color: "bg-background-elevated text-foreground border-border-strong"
   },
   {
     step: "PHASE 03",
@@ -36,7 +36,7 @@ const CHANNELS = [
 
 export default function SocialMediaPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#FAF9F6] text-[#0A0A0A] selection:bg-[#CD0140]/20 selection:text-[#0A0A0A] overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#CD0140]/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Floating Post Cards Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden bg-neutral-950 text-white">
@@ -136,11 +136,11 @@ export default function SocialMediaPage() {
         </section>
 
         {/* CSS Sticky Cards Stack Section */}
-        <section id="stack-section" className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-black/5">
+        <section id="stack-section" className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">Growth Plan</Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0A0A0A] tracking-tight leading-tight">
+              <Badge variant="outline" className="mb-4">Growth Plan</Badge>
+              <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-tight">
                 Our Content Roadmap
               </h2>
             </div>
@@ -207,23 +207,23 @@ export default function SocialMediaPage() {
         </section>
 
         {/* Stats Metrics (Progress indicators) */}
-        <section className="relative w-full py-20 bg-[#FAF9F6] border-t border-black/5">
+        <section className="relative w-full py-20 bg-background-elevated border-t border-border">
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-16 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">Metrics</Badge>
-              <h3 className="text-3xl font-black uppercase text-[#0A0A0A] tracking-tight">Average Growth Vector</h3>
+              <Badge variant="outline" className="mb-4">Metrics</Badge>
+              <h3 className="text-3xl font-black uppercase text-foreground tracking-tight">Average Growth Vector</h3>
             </div>
 
             <div className="flex flex-col gap-8">
               {/* Progress 1 */}
               <div>
                 <div className="flex justify-between items-baseline mb-2">
-                  <span className="text-xs font-bold uppercase tracking-wide font-sans flex items-center gap-1.5">
+                  <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
                     <TrendingUp className="w-4 h-4 text-[#CD0140]" /> Organic Conversion Increase
                   </span>
-                  <span className="font-anton text-lg font-black text-[#0A0A0A]">+142%</span>
+                  <span className="font-anton text-lg font-black text-foreground">+142%</span>
                 </div>
-                <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
+                <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
                   <div className="h-full bg-[#CD0140] rounded-full" style={{ width: "85%" }} />
                 </div>
               </div>
@@ -231,26 +231,26 @@ export default function SocialMediaPage() {
               {/* Progress 2 */}
               <div>
                 <div className="flex justify-between items-baseline mb-2">
-                  <span className="text-xs font-bold uppercase tracking-wide font-sans flex items-center gap-1.5">
-                    <BarChart3 className="w-4 h-4 text-[#E38900]" /> Average Click-Through-Rate (CTR)
+                  <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
+                    <BarChart3 className="w-4 h-4 text-brand-accent" /> Average Click-Through-Rate (CTR)
                   </span>
-                  <span className="font-anton text-lg font-black text-[#0A0A0A]">5.8%</span>
+                  <span className="font-anton text-lg font-black text-foreground">5.8%</span>
                 </div>
-                <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#E38900] rounded-full" style={{ width: "70%" }} />
+                <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
+                  <div className="h-full bg-brand-accent rounded-full" style={{ width: "70%" }} />
                 </div>
               </div>
 
               {/* Progress 3 */}
               <div>
                 <div className="flex justify-between items-baseline mb-2">
-                  <span className="text-xs font-bold uppercase tracking-wide font-sans flex items-center gap-1.5">
-                    <MessageCircle className="w-4 h-4 text-[#E38900]" /> Community Interaction Index
+                  <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
+                    <MessageCircle className="w-4 h-4 text-brand-accent" /> Community Interaction Index
                   </span>
-                  <span className="font-anton text-lg font-black text-[#0A0A0A]">82/100</span>
+                  <span className="font-anton text-lg font-black text-foreground">82/100</span>
                 </div>
-                <div className="w-full h-3 bg-neutral-200 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#E38900] rounded-full" style={{ width: "82%" }} />
+                <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
+                  <div className="h-full bg-brand-accent rounded-full" style={{ width: "82%" }} />
                 </div>
               </div>
             </div>
