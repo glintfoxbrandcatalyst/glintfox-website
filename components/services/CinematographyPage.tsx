@@ -15,7 +15,7 @@ const WHAT_WE_SHOOT_CARDS = [
   {
     icon: Sparkles,
     title: "Product Shoots",
-    desc: "Macro-cinematography focusing on product details and design aesthetics.",
+    desc: "Professional product cinematography highlighting design, features and overall presentation.",
     color: "#E38900",
   },
   {
@@ -33,7 +33,7 @@ const WHAT_WE_SHOOT_CARDS = [
   {
     icon: Radio,
     title: "Event Coverage",
-    desc: "High-fidelity coverage capturing key moments, speakers, and energy.",
+    desc: "High-fidelity coverage capturing key moments, speakers and energy.",
     color: "#E38900",
   },
   {
@@ -95,7 +95,7 @@ export default function CinematographyClient() {
                 COMPREHENSIVE FILM ASSETS
               </h2>
               <p className="mt-4 text-xs sm:text-sm text-[#0a0a0a]/60 font-sans max-w-md font-semibold leading-relaxed">
-                We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads, and social feeds.
+                We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads and social feeds.
               </p>
             </div>
 
@@ -186,7 +186,7 @@ export default function CinematographyClient() {
               Got a Story Worth Telling?
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0a0a0a]/60 font-sans max-w-xl font-semibold leading-relaxed">
-              Bring your next campaign, product, or brand story to the screen. Let's turn your vision into a cinematic production that captures attention, sparks interest, and leaves a lasting impression.
+              Bring your next campaign, product, or brand story to the screen. Let's turn your vision into a cinematic production that captures attention, sparks interest and leaves a lasting impression.
             </p>
             <div className="mt-10">
               <Button

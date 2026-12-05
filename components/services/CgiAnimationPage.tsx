@@ -22,7 +22,7 @@ const ALTERNATING_PANELS = [
   {
     title: "Photorealistic 3D Product Renders",
     tag: "RENDERING",
-    desc: "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections, and cinematic lighting that makes every design stand out.",
+    desc: "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections and cinematic lighting that makes every design stand out.",
     image: "",
     video: "/cgi-3.mp4",
     color: "from-pink-500 to-rose-700"
@@ -39,7 +39,7 @@ const ALTERNATING_PANELS = [
 
 const PROCESS_STEPS = [
   { step: "01", name: "Greybox & Layout", desc: "Low-polygon drafts detailing camera movement and timing beats." },
-  { step: "02", name: "Texturing & Lighting", desc: "Applying advanced materials, textures, and HDRI lighting frameworks." },
+  { step: "02", name: "Texturing & Lighting", desc: "Applying advanced materials, textures and HDRI lighting frameworks." },
   { step: "03", name: "Final Compute & Compositing", desc: "Rendering multi-pass EXR files and adding cinematic post effects." }
 ]
 
@@ -112,7 +112,7 @@ export default function CgiAnimationPage() {
               </h1>
 
               <p className="mt-6 text-base md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-xl font-semibold">
-                High-end 3D motion design, fluid simulations, and visual effects built for digital platforms. We transform abstract technical concepts into photorealistic sensory experiences.
+                High-end 3D motion design, fluid simulations and visual effects built for digital platforms. We transform abstract technical concepts into photorealistic sensory experiences.
               </p>
 
               <div className="mt-8 flex items-center gap-4">
