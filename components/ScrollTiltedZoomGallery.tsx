@@ -237,8 +237,8 @@ export default function ScrollTiltedZoomGallery() {
   // SSR Fallback (Simple elegant representation before client-side hydration)
   if (!isMounted) {
     return (
-      <section className="relative w-full py-32 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden">
-        <h2 className="text-3xl md:text-5xl font-black uppercase text-[#0A0A0A] mb-12 text-center">
+      <section className="relative w-full py-32 bg-background text-foreground flex flex-col items-center justify-center overflow-hidden">
+        <h2 className="text-3xl md:text-5xl font-black uppercase text-foreground mb-12 text-center">
           How Ideas Take Shape
         </h2>
         <div className="w-[320px] h-[480px] rounded-none overflow-hidden relative">
@@ -256,15 +256,15 @@ export default function ScrollTiltedZoomGallery() {
 
   if (isMobile) {
     return (
-      <div className="w-full flex flex-col bg-[#FAF9F6]">
+      <div className="w-full flex flex-col bg-background text-foreground">
         {/* Header & Main Image */}
         <section className="relative w-full py-10 px-6 flex flex-col items-center justify-center">
           <div className="text-center mb-10">
-            <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-3 block">
+            <span className="text-[10px] font-bold tracking-widest text-brand-accent uppercase mb-3 block">
               Our Journey
             </span>
-            <h2 className="text-4xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
-              The GlintFox <br/><span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Catalyst</span>
+            <h2 className="text-4xl font-black uppercase text-foreground leading-none tracking-tight">
+              The GlintFox <br/><span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>Catalyst</span>
             </h2>
           </div>
           <div className="w-full h-[400px] rounded-3xl overflow-hidden relative shadow-lg">
@@ -279,36 +279,36 @@ export default function ScrollTiltedZoomGallery() {
         </section>
 
         {/* Panel 1 */}
-        <section className="w-full  px-6 py-10">
+        <section className="w-full px-6 py-10">
           <div className="flex flex-col gap-10">
             <div>
-              <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+              <span className="text-[10px] font-bold tracking-widest text-brand-accent uppercase mb-4 block">
                 Milestone 01 / The Genesis
               </span>
-              <h3 className="font-display font-black text-4xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
+              <h3 className="font-display font-black text-4xl uppercase tracking-tight text-foreground leading-none mb-6">
                 Forging a <br />
                 New Standard
               </h3>
-              <p className="text-[#0A0A0A]/80 font-sans text-base leading-relaxed font-medium">
-                GlintFox wasn't born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
+              <p className="text-foreground-secondary font-sans text-base leading-relaxed font-medium">
+                GlintFox wasn&apos;t born in a boardroom to follow trends; it was built in the trenches to set them. We saw an industry saturated with generic templates and vanity metrics, and we chose to do the exact opposite.
               </p>
             </div>
 
             <div className="flex flex-col gap-6">
-              <div className="p-6 rounded-3xl bg-neutral-50 border border-black/5 shadow-sm">
-                <h4 className="font-black text-xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
-                <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
+              <div className="p-6 rounded-3xl bg-surface border border-border shadow-sm">
+                <h4 className="font-black text-xl text-foreground uppercase tracking-wide mb-3">The Vision</h4>
+                <p className="text-foreground-secondary text-sm leading-relaxed">To merge breathtaking, cinematic design with ruthless, data-driven conversion architecture.</p>
               </div>
-              <div className="p-6 rounded-3xl bg-neutral-50 border border-black/5 shadow-sm">
-                <h4 className="font-black text-xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
-                <p className="text-[#0A0A0A]/60 text-sm leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
+              <div className="p-6 rounded-3xl bg-surface border border-border shadow-sm">
+                <h4 className="font-black text-xl text-foreground uppercase tracking-wide mb-3">The Foundation</h4>
+                <p className="text-foreground-secondary text-sm leading-relaxed">Starting with elite brand identities, we engineered trust from the ground up for our very first pioneer clients.</p>
               </div>
             </div>
           </div>
         </section>
 
         {/* Panel 2 */}
-        <section className="w-full bg-[#0A0A0A] text-white px-6 py-20">
+        <section className="w-full bg-background-elevated text-foreground border-t border-border px-6 py-20">
           <div className="flex flex-col gap-12">
             <div>
               <span className="text-[10px] font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
@@ -351,18 +351,18 @@ export default function ScrollTiltedZoomGallery() {
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-screen bg-[#FAF9F6] overflow-hidden flex flex-col justify-center items-center"
+      className="relative w-full h-screen bg-background text-foreground overflow-hidden flex flex-col justify-center items-center"
     >
       {/* Title Header (Fades out early) */}
       <div
         ref={headerRef}
         className="absolute top-20 md:top-28 text-center z-40 px-6 max-w-none pointer-events-none"
       >
-        <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-3 block">
+        <span className="text-[10px] md:text-xs font-bold tracking-widest text-brand-accent uppercase mb-3 block">
           Our Journey
         </span>
-        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-none tracking-tight">
-          The GlintFox <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Catalyst</span>
+        <h2 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase text-foreground leading-none tracking-tight">
+          The GlintFox <span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>Catalyst</span>
         </h2>
       </div>
 
@@ -385,7 +385,7 @@ export default function ScrollTiltedZoomGallery() {
               ref={(el) => { cardsRef.current[idx] = el }}
               className={`absolute overflow-hidden pointer-events-auto transition-shadow duration-300 ${isZoomCard
                   ? "rounded-none shadow-[0_25px_60px_rgba(0,0,0,0.25)] z-30"
-                  : "rounded-none shadow-lg border border-[#0A0A0A]/5 opacity-90 z-20"
+                  : "rounded-none shadow-lg border border-border opacity-90 z-20"
                 }`}
               style={{
                 width: dim.w,
@@ -415,7 +415,7 @@ export default function ScrollTiltedZoomGallery() {
       {/* STAGE 3 PANEL: Slide-in details panel */}
       <div
         ref={panel1Ref}
-        className="absolute w-full h-screen bg-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-30"
+        className="absolute w-full h-screen bg-background-elevated text-foreground flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-30 border-l border-border"
         style={{
           left: isMobile ? "0" : "100vw",
           top: isMobile ? "100vh" : "0",
@@ -424,31 +424,31 @@ export default function ScrollTiltedZoomGallery() {
       >
         <div className="max-w-7xl w-full mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-24 items-center">
           <div>
-            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-brand-accent uppercase mb-4 block">
               Milestone 01 / The Genesis
             </span>
-            <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-[#0A0A0A] leading-none mb-6">
+            <h3 className="font-display font-black text-4xl sm:text-5xl md:text-7xl uppercase tracking-tight text-foreground leading-none mb-6">
               Two founders,<br />
               one team
             </h3>
-            <p className="text-[#0A0A0A]/80 font-sans text-base sm:text-xl leading-relaxed font-medium mb-8">
-             GlintFox began in Karachi with two founders and one idea. Bilal brings the data and Munazza brings the creative eye. We built an agency where strategy, design and production sit together, so your brand never gets passed around.
+            <p className="text-foreground-secondary font-sans text-base sm:text-xl leading-relaxed font-medium mb-8">
+              GlintFox began in Karachi with two founders and one idea. Bilal brings the data and Munazza brings the creative eye. We built an agency where strategy, design and production sit together, so your brand never gets passed around.
             </p>
             <div className="flex items-center gap-4">
-              <span className="text-xs font-bold text-[#0A0A0A] tracking-wider uppercase">Scroll to continue</span>
-              <div className="w-8 h-[1px] bg-[#0A0A0A]/20"></div>
-              <ArrowRight className="w-4 h-4 text-[#E38900] animate-pulse" />
+              <span className="text-xs font-bold text-foreground tracking-wider uppercase">Scroll to continue</span>
+              <div className="w-8 h-[1px] bg-border-strong"></div>
+              <ArrowRight className="w-4 h-4 text-brand-accent animate-pulse" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-6">
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-accent-hover/40 transition-colors">
-              <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Vision</h4>
-              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">Creative that converts. One team makes the work and measures it, so every idea has to earn its place.</p>
+            <div className="p-8 rounded-3xl bg-surface border border-border hover:border-accent-hover/40 transition-colors">
+              <h4 className="font-black text-2xl text-foreground uppercase tracking-wide mb-3">The Vision</h4>
+              <p className="text-foreground-secondary text-base leading-relaxed">Creative that converts. One team makes the work and measures it, so every idea has to earn its place.</p>
             </div>
-            <div className="p-8 rounded-3xl bg-neutral-50 border border-black/5 hover:border-accent-hover/40 transition-colors">
-              <h4 className="font-black text-2xl text-[#0A0A0A] uppercase tracking-wide mb-3">The Foundation</h4>
-              <p className="text-[#0A0A0A]/60 text-base leading-relaxed">We built the studio around one rule: no hand-offs. Strategy, creative and production stay under one roof in Karachi.</p>
+            <div className="p-8 rounded-3xl bg-surface border border-border hover:border-accent-hover/40 transition-colors">
+              <h4 className="font-black text-2xl text-foreground uppercase tracking-wide mb-3">The Foundation</h4>
+              <p className="text-foreground-secondary text-base leading-relaxed">We built the studio around one rule: no hand-offs. Strategy, creative and production stay under one roof in Karachi.</p>
             </div>
           </div>
         </div>
@@ -457,7 +457,7 @@ export default function ScrollTiltedZoomGallery() {
       {/* STAGE 4 PANEL: Second Slide-in panel */}
       <div
         ref={panel2Ref}
-        className="absolute w-full h-screen bg-[#0A0A0A] text-white flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-35"
+        className="absolute w-full h-screen bg-background text-foreground flex flex-col justify-center px-8 sm:px-16 md:px-24 py-12 z-35 border-l border-border"
         style={{
           left: isMobile ? "0" : "100vw", // sits offscreen right initially
           top: isMobile ? "100vh" : "0",
@@ -504,7 +504,7 @@ export default function ScrollTiltedZoomGallery() {
       {/* Initial Scroll Indicator Hint */}
       <div
         ref={hintRef}
-        className="absolute bottom-10 flex flex-col items-center gap-2 text-[#0A0A0A]/40 z-40 pointer-events-none"
+        className="absolute bottom-10 flex flex-col items-center gap-2 text-foreground-muted z-40 pointer-events-none"
       >
         <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase">
           Scroll to explore
@@ -513,7 +513,7 @@ export default function ScrollTiltedZoomGallery() {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ArrowDown className="w-4 h-4 text-[#0A0A0A]/60" />
+          <ArrowDown className="w-4 h-4 text-foreground-secondary" />
         </motion.div>
       </div>
     </div>

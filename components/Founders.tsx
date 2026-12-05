@@ -23,19 +23,19 @@ const founders = [
 
 export default function Founders() {
   return (
-    <section className="relative w-full py-14 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden border-t border-[#0A0A0A]/5">
+    <section className="relative w-full py-14 md:py-32 bg-background text-foreground overflow-hidden border-t border-border">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 md:mb-24 gap-8 text-center md:text-left">
           <div className="max-w-2xl">
-            <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-4 block">
+            <span className="text-[10px] md:text-xs font-bold tracking-widest text-brand-accent uppercase mb-4 block">
               The Architects
             </span>
-            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-none tracking-tight">
+            <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-none tracking-tight text-foreground">
               Meet The <br className="hidden md:block" />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>Founders</span>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>Founders</span>
             </h2>
           </div>
-          <p className="text-[#0A0A0A]/60 text-base md:text-xl max-w-md font-medium leading-relaxed">
+          <p className="text-foreground-secondary text-base md:text-xl max-w-md font-medium leading-relaxed">
             The duo merging breathtaking cinematic design with ruthless data-driven conversion architecture.
           </p>
         </div>
@@ -51,8 +51,8 @@ export default function Founders() {
               className="group relative flex flex-col"
             >
               {/* Image Container */}
-              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-3xl mb-8 bg-neutral-200">
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
+              <div className="relative w-full aspect-[4/5] overflow-hidden rounded-3xl mb-8 bg-surface border border-border">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent z-10 opacity-60 group-hover:opacity-40 transition-opacity duration-500"></div>
                 <Image
                   src={founder.image}
                   alt={founder.name}
@@ -72,7 +72,7 @@ export default function Founders() {
               <div className="flex flex-col relative z-20 px-2">
                 <div className="flex justify-between items-start mb-4">
                   <div>
-                    <h3 className="text-3xl md:text-4xl font-black uppercase tracking-wide mb-2 text-[#0A0A0A]">
+                    <h3 className="text-3xl md:text-4xl font-black uppercase tracking-wide mb-2 text-foreground">
                       {founder.name}
                     </h3>
                     <p
@@ -83,7 +83,7 @@ export default function Founders() {
                     </p>
                   </div>
                 </div>
-                <p className="text-[#0A0A0A]/70 text-base md:text-lg leading-relaxed font-medium">
+                <p className="text-foreground-secondary text-base md:text-lg leading-relaxed font-medium">
                   {founder.bio}
                 </p>
               </div>
