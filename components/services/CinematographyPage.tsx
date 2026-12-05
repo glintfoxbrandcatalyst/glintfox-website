@@ -85,6 +85,15 @@ export default function CinematographyClient() {
         {/* SECTION 2 — WHAT WE SHOOT */}
         <section className="relative w-full py-24 md:py-36 bg-background px-6 overflow-hidden">
           <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[520px] rounded-full bg-[#AB3200]/20 blur-[130px]" />
+          {/* Top fade overlay to blend smoothly from hero */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-32 md:h-44"
+            style={{
+              background:
+                "linear-gradient(to bottom, var(--background) 0%, rgba(5, 5, 7, 0.75) 42%, transparent 100%)",
+            }}
+          />
           <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="flex flex-col items-center text-center mb-16 md:mb-24">
@@ -128,21 +137,40 @@ export default function CinematographyClient() {
                     whileHover={{
                       y: -6,
                       borderColor: hoverColor,
-                      boxShadow: `0 16px 38px -15px ${hoverColor}40`,
+                      boxShadow: `0 22px 54px -12px ${hoverColor}45, inset 0 1px 0 rgba(255,255,255,0.28)`,
                     }}
-                    className="p-8 rounded-3xl bg-surface/90 border border-border transition-all duration-300 relative group overflow-hidden shadow-lg"
+                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 border border-white/[0.14] backdrop-blur-2xl shadow-[0_20px_54px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 relative group overflow-hidden"
                   >
-                    {/* Hover ambient color glow in background */}
+                    {/* Subtle ember glass refraction glow */}
                     <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-[0.07] transition-opacity duration-300 pointer-events-none"
+                      aria-hidden="true"
+                      className="absolute inset-0 opacity-65 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                       style={{
-                        background: `radial-gradient(circle at center, ${hoverColor} 0%, transparent 70%)`,
+                        background: `radial-gradient(68% 72% at 6% 4%, ${hoverColor}24 0%, transparent 72%), radial-gradient(50% 60% at 96% 100%, ${hoverColor}16 0%, transparent 72%)`,
                       }}
                     />
 
-                    <div className="flex justify-between items-start mb-6">
+                    {/* Analog noisy grain texture */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 opacity-[0.26] mix-blend-overlay"
+                      style={{
+                        backgroundImage: HEADING_GRAIN_URI,
+                        backgroundRepeat: "repeat",
+                        backgroundSize: "165px 165px",
+                        filter: "contrast(160%) brightness(105%)",
+                      }}
+                    />
+
+                    {/* Top glass specular highlight */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                    />
+
+                    <div className="relative z-10 flex justify-between items-start mb-6">
                       {/* Icon wrapper */}
-                      <div className="w-12 h-12 rounded-2xl bg-surface-glass border border-border flex items-center justify-center transition-colors group-hover:border-border-strong">
+                      <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/15 backdrop-blur-md flex items-center justify-center transition-colors group-hover:border-white/30">
                         <IconComp className="w-5 h-5" style={{ color: card.color }} />
                       </div>
 
@@ -152,10 +180,10 @@ export default function CinematographyClient() {
                       </span>
                     </div>
 
-                    <h3 className="font-display font-black text-base md:text-lg uppercase text-foreground mb-2 tracking-wide group-hover:text-accent-hover transition-colors duration-300">
+                    <h3 className="relative z-10 font-display font-black text-base md:text-lg uppercase text-foreground mb-2 tracking-wide group-hover:text-[var(--brand-ember)] transition-colors duration-300">
                       {card.title}
                     </h3>
-                    <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
+                    <p className="relative z-10 text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
                       {card.desc}
                     </p>
                   </motion.div>
@@ -195,9 +223,17 @@ export default function CinematographyClient() {
             >
               LET&apos;S COLLABORATE
             </Badge>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground tracking-tight leading-tight font-anton">
-              Got a Story Worth Telling?
-            </h2>
+             <h2
+            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
+            style={{
+              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
+              backgroundSize: "140px 140px, 100% 100%",
+              backgroundBlendMode: "overlay, normal",
+              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
+            }}
+          >
+            Got a Story Worth Telling?
+          </h2>
             <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
               Bring your next campaign, product, or brand story to the screen. Let&apos;s turn your vision into a cinematic production that captures attention, sparks interest and leaves a lasting impression.
             </p>
