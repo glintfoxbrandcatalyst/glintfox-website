@@ -125,7 +125,7 @@ export function Services() {
           layout
           onMouseEnter={() => handleMouseEnter(id)}
           onMouseLeave={handleMouseLeave}
-          className="relative font-oswald text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight cursor-default select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-12 md:h-16 lg:h-20 antialiased whitespace-nowrap"
+          className="relative font-primary text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight cursor-default select-none inline-flex items-center justify-center overflow-hidden h-8 sm:h-12 md:h-16 lg:h-20 antialiased whitespace-nowrap"
           animate={{
             color: isHovered ? (srv.hoverColor || "#E38900") : "#001b36",
             scale: isHovered ? 1.02 : 1

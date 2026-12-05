@@ -16,37 +16,37 @@ const WHAT_WE_SHOOT_CARDS = [
     icon: Sparkles,
     title: "Product Shoots",
     desc: "Professional product cinematography highlighting design, features and overall presentation.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Film,
     title: "Brand Ads",
     desc: "High-impact narrative commercials crafted to scale brand equity.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Video,
     title: "Social Content",
     desc: "Authentic, engaging digital assets optimized for platform audiences.",
-    color: "#CD0140",
+    color: "#e05a24",
   },
   {
     icon: Radio,
     title: "Event Coverage",
     desc: "High-fidelity coverage capturing key moments, speakers and energy.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Sliders,
     title: "Testimonial Videos",
     desc: "Credibility-building stories filmed on-site to earn prospect trust.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Camera,
     title: "Reels & Shorts",
     desc: "Snappy, vertical-first visual hooks engineered for modern attention.",
-    color: "#CD0140",
+    color: "#e05a24",
   },
 ]
 
@@ -75,26 +75,27 @@ const cardVariants = {
 
 export default function CinematographyClient() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-[#0a0a0a] text-white selection:bg-[#E38900]/30 selection:text-white overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#AB3200]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* SECTION 1 — HERO */}
         <CameraHero />
 
         {/* SECTION 2 — WHAT WE SHOOT */}
-        <section className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-black/5 px-6">
-          <div className="max-w-7xl mx-auto">
+        <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-[#AB3200]/30 px-6 overflow-hidden">
+          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[520px] rounded-full bg-[#AB3200]/20 blur-[130px]" />
+          <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="flex flex-col items-center text-center mb-16 md:mb-24">
               <Badge
                 variant="outline"
-                className="mb-4 border-black/10 text-neutral-600 bg-white font-mono tracking-widest text-[10px] uppercase"
+                className="mb-4 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
               >
                 DELIVERABLES
               </Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-[#0a0a0a] leading-tight font-anton max-w-2xl">
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight font-anton max-w-2xl">
                 COMPREHENSIVE FILM ASSETS
               </h2>
-              <p className="mt-4 text-xs sm:text-sm text-[#0a0a0a]/60 font-sans max-w-md font-semibold leading-relaxed">
+              <p className="mt-4 text-xs sm:text-sm text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
                 We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads and social feeds.
               </p>
             </div>
@@ -109,41 +110,42 @@ export default function CinematographyClient() {
             >
               {WHAT_WE_SHOOT_CARDS.map((card, idx) => {
                 const IconComp = card.icon
+                const hoverColor = card.color === "#E38900" ? "#3A82A4" : card.color
                 return (
                   <motion.div
                     key={idx}
                     variants={cardVariants}
                     whileHover={{
                       y: -6,
-                      borderColor: card.color,
-                      boxShadow: `0 10px 30px -15px ${card.color}33`,
+                      borderColor: hoverColor,
+                      boxShadow: `0 16px 38px -15px ${hoverColor}40`,
                     }}
-                    className="p-8 rounded-3xl bg-white border border-[#0a0a0a]/5 transition-all duration-300 relative group overflow-hidden shadow-sm"
+                    className="p-8 rounded-3xl bg-surface/90 border border-border transition-all duration-300 relative group overflow-hidden shadow-lg"
                   >
                     {/* Hover ambient color glow in background */}
                     <div
-                      className="absolute inset-0 opacity-0 group-hover:opacity-[0.02] transition-opacity duration-300 pointer-events-none"
+                      className="absolute inset-0 opacity-0 group-hover:opacity-[0.07] transition-opacity duration-300 pointer-events-none"
                       style={{
-                        background: `radial-gradient(circle at center, ${card.color} 0%, transparent 70%)`,
+                        background: `radial-gradient(circle at center, ${hoverColor} 0%, transparent 70%)`,
                       }}
                     />
 
                     <div className="flex justify-between items-start mb-6">
                       {/* Icon wrapper */}
-                      <div className="w-12 h-12 rounded-2xl bg-neutral-50 border border-neutral-200/65 flex items-center justify-center transition-colors group-hover:border-neutral-300">
+                      <div className="w-12 h-12 rounded-2xl bg-surface-glass border border-border flex items-center justify-center transition-colors group-hover:border-border-strong">
                         <IconComp className="w-5 h-5" style={{ color: card.color }} />
                       </div>
 
                       {/* Index display */}
-                      <span className="font-anton text-lg text-neutral-200 group-hover:text-neutral-300 transition-colors">
+                      <span className="font-anton text-lg text-foreground-subtle group-hover:text-foreground-muted transition-colors">
                         0{idx + 1}
                       </span>
                     </div>
 
-                    <h3 className="font-display font-black text-base md:text-lg uppercase text-[#0a0a0a] mb-2 tracking-wide group-hover:text-[#E38900] transition-colors duration-300">
+                    <h3 className="font-display font-black text-base md:text-lg uppercase text-foreground mb-2 tracking-wide group-hover:text-accent-hover transition-colors duration-300">
                       {card.title}
                     </h3>
-                    <p className="text-[#0a0a0a]/60 text-xs font-sans leading-relaxed font-semibold">
+                    <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
                       {card.desc}
                     </p>
                   </motion.div>
@@ -160,10 +162,11 @@ export default function CinematographyClient() {
         <BtsGallery />
 
         {/* SECTION 5 — CTA BANNER */}
-        <section className="relative w-full py-28 md:py-36 bg-[#FAF9F6] border-t border-black/5 overflow-hidden px-6 text-center">
+        <section className="relative w-full py-28 md:py-36 bg-background border-t border-[#AB3200]/30 overflow-hidden px-6 text-center">
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#AB3200]/25 blur-[130px]" />
           {/* Subtle noise/grain texture overlay */}
           <div
-            className="absolute inset-0 z-0 opacity-[0.02] pointer-events-none mix-blend-multiply"
+            className="absolute inset-0 z-0 opacity-[0.08] pointer-events-none mix-blend-overlay"
             style={{
               backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`,
             }}
@@ -178,25 +181,25 @@ export default function CinematographyClient() {
           >
             <Badge
               variant="outline"
-              className="mb-6 border-black/10 text-neutral-600 bg-white font-mono tracking-widest text-[10px] uppercase"
+              className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
             >
-              LET'S COLLABORATE
+              LET&apos;S COLLABORATE
             </Badge>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0a0a0a] tracking-tight leading-tight font-anton">
+            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground tracking-tight leading-tight font-anton">
               Got a Story Worth Telling?
             </h2>
-            <p className="mt-6 text-sm md:text-base text-[#0a0a0a]/60 font-sans max-w-xl font-semibold leading-relaxed">
-              Bring your next campaign, product, or brand story to the screen. Let's turn your vision into a cinematic production that captures attention, sparks interest and leaves a lasting impression.
+            <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
+              Bring your next campaign, product, or brand story to the screen. Let&apos;s turn your vision into a cinematic production that captures attention, sparks interest and leaves a lasting impression.
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
-                className="rounded-full font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
+                className="rounded-full bg-[#AB3200] text-white border-[#AB3200] hover:bg-[#c93e06] hover:border-[#e05a24] hover:text-white font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
                 onClick={() => {
                   window.location.href = "/contact"
                 }}
               >
-                Let's Talk <ArrowRight className="w-4 h-4" />
+                Let&apos;s Talk <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </motion.div>
