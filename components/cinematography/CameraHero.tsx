@@ -9,7 +9,7 @@ export default function CameraHero() {
     <section className="relative w-full bg-black text-white overflow-hidden pt-14 md:pt-16">
       <div className="relative w-full">
         <Image
-          src="/new-images/cinematography-header(Edited).png"
+          src="/new-images/services/cinematography/cinematography-header.png"
           alt="Cinematography Hero"
           width={2520}
           height={1080}
