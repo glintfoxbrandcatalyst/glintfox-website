@@ -25,6 +25,7 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   const pathname = usePathname()
+  const isHome = pathname === "/"
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
@@ -59,7 +60,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="w-full bg-[#FAF9F6] text-[#0A0A0A] py-12 md:py-16 border-t border-[#0A0A0A]/10 px-6 md:px-12">
+    <footer className={`w-full bg-[#FAF9F6] text-[#0A0A0A] py-12 md:py-16 border-t border-[#0A0A0A]/10 px-6 md:px-12 ${isHome ? "home-site-footer" : ""}`}>
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 pb-12">
           {/* Column 1: Logo & Info */}
@@ -67,11 +68,11 @@ export function Footer() {
             <div className="flex flex-col items-start">
               <Link href="/" className="inline-block" onClick={(e) => handleScrollTo(e, "/")}>
                 <Image
-                  src="/logoblack.png"
+                  src={isHome ? "/logo.png" : "/logoblack.png"}
                   alt="GlintFox Logo"
                   width={150}
                   height={50}
-                  className="object-contain"
+                  className="h-auto object-contain"
                 />
               </Link>
               <p className="mt-4 text-base text-[#0A0A0A]/60 max-w-sm font-sans leading-relaxed">

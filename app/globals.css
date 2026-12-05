@@ -137,3 +137,93 @@ html.lenis, html.lenis body {
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
 }
+
+.agency-home {
+  isolation: isolate;
+  background: #050507;
+  color: #f8fafc;
+}
+
+.agency-home .glass-panel {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(12, 13, 20, 0.76));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.agency-home .glass-panel:hover {
+  border-color: rgba(0, 180, 255, 0.34);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 164, 27, 0.08);
+}
+
+.agency-home .text-gradient-catalyst {
+  background: linear-gradient(115deg, #fff 8%, #ffa41b 45%, #ff6b1a 74%, #d9267a 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.agency-home .text-gradient-cobalt {
+  background: linear-gradient(120deg, #fff 10%, #00b4ff 52%, #1d63ed 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.agency-home .bg-logo-aura {
+  background-image:
+    radial-gradient(600px circle at 12% 14%, rgba(255, 164, 27, 0.09), transparent 60%),
+    radial-gradient(650px circle at 88% 72%, rgba(0, 180, 255, 0.09), transparent 62%),
+    radial-gradient(480px circle at 52% 48%, rgba(217, 38, 122, 0.045), transparent 65%);
+}
+
+@keyframes agency-marquee-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes agency-marquee-right {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.agency-marquee-left,
+.agency-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: agency-marquee-left 48s linear infinite;
+}
+
+.agency-marquee-right {
+  animation-name: agency-marquee-right;
+}
+
+.agency-marquee-wrap:hover .agency-marquee-left,
+.agency-marquee-wrap:hover .agency-marquee-right {
+  animation-play-state: paused;
+}
+
+.home-site-footer {
+  background: #050507 !important;
+  color: rgba(255, 255, 255, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.home-site-footer :is(p, h4, li, span, a, button) {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.home-site-footer :is(a, button):hover {
+  color: #ffa41b;
+}
+
+.home-site-footer [role="separator"] {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agency-marquee-left,
+  .agency-marquee-right {
+    animation-duration: 120s;
+  }
+}

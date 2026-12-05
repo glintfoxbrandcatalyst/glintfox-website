@@ -1,0 +1,43 @@
+"use client"
+
+import dynamic from "next/dynamic"
+import { useCallback, useState } from "react"
+import { AUDIT_INTERESTS } from "../../3d-web/glint fox website/src/data/agencyData"
+import AgencyBrandLogos from "./AgencyBrandLogos"
+import AgencyContactForm from "./AgencyContactForm"
+import AgencyHero from "./AgencyHero"
+import AgencyServicesStack from "./AgencyServicesStack"
+import AgencyTestimonials from "./AgencyTestimonials"
+
+const ParticleCanvas = dynamic(
+  () => import("../../3d-web/glint fox website/src/components/ParticleCanvas"),
+  { ssr: false, loading: () => null }
+)
+
+export default function AgencyExperience() {
+  const [interest, setInterest] = useState(AUDIT_INTERESTS[0])
+
+  const handleOpenAudit = useCallback((selectedInterest?: string) => {
+    if (selectedInterest) setInterest(selectedInterest)
+    document.getElementById("contact-form")?.scrollIntoView({ behavior: "smooth", block: "center" })
+  }, [])
+
+  const handleNavigate = useCallback((selector: string) => {
+    document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" })
+  }, [])
+
+  return (
+    <main className="agency-home relative min-h-screen w-full overflow-x-clip selection:bg-[#FFA41B]/30 selection:text-white">
+      <ParticleCanvas />
+      <div aria-hidden="true" className="bg-logo-aura pointer-events-none fixed inset-0 z-[1]" />
+
+      <div className="relative z-10">
+        <AgencyHero onOpenAudit={handleOpenAudit} onNavigate={handleNavigate} />
+        <AgencyServicesStack />
+        <AgencyBrandLogos />
+        <AgencyTestimonials />
+        <AgencyContactForm interest={interest} onInterestChange={setInterest} />
+      </div>
+    </main>
+  )
+}
