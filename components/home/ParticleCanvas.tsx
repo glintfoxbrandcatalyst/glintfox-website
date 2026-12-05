@@ -80,8 +80,8 @@ const PARTICLE_FRAGMENT_SHADER = /* glsl */ `
     float halo = pow(1.0 - d, 2.0) * 0.62;
     float intensity = core + halo;
 
-    vec3 finalColor = mix(vColor, vec3(1.0), core * 0.42);
-    gl_FragColor = vec4(finalColor, intensity * vAlpha * 0.96);
+    vec3 finalColor = mix(vColor, vec3(1.0), core * 0.28);
+    gl_FragColor = vec4(finalColor, intensity * vAlpha * 0.58);
   }
 `
 
@@ -110,7 +110,7 @@ const STAR_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
     if (d > 1.0) discard;
-    float alpha = exp(-d * d * 4.0) * vTwinkle * 0.72;
+    float alpha = exp(-d * d * 4.0) * vTwinkle * 0.48;
     gl_FragColor = vec4(0.86, 0.91, 1.0, alpha);
   }
 `
@@ -196,7 +196,7 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
         uTime: { value: 0 },
         uScatter: { value: STAGE_SCATTER[0] },
         uPixelRatio: { value: pixelRatio },
-        uBaseSize: { value: isMobile ? 20.0 : 23.5 },
+        uBaseSize: { value: isMobile ? 16.0 : 18.5 },
         uOffset: {
           value: new THREE.Vector2(
             isMobile ? 0 : STAGE_OFFSETS_X[0],
@@ -249,7 +249,7 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
       camera.position.z = mobileFlag ? 8.2 : 6.4
       camera.updateProjectionMatrix()
       material.uniforms.uPixelRatio.value = pr
-      material.uniforms.uBaseSize.value = mobileFlag ? 20.0 : 23.5
+      material.uniforms.uBaseSize.value = mobileFlag ? 16.0 : 18.5
       starMat.uniforms.uPixelRatio.value = pr
       ScrollTrigger.refresh()
     }
