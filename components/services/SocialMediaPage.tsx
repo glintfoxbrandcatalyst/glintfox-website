@@ -9,21 +9,27 @@ import { Flame, MessageCircle, BarChart3, TrendingUp, Sparkles, Heart, Share2, S
 const STACK_CARDS = [
   {
     step: "PHASE 01",
-    title: "Platform Positioning & Voice",
-    desc: "We align your corporate values with platform-specific dialects. We design your visual grids, template assets, and hook structures.",
+    title: "Research & Discovery",
+    desc: "Understand the brand, audience, competitors and existing social presence to identify growth opportunities.",
     color: "bg-white text-[#0A0A0A] border-black/5"
   },
   {
     step: "PHASE 02",
-    title: "Cinematic Content Sprints",
-    desc: "We deploy on-site crews to batch-produce high-fidelity vertical hooks, micro-narratives, and founder interviews in a single afternoon.",
+    title: "Strategy & Planning",
+    desc: "Define content direction, platform priorities, posting schedules and growth objectives around business goals.",
     color: "bg-neutral-900 text-white border-neutral-850"
   },
   {
     step: "PHASE 03",
-    title: "Growth Sprints & Hacking",
-    desc: "Active community outreach, trending audio tracking, and tailored algorithm schedules that maximize initial seed views and conversion flags.",
+    title: "Content & Execution",
+    desc: "Create, publish and manage platform-specific content designed to attract and engage audiences.",
     color: "bg-[#CD0140] text-white border-[#CD0140]"
+  },
+  {
+    step: "PHASE 04",
+    title: "Analysis & Optimization",
+    desc: "Evaluate performance, track audience behaviour and refine strategies to improve ongoing results.",
+    color: "bg-white text-[#0A0A0A] border-black/5"
   }
 ]
 
@@ -31,7 +37,7 @@ const CHANNELS = [
   { name: "Short-Form Video", platform: "TikTok / Reels / Shorts", desc: "High-hook vertical storytelling built to feed the algorithms and capture cold organic traffic." },
   { name: "Authority Writing", platform: "LinkedIn / X (Twitter)", desc: "Thought leadership essays and analytical breakdowns that position executives as voice leaders." },
   { name: "Visual Grid Branding", platform: "Instagram / Threads", desc: "Aesthetic lifestyle framing and product narratives that build a dedicated organic consumer pool." },
-  { name: "Community Hubs", platform: "Discord / Telegram", desc: "Direct consumer relationships, feedback loops, and exclusive drops that build customer lifetime value." }
+  { name: "Community Hubs", platform: "Discord / Telegram", desc: "Direct consumer relationships, feedback loops and exclusive drops that build customer lifetime value." }
 ]
 
 export default function SocialMediaPage() {
@@ -50,7 +56,7 @@ export default function SocialMediaPage() {
               transition={{ duration: 0.6 }}
             >
               <Badge variant="dark" className="mb-6 border-[#CD0140]/40 bg-[#CD0140]/10 text-[#CD0140]">
-                Social Growth
+                Social Media 
               </Badge>
             </motion.div>
 
@@ -60,9 +66,9 @@ export default function SocialMediaPage() {
               transition={{ duration: 0.7, delay: 0.15 }}
               className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-white font-anton"
             >
-              Go Viral. <br />
+              Turn Attention  <br />
               <span className="bg-gradient-to-r from-[#FFA6C1] via-[#CD0140] to-rose-700 bg-clip-text text-transparent">
-                Acquire Customers.
+               Into Growth
               </span>
             </motion.h1>
 
@@ -72,7 +78,7 @@ export default function SocialMediaPage() {
               transition={{ duration: 0.7, delay: 0.3 }}
               className="mt-6 text-sm md:text-base text-gray-400 font-sans max-w-xl font-semibold leading-relaxed"
             >
-              We don't deal in hollow view counts. We design organic content systems that establish deep customer relationships and drive continuous revenue conversions.
+              We build strategic social media experiences through engaging content, consistent platform management and audience-focused campaigns that strengthen brand recognition and turn attention into meaningful growth.
             </motion.p>
 
             <motion.div
@@ -139,9 +145,9 @@ export default function SocialMediaPage() {
         <section id="stack-section" className="relative w-full py-24 md:py-36 bg-[#FAF9F6] border-t border-black/5">
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">Growth Plan</Badge>
+              <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">RoadMap</Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0A0A0A] tracking-tight leading-tight">
-                Our Content Roadmap
+                From Strategy To Growth
               </h2>
             </div>
 
@@ -273,13 +279,15 @@ export default function SocialMediaPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-white tracking-tight leading-none font-anton">
-              SCALE ORGANIC TRAFFIC. <br />
+              Make Your Brand  <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #CD0140" }}>
-                DOMINATE FEED RUNS.
+                Stand Out
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-gray-400 font-sans max-w-md font-semibold leading-relaxed">
-              Don't post aimless updates. Formulate a structured organic growth engine that converts followers into brand loyalists.
+              <h3 className="text-lg font-bold text-white mb-2">Ready to build a stronger social presence?</h3> Let's create a strategy that captures attention, grows your audience, strengthens engagement and turns social media activity into real business opportunities.
+
+
             </p>
             <div className="mt-10">
               <Button
@@ -287,7 +295,7 @@ export default function SocialMediaPage() {
                 className="bg-white text-[#0A0A0A] border-white hover:bg-[#CD0140] hover:text-white hover:border-[#CD0140]"
                 onClick={() => window.location.href = "/contact"}
               >
-                Schedule Growth Workshop <ArrowRight className="w-4 h-4" />
+                Start Growing Today <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>
