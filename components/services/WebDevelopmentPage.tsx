@@ -15,7 +15,7 @@ const PANELS = [
     id: "perf",
     title: "Performance Optimization",
     icon: Cpu,
-    desc: "We leverage static site generation (SSG), incremental static regeneration (ISR), and modern asset optimization pipelines tImprove website loading times through optimized code, efficient assets, caching strategies, and performance testing. Deliver faster browsing experiences that reduce friction and keep visitors engaged.o build websites that load in under 1 second.",
+    desc: "We leverage static site generation (SSG), incremental static regeneration (ISR) and modern asset optimization pipelines tImprove website loading times through optimized code, efficient assets, caching strategies and performance testing. Deliver faster browsing experiences that reduce friction and keep visitors engaged.o build websites that load in under 1 second.",
     code: `const performance = {
   FCP: "0.2s", // First Contentful Paint
   LCP: "0.5s", // Largest Contentful Paint
@@ -27,7 +27,7 @@ const PANELS = [
     id: "sec",
     title: "Website Revamp & Modernization",
     icon: WrenchIcon,
-    desc: "Transform outdated websites through modern design, updated technologies, improved architecture, and enhanced functionality, creating faster, more responsive, and scalable digital experiences aligned with evolving business requirements.",
+    desc: "Transform outdated websites through modern design, updated technologies, improved architecture and enhanced functionality, creating faster, more responsive and scalable digital experiences aligned with evolving business requirements.",
     code: `const security = {
   ssl: "active",
   headers: "strict-csp",
@@ -39,7 +39,7 @@ const PANELS = [
     id: "cms",
     title: "WordPress Development",
     icon: Layers,
-    desc: "Create flexible, easy-to-manage WordPress websites tailored to business requirements. Develop custom themes, functional layouts, and content management experiences that make everyday website updates straightforward.",
+    desc: "Create flexible, easy-to-manage WordPress websites tailored to business requirements. Develop custom themes, functional layouts and content management experiences that make everyday website updates straightforward.",
     code: `const wordpress = {
   architecture: "Custom Theme",
   cms: "WordPress",
@@ -51,7 +51,7 @@ const PANELS = [
     id: "seo-opt",
     title: "Search Engine Optimization",
     icon: Search,
-    desc: "Build search-friendly website structures with clean code, optimized page elements, responsive layouts, and technical SEO practices. Strengthen discoverability and create a solid foundation for organic visibility.",
+    desc: "Build search-friendly website structures with clean code, optimized page elements, responsive layouts and technical SEO practices. Strengthen discoverability and create a solid foundation for organic visibility.",
     code: `const seo = {
   semanticHTML: "valid-html5",
   jsonLd: "schema-structured",
@@ -63,7 +63,7 @@ const PANELS = [
     id: "ecommerce",
     title: "Shopify & E-Commerce",
     icon: ShoppingCart,
-    desc: "Develop conversion-focused online stores with intuitive shopping experiences, secure checkout systems, product management, and payment integrations. Make purchasing simpler while supporting efficient store operations.",
+    desc: "Develop conversion-focused online stores with intuitive shopping experiences, secure checkout systems, product management and payment integrations. Make purchasing simpler while supporting efficient store operations.",
     code: `const ecommerce = {
   platform: "Shopify Plus",
   architecture: "Headless",
@@ -75,7 +75,7 @@ const PANELS = [
     id: "mobile",
     title: "Mobile App Development",
     icon: Smartphone,
-    desc: "Develop mobile applications with intuitive interfaces, reliable functionality, and scalable architecture. Turn business requirements into practical mobile experiences designed to serve users across everyday digital interactions.",
+    desc: "Develop mobile applications with intuitive interfaces, reliable functionality and scalable architecture. Turn business requirements into practical mobile experiences designed to serve users across everyday digital interactions.",
     code: `const mobile = {
   platforms: ["iOS", "Android"],
   frameworks: ["React Native", "Flutter"],
@@ -171,7 +171,7 @@ export default function WebDevelopmentPage() {
               </h1>
 
               <p className="mt-6 text-sm md:text-base text-gray-400 leading-relaxed font-sans font-semibold max-w-lg">
-                From responsive business websites to advanced e-commerce platforms, every solution is built around intuitive usability, seamless functionality, strong security, and reliable performance to support your business growth.
+                From responsive business websites to advanced e-commerce platforms, every solution is built around intuitive usability, seamless functionality, strong security and reliable performance to support your business growth.
               </p>
 
               <div className="mt-8 flex items-center gap-4">

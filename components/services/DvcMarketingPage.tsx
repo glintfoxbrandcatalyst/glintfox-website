@@ -14,14 +14,14 @@ const PARALLAX_BLOCKS = [
   {
     title: "High-Converting Digital Video Commercials",
     tag: "PRODUCTION & HOOKS",
-    desc: "We engineer thumb-stopping Digital Video Commercials (DVCs) built for the first 3 seconds of attention. Every frame is scripted, paced, and color-graded to maximize view-through rates and brand recall across digital screens.",
+    desc: "Purposeful storytelling, compelling opening hooks and carefully crafted visuals bring brand messages to life, capturing attention early and keeping audiences engaged throughout the commercial.",
     image: "/services/hero/dvcv2.jpg",
     speed: 30
   },
   {
     title: "Multi-Platform Cutdowns & OTT Distribution",
     tag: "OMNICHANNEL SCALE",
-    desc: "From 6-second YouTube bumper ads and 15-second vertical reels to 60-second Connected TV (OTT) master spots, we adapt and distribute your DVC assets with precision paid amplification.",
+    desc: "One commercial, multiple viewing experiences. Adapted formats, durations and creative variations help brands deliver consistent messaging across YouTube, social media and connected TV platforms.",
     image: "/services/carousel/dvc-carousel.jpg",
     speed: -40
   }
@@ -88,7 +88,7 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8 }}
             >
               <Badge variant="accent" className="mb-6 bg-gradient-to-r from-[#E38900] to-[#CD0140] text-white">
-                DVC Marketing & Distribution
+                DIGITAL VIDEO COMMERCIALS
               </Badge>
             </motion.div>
 
@@ -98,9 +98,9 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-[#0A0A0A] font-anton max-w-4xl"
             >
-              Commercials Built <br />
+              Where Advertising  <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                To Convert.
+                Meets Cinema.
               </span>
             </motion.h1>
 
@@ -110,7 +110,7 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-xl font-semibold leading-relaxed"
             >
-              YouTube and OTT strategy, video SEO, platform-specific ad cutdowns, and high-ROAS paid video promotion engineered to maximize reach and revenue post-production.
+              From product launches to brand campaigns, compelling video commercials put products in focus, communicate brand value and inspire audience engagement.
             </motion.p>
 
             <motion.div

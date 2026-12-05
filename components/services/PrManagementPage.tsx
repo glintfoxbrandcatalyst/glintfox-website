@@ -10,34 +10,34 @@ const TABS = [
   {
     id: "digital-pr",
     title: "Media Relations ",
-    desc: "Build relationships with journalists, editors, and relevant media outlets through targeted outreach, thoughtful pitching, and consistent communication that connects your story with the right publications and audiences.",
+    desc: "Build relationships with journalists, editors and relevant media outlets through targeted outreach, thoughtful pitching and consistent communication that connects your story with the right publications and audiences.",
     icon: Users
   },
   {
     id: "media",
     title: "Press Coverage",
-    desc: "Secure meaningful press coverage through compelling story development, tailored media pitches, and publication opportunities that increase visibility, communicate key messages, and strengthen public recognition across relevant industry channels and platforms.",
+    desc: "Secure meaningful press coverage through compelling story development, tailored media pitches and publication opportunities that increase visibility, communicate key messages and strengthen public recognition across relevant industry channels and platforms.",
     icon: Camera
   },
   {
     id: "leadership",
     title: "Reputation Management",
-    desc: "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication, and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization.",
+    desc: "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization.",
     icon: Award
   },
   {
     id: "reputation",
     title: "PR Campaigns & Events",
-    desc: "Plan and coordinate focused PR campaigns, launches, and public events that bring brand stories to life, engage relevant audiences, and create timely opportunities for meaningful media attention and public engagement.",
+    desc: "Plan and coordinate focused PR campaigns, launches and public events that bring brand stories to life, engage relevant audiences and create timely opportunities for meaningful media attention and public engagement.",
     icon: ShieldAlert
   }
 ]
 
 const STEPS = [
-  { step: "01", title: ". Research & Discovery", desc: "Understand the brand, audience, industry, reputation, and communication goals to identify opportunities." },
-  { step: "02", name: "Strategy & Planning", desc: "Define key messages, target publications, communication channels, and campaign direction around objectives." },
-  { step: "03", name: "Media Outreach", desc: "Connect with journalists, editors, and relevant publications through tailored pitches and communication." },
-  { step: "04", name: "Coverage & Monitoring", desc: "Track media placements, evaluate campaign performance, monitor public response, and identify opportunities." }
+  { step: "01", title: ". Research & Discovery", desc: "Understand the brand, audience, industry, reputation and communication goals to identify opportunities." },
+  { step: "02", name: "Strategy & Planning", desc: "Define key messages, target publications, communication channels and campaign direction around objectives." },
+  { step: "03", name: "Media Outreach", desc: "Connect with journalists, editors and relevant publications through tailored pitches and communication." },
+  { step: "04", name: "Coverage & Monitoring", desc: "Track media placements, evaluate campaign performance, monitor public response and identify opportunities." }
 ]
 
 export default function PrManagementPage() {
@@ -71,7 +71,7 @@ export default function PrManagementPage() {
             </h1>
 
             <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
-              We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility, and establish lasting industry credibility.
+              We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility and establish lasting industry credibility.
             </p>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
@@ -218,7 +218,7 @@ export default function PrManagementPage() {
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention, and connects your story with the right audience.
+              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention and connects your story with the right audience.
             </p>
             <div className="mt-10">
               <Button

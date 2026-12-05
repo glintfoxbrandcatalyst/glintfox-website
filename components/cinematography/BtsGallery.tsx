@@ -9,7 +9,7 @@ const BTS_ITEMS = [
     image: "/bts-vid/bts-vid-equip2.jpeg",
     title: "Gimbal Stabilization",
     tag: "On Location",
-    desc: "Rigorous stabilizer setups capturing high-speed tracking shots, dynamic camera runs, and clean cinematic movement under any conditions.",
+    desc: "Rigorous stabilizer setups capturing high-speed tracking shots, dynamic camera runs and clean cinematic movement under any conditions.",
     color: "#E38900",
   },
   {
