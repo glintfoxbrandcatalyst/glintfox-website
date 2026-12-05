@@ -129,15 +129,6 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/blog"
-                  onClick={(e) => handleScrollTo(e, "/blog")}
-                  className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#E38900] hover:translate-x-1 inline-block transition-all"
-                >
-                  Blog
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/contact"
                   onClick={(e) => handleScrollTo(e, "/contact")}
                   className="font-bold text-sm text-[#0A0A0A]/75 hover:text-[#E38900] hover:translate-x-1 inline-block transition-all"

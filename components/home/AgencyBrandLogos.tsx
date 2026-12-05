@@ -1,9 +1,4 @@
 import Image from "next/image"
-import { ArrowUpRight } from "lucide-react"
-import {
-  CLIENT_BRANDS,
-  CLIENT_PORTFOLIO_LOGOS,
-} from "../../3d-web/glint fox website/src/data/agencyData"
 
 const logos = [
   "borage.png",
@@ -112,61 +107,7 @@ export default function AgencyBrandLogos() {
         </div>
       </div>
 
-      <div className="mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-3.5 px-5 sm:grid-cols-2 sm:px-8 md:grid-cols-3 lg:grid-cols-4 lg:px-12">
-        {CLIENT_PORTFOLIO_LOGOS.map((client) => {
-          const logo = portfolioLogoAssets[client.id]
-
-          return (
-            <a
-              key={client.id}
-              href={client.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="glass-panel group flex min-w-0 flex-col justify-between rounded-lg p-4 transition-transform duration-300 hover:-translate-y-0.5"
-            >
-              <div className="flex h-16 items-center justify-center gap-3 rounded-md bg-white/[0.03] px-3">
-                {logo ? (
-                  <Image
-                    src={`/brands-logos/${logo}`}
-                    alt={client.name}
-                    width={140}
-                    height={52}
-                    className="max-h-12 w-auto max-w-[140px] object-contain"
-                  />
-                ) : (
-                  <span
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border font-mono text-xs font-semibold tracking-wider text-white"
-                    style={{ borderColor: `${client.accent}88`, boxShadow: `inset 0 0 18px ${client.accent}24` }}
-                  >
-                    {client.monogram}
-                  </span>
-                )}
-              </div>
-              <div className="mt-3.5 flex items-center justify-between gap-2 border-t border-white/[0.07] pt-3">
-                <span className="min-w-0">
-                  <span className="block truncate text-xs font-semibold text-white">{client.name}</span>
-                  <span className="block truncate font-mono text-[10px] text-white/45">{client.sector}</span>
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-white/40 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#FFA41B]" />
-              </div>
-            </a>
-          )
-        })}
-      </div>
-
-      <div className="agency-marquee-wrap mt-8 overflow-hidden border-t border-white/[0.06] pt-6">
-        <div className="agency-marquee-left items-center whitespace-nowrap">
-          {[...CLIENT_BRANDS, ...CLIENT_BRANDS].map((brand, index) => (
-            <span
-              key={`${brand}-${index}`}
-              className="flex items-center gap-7 px-6 font-display text-xl font-bold uppercase tracking-[0.08em] text-white/45 sm:px-9 sm:text-2xl"
-            >
-              {brand}
-              <span className="h-1.5 w-1.5 rounded-full bg-[#FFA41B]/70" />
-            </span>
-          ))}
-        </div>
-      </div>
+    
     </section>
   )
 }

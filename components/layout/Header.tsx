@@ -14,7 +14,6 @@ const NAV_LINKS = [
   { name: "Services", href: "/services" },
   { name: "Our Story", href: "/our-story" },
   { name: "Contact", href: "/contact" },
-  { name: "Blog", href: "/blog" },
 ]
 
 const SERVICES_DROPDOWN_DATA = [
