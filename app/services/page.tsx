@@ -13,7 +13,7 @@ const SERVICES_CATALOG = [
     tag: "CINEMA",
     image: "/bts-studio-rig.png",
     desc: "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
-    color: "#E38900",
+    color: "#AB3200",
     icon: Film,
   },
   {
@@ -22,7 +22,7 @@ const SERVICES_CATALOG = [
     tag: "MOTION DESIGN",
     image: "/images/ai.png",
     desc: "Photorealistic 3D product renders, simulated physical dynamics, fluid rendering, and custom character design.",
-    color: "#7C0170",
+    color: "#00015F",
     icon: Box,
   },
   {
@@ -31,7 +31,7 @@ const SERVICES_CATALOG = [
     tag: "IDENTITY",
     image: "/images/strategy.png",
     desc: "Custom corporate typography, visual identity systems, brand stories, and multi-format asset guidelines.",
-    color: "#CD0140",
+    color: "#461248",
     icon: PenTool,
   },
   {
@@ -40,7 +40,7 @@ const SERVICES_CATALOG = [
     tag: "ENGINEERING",
     image: "/images/connectivity.png",
     desc: "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
-    color: "#E38900",
+    color: "#3A82A4",
     icon: Terminal,
   },
   {
@@ -49,7 +49,7 @@ const SERVICES_CATALOG = [
     tag: "INFLUENCE",
     image: "/images/seo.png",
     desc: "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
-    color: "#E38900",
+    color: "#EDA100",
     icon: Globe,
   },
   {
@@ -58,7 +58,7 @@ const SERVICES_CATALOG = [
     tag: "GROWTH",
     image: "/images/ads.png",
     desc: "Short-form video assets, organic distribution loops, paid campaign optimization, and account audits.",
-    color: "#CD0140",
+    color: "#D70145",
     icon: Share2,
   },
   {
@@ -67,7 +67,7 @@ const SERVICES_CATALOG = [
     tag: "VIDEO ADS",
     image: "/services/carousel/dvc-carousel.jpg",
     desc: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
-    color: "#E38900",
+    color: "#D70145",
     icon: Compass,
   },
 ]

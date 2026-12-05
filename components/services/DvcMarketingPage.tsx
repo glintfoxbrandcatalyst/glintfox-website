@@ -75,11 +75,11 @@ export default function DvcMarketingPage() {
   }, [])
 
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-brand-accent/30 selection:text-foreground overflow-x-clip">
+    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#D70145]/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* DVC Marketing Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
-          <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-brand-accent/15 to-transparent pointer-events-none z-0" />
+          <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-[#D70145]/20 to-transparent pointer-events-none z-0" />
 
           <div className="max-w-5xl mx-auto text-center flex flex-col items-center relative z-10">
             <motion.div
@@ -87,7 +87,7 @@ export default function DvcMarketingPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <Badge variant="accent" className="mb-6 bg-gradient-to-r from-[#E38900] to-[#CD0140] text-white">
+              <Badge variant="accent" className="mb-6 bg-[#D70145] text-white">
                 DVC Marketing & Distribution
               </Badge>
             </motion.div>
@@ -99,7 +99,7 @@ export default function DvcMarketingPage() {
               className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-4xl"
             >
               Commercials Built <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px #D70145" }}>
                 To Convert.
               </span>
             </motion.h1>
@@ -121,6 +121,7 @@ export default function DvcMarketingPage() {
             >
               <Button
                 variant="primary"
+                className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
                 onClick={() => document.getElementById("parallax-section")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Explore DVC Strategy
@@ -144,7 +145,7 @@ export default function DvcMarketingPage() {
                     data-speed={isEven ? -22 : 22}
                     className={`parallax-item lg:col-span-5 flex flex-col items-start ${isEven ? "lg:order-1" : "lg:order-2"}`}
                   >
-                    <Badge variant="outline" className="mb-4 border-brand-accent/40 text-brand-accent bg-brand-accent/10">
+                    <Badge variant="outline" className="mb-4 border-[#D70145]/50 text-[#ff4d84] bg-[#D70145]/15">
                       {block.tag}
                     </Badge>
                     <h3 className="text-3xl md:text-4xl font-black uppercase text-foreground leading-tight tracking-tight">
@@ -191,7 +192,7 @@ export default function DvcMarketingPage() {
                   className="bg-surface/90 border border-border rounded-[32px] p-8 flex flex-col justify-between hover:border-accent-hover/50 transition-colors"
                 >
                   <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-4 h-4 text-brand-accent" />
+                    <Sparkles className="w-4 h-4 text-[#D70145]" />
                     <h3 className="font-display font-black text-sm uppercase text-foreground tracking-wider">
                       {domain.title}
                     </h3>
@@ -209,7 +210,7 @@ export default function DvcMarketingPage() {
         <section className="relative w-full py-20 bg-neutral-950 text-white border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
             <div className="flex flex-col items-center md:items-start">
-              <TrendingUp className="w-8 h-8 text-[#E38900] mb-4" />
+              <TrendingUp className="w-8 h-8 text-[#D70145] mb-4" />
               <span className="font-anton text-5xl font-black text-white tracking-tight">3.8x</span>
               <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
                 Average Return on Video Ad Spend
@@ -217,7 +218,7 @@ export default function DvcMarketingPage() {
             </div>
 
             <div className="flex flex-col items-center md:items-start">
-              <PlayCircle className="w-8 h-8 text-[#CD0140] mb-4" />
+              <PlayCircle className="w-8 h-8 text-[#D70145] mb-4" />
               <span className="font-anton text-5xl font-black text-white tracking-tight">68%</span>
               <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
                 Average 3-Second Hook Retention Rate
@@ -225,7 +226,7 @@ export default function DvcMarketingPage() {
             </div>
 
             <div className="flex flex-col items-center md:items-start">
-              <BarChart3 className="w-8 h-8 text-[#FA95F0] mb-4" />
+              <BarChart3 className="w-8 h-8 text-[#ff4d84] mb-4" />
               <span className="font-anton text-5xl font-black text-white tracking-tight">-42%</span>
               <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
                 Reduction in Cost Per Completed View
@@ -237,7 +238,7 @@ export default function DvcMarketingPage() {
         {/* Editorial Quote Block */}
         <section className="relative w-full py-24 bg-background-elevated border-t border-border px-6">
           <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
-            <Quote className="w-10 h-10 text-brand-accent opacity-60 mb-6" />
+            <Quote className="w-10 h-10 text-[#D70145] opacity-70 mb-6" />
             <p className="font-display font-black text-lg md:text-2xl uppercase tracking-wide text-foreground leading-relaxed">
               &ldquo;A great commercial without distribution is a hidden masterpiece. We pair cinema-grade DVC production with ruthless media buying to turn views into revenue.&rdquo;
             </p>
@@ -249,10 +250,10 @@ export default function DvcMarketingPage() {
 
         {/* CTA Section */}
         <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#E38900]/15 to-[#CD0140]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#D70145]/25 to-[#ff4d84]/10 blur-[100px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#E38900] to-[#CD0140] flex items-center justify-center shadow-lg hover:scale-105 transition-transform mb-8">
+            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#D70145] to-[#8a002c] flex items-center justify-center shadow-lg hover:scale-105 transition-transform mb-8">
               <Tv className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
@@ -264,6 +265,7 @@ export default function DvcMarketingPage() {
             <div className="mt-10">
               <Button
                 variant="primary"
+                className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
                 onClick={() => window.location.href = "/contact"}
               >
                 Launch DVC Campaign <ArrowRight className="w-4 h-4" />

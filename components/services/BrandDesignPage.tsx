@@ -54,20 +54,21 @@ export default function BrandDesignPage() {
   const [expandedId, setExpandedId] = useState<string | null>("strategy")
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-brand-accent/30 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#461248]/50 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Sticky Sidebar Split Hero */}
         <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="pointer-events-none absolute -top-10 left-0 h-[420px] w-[420px] rounded-full bg-[#461248]/45 blur-[140px]" />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
             {/* Left Sticky Sidebar */}
             <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col items-start">
-              <Badge variant="outline" className="mb-6">
+              <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">
                 Branding & Design
               </Badge>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-foreground">
                 Create Identity. <br />
-                <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
+                <span className="text-transparent" style={{ WebkitTextStroke: "1px #b565b9" }}>
                   Define Difference.
                 </span>
               </h1>
@@ -79,6 +80,7 @@ export default function BrandDesignPage() {
               <div className="mt-8">
                 <Button
                   variant="primary"
+                  className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
                   onClick={() => window.location.href = "/contact"}
                 >
                   Initiate Design Audit <PenTool className="w-4 h-4" />
@@ -116,10 +118,11 @@ export default function BrandDesignPage() {
         </section>
 
         {/* Accordion / Expanding Service Breakdown */}
-        <section className="relative w-full py-24 md:py-36 bg-neutral-950 text-white overflow-hidden">
-          <div className="max-w-5xl mx-auto px-6">
+        <section className="relative w-full py-24 md:py-36 bg-[#120714] text-white overflow-hidden border-t border-[#461248]/50">
+          <div className="pointer-events-none absolute right-0 top-1/3 h-[380px] w-[380px] rounded-full bg-[#461248]/45 blur-[130px]" />
+          <div className="max-w-5xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="dark" className="mb-4 border-neutral-800 bg-neutral-900">
+              <Badge variant="dark" className="mb-4 border-[#8b3a8f]/40 bg-[#461248]/45 text-[#e0a8e3]">
                 Core Domains
               </Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
@@ -134,15 +137,15 @@ export default function BrandDesignPage() {
                 return (
                   <div
                     key={item.id}
-                    className="border border-neutral-800 rounded-3xl p-6 md:p-8 bg-neutral-900/60 overflow-hidden cursor-pointer select-none transition-colors duration-300 hover:bg-neutral-900"
+                    className="border border-[#461248]/70 rounded-3xl p-6 md:p-8 bg-[#1b0b1d]/80 overflow-hidden cursor-pointer select-none transition-colors duration-300 hover:bg-[#461248]/40"
                     onClick={() => setExpandedId(isOpen ? null : item.id)}
                   >
                     <div className="flex justify-between items-center">
                       <h3 className="font-display font-black text-base md:text-xl uppercase text-white tracking-wide flex items-center gap-3">
-                        <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-accent-hover scale-110" : "text-neutral-500"}`} />
+                        <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-[#d580da] scale-110" : "text-neutral-500"}`} />
                         {item.title}
                       </h3>
-                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-accent-hover">
+                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-[#d580da]">
                         {isOpen ? "Collapse" : "Expand"}
                       </span>
                     </div>
@@ -171,10 +174,10 @@ export default function BrandDesignPage() {
 
         {/* Swiss Grid Stats */}
         <section className="relative w-full bg-background-elevated border-t border-border py-16 md:py-24">
-          <div className="max-w-6xl mx-auto px-6 border-l border-r border-border grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+          <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#461248]/50 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#461248]/50">
             <div className="p-8 flex flex-col justify-between h-44">
               <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-brand-accent" /> Portfolio Assets
+                <Briefcase className="w-3.5 h-3.5 text-[#c86dd7]" /> Portfolio Assets
               </span>
               <div>
                 <span className="font-anton text-5xl font-black text-foreground">35+</span>
@@ -184,7 +187,7 @@ export default function BrandDesignPage() {
 
             <div className="p-8 flex flex-col justify-between h-44">
               <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-brand-accent" /> Visual Quality
+                <Award className="w-3.5 h-3.5 text-[#c86dd7]" /> Visual Quality
               </span>
               <div>
                 <span className="font-anton text-5xl font-black text-foreground">100%</span>
@@ -194,7 +197,7 @@ export default function BrandDesignPage() {
 
             <div className="p-8 flex flex-col justify-between h-44">
               <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[#CD0140]" /> Industry Authority
+                <Eye className="w-3.5 h-3.5 text-[#c86dd7]" /> Industry Authority
               </span>
               <div>
                 <span className="font-anton text-5xl font-black text-foreground">8.4x</span>
@@ -205,9 +208,10 @@ export default function BrandDesignPage() {
         </section>
 
         {/* CTA Minimal Typography Block */}
-        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
-          <div className="max-w-4xl mx-auto flex flex-col items-center">
-            <Badge variant="outline" className="mb-6">LET&apos;S CREATE SOMETHING DISTINCTIVE</Badge>
+        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6 overflow-hidden">
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#461248]/45 blur-[130px]" />
+          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+            <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">LET&apos;S CREATE SOMETHING DISTINCTIVE</Badge>
             <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-foreground tracking-tighter leading-none">
               Ready to Be Recognized?
             </h2>
@@ -217,6 +221,7 @@ export default function BrandDesignPage() {
             <div className="mt-12">
               <Button
                 variant="primary"
+                className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
                 onClick={() => window.location.href = "/contact"}
               >
                 Let&apos;s Talk <ArrowRight className="w-4 h-4" />

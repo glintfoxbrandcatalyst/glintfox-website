@@ -141,7 +141,7 @@ export default function ProcessTimeline() {
         <div className="col-span-1 lg:col-span-7 flex flex-col items-start relative">
           <Badge
             variant="outline"
-            className="mb-6 font-mono tracking-widest text-[10px] uppercase"
+            className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
             OUR WORKFLOW
           </Badge>
@@ -157,7 +157,7 @@ export default function ProcessTimeline() {
             {/* GSAP Progressive filled line */}
             <div
               ref={lineProgressRef}
-              className="absolute top-0 left-[18px] w-[2px] bg-gradient-to-b from-brand-accent via-[#CD0140] to-brand-accent rounded-full origin-top h-full scale-y-0"
+              className="absolute top-0 left-[18px] w-[2px] bg-gradient-to-b from-[#AB3200] via-[#e05a24] to-[#AB3200] rounded-full origin-top h-full scale-y-0"
             />
 
             {/* Steps list */}

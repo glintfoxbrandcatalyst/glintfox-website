@@ -23,7 +23,7 @@ const STACK_CARDS = [
     step: "PHASE 03",
     title: "Growth Sprints & Hacking",
     desc: "Active community outreach, trending audio tracking, and tailored algorithm schedules that maximize initial seed views and conversion flags.",
-    color: "bg-[#CD0140] text-white border-[#CD0140]"
+    color: "bg-[#D70145] text-white border-[#D70145]"
   }
 ]
 
@@ -36,12 +36,12 @@ const CHANNELS = [
 
 export default function SocialMediaPage() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#CD0140]/30 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#D70145]/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Floating Post Cards Hero */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden bg-neutral-950 text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(#CD01401a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none z-0" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-tr from-[#CD0140]/10 to-pink-500/10 blur-[100px] rounded-full pointer-events-none z-0" />
+          <div className="absolute inset-0 bg-[radial-gradient(#D7014524_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none z-0" />
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-tr from-[#D70145]/20 to-pink-500/10 blur-[110px] rounded-full pointer-events-none z-0" />
 
           <div className="max-w-7xl mx-auto flex flex-col items-center text-center relative z-10 w-full">
             <motion.div
@@ -49,7 +49,7 @@ export default function SocialMediaPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Badge variant="dark" className="mb-6 border-[#CD0140]/40 bg-[#CD0140]/10 text-[#CD0140]">
+              <Badge variant="dark" className="mb-6 border-[#D70145]/50 bg-[#D70145]/15 text-[#ff4d84]">
                 Social Growth
               </Badge>
             </motion.div>
@@ -61,7 +61,7 @@ export default function SocialMediaPage() {
               className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-white font-anton"
             >
               Go Viral. <br />
-              <span className="bg-gradient-to-r from-[#FFA6C1] via-[#CD0140] to-rose-700 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#ff6b98] via-[#D70145] to-[#8a002c] bg-clip-text text-transparent">
                 Acquire Customers.
               </span>
             </motion.h1>
@@ -83,7 +83,7 @@ export default function SocialMediaPage() {
             >
               <Button
                 variant="dark"
-                className="bg-[#CD0140] border-[#CD0140] hover:bg-transparent text-white"
+                className="bg-[#D70145] border-[#D70145] hover:bg-transparent text-white"
                 onClick={() => document.getElementById("stack-section")?.scrollIntoView({ behavior: "smooth" })}
               >
                 Inspect Strategy
@@ -154,7 +154,7 @@ export default function SocialMediaPage() {
                 >
                   <div className="flex justify-between items-baseline mb-6 border-b border-inherit/10 pb-4">
                     <span className="text-xs font-bold tracking-widest opacity-60 font-sans">{card.step}</span>
-                    <Flame className="w-5 h-5 text-[#CD0140]" />
+                    <Flame className="w-5 h-5 text-[#D70145]" />
                   </div>
                   <div>
                     <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-4">
@@ -184,11 +184,11 @@ export default function SocialMediaPage() {
               {CHANNELS.map((chan, idx) => (
                 <div
                   key={idx}
-                  className="bg-neutral-900 border border-neutral-850 rounded-3xl p-8 flex flex-col justify-between hover:border-[#CD0140]/40 transition-colors"
+                  className="bg-neutral-900 border border-neutral-850 rounded-3xl p-8 flex flex-col justify-between hover:border-[#D70145]/50 transition-colors"
                 >
                   <div>
                     <div className="flex items-center gap-2 mb-4">
-                      <Sparkles className="w-4 h-4 text-[#CD0140]" />
+                      <Sparkles className="w-4 h-4 text-[#D70145]" />
                       <h3 className="font-display font-black text-base md:text-lg uppercase text-white tracking-wide">
                         {chan.name}
                       </h3>
@@ -197,7 +197,7 @@ export default function SocialMediaPage() {
                       {chan.desc}
                     </p>
                   </div>
-                  <span className="text-[10px] text-[#CD0140] font-bold uppercase tracking-wider font-sans">
+                  <span className="text-[10px] text-[#D70145] font-bold uppercase tracking-wider font-sans">
                     {chan.platform}
                   </span>
                 </div>
@@ -219,12 +219,12 @@ export default function SocialMediaPage() {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
-                    <TrendingUp className="w-4 h-4 text-[#CD0140]" /> Organic Conversion Increase
+                    <TrendingUp className="w-4 h-4 text-[#D70145]" /> Organic Conversion Increase
                   </span>
                   <span className="font-anton text-lg font-black text-foreground">+142%</span>
                 </div>
                 <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
-                  <div className="h-full bg-[#CD0140] rounded-full" style={{ width: "85%" }} />
+                  <div className="h-full bg-[#D70145] rounded-full" style={{ width: "85%" }} />
                 </div>
               </div>
 
@@ -232,12 +232,12 @@ export default function SocialMediaPage() {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
-                    <BarChart3 className="w-4 h-4 text-brand-accent" /> Average Click-Through-Rate (CTR)
+                    <BarChart3 className="w-4 h-4 text-[#D70145]" /> Average Click-Through-Rate (CTR)
                   </span>
                   <span className="font-anton text-lg font-black text-foreground">5.8%</span>
                 </div>
                 <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
-                  <div className="h-full bg-brand-accent rounded-full" style={{ width: "70%" }} />
+                  <div className="h-full bg-[#D70145] rounded-full" style={{ width: "70%" }} />
                 </div>
               </div>
 
@@ -245,12 +245,12 @@ export default function SocialMediaPage() {
               <div>
                 <div className="flex justify-between items-baseline mb-2">
                   <span className="text-xs font-bold uppercase tracking-wide text-foreground-secondary font-sans flex items-center gap-1.5">
-                    <MessageCircle className="w-4 h-4 text-brand-accent" /> Community Interaction Index
+                    <MessageCircle className="w-4 h-4 text-[#D70145]" /> Community Interaction Index
                   </span>
                   <span className="font-anton text-lg font-black text-foreground">82/100</span>
                 </div>
                 <div className="w-full h-3 bg-surface rounded-full overflow-hidden border border-border">
-                  <div className="h-full bg-brand-accent rounded-full" style={{ width: "82%" }} />
+                  <div className="h-full bg-[#D70145] rounded-full" style={{ width: "82%" }} />
                 </div>
               </div>
             </div>
@@ -269,22 +269,22 @@ export default function SocialMediaPage() {
               <rect width="100%" height="100%" fill="url(#grid-cta-sm)" />
             </svg>
           </div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#CD0140]/30 to-[#FFA6C1]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#D70145]/35 to-[#ff6b98]/10 blur-[100px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-white tracking-tight leading-none font-anton">
               SCALE ORGANIC TRAFFIC. <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #CD0140" }}>
+              <span className="text-transparent" style={{ WebkitTextStroke: "1px #D70145" }}>
                 DOMINATE FEED RUNS.
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-gray-400 font-sans max-w-md font-semibold leading-relaxed">
-              Don't post aimless updates. Formulate a structured organic growth engine that converts followers into brand loyalists.
+              Don&apos;t post aimless updates. Formulate a structured organic growth engine that converts followers into brand loyalists.
             </p>
             <div className="mt-10">
               <Button
                 variant="dark"
-                className="bg-white text-[#0A0A0A] border-white hover:bg-[#CD0140] hover:text-white hover:border-[#CD0140]"
+                className="bg-white text-[#0A0A0A] border-white hover:bg-[#D70145] hover:text-white hover:border-[#D70145]"
                 onClick={() => window.location.href = "/contact"}
               >
                 Schedule Growth Workshop <ArrowRight className="w-4 h-4" />

@@ -16,37 +16,37 @@ const WHAT_WE_SHOOT_CARDS = [
     icon: Sparkles,
     title: "Product Shoots",
     desc: "Professional product cinematography highlighting design, features and overall presentation.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Film,
     title: "Brand Ads",
     desc: "High-impact narrative commercials crafted to scale brand equity.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Video,
     title: "Social Content",
     desc: "Authentic, engaging digital assets optimized for platform audiences.",
-    color: "#CD0140",
+    color: "#e05a24",
   },
   {
     icon: Radio,
     title: "Event Coverage",
     desc: "High-fidelity coverage capturing key moments, speakers and energy.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Sliders,
     title: "Testimonial Videos",
     desc: "Credibility-building stories filmed on-site to earn prospect trust.",
-    color: "#E38900",
+    color: "#AB3200",
   },
   {
     icon: Camera,
     title: "Reels & Shorts",
     desc: "Snappy, vertical-first visual hooks engineered for modern attention.",
-    color: "#CD0140",
+    color: "#e05a24",
   },
 ]
 
@@ -75,19 +75,20 @@ const cardVariants = {
 
 export default function CinematographyClient() {
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-brand-accent/30 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#AB3200]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* SECTION 1 — HERO */}
         <CameraHero />
 
         {/* SECTION 2 — WHAT WE SHOOT */}
-        <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border px-6">
-          <div className="max-w-7xl mx-auto">
+        <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-[#AB3200]/30 px-6 overflow-hidden">
+          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[520px] rounded-full bg-[#AB3200]/20 blur-[130px]" />
+          <div className="max-w-7xl mx-auto relative z-10">
             {/* Section Header */}
             <div className="flex flex-col items-center text-center mb-16 md:mb-24">
               <Badge
                 variant="outline"
-                className="mb-4 font-mono tracking-widest text-[10px] uppercase"
+                className="mb-4 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
               >
                 DELIVERABLES
               </Badge>
@@ -161,7 +162,8 @@ export default function CinematographyClient() {
         <BtsGallery />
 
         {/* SECTION 5 — CTA BANNER */}
-        <section className="relative w-full py-28 md:py-36 bg-background border-t border-border overflow-hidden px-6 text-center">
+        <section className="relative w-full py-28 md:py-36 bg-background border-t border-[#AB3200]/30 overflow-hidden px-6 text-center">
+          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#AB3200]/25 blur-[130px]" />
           {/* Subtle noise/grain texture overlay */}
           <div
             className="absolute inset-0 z-0 opacity-[0.08] pointer-events-none mix-blend-overlay"
@@ -179,7 +181,7 @@ export default function CinematographyClient() {
           >
             <Badge
               variant="outline"
-              className="mb-6 font-mono tracking-widest text-[10px] uppercase"
+              className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
             >
               LET&apos;S COLLABORATE
             </Badge>
@@ -192,7 +194,7 @@ export default function CinematographyClient() {
             <div className="mt-10">
               <Button
                 variant="primary"
-                className="rounded-full font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
+                className="rounded-full bg-[#AB3200] text-white border-[#AB3200] hover:bg-[#c93e06] hover:border-[#e05a24] hover:text-white font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
                 onClick={() => {
                   window.location.href = "/contact"
                 }}

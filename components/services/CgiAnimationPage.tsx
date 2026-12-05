@@ -17,7 +17,7 @@ const ALTERNATING_PANELS = [
     desc: "Liquids in motion, objects colliding, structures falling apart. We create complex physical interactions with carefully controlled simulations, turning intricate movements into realistic, visually striking CGI.",
     image: "",
     video: "/cgi-2.mp4",
-    color: "from-fuchsia-500 to-purple-700"
+    color: "from-[#00015F] to-[#2e44ff]"
   },
   {
     title: "Photorealistic 3D Product Renders",
@@ -25,7 +25,7 @@ const ALTERNATING_PANELS = [
     desc: "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections and cinematic lighting that makes every design stand out.",
     image: "",
     video: "/cgi-3.mp4",
-    color: "from-pink-500 to-rose-700"
+    color: "from-[#00015F] to-[#1e3a8a]"
   },
   {
     title: "Character Design & Organic Motion",
@@ -33,7 +33,7 @@ const ALTERNATING_PANELS = [
     desc: "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
     image: "",
     video: "/cgi-4.mp4",
-    color: "from-purple-500 to-indigo-700"
+    color: "from-[#00015F] to-[#4f46e5]"
   }
 ]
 
@@ -89,24 +89,24 @@ export default function CgiAnimationPage() {
   }, [])
 
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#FA95F0]/30 selection:text-foreground overflow-x-clip">
+    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#040514] text-foreground selection:bg-[#00015F]/60 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
         {/* Dynamic Typography Hero + Floating Drift Cards */}
         <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden">
           {/* Cyber grid bg */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(250,149,240,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(250,149,240,0.06)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
-          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-tr from-fuchsia-500/20 to-purple-500/20 blur-[120px] rounded-full pointer-events-none z-0 animate-pulse" />
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(77,97,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(77,97,255,0.08)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
+          <div className="absolute top-1/4 left-1/4 w-[460px] h-[460px] bg-gradient-to-tr from-[#00015F]/75 to-[#3b52ff]/30 blur-[130px] rounded-full pointer-events-none z-0 animate-pulse" />
 
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
             {/* Text details */}
             <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-              <Badge variant="accent" className="mb-6 bg-gradient-to-r from-[#FA95F0] to-[#7C0170] text-white">
+              <Badge variant="accent" className="mb-6 bg-[#00015F] border border-[#4d61ff]/50 text-[#a5b4fc]">
                 CGI Animation
               </Badge>
 
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-none text-foreground">
                 Simulate <br />
-                <span className="bg-gradient-to-r from-[#FA95F0] via-[#c084fc] to-[#f43f5e] bg-clip-text text-transparent">
+                <span className="bg-gradient-to-r from-[#818cf8] via-[#4d61ff] to-[#00015F] bg-clip-text text-transparent">
                   New Worlds.
                 </span>
               </h1>
@@ -118,7 +118,7 @@ export default function CgiAnimationPage() {
               <div className="mt-8 flex items-center gap-4">
                 <Button
                   variant="secondary"
-                  className="bg-gradient-to-r from-[#FA95F0] to-[#7C0170] hover:opacity-95 text-white border-none"
+                  className="bg-[#00015F] hover:bg-[#1a2299] text-white border border-[#4d61ff]/50"
                   onClick={() => document.getElementById("panels-showcase")?.scrollIntoView({ behavior: "smooth" })}
                 >
                   View Showcase
@@ -145,7 +145,7 @@ export default function CgiAnimationPage() {
                   <video src="/cgi-2.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
-                  <Box className="w-3.5 h-3.5 text-[#FA95F0]" />
+                  <Box className="w-3.5 h-3.5 text-[#6366f1]" />
                   Fluid Mesh Engine
                 </h4>
                 <p className="text-[10px] text-foreground-muted mt-1 font-semibold">Realtime particle simulation</p>
@@ -169,7 +169,7 @@ export default function CgiAnimationPage() {
                   <video src="/cgi-3.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
-                  <Cpu className="w-3.5 h-3.5 text-[#FA95F0]" />
+                  <Cpu className="w-3.5 h-3.5 text-[#6366f1]" />
                   Raytraced Shader
                 </h4>
                 <p className="text-[10px] text-foreground-muted mt-1 font-semibold">Subsurface scattering v2.4</p>
@@ -194,7 +194,7 @@ export default function CgiAnimationPage() {
                   <div className={`panel-text lg:col-span-5 flex flex-col items-start ${
                     isEven ? "lg:order-1" : "lg:order-2"
                   }`}>
-                    <Badge variant="outline" className="mb-4 border-[#FA95F0]/40 text-[#FA95F0] bg-[#FA95F0]/10">
+                    <Badge variant="outline" className="mb-4 border-[#4d61ff]/45 text-[#818cf8] bg-[#00015F]/45">
                       {panel.tag}
                     </Badge>
                     <h3 className="text-3xl md:text-4xl font-black uppercase text-foreground leading-tight tracking-tight">
@@ -254,7 +254,7 @@ export default function CgiAnimationPage() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
               {PROCESS_STEPS.map((step, idx) => (
                 <div key={idx} className="flex flex-col items-center md:items-start text-center md:text-left relative group">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#FA95F0] to-[#7C0170] flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-purple-950/20 group-hover:scale-110 transition-transform">
+                  <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#00015F] to-[#4d61ff] border border-[#6366f1]/40 flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-[#00015F]/50 group-hover:scale-110 transition-transform">
                     {step.step}
                   </div>
                   <h3 className="font-display font-black text-lg uppercase tracking-wide text-white mb-3">
@@ -272,8 +272,8 @@ export default function CgiAnimationPage() {
         {/* Floating Bubble Stats */}
         <section className="relative w-full py-20 bg-background-elevated border-t border-border px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-surface/90 border border-border rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-fuchsia-500/15 border border-fuchsia-400/25 flex items-center justify-center text-[#FA95F0]">
+            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
+              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
                 <Cpu className="w-6 h-6" />
               </div>
               <div>
@@ -286,8 +286,8 @@ export default function CgiAnimationPage() {
               </div>
             </div>
 
-            <div className="bg-surface/90 border border-border rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-rose-500/15 border border-rose-400/25 flex items-center justify-center text-rose-400">
+            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
+              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
                 <Sparkles className="w-6 h-6" />
               </div>
               <div>
@@ -300,8 +300,8 @@ export default function CgiAnimationPage() {
               </div>
             </div>
 
-            <div className="bg-surface/90 border border-border rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-indigo-500/15 border border-indigo-400/25 flex items-center justify-center text-indigo-400">
+            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
+              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
                 <Layers className="w-6 h-6" />
               </div>
               <div>
@@ -319,22 +319,22 @@ export default function CgiAnimationPage() {
         {/* CTA Cyber Glassmorphism Block */}
         <section className="relative w-full py-24 md:py-36 bg-[#0A0A0A] overflow-hidden px-6 text-center text-white">
           <div className="absolute inset-0 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] opacity-[0.03] [background-size:24px_24px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#7C0170]/30 to-[#FA95F0]/10 blur-[100px] rounded-full pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] bg-gradient-to-tr from-[#00015F]/75 to-[#4d61ff]/25 blur-[120px] rounded-full pointer-events-none" />
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-tight">
               Ready to animate your vision?
             </h2>
             <p className="mt-6 text-base md:text-lg text-neutral-400 font-sans max-w-xl font-semibold leading-relaxed">
-              Don't limit your branding to physical constraints. Create surreal CGI sequences that differentiate your brand immediately.
+              Don&apos;t limit your branding to physical constraints. Create surreal CGI sequences that differentiate your brand immediately.
             </p>
             <div className="mt-10">
-              <Button 
-                variant="secondary" 
-                className="bg-white text-[#0A0A0A] border-white hover:bg-neutral-100 hover:text-[#0A0A0A]"
+              <Button
+                variant="secondary"
+                className="bg-[#00015F] text-white border-[#4d61ff]/60 hover:bg-[#1a2299] hover:text-white"
                 onClick={() => window.location.href = "/contact"}
               >
-                Launch Animation Brief <Zap className="w-4 h-4 text-[#7C0170]" />
+                Launch Animation Brief <Zap className="w-4 h-4 text-[#818cf8]" />
               </Button>
             </div>
           </div>
