@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react"
 import { ArrowUpRight, MapPin, Phone } from "lucide-react"
 import { AUDIT_INTERESTS, CONTACT_INFO } from "../../3d-web/glint fox website/src/data/agencyData"
 
+const CONTACT_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
 type AgencyContactFormProps = {
   interest: string
   onInterestChange: (interest: string) => void
@@ -78,86 +80,116 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
         <form
           id="contact-form"
           onSubmit={handleSubmit}
-          className="glass-panel rounded-xl p-6 sm:p-8 lg:col-span-7"
+          className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/50 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl sm:p-8 lg:col-span-7"
         >
-          <div className="mb-7">
-            <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FFA41B]">
-              Growth diagnostic
-            </p>
-            <h3 className="mt-2 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
-              Get your free audit
-            </h3>
-          </div>
+          {/* Ambient glass refraction glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(62% 72% at 6% 96%, rgba(237, 161, 0, 0.16) 0%, transparent 68%), radial-gradient(56% 68% at 94% 6%, rgba(58, 130, 164, 0.18) 0%, transparent 68%)",
+            }}
+          />
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <label className="text-xs font-medium text-white/70">
-              Full name *
-              <input
-                name="name"
-                type="text"
-                autoComplete="name"
-                required
-                className="mt-2 w-full rounded-md border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
-                placeholder="Your name"
-              />
-            </label>
-            <label className="text-xs font-medium text-white/70">
-              Work email *
-              <input
-                name="email"
-                type="email"
-                autoComplete="email"
-                required
-                className="mt-2 w-full rounded-md border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
-                placeholder="you@brand.com"
-              />
-            </label>
-            <label className="text-xs font-medium text-white/70">
-              Brand / website
-              <input
-                name="brand"
-                type="text"
-                autoComplete="organization"
-                className="mt-2 w-full rounded-md border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#00B4FF]"
-                placeholder="Your brand"
-              />
-            </label>
-            <label className="text-xs font-medium text-white/70">
-              Primary interest
-              <select
-                value={interest}
-                onChange={(event) => onInterestChange(event.target.value)}
-                className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#00B4FF]"
+          {/* Tactile monochrome film grain / noise overlay */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 opacity-[0.3] mix-blend-overlay"
+            style={{
+              backgroundImage: CONTACT_GRAIN_URI,
+              backgroundRepeat: "repeat",
+              backgroundSize: "175px 175px",
+              filter: "contrast(165%) brightness(105%)",
+            }}
+          />
+
+          {/* Top glass specular highlight */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+          />
+
+          <div className="relative z-10">
+            <div className="mb-7">
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FFA41B]">
+                Growth diagnostic
+              </p>
+              <h3 className="mt-2 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
+                Get your free audit
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <label className="text-xs font-medium text-white/70">
+                Full name *
+                <input
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  required
+                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
+                  placeholder="Your name"
+                />
+              </label>
+              <label className="text-xs font-medium text-white/70">
+                Work email *
+                <input
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
+                  placeholder="you@brand.com"
+                />
+              </label>
+              <label className="text-xs font-medium text-white/70">
+                Brand / website
+                <input
+                  name="brand"
+                  type="text"
+                  autoComplete="organization"
+                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#3A82A4]"
+                  placeholder="Your brand"
+                />
+              </label>
+              <label className="text-xs font-medium text-white/70">
+                Primary interest
+                <select
+                  value={interest}
+                  onChange={(event) => onInterestChange(event.target.value)}
+                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12]/90 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors focus:border-[#3A82A4]"
+                >
+                  {AUDIT_INTERESTS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="text-xs font-medium text-white/70 sm:col-span-2">
+                What are you launching or scaling?
+                <textarea
+                  name="message"
+                  rows={4}
+                  className="mt-2 w-full resize-y rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FF6B1A]"
+                  placeholder="Share your goals, timeline, or current challenge..."
+                />
+              </label>
+            </div>
+
+            <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
+              <p aria-live="polite" className="text-xs leading-relaxed text-white/45">
+                {submitted ? "Your email app should open with your inquiry ready to send." : "Your inquiry opens in your email app."}
+              </p>
+              <button
+                type="submit"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-transform hover:scale-[1.02] sm:w-auto"
               >
-                {AUDIT_INTERESTS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label className="text-xs font-medium text-white/70 sm:col-span-2">
-              What are you launching or scaling?
-              <textarea
-                name="message"
-                rows={4}
-                className="mt-2 w-full resize-y rounded-md border border-white/15 bg-white/[0.04] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FF6B1A]"
-                placeholder="Share your goals, timeline, or current challenge..."
-              />
-            </label>
-          </div>
-
-          <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
-            <p aria-live="polite" className="text-xs leading-relaxed text-white/45">
-              {submitted ? "Your email app should open with your inquiry ready to send." : "Your inquiry opens in your email app."}
-            </p>
-            <button
-              type="submit"
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-transform hover:scale-[1.02] sm:w-auto"
-            >
-              <span>Send inquiry</span>
-              <ArrowUpRight className="h-4 w-4" />
-            </button>
+                <span>Send inquiry</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
         </form>
       </div>
