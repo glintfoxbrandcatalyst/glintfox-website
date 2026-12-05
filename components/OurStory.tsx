@@ -173,13 +173,13 @@ export default function OurStory() {
   // SSR Fallback (Clean static layout before mounting client-side)
   if (!isMounted) {
     return (
-      <section id="our-story" className="relative w-full py-32 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden">
+      <section id="our-story" className="relative w-full py-32 bg-background text-foreground flex flex-col items-center justify-center overflow-hidden">
         <div className="text-center mb-8">
-          <span className="text-[10px] md:text-xs font-bold tracking-widest text-[#0A0A0A]/40 uppercase block">
+          <span className="text-[10px] md:text-xs font-bold tracking-widest text-foreground-muted uppercase block">
             Get to Know Us
           </span>
         </div>
-        <div className="flex items-center justify-center font-anton text-[#0A0A0A] text-[12vw] uppercase leading-none select-none">
+        <div className="flex items-center justify-center font-anton text-foreground text-[12vw] uppercase leading-none select-none">
           OUR STORY
         </div>
       </section>
@@ -188,25 +188,25 @@ export default function OurStory() {
 
   if (isMobile) {
     return (
-      <section id="our-story" className="relative w-full pt-20 pb-8 bg-[#FAF9F6] flex flex-col items-center justify-center overflow-hidden px-6">
+      <section id="our-story" className="relative w-full pt-20 pb-8 bg-background text-foreground flex flex-col items-center justify-center overflow-hidden px-6">
         <div className="text-center mb-6">
-          <span className="text-[10px] font-bold tracking-widest text-[#0A0A0A]/40 uppercase block">
+          <span className="text-[10px] font-bold tracking-widest text-foreground-muted uppercase block">
             Get to Know Us
           </span>
         </div>
-        <div className="flex items-center justify-center font-anton text-[#0A0A0A] text-[16vw] uppercase leading-none select-none mb-10">
+        <div className="flex items-center justify-center font-anton text-foreground text-[16vw] uppercase leading-none select-none mb-10">
           OUR STORY
         </div>
-        
+
         <div className="w-full h-[50vh] relative rounded-[30px] overflow-hidden shadow-lg mb-10">
           <Image src="/team.jpg" alt="Our Team" fill className="object-cover" />
         </div>
 
-        <div className="text-center w-full max-w-md py-6 px-6 shadow-lg shadow-[#4949498e]/20 border border-[#0A0A0A]/10 rounded-[40px] bg-[#FAF9F6] backdrop-blur-sm">
-          <span className="text-[10px] font-bold text-[#0A0A0A]/80 tracking-widest uppercase mb-2 block">
+        <div className="text-center w-full max-w-md py-6 px-6 shadow-2xl border border-border-strong rounded-[40px] bg-surface/80 backdrop-blur-xl">
+          <span className="text-[10px] font-bold text-brand-accent tracking-widest uppercase mb-2 block">
             Who We Are
           </span>
-          <p className="text-sm font-semibold text-[#0A0A0A]/80 font-sans leading-relaxed">
+          <p className="text-sm font-medium text-foreground-secondary font-sans leading-relaxed">
             We are a collective of digital innovators, creative minds, and growth engineers dedicated to scaling your brand momentum and recoding your digital impact.
           </p>
         </div>
@@ -218,7 +218,7 @@ export default function OurStory() {
     <section
       id="our-story"
       ref={containerRef}
-      className="relative w-full h-screen bg-[#FAF9F6] overflow-hidden flex flex-col justify-center items-center"
+      className="relative w-full h-screen bg-background text-foreground overflow-hidden flex flex-col justify-center items-center"
     >
       {/* Top Editorial Subheader */}
       {/* <div className="absolute top-20 md:top-28 text-center z-10 pointer-events-none">
@@ -239,7 +239,7 @@ export default function OurStory() {
           <div className="flex-1 flex justify-end">
             <div
               ref={leftTextRef}
-              className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
+              className="font-anton text-[14vw] md:text-[11vw] text-foreground leading-none uppercase tracking-tighter"
             >
               OUR
             </div>
@@ -252,7 +252,7 @@ export default function OurStory() {
           <div className="flex-1 flex justify-start">
             <div
               ref={rightTextRef}
-              className="font-anton text-[14vw] md:text-[11vw] text-[#0A0A0A] leading-none uppercase tracking-tighter"
+              className="font-anton text-[14vw] md:text-[11vw] text-foreground leading-none uppercase tracking-tighter"
             >
               STORY
             </div>
@@ -311,16 +311,16 @@ export default function OurStory() {
         {/* Description tagline fading in at the end of the reveal */}
         <div
           ref={subtextRef}
-          className="absolute bottom-16 md:bottom-20 text-center max-w-md py-5 shadow-lg shadow-[#4949498e] border border-[#0A0A0A]/10  rounded-[60px] bg-[#dbdbdb3f] backdrop-blur-sm px-6 z-10 pointer-events-auto"
+          className="absolute bottom-16 md:bottom-20 text-center max-w-md py-5 shadow-[0_20px_50px_rgba(0,0,0,0.65)] border border-white/15 rounded-[60px] bg-black/60 backdrop-blur-xl px-6 z-10 pointer-events-auto"
           style={{
             opacity: 0,
             transform: "translateY(30px)",
           }}
         >
-          <span className="text-[10px] md:text-xs font-bold text-black tracking-widest uppercase mb-2 block">
+          <span className="text-[10px] md:text-xs font-bold text-brand-accent tracking-widest uppercase mb-2 block">
             Who We Are
           </span>
-          <p className="text-sm md:text-base font-semibold text-black font-sans leading-relaxed">
+          <p className="text-sm md:text-base font-medium text-white/90 font-sans leading-relaxed">
             We’re a digital marketing agency in Karachi that exists because brands deserve better than templates. We join cinematic creative with hard data to get you real customers.
           </p>
         </div>
@@ -329,7 +329,7 @@ export default function OurStory() {
       {/* Scroll indicator hint at the bottom */}
       <div
         ref={hintRef}
-        className="absolute bottom-10 flex flex-col items-center gap-2 text-[#0A0A0A]/40 z-10 pointer-events-none"
+        className="absolute bottom-10 flex flex-col items-center gap-2 text-foreground-muted z-10 pointer-events-none"
       >
         <span className="text-[10px] md:text-xs font-bold tracking-widest uppercase">
           Scroll to read
@@ -338,7 +338,7 @@ export default function OurStory() {
           animate={{ y: [0, 6, 0] }}
           transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
         >
-          <ArrowDown className="w-4 h-4 text-[#0A0A0A]/60" />
+          <ArrowDown className="w-4 h-4 text-foreground-secondary" />
         </motion.div>
       </div>
     </section>

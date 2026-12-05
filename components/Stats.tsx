@@ -52,7 +52,7 @@ export function Stats() {
   return (
     <section
       ref={containerRef}
-      className="relative w-full mb-10 bg-[#0A0A0A] text-[#FAF9F6] py-16 pb-10 md:py-24 overflow-hidden px-6 md:px-12"
+      className="relative w-full mb-10 bg-background-elevated text-foreground border-y border-border py-16 pb-10 md:py-24 overflow-hidden px-6 md:px-12"
     >
       {/* Decorative vector grid overlay */}
       <div className="absolute inset-0 z-0 opacity-5 pointer-events-none">

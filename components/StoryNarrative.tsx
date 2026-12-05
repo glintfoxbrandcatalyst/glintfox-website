@@ -6,7 +6,7 @@ import { ArrowDown } from "lucide-react"
 
 export default function StoryNarrative() {
   return (
-    <section className="w-full py-10 md:py-32 bg-[#FAF9F6] text-[#0A0A0A] overflow-hidden">
+    <section className="w-full py-10 md:py-32 bg-background text-foreground overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16 md:gap-24">
 
         {/* Section 1: The Hook */}
@@ -16,7 +16,7 @@ export default function StoryNarrative() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-[10px] md:text-xs font-bold tracking-widest text-[#E38900] uppercase mb-6 block"
+            className="text-[10px] md:text-xs font-bold tracking-widest text-brand-accent uppercase mb-6 block"
           >
             The Origin
           </motion.span>
@@ -25,9 +25,9 @@ export default function StoryNarrative() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] tracking-tight"
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black uppercase leading-[1.1] tracking-tight text-foreground"
           >
-            We got tired of <span className="text-transparent" style={{ WebkitTextStroke: "1.5px #0A0A0A" }}>cookie-cutter</span> agencies and templates.
+            We got tired of <span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>cookie-cutter</span> agencies and templates.
           </motion.h2>
         </div>
 
@@ -39,7 +39,7 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
-              className="text-xl md:text-3xl font-medium leading-tight"
+              className="text-xl md:text-3xl font-medium leading-tight text-foreground"
             >
               We started GlintFox because brands deserve more than a template, and clients deserve numbers they can trust.
             </motion.p>
@@ -48,7 +48,7 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, scaleX: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3 }}
-              className="h-1 w-24 bg-[#E38900] origin-left"
+              className="h-1 w-24 bg-brand-accent origin-left"
             />
           </div>
 
@@ -58,7 +58,7 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
-              className="text-base md:text-xl text-[#0A0A0A]/70 leading-relaxed font-sans"
+              className="text-base md:text-xl text-foreground-secondary leading-relaxed font-sans"
             >
               Too many agencies hand you a template and a report full of numbers that do not matter. We wanted something better: cinematic creative that looks and feels like your brand, backed by data you can check. We could not find that in one place, so we built it ourselves.
             </motion.p>
@@ -67,7 +67,7 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="text-base md:text-xl text-[#0A0A0A]/70 leading-relaxed font-sans"
+              className="text-base md:text-xl text-foreground-secondary leading-relaxed font-sans"
             >
               So we built one team. Munazza leads the creative. Bilal leads the growth. There are no hand-offs, so your idea reaches the screen the way we pitched it, and every frame is built to bring you real customers. You talk to one team, from first call to final cut.
             </motion.p>
@@ -77,15 +77,15 @@ export default function StoryNarrative() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.6 }}
-              className="mt-6 flex items-center gap-3 text-[#0A0A0A]/60"
+              className="mt-6 flex items-center gap-3 text-foreground-muted"
             >
-              <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-[#0A0A0A]/70">
+              <span className="text-[11px] md:text-xs font-bold uppercase tracking-widest text-foreground-secondary">
                 Scroll to explore our journey
               </span>
               <motion.div
                 animate={{ y: [0, 5, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-                className="w-8 h-8 rounded-full border border-[#0A0A0A]/15 flex items-center justify-center text-[#E38900]"
+                className="w-8 h-8 rounded-full border border-border-strong flex items-center justify-center text-brand-accent"
               >
                 <ArrowDown className="w-4 h-4" />
               </motion.div>

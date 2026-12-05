@@ -51,7 +51,7 @@ export function WhyUs() {
     <section
       ref={sectionRef}
       id="why-us"
-      className="relative w-full py-6 md:py-10 bg-[#FAF9F6] px-6 md:px-12"
+      className="relative w-full py-14 md:py-20 bg-background text-foreground px-6 md:px-12 border-t border-border"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-16">
         {/* Left Column: Sticky Title */}
@@ -59,13 +59,13 @@ export function WhyUs() {
           <Badge variant="accent" className="mb-4">
             Why Us
           </Badge>
-          <h2 className="text-4xl sm:text-5xl md:text-5xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight">
-            Why brands choose to  <br />
-            <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+          <h2 className="text-4xl sm:text-5xl md:text-5xl font-black uppercase text-foreground leading-tight tracking-tight">
+            Why brands choose to <br />
+            <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
               work with us.
             </span>
           </h2>
-          <p className="mt-6 text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-sm">
+          <p className="mt-6 text-lg text-foreground-secondary leading-relaxed font-sans max-w-sm">
             We keep things simple. You get one team, creative that looks like your brand, and honest numbers, so you always know where your marketing stands and why.
           </p>
         </div>
@@ -76,7 +76,7 @@ export function WhyUs() {
               title: item.title,
               content: item.content,
             }))}
-            className="border-t border-[#0A0A0A]/10"
+            className="border-t border-border"
           />
         </div>
       </div>
