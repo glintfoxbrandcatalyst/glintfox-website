@@ -226,7 +226,7 @@ export default function WebDevelopmentPage() {
                       key={p.id}
                       onClick={() => handleSidebarClick(p.id)}
                       className={`text-left py-3 px-5 rounded-2xl border transition-all text-xs font-bold tracking-wider uppercase font-sans flex items-center justify-between cursor-pointer ${activePanel === p.id
-                          ? "bg-[#E38900]/10 border-[#E38900] text-[#E38900]"
+                          ? "bg-accent-hover/15 border-accent-hover text-accent-hover"
                           : "border-transparent text-gray-500 hover:text-gray-300"
                         }`}
                     >

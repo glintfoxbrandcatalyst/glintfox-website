@@ -108,7 +108,7 @@ export default function PrManagementPage() {
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`pb-4 px-2 text-xs md:text-sm font-bold tracking-wider uppercase font-sans flex items-center gap-2 cursor-pointer transition-all border-b-2 ${isActive
-                        ? "border-[#E38900] text-[#E38900]"
+                        ? "border-accent-hover text-accent-hover"
                         : "border-transparent text-neutral-500 hover:text-neutral-300"
                       }`}
                   >

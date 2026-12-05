@@ -184,7 +184,7 @@ export const Header = () => {
                     className={cn(
                       "relative px-4 py-2 text-sm font-bold transition-all duration-300 focus:outline-none z-10 flex items-center gap-1 cursor-pointer rounded-full",
                       isServicesOpen
-                        ? "bg-white/10 text-brand-accent"
+                        ? "bg-white/10 text-accent-hover"
                         : isActive
                           ? "text-foreground"
                           : "text-foreground-secondary hover:text-accent-hover"
@@ -267,7 +267,7 @@ export const Header = () => {
                       <div className="mt-8 pt-6 border-t border-border flex justify-end">
                         <Link
                           href="/services"
-                          className="font-display font-black text-xs uppercase tracking-wider text-brand-accent hover:text-foreground transition-colors duration-300 flex items-center gap-1 group/btn"
+                          className="font-display font-black text-xs uppercase tracking-wider text-accent-hover hover:text-foreground transition-colors duration-300 flex items-center gap-1 group/btn"
                           onClick={() => setIsDropdownOpen(false)}
                         >
                           View All Services
@@ -305,7 +305,7 @@ export const Header = () => {
                           initial={{ height: 0, opacity: 0 }}
                           animate={{ height: "auto", opacity: 1 }}
                           exit={{ height: 0, opacity: 0 }}
-                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-brand-accent/30"
+                          className="flex flex-col gap-4 pl-4 overflow-hidden border-l border-accent-hover/40"
                           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                         >
                           {SERVICES_DROPDOWN_DATA.map((srv) => (
@@ -327,7 +327,7 @@ export const Header = () => {
                               setIsMobileMenuOpen(false)
                               setIsMobileServicesOpen(false)
                             }}
-                            className="font-sans text-lg font-bold text-brand-accent hover:text-foreground transition-colors"
+                            className="font-sans text-lg font-bold text-accent-hover hover:text-foreground transition-colors"
                           >
                             View All Services
                           </Link>

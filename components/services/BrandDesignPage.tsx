@@ -139,10 +139,10 @@ export default function BrandDesignPage() {
                   >
                     <div className="flex justify-between items-center">
                       <h3 className="font-display font-black text-base md:text-xl uppercase text-white tracking-wide flex items-center gap-3">
-                        <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-[#E38900] scale-110" : "text-neutral-500"}`} />
+                        <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-accent-hover scale-110" : "text-neutral-500"}`} />
                         {item.title}
                       </h3>
-                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-[#E38900]">
+                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-accent-hover">
                         {isOpen ? "Collapse" : "Expand"}
                       </span>
                     </div>
