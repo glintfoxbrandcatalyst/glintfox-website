@@ -27,11 +27,11 @@ const GRAIN_TEXTURE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' 
 
 const SERVICES: ServiceCardItem[] = [
   {
-    id: "social-growth",
+    id: "marketing",
     title: "Marketing",
     href: "/services/social-media",
     tags: ["Social Growth", "Paid Ads", "Content Systems", "Analytics"],
-    art: "social",
+    art: "rocket",
     accentColor: "#38bdf8",
     secondaryColor: "#2563eb",
     glowBackground: [
@@ -41,11 +41,11 @@ const SERVICES: ServiceCardItem[] = [
     ].join(", "),
   },
   {
-    id: "website-design",
-    title: "Website Design",
+    id: "web-development",
+    title: "Web Development",
     href: "/services/web-development",
     tags: ["Landing Pages", "Animated Sites", "Custom Sites", "SEO"],
-    art: "web",
+    art: "globe",
     accentColor: "#ffb81c",
     secondaryColor: "#e63917",
     glowBackground: [
@@ -59,7 +59,7 @@ const SERVICES: ServiceCardItem[] = [
     title: "Brand Identity",
     href: "/services/brand-design",
     tags: ["Visual Systems", "Typography", "Packaging", "Brand Books"],
-    art: "brand",
+    art: "magnifier",
     accentColor: "#a855f7",
     secondaryColor: "#6366f1",
     glowBackground: [
@@ -73,7 +73,7 @@ const SERVICES: ServiceCardItem[] = [
     title: "CGI Creation",
     href: "/services/cgi-animation",
     tags: ["3D Product Films", "FOOH Campaigns", "Motion Worlds", "VFX"],
-    art: "cgi",
+    art: "liquid",
     accentColor: "#22d3ee",
     secondaryColor: "#0284c7",
     glowBackground: [
@@ -83,25 +83,11 @@ const SERVICES: ServiceCardItem[] = [
     ].join(", "),
   },
   {
-    id: "pr-management",
-    title: "PR Management",
-    href: "/services/pr-management",
-    tags: ["Press Placement", "Founder Narrative", "Media Relations", "Authority"],
-    art: "pr",
-    accentColor: "#fb7185",
-    secondaryColor: "#be123c",
-    glowBackground: [
-      "radial-gradient(56% 90% at 2% 84%, rgba(253, 164, 175, 0.9) 0%, rgba(244, 63, 94, 0.72) 30%, rgba(159, 18, 57, 0.34) 58%, transparent 84%)",
-      "radial-gradient(44% 68% at 0% 24%, rgba(251, 113, 133, 0.66) 0%, rgba(190, 18, 60, 0.32) 48%, transparent 78%)",
-      "radial-gradient(54% 60% at 38% 96%, rgba(225, 29, 72, 0.42) 0%, transparent 72%)",
-    ].join(", "),
-  },
-  {
     id: "cinematography",
     title: "Cinematography",
     href: "/services/cinematography",
     tags: ["Brand Films", "Studio Shoots", "Color Grading", "Direction"],
-    art: "cinema",
+    art: "lens",
     accentColor: "#34d399",
     secondaryColor: "#047857",
     glowBackground: [
@@ -111,11 +97,25 @@ const SERVICES: ServiceCardItem[] = [
     ].join(", "),
   },
   {
-    id: "video-marketing",
-    title: "Video Marketing",
+    id: "pr-management",
+    title: "PR Management and Media Relations",
+    href: "/services/pr-management",
+    tags: ["Press Placement", "Founder Narrative", "Media Relations", "Authority"],
+    art: "loudspeaker",
+    accentColor: "#fb7185",
+    secondaryColor: "#be123c",
+    glowBackground: [
+      "radial-gradient(56% 90% at 2% 84%, rgba(253, 164, 175, 0.9) 0%, rgba(244, 63, 94, 0.72) 30%, rgba(159, 18, 57, 0.34) 58%, transparent 84%)",
+      "radial-gradient(44% 68% at 0% 24%, rgba(251, 113, 133, 0.66) 0%, rgba(190, 18, 60, 0.32) 48%, transparent 78%)",
+      "radial-gradient(54% 60% at 38% 96%, rgba(225, 29, 72, 0.42) 0%, transparent 72%)",
+    ].join(", "),
+  },
+  {
+    id: "dvc-marketing",
+    title: "DVC Marketing",
     href: "/services/dvc-marketing",
     tags: ["DVC Commercials", "Performance Ads", "Hook Strategy", "ROAS"],
-    art: "video",
+    art: "play",
     accentColor: "#fbbf24",
     secondaryColor: "#d97706",
     glowBackground: [
