@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #050507;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+    max-width: 100vw;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  /* Hide native cursor on fine-pointer desktops where custom cursor is active */
+  @media (pointer: fine) {
+    html,
+    body,
+    a,
+    button,
+    input,
+    textarea,
+    select {
+      cursor: none;
+    }
+  }
+}
+
+/* Subtle glass surface */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(12, 13, 20, 0.72) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel:hover {
+  border-color: rgba(0, 180, 255, 0.34);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 164, 27, 0.08);
+}
+
+/* Gradient text utilities matching the GLINTFOX Fox logo */
+.text-gradient-catalyst {
+  background: linear-gradient(115deg, #ffffff 8%, #ffa41b 45%, #ff6b1a 74%, #d9267a 98%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-cobalt {
+  background: linear-gradient(120deg, #ffffff 10%, #00b4ff 52%, #1d63ed 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle Fox-logo ambient dual aura (Warm Amber top-left, Electric Cyan bottom-right) */
+.bg-logo-aura {
+  background-image:
+    radial-gradient(600px circle at 12% 14%, rgba(255, 164, 27, 0.09), transparent 60%),
+    radial-gradient(650px circle at 88% 72%, rgba(0, 180, 255, 0.09), transparent 62%),
+    radial-gradient(480px circle at 52% 48%, rgba(217, 38, 122, 0.045), transparent 65%);
+}
+
+/* Hide scrollbars cleanly while keeping scrollability */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050507;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ffa41b, #00b4ff);
+}
+
+/* Pause marquee on hover for readability */
+.marquee-group:hover .animate-marquee-slow,
+.marquee-group:hover .animate-marquee-fast,
+.marquee-group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
