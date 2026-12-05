@@ -1,7 +1,7 @@
 "use client"
 
 import { Quote } from "lucide-react"
-import { CLIENT_TESTIMONIALS } from "../../3d-web/glint fox website/src/data/agencyData"
+// import { CLIENT_TESTIMONIALS } from "../../3d-web/glint fox website/src/data/agencyData"
 
 const GLASS_NOISE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -9,21 +9,36 @@ interface TestimonialItem {
   quote: string
   name: string
   role: string
-  accent: string
 }
+
+const CLIENT_TESTIMONIALS:TestimonialItem[]  =  [
+  {
+    quote: "Glintfox completely restructured our paid ads. Our customer acquisition cost dropped by 42% in just two months while ROAS jumped to 5.4x.",
+    name: "Marcus Vance",
+    role: "CEO, Luma Audio",
+  },
+  {
+    quote: "Their SEO architecture is incredible. We ranked in the top 3 spots for our primary high-intent keywords within four months. High-quality organic leads skyrocketed.",
+    name: "Sarah Jenkins",
+    role: "VP Marketing, Synergy Analytics",
+  },
+  {
+    quote: "The visual rebranding and conversion optimization of our website was flawless. It felt editorial, loaded instantly, and increased conversion rates by 35%.",
+    name: "Elena Rostova",
+    role: "Founder, Glow Journal",
+  },
+  {
+    quote: "Extremely professional, agile, and results-oriented. They didn't dump useless marketing reports on us; they built tools that directly grew our top-line revenue.",
+    name: "David Chen",
+    role: "Operations Director, Vertex Co.",
+  },
+]
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
     <div className="flex w-[330px] shrink-0 self-stretch pr-5 sm:w-[410px] sm:pr-6 lg:w-[450px]">
       <blockquote className="group relative flex h-full min-h-[270px] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 p-6 shadow-[0_20px_54px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-300 hover:border-white/[0.28] hover:shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] sm:min-h-[285px] sm:p-8">
-        {/* Soft colored glass refraction glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-75 transition-opacity duration-500 group-hover:opacity-100"
-          style={{
-            background: `radial-gradient(68% 72% at 6% 4%, ${item.accent}24 0%, transparent 70%), radial-gradient(50% 60% at 96% 100%, ${item.accent}14 0%, transparent 72%)`,
-          }}
-        />
+      
 
         {/* Subtle analog noise / grain overlay */}
         <div
@@ -47,17 +62,11 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
           <div className="mb-5 flex items-center justify-between">
             <span
               className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] backdrop-blur-md"
-              style={{ boxShadow: `0 0 20px ${item.accent}26` }}
+              style={{ boxShadow: `0 0 20px 26` }}
             >
-              <Quote className="h-4 w-4" style={{ color: item.accent }} />
+              <Quote className="h-4 w-4"  />
             </span>
-            <span
-              className="h-2 w-2 rounded-full"
-              style={{
-                backgroundColor: item.accent,
-                boxShadow: `0 0 12px ${item.accent}`,
-              }}
-            />
+           
           </div>
 
           <p className="text-sm leading-relaxed text-white/85 sm:text-[15.5px] sm:leading-[1.68]">
@@ -72,11 +81,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
             </cite>
             <span className="mt-0.5 block text-xs text-white/55">{item.role}</span>
           </div>
-          <span
-            aria-hidden="true"
-            className="h-px w-8 rounded-full opacity-60 transition-all duration-300 group-hover:w-12 group-hover:opacity-100"
-            style={{ backgroundColor: item.accent }}
-          />
+          
         </footer>
       </blockquote>
     </div>

@@ -19,9 +19,9 @@ interface ServiceGlassArtProps {
 }
 
 /**
- * Translucent 3D frosted/clear acrylic glass sculptures tailored to each service.
- * Uses layered bevel strokes, specular rim highlights, and soft inner refraction
- * so each icon catches the card's directional gradient light.
+ * Volumetric 3D frosted/crystal acrylic glass sculptures.
+ * Combines clipped internal caustic glows, smoky glass depth, dual-wall acrylic bevels,
+ * and feathered studio softbox specular reflections so each icon looks deeply dimensional.
  */
 export default function ServiceGlassArt({
   variant,
@@ -29,11 +29,7 @@ export default function ServiceGlassArt({
   secondaryColor,
   idPrefix,
 }: ServiceGlassArtProps) {
-  const rimId = `${idPrefix}-rim`
-  const bodyId = `${idPrefix}-body`
-  const sheenId = `${idPrefix}-sheen`
-  const glowId = `${idPrefix}-glow`
-  const shadowId = `${idPrefix}-shadow`
+  const id = (name: string) => `${idPrefix}-${name}`
 
   return (
     <svg
@@ -44,592 +40,951 @@ export default function ServiceGlassArt({
       className="h-full w-full select-none overflow-visible"
     >
       <defs>
-        <linearGradient id={rimId} x1="16%" y1="10%" x2="88%" y2="90%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.86" />
-          <stop offset="32%" stopColor={accentColor} stopOpacity="0.68" />
-          <stop offset="68%" stopColor={secondaryColor} stopOpacity="0.48" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.58" />
+        {/* Smoky volumetric glass fill: luminous on bottom-left, deep obsidian crystal on top-right */}
+        <linearGradient id={id("glass-vol")} x1="12%" y1="90%" x2="88%" y2="10%">
+          <stop offset="0%" stopColor={accentColor} stopOpacity="0.62" />
+          <stop offset="34%" stopColor={secondaryColor} stopOpacity="0.34" />
+          <stop offset="68%" stopColor="#14161d" stopOpacity="0.46" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.16" />
         </linearGradient>
 
-        <linearGradient id={bodyId} x1="10%" y1="88%" x2="88%" y2="12%">
-          <stop offset="0%" stopColor={accentColor} stopOpacity="0.44" />
-          <stop offset="46%" stopColor={secondaryColor} stopOpacity="0.18" />
-          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.07" />
+        {/* Secondary tinted inner crystal fill */}
+        <linearGradient id={id("glass-inner")} x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.28" />
+          <stop offset="30%" stopColor={accentColor} stopOpacity="0.26" />
+          <stop offset="70%" stopColor="#090a0f" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.22" />
         </linearGradient>
 
-        <linearGradient id={sheenId} x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.44" />
-          <stop offset="42%" stopColor="#ffffff" stopOpacity="0.06" />
-          <stop offset="100%" stopColor={accentColor} stopOpacity="0.24" />
+        {/* Razor-crisp acrylic edge bevel gradient */}
+        <linearGradient id={id("bevel-rim")} x1="10%" y1="88%" x2="90%" y2="12%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.92" />
+          <stop offset="22%" stopColor={accentColor} stopOpacity="0.88" />
+          <stop offset="55%" stopColor="#ffffff" stopOpacity="0.24" />
+          <stop offset="82%" stopColor={secondaryColor} stopOpacity="0.52" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0.72" />
         </linearGradient>
 
-        <radialGradient id={glowId} cx="45%" cy="58%" r="55%">
-          <stop offset="0%" stopColor={accentColor} stopOpacity="0.52" />
-          <stop offset="56%" stopColor={secondaryColor} stopOpacity="0.16" />
+        {/* Top-left studio softbox gloss gradient */}
+        <linearGradient id={id("softbox")} x1="0%" y1="0%" x2="80%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.62" />
+          <stop offset="38%" stopColor="#ffffff" stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+        </linearGradient>
+
+        {/* Hot internal caustic light trapped inside the glass */}
+        <radialGradient id={id("caustic")} cx="32%" cy="76%" r="58%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.55" />
+          <stop offset="26%" stopColor={accentColor} stopOpacity="0.72" />
+          <stop offset="62%" stopColor={secondaryColor} stopOpacity="0.28" />
           <stop offset="100%" stopColor="#000000" stopOpacity="0" />
         </radialGradient>
 
-        <filter id={shadowId} x="-30%" y="-30%" width="160%" height="160%">
+        {/* Ambient halo behind sculpture */}
+        <radialGradient id={id("ambient")} cx="44%" cy="62%" r="54%">
+          <stop offset="0%" stopColor={accentColor} stopOpacity="0.46" />
+          <stop offset="52%" stopColor={secondaryColor} stopOpacity="0.14" />
+          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+        </radialGradient>
+
+        {/* Grounded 3D crystal drop shadow + subtle colored refraction bloom */}
+        <filter id={id("drop")} x="-35%" y="-35%" width="170%" height="170%">
           <feDropShadow
-            dx="-8"
-            dy="18"
-            stdDeviation="16"
+            dx="-10"
+            dy="22"
+            stdDeviation="18"
             floodColor="#000000"
-            floodOpacity="0.55"
+            floodOpacity="0.68"
           />
           <feDropShadow
             dx="0"
-            dy="0"
-            stdDeviation="8"
+            dy="4"
+            stdDeviation="10"
             floodColor={accentColor}
-            floodOpacity="0.24"
+            floodOpacity="0.26"
           />
         </filter>
+
+        {/* Soft internal blur for liquid caustics and specular pools */}
+        <filter id={id("blur-md")} x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="11" />
+        </filter>
+
+        <filter id={id("blur-sm")} x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="5" />
+        </filter>
+
+        {/* Clip paths for volumetric internal caustics */}
+        <clipPath id={id("clip-rocket")}>
+          <path d="M180 34 C216 74 228 140 222 218 C208 228 152 228 138 218 C132 140 144 74 180 34 Z" />
+        </clipPath>
+        <clipPath id={id("clip-globe")}>
+          <circle cx="180" cy="180" r="112" />
+        </clipPath>
+        <clipPath id={id("clip-magnifier-lens")}>
+          <circle cx="152" cy="148" r="70" />
+        </clipPath>
+        <clipPath id={id("clip-liquid")}>
+          <path d="M182 46 C230 46 254 90 274 132 C296 178 298 234 258 268 C218 302 152 298 106 270 C62 244 48 194 70 146 C92 98 130 46 182 46 Z" />
+        </clipPath>
+        <clipPath id={id("clip-lens")}>
+          <circle cx="180" cy="180" r="116" />
+        </clipPath>
+        <clipPath id={id("clip-horn")}>
+          <path d="M76 144 L128 144 L246 78 C258 78 264 120 264 174 C264 228 258 270 246 270 L128 204 L76 204 C62 204 54 194 54 180 L54 168 C54 154 62 144 76 144 Z" />
+        </clipPath>
+        <clipPath id={id("clip-play")}>
+          <rect x="54" y="76" width="252" height="208" rx="52" />
+        </clipPath>
       </defs>
 
-      {/* Ambient glass refraction glow behind sculpture */}
-      <ellipse cx="178" cy="196" rx="116" ry="98" fill={`url(#${glowId})`} />
+      {/* Atmospheric ambient glow */}
+      <ellipse cx="172" cy="200" rx="124" ry="102" fill={`url(#${id("ambient")})`} />
 
+      {/* 1. GLASSMORPHIC ROCKET */}
       {variant === "rocket" && (
-        /* Glassmorphic Rocket */
-        <g filter={`url(#${shadowId})`} transform="rotate(36 180 180)">
-          {/* Extruded depth backplate */}
-          <g transform="translate(-9, 8)">
-            <path
-              d="M180 42 C216 82 224 148 220 220 L140 220 C136 148 144 82 180 42 Z"
-              fill="#000000"
-              fillOpacity="0.24"
-              stroke={`url(#${rimId})`}
-              strokeWidth="2.4"
-              strokeLinejoin="round"
-            />
-          </g>
-          {/* Left & right swept glass fins */}
+        <g filter={`url(#${id("drop")})`} transform="rotate(38 180 180)">
+          {/* Luminous plasma exhaust plume */}
           <path
-            d="M142 174 L94 230 L138 222 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.8"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M218 174 L266 230 L222 222 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.8"
-            strokeLinejoin="round"
-          />
-          {/* Translucent thruster flame */}
-          <path
-            d="M156 236 C158 274 172 296 180 314 C188 296 202 274 204 236 Z"
-            fill={`url(#${bodyId})`}
-            stroke={accentColor}
-            strokeOpacity="0.72"
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          {/* Main glass rocket fuselage */}
-          <path
-            d="M180 42 C216 82 224 148 220 220 L140 220 C136 148 144 82 180 42 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="3.2"
-            strokeLinejoin="round"
-          />
-          {/* Inner beveled facet */}
-          <path
-            d="M180 58 C206 90 212 146 208 208 L152 208 C148 146 154 90 180 58 Z"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.3"
-            strokeWidth="1.4"
-          />
-          {/* Thruster collar */}
-          <rect
-            x="148"
-            y="220"
-            width="64"
-            height="16"
-            rx="6"
-            fill={`url(#${sheenId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
-          />
-          {/* Glass porthole window */}
-          <circle
-            cx="180"
-            cy="138"
-            r="24"
-            fill="#000000"
-            fillOpacity="0.22"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.8"
-          />
-          <circle
-            cx="180"
-            cy="138"
-            r="14"
+            d="M156 238 C154 278 170 306 180 326 C190 306 206 278 204 238 Z"
             fill={accentColor}
-            fillOpacity="0.26"
+            fillOpacity="0.45"
+            filter={`url(#${id("blur-sm")})`}
+          />
+          <path
+            d="M164 236 C164 268 174 288 180 302 C186 288 196 268 196 236 Z"
+            fill="#ffffff"
+            fillOpacity="0.58"
+            filter={`url(#${id("blur-sm")})`}
+          />
+
+          {/* Extruded thick acrylic back wall */}
+          <path
+            d="M180 34 C216 74 228 140 222 218 C208 228 152 228 138 218 C132 140 144 74 180 34 Z"
+            fill="#000000"
+            fillOpacity="0.34"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.5"
+            transform="translate(-10, 9)"
+          />
+
+          {/* Swept sculpted glass fins */}
+          <path
+            d="M140 164 C112 182 94 210 92 238 C114 234 132 226 142 216 Z"
+            fill={`url(#${id("glass-vol")})`}
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M220 164 C248 182 266 210 268 238 C246 234 228 226 218 216 Z"
+            fill={`url(#${id("glass-inner")})`}
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.6"
+            strokeLinejoin="round"
+          />
+
+          {/* Main volumetric rocket fuselage */}
+          <path
+            d="M180 34 C216 74 228 140 222 218 C208 228 152 228 138 218 C132 140 144 74 180 34 Z"
+            fill={`url(#${id("glass-vol")})`}
+          />
+
+          {/* Trapped internal caustic glow & curved softbox reflection */}
+          <g clipPath={`url(#${id("clip-rocket")})`}>
+            <ellipse
+              cx="146"
+              cy="196"
+              rx="66"
+              ry="78"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <path
+              d="M142 62 C156 104 156 168 146 220 L124 220 L124 58 Z"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+            {/* Nose cone refraction seam */}
+            <path
+              d="M146 94 C166 104 194 104 214 94"
+              stroke="#ffffff"
+              strokeOpacity="0.34"
+              strokeWidth="2"
+            />
+          </g>
+
+          {/* Outer & inner acrylic bevel rim */}
+          <path
+            d="M180 34 C216 74 228 140 222 218 C208 228 152 228 138 218 C132 140 144 74 180 34 Z"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M180 46 C208 80 218 140 212 209 C200 217 160 217 148 209 C142 140 152 80 180 46 Z"
             stroke="#ffffff"
-            strokeOpacity="0.62"
+            strokeOpacity="0.28"
+            strokeWidth="1.2"
+          />
+
+          {/* Engine nozzle collar */}
+          <rect
+            x="150"
+            y="222"
+            width="60"
+            height="18"
+            rx="8"
+            fill={`url(#${id("glass-inner")})`}
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.4"
+          />
+
+          {/* Recessed crystal porthole window */}
+          <circle
+            cx="180"
+            cy="142"
+            r="28"
+            fill="#05060a"
+            fillOpacity="0.45"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3"
+          />
+          <circle
+            cx="180"
+            cy="142"
+            r="19"
+            fill={`url(#${id("caustic")})`}
+            stroke="#ffffff"
+            strokeOpacity="0.65"
             strokeWidth="1.6"
           />
-          {/* Specular nose-to-body highlight */}
           <path
-            d="M168 74 C156 106 152 152 154 202"
+            d="M167 134 A16 16 0 0 1 186 126"
             stroke="#ffffff"
-            strokeOpacity="0.62"
-            strokeWidth="2.4"
+            strokeOpacity="0.9"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+
+          {/* Razor-sharp left specular highlight */}
+          <path
+            d="M168 62 C152 102 146 154 148 204"
+            stroke="#ffffff"
+            strokeOpacity="0.82"
+            strokeWidth="2.6"
             strokeLinecap="round"
           />
         </g>
       )}
 
+      {/* 2. GLASSMORPHIC WEB GLOBE */}
       {variant === "globe" && (
-        /* Glassmorphic Web Globe */
-        <g filter={`url(#${shadowId})`}>
-          {/* Extruded depth sphere */}
+        <g filter={`url(#${id("drop")})`}>
+          {/* Extruded crystal depth sphere */}
           <circle
-            cx="172"
-            cy="188"
+            cx="170"
+            cy="190"
             r="112"
             fill="#000000"
-            fillOpacity="0.22"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
+            fillOpacity="0.32"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.2"
           />
-          {/* Main frosted glass sphere */}
+
+          {/* Main frosted crystal sphere */}
+          <circle cx="180" cy="180" r="112" fill={`url(#${id("glass-vol")})`} />
+
+          {/* Internal volumetric caustics, grid ribs & softbox dome reflection */}
+          <g clipPath={`url(#${id("clip-globe")})`}>
+            <ellipse
+              cx="126"
+              cy="226"
+              rx="88"
+              ry="84"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <ellipse
+              cx="144"
+              cy="118"
+              rx="74"
+              ry="46"
+              transform="rotate(-24 144 118)"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+
+            {/* Precision curved meridian & latitude glass ribs */}
+            <ellipse
+              cx="180"
+              cy="180"
+              rx="62"
+              ry="112"
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.2"
+              strokeOpacity="0.85"
+            />
+            <ellipse
+              cx="180"
+              cy="180"
+              rx="24"
+              ry="112"
+              stroke="#ffffff"
+              strokeOpacity="0.32"
+              strokeWidth="1.5"
+            />
+            <ellipse
+              cx="180"
+              cy="180"
+              rx="112"
+              ry="34"
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.2"
+              strokeOpacity="0.85"
+            />
+            <path
+              d="M72 126 C122 150 238 150 288 126"
+              stroke="#ffffff"
+              strokeOpacity="0.42"
+              strokeWidth="1.8"
+            />
+            <path
+              d="M72 234 C122 210 238 210 288 234"
+              stroke="#ffffff"
+              strokeOpacity="0.36"
+              strokeWidth="1.8"
+            />
+          </g>
+
+          {/* Outer double acrylic rim */}
           <circle
             cx="180"
             cy="180"
             r="112"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="3.2"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.4"
           />
-          {/* Inner glossy reflection crescent */}
           <circle
             cx="180"
             cy="180"
-            r="98"
-            fill={`url(#${sheenId})`}
+            r="102"
             stroke="#ffffff"
-            strokeOpacity="0.24"
-            strokeWidth="1.4"
+            strokeOpacity="0.22"
+            strokeWidth="1.2"
           />
-          {/* Vertical meridian ellipses */}
+
+          {/* Tilted orbiting glass ring */}
           <ellipse
             cx="180"
             cy="180"
-            rx="56"
-            ry="112"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
-          />
-          <ellipse
-            cx="180"
-            cy="180"
-            rx="22"
-            ry="112"
-            stroke="#ffffff"
-            strokeOpacity="0.34"
-            strokeWidth="1.6"
-          />
-          {/* Horizontal latitude curves */}
-          <ellipse
-            cx="180"
-            cy="180"
-            rx="112"
-            ry="36"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
-          />
-          <path
-            d="M84 128 C126 146 234 146 276 128"
-            stroke="#ffffff"
-            strokeOpacity="0.45"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M84 232 C126 214 234 214 276 232"
-            stroke="#ffffff"
-            strokeOpacity="0.38"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          {/* Specular glass rim highlight */}
-          <path
-            d="M110 104 A98 98 0 0 1 202 84"
-            stroke="#ffffff"
-            strokeOpacity="0.72"
+            rx="144"
+            ry="38"
+            transform="rotate(-22 180 180)"
+            stroke={`url(#${id("bevel-rim")})`}
             strokeWidth="2.8"
+            strokeDasharray="240 90 120 40"
+          />
+          {/* Glowing glass orbital node */}
+          <circle
+            cx="296"
+            cy="132"
+            r="11"
+            fill={`url(#${id("caustic")})`}
+            stroke="#ffffff"
+            strokeOpacity="0.85"
+            strokeWidth="2"
+          />
+
+          {/* Crisp specular crescent glint */}
+          <path
+            d="M102 110 A100 100 0 0 1 206 84"
+            stroke="#ffffff"
+            strokeOpacity="0.86"
+            strokeWidth="3.2"
             strokeLinecap="round"
           />
         </g>
       )}
 
+      {/* 3. GLASSMORPHIC MAGNIFYING GLASS */}
       {variant === "magnifier" && (
-        /* Glassmorphic Magnifying Glass */
-        <g filter={`url(#${shadowId})`}>
+        <g filter={`url(#${id("drop")})`}>
           {/* Extruded depth backplate */}
-          <g transform="translate(-9, 8)">
+          <g transform="translate(-10, 10)">
             <circle
-              cx="156"
-              cy="152"
-              r="90"
+              cx="152"
+              cy="148"
+              r="94"
               fill="#000000"
-              fillOpacity="0.24"
-              stroke={`url(#${rimId})`}
+              fillOpacity="0.32"
+              stroke={`url(#${id("bevel-rim")})`}
               strokeWidth="2.4"
             />
             <path
-              d="M222 218 L286 282 C294 290 294 302 286 310 C278 318 266 318 258 310 L194 246 Z"
+              d="M222 216 L288 282 C298 292 298 306 288 316 C278 326 264 326 254 316 L188 250 Z"
               fill="#000000"
-              fillOpacity="0.24"
-              stroke={`url(#${rimId})`}
-              strokeWidth="2.4"
-              strokeLinejoin="round"
+              fillOpacity="0.34"
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.2"
             />
           </g>
-          {/* Beveled acrylic handle */}
+
+          {/* Sculpted glass handle */}
           <path
-            d="M222 218 L286 282 C294 290 294 302 286 310 C278 318 266 318 258 310 L194 246 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
+            d="M222 216 L288 282 C298 292 298 306 288 316 C278 326 264 326 254 316 L188 250 Z"
+            fill={`url(#${id("glass-vol")})`}
+            stroke={`url(#${id("bevel-rim")})`}
             strokeWidth="3.2"
             strokeLinejoin="round"
           />
           <line
-            x1="216"
+            x1="214"
             y1="234"
             x2="274"
-            y2="292"
-            stroke="#ffffff"
-            strokeOpacity="0.52"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          {/* Outer thick glass rim */}
-          <circle
-            cx="156"
-            cy="152"
-            r="92"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="3.4"
-          />
-          {/* Inner frosted lens */}
-          <circle
-            cx="156"
-            cy="152"
-            r="68"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.5"
-            strokeWidth="2.2"
-          />
-          {/* Diagonal glass lens reflection */}
-          <path
-            d="M114 134 C122 108 144 96 170 98"
-            stroke="#ffffff"
-            strokeOpacity="0.76"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          <path
-            d="M126 196 L188 118"
-            stroke="#ffffff"
-            strokeOpacity="0.22"
-            strokeWidth="12"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
-
-      {variant === "liquid" && (
-        /* Glassmorphic Liquid Fluid Sculpture */
-        <g filter={`url(#${shadowId})`}>
-          {/* Extruded liquid depth shadow */}
-          <path
-            d="M174 52 C220 50 246 92 268 130 C294 174 300 228 264 264 C228 300 162 296 116 274 C72 252 54 206 72 162 C90 118 124 54 174 52 Z"
-            fill="#000000"
-            fillOpacity="0.24"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
-            transform="translate(-10, 9)"
-          />
-          {/* Main organic glass liquid blob */}
-          <path
-            d="M174 52 C220 50 246 92 268 130 C294 174 300 228 264 264 C228 300 162 296 116 274 C72 252 54 206 72 162 C90 118 124 54 174 52 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="3.2"
-          />
-          {/* Inner fluid caustic ribbon */}
-          <path
-            d="M176 82 C210 82 228 114 246 146 C264 178 268 218 242 242 C216 266 168 264 134 246 C100 228 90 194 104 162 C118 130 142 82 176 82 Z"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.34"
-            strokeWidth="1.6"
-          />
-          {/* Fluid swirl contour */}
-          <path
-            d="M114 198 C134 150 194 140 232 178 C248 194 246 220 224 234"
-            stroke="#ffffff"
-            strokeOpacity="0.54"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-          {/* Glossy liquid specular arc */}
-          <path
-            d="M112 134 C128 96 154 74 184 72"
-            stroke="#ffffff"
-            strokeOpacity="0.78"
-            strokeWidth="3"
-            strokeLinecap="round"
-          />
-          {/* Floating satellite glass droplets */}
-          <circle
-            cx="284"
-            cy="96"
-            r="18"
-            fill={`url(#${sheenId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.4"
-          />
-          <circle
-            cx="84"
-            cy="278"
-            r="13"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.2"
-          />
-        </g>
-      )}
-
-      {variant === "lens" && (
-        /* Glassmorphic Camera Lens */
-        <g filter={`url(#${shadowId})`}>
-          {/* Extruded outer barrel */}
-          <circle
-            cx="172"
-            cy="188"
-            r="116"
-            fill="#000000"
-            fillOpacity="0.24"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.6"
-          />
-          {/* Outer frosted lens ring */}
-          <circle
-            cx="180"
-            cy="180"
-            r="116"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="3.4"
-          />
-          {/* Focus ring */}
-          <circle
-            cx="180"
-            cy="180"
-            r="88"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.46"
-            strokeWidth="2"
-          />
-          {/* Aperture blades ring */}
-          <polygon
-            points="180,108 242,144 242,216 180,252 118,216 118,144"
-            fill="#000000"
-            fillOpacity="0.24"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-          />
-          {/* Aperture blade lines */}
-          <path
-            d="M180 108 L208 156 M242 144 L212 194 M242 216 L184 214 M180 252 L152 204 M118 216 L148 166 M118 144 L176 146"
-            stroke="#ffffff"
-            strokeOpacity="0.34"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-          />
-          {/* Inner optical glass core */}
-          <circle
-            cx="180"
-            cy="180"
-            r="34"
-            fill={accentColor}
-            fillOpacity="0.28"
-            stroke="#ffffff"
-            strokeOpacity="0.74"
-            strokeWidth="2.4"
-          />
-          {/* Specular optical flare */}
-          <path
-            d="M114 114 A94 94 0 0 1 206 88"
+            y2="294"
             stroke="#ffffff"
             strokeOpacity="0.72"
-            strokeWidth="2.8"
+            strokeWidth="3"
             strokeLinecap="round"
           />
-          <circle cx="168" cy="168" r="8" fill="#ffffff" fillOpacity="0.52" />
+          {/* Collar joint */}
+          <rect
+            x="200"
+            y="214"
+            width="28"
+            height="14"
+            rx="6"
+            transform="rotate(45 214 221)"
+            fill={`url(#${id("glass-inner")})`}
+            stroke="#ffffff"
+            strokeOpacity="0.6"
+            strokeWidth="1.8"
+          />
+
+          {/* Thick beveled outer acrylic lens ring */}
+          <circle
+            cx="152"
+            cy="148"
+            r="94"
+            fill={`url(#${id("glass-vol")})`}
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.6"
+          />
+          <circle
+            cx="152"
+            cy="148"
+            r="84"
+            stroke="#ffffff"
+            strokeOpacity="0.26"
+            strokeWidth="1.4"
+          />
+
+          {/* Convex optical magnifying lens with trapped refraction */}
+          <circle cx="152" cy="148" r="70" fill={`url(#${id("glass-inner")})`} />
+          <g clipPath={`url(#${id("clip-magnifier-lens")})`}>
+            <ellipse
+              cx="118"
+              cy="188"
+              rx="58"
+              ry="52"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            {/* Curved studio softbox reflection across domed lens */}
+            <path
+              d="M94 128 C110 88 158 76 196 96 C164 98 124 114 108 148 Z"
+              fill="#ffffff"
+              fillOpacity="0.38"
+              filter={`url(#${id("blur-sm")})`}
+            />
+            <path
+              d="M112 204 L196 106"
+              stroke="#ffffff"
+              strokeOpacity="0.18"
+              strokeWidth="18"
+              strokeLinecap="round"
+              filter={`url(#${id("blur-sm")})`}
+            />
+          </g>
+
+          {/* Crisp inner lens bezel & specular glints */}
+          <circle
+            cx="152"
+            cy="148"
+            r="70"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.4"
+          />
+          <path
+            d="M104 124 A56 56 0 0 1 168 94"
+            stroke="#ffffff"
+            strokeOpacity="0.9"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+          <path
+            d="M84 104 A82 82 0 0 1 174 66"
+            stroke="#ffffff"
+            strokeOpacity="0.72"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
         </g>
       )}
 
-      {variant === "loudspeaker" && (
-        /* Glassmorphic Loud Speaker / Megaphone */
-        <g filter={`url(#${shadowId})`} transform="rotate(-14 180 180)">
-          {/* Extruded depth backplate */}
-          <g transform="translate(-8, 8)">
+      {/* 4. GLASSMORPHIC LIQUID FLUID */}
+      {variant === "liquid" && (
+        <g filter={`url(#${id("drop")})`}>
+          {/* Extruded molten depth backplate */}
+          <path
+            d="M182 46 C230 46 254 90 274 132 C296 178 298 234 258 268 C218 302 152 298 106 270 C62 244 48 194 70 146 C92 98 130 46 182 46 Z"
+            fill="#000000"
+            fillOpacity="0.32"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.2"
+            transform="translate(-11, 11)"
+          />
+
+          {/* Main sculptural molten crystal body */}
+          <path
+            d="M182 46 C230 46 254 90 274 132 C296 178 298 234 258 268 C218 302 152 298 106 270 C62 244 48 194 70 146 C92 98 130 46 182 46 Z"
+            fill={`url(#${id("glass-vol")})`}
+          />
+
+          {/* Volumetric liquid caustics & glossy fluid folds */}
+          <g clipPath={`url(#${id("clip-liquid")})`}>
+            <ellipse
+              cx="132"
+              cy="226"
+              rx="98"
+              ry="84"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <ellipse
+              cx="228"
+              cy="132"
+              rx="74"
+              ry="60"
+              fill={secondaryColor}
+              fillOpacity="0.32"
+              filter={`url(#${id("blur-md")})`}
+            />
+            {/* Sculpted fluid fold ribbon */}
             <path
-              d="M78 148 L128 148 L244 84 L244 264 L128 200 L78 200 C66 200 58 190 58 178 L58 170 C58 158 66 148 78 148 Z"
-              fill="#000000"
-              fillOpacity="0.24"
-              stroke={`url(#${rimId})`}
-              strokeWidth="2.4"
-              strokeLinejoin="round"
+              d="M84 212 C112 136 186 122 238 168 C264 190 264 234 230 254 C194 274 128 262 96 232 Z"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+            {/* Top-left liquid dome gloss */}
+            <ellipse
+              cx="144"
+              cy="104"
+              rx="56"
+              ry="28"
+              transform="rotate(-28 144 104)"
+              fill="#ffffff"
+              fillOpacity="0.44"
+              filter={`url(#${id("blur-sm")})`}
             />
           </g>
-          {/* Ergonomic glass handle */}
+
+          {/* Razor-sharp outer liquid bevel & specular wave */}
           <path
-            d="M108 200 L138 200 L150 264 C152 274 144 282 134 282 L124 282 C114 282 108 274 106 264 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
+            d="M182 46 C230 46 254 90 274 132 C296 178 298 234 258 268 C218 302 152 298 106 270 C62 244 48 194 70 146 C92 98 130 46 182 46 Z"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.4"
+          />
+          <path
+            d="M104 140 C122 96 150 68 186 64"
+            stroke="#ffffff"
+            strokeOpacity="0.9"
+            strokeWidth="3.4"
+            strokeLinecap="round"
+          />
+          <path
+            d="M120 218 C144 176 196 168 234 196"
+            stroke="#ffffff"
+            strokeOpacity="0.62"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+
+          {/* Floating crystal micro-droplets with specular glints */}
+          <g>
+            <circle
+              cx="290"
+              cy="96"
+              r="20"
+              fill={`url(#${id("glass-vol")})`}
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.6"
+            />
+            <path
+              d="M280 88 A12 12 0 0 1 294 82"
+              stroke="#ffffff"
+              strokeOpacity="0.88"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle
+              cx="78"
+              cy="280"
+              r="14"
+              fill={`url(#${id("caustic")})`}
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.2"
+            />
+            <circle cx="74" cy="275" r="3" fill="#ffffff" fillOpacity="0.85" />
+          </g>
+        </g>
+      )}
+
+      {/* 5. GLASSMORPHIC CAMERA LENS */}
+      {variant === "lens" && (
+        <g filter={`url(#${id("drop")})`}>
+          {/* Deep extruded barrel backplate */}
+          <circle
+            cx="170"
+            cy="190"
+            r="116"
+            fill="#000000"
+            fillOpacity="0.34"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.4"
+          />
+
+          {/* Main frosted cinema lens barrel */}
+          <circle cx="180" cy="180" r="116" fill={`url(#${id("glass-vol")})`} />
+
+          {/* Internal optical caustics & coated glass sheen */}
+          <g clipPath={`url(#${id("clip-lens")})`}>
+            <ellipse
+              cx="132"
+              cy="226"
+              rx="86"
+              ry="80"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <ellipse
+              cx="154"
+              cy="122"
+              rx="74"
+              ry="42"
+              transform="rotate(-22 154 122)"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+          </g>
+
+          {/* Precision stepped concentric glass barrels */}
+          <circle
+            cx="180"
+            cy="180"
+            r="116"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.6"
+          />
+          <circle
+            cx="180"
+            cy="180"
+            r="96"
+            fill="#07090d"
+            fillOpacity="0.28"
+            stroke="#ffffff"
+            strokeOpacity="0.42"
+            strokeWidth="2"
+            strokeDasharray="6 6"
+          />
+          <circle
+            cx="180"
+            cy="180"
+            r="82"
+            fill={`url(#${id("glass-inner")})`}
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.6"
+          />
+
+          {/* 6-blade iris aperture */}
+          <polygon
+            points="180,108 242,144 242,216 180,252 118,216 118,144"
+            fill="#05070b"
+            fillOpacity="0.42"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M180 108 L212 158 M242 144 L212 198 M242 216 L180 216 M180 252 L148 202 M118 216 L148 162 M118 144 L180 144"
+            stroke="#ffffff"
+            strokeOpacity="0.46"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+
+          {/* Domed central multi-coated optical glass core */}
+          <circle
+            cx="180"
+            cy="180"
+            r="38"
+            fill={`url(#${id("caustic")})`}
+            stroke="#ffffff"
+            strokeOpacity="0.82"
+            strokeWidth="2.6"
+          />
+          <circle
+            cx="180"
+            cy="180"
+            r="22"
+            fill="#05070b"
+            fillOpacity="0.45"
+            stroke={accentColor}
+            strokeOpacity="0.78"
+            strokeWidth="1.8"
+          />
+          {/* Optical lens specular flare dots */}
+          <circle cx="166" cy="166" r="7" fill="#ffffff" fillOpacity="0.78" />
+          <circle cx="194" cy="196" r="3.5" fill={accentColor} fillOpacity="0.85" />
+
+          {/* Top-left crisp rim specular */}
+          <path
+            d="M104 114 A98 98 0 0 1 206 86"
+            stroke="#ffffff"
+            strokeOpacity="0.88"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+          />
+        </g>
+      )}
+
+      {/* 6. GLASSMORPHIC LOUD SPEAKER */}
+      {variant === "loudspeaker" && (
+        <g filter={`url(#${id("drop")})`} transform="rotate(-14 180 180)">
+          {/* Extruded depth backplate */}
+          <g transform="translate(-9, 10)">
+            <path
+              d="M76 144 L128 144 L246 78 C258 78 264 120 264 174 C264 228 258 270 246 270 L128 204 L76 204 C62 204 54 194 54 180 L54 168 C54 154 62 144 76 144 Z"
+              fill="#000000"
+              fillOpacity="0.34"
+              stroke={`url(#${id("bevel-rim")})`}
+              strokeWidth="2.2"
+            />
+          </g>
+
+          {/* Ergonomic sculpted glass handle */}
+          <path
+            d="M104 202 L138 202 L152 268 C154 279 145 288 134 288 L122 288 C111 288 104 279 102 268 Z"
+            fill={`url(#${id("glass-vol")})`}
+            stroke={`url(#${id("bevel-rim")})`}
             strokeWidth="2.8"
             strokeLinejoin="round"
           />
-          {/* Main flared glass acoustic horn */}
+          <line
+            x1="116"
+            y1="214"
+            x2="124"
+            y2="274"
+            stroke="#ffffff"
+            strokeOpacity="0.62"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
+
+          {/* Main volumetric glass horn */}
           <path
-            d="M78 148 L128 148 L244 84 L244 264 L128 200 L78 200 C66 200 58 190 58 178 L58 170 C58 158 66 148 78 148 Z"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
+            d="M76 144 L128 144 L246 78 C258 78 264 120 264 174 C264 228 258 270 246 270 L128 204 L76 204 C62 204 54 194 54 180 L54 168 C54 154 62 144 76 144 Z"
+            fill={`url(#${id("glass-vol")})`}
+          />
+
+          {/* Clipped internal caustics & top-edge softbox reflection */}
+          <g clipPath={`url(#${id("clip-horn")})`}>
+            <ellipse
+              cx="146"
+              cy="208"
+              rx="86"
+              ry="64"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <path
+              d="M62 144 L242 82 L242 128 L62 170 Z"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+            <line
+              x1="128"
+              y1="142"
+              x2="128"
+              y2="206"
+              stroke="#ffffff"
+              strokeOpacity="0.38"
+              strokeWidth="2"
+            />
+          </g>
+
+          {/* Outer acrylic bevel rim */}
+          <path
+            d="M76 144 L128 144 L246 78 C258 78 264 120 264 174 C264 228 258 270 246 270 L128 204 L76 204 C62 204 54 194 54 180 L54 168 C54 154 62 144 76 144 Z"
+            stroke={`url(#${id("bevel-rim")})`}
             strokeWidth="3.2"
             strokeLinejoin="round"
           />
-          {/* Inner acoustic bevel */}
-          <path
-            d="M132 158 L230 104 L230 244 L132 190 Z"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.34"
-            strokeWidth="1.5"
-            strokeLinejoin="round"
+
+          {/* Deep concave glass bell mouth */}
+          <ellipse
+            cx="246"
+            cy="174"
+            rx="18"
+            ry="96"
+            fill="#06080d"
+            fillOpacity="0.46"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3"
           />
-          {/* Front elliptical glass speaker rim */}
           <ellipse
             cx="244"
             cy="174"
-            rx="16"
-            ry="90"
-            fill={`url(#${sheenId})`}
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.8"
-          />
-          {/* Translucent glass soundwaves */}
-          <path
-            d="M276 138 C292 156 292 192 276 210"
+            rx="9"
+            ry="34"
+            fill={`url(#${id("caustic")})`}
             stroke="#ffffff"
-            strokeOpacity="0.72"
-            strokeWidth="3"
+            strokeOpacity="0.68"
+            strokeWidth="1.6"
+          />
+
+          {/* Glowing volumetric soundwave arcs */}
+          <path
+            d="M282 140 C298 158 298 190 282 208"
+            stroke="#ffffff"
+            strokeOpacity="0.84"
+            strokeWidth="3.6"
             strokeLinecap="round"
           />
           <path
-            d="M298 114 C322 146 322 202 298 234"
+            d="M304 114 C330 146 330 202 304 234"
             stroke={accentColor}
-            strokeOpacity="0.78"
-            strokeWidth="3"
+            strokeOpacity="0.88"
+            strokeWidth="3.6"
             strokeLinecap="round"
           />
-          {/* Specular top edge highlight */}
           <path
-            d="M84 156 L130 156 L228 102"
+            d="M326 92 C356 136 356 212 326 256"
             stroke="#ffffff"
-            strokeOpacity="0.65"
-            strokeWidth="2.4"
+            strokeOpacity="0.38"
+            strokeWidth="2.6"
+            strokeLinecap="round"
+          />
+
+          {/* Crisp top specular edge */}
+          <path
+            d="M80 152 L128 152 L232 94"
+            stroke="#ffffff"
+            strokeOpacity="0.84"
+            strokeWidth="2.6"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
         </g>
       )}
 
+      {/* 7. GLASSMORPHIC VIDEO PLAY BUTTON */}
       {variant === "play" && (
-        /* Glassmorphic Video Play Button */
-        <g filter={`url(#${shadowId})`}>
-          {/* Extruded rounded glass frame */}
+        <g filter={`url(#${id("drop")})`}>
+          {/* Thick extruded acrylic backplate */}
           <rect
             x="54"
-            y="84"
-            width="236"
-            height="196"
-            rx="46"
+            y="76"
+            width="252"
+            height="208"
+            rx="52"
             fill="#000000"
-            fillOpacity="0.24"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.6"
-            transform="translate(-4, 8)"
+            fillOpacity="0.34"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="2.4"
+            transform="translate(-9, 10)"
           />
-          {/* Frosted glass rounded-rectangle body */}
+
+          {/* Main frosted crystal cinema squircle */}
           <rect
-            x="62"
-            y="78"
-            width="236"
-            height="196"
-            rx="46"
-            fill={`url(#${bodyId})`}
-            stroke={`url(#${rimId})`}
+            x="54"
+            y="76"
+            width="252"
+            height="208"
+            rx="52"
+            fill={`url(#${id("glass-vol")})`}
+          />
+
+          {/* Clipped internal caustics & curved softbox reflection */}
+          <g clipPath={`url(#${id("clip-play")})`}>
+            <ellipse
+              cx="112"
+              cy="240"
+              rx="108"
+              ry="84"
+              fill={`url(#${id("caustic")})`}
+              filter={`url(#${id("blur-md")})`}
+            />
+            <path
+              d="M54 76 L306 76 L306 144 C242 162 126 168 54 148 Z"
+              fill={`url(#${id("softbox")})`}
+              filter={`url(#${id("blur-sm")})`}
+            />
+          </g>
+
+          {/* Outer & inner acrylic bevel rims */}
+          <rect
+            x="54"
+            y="76"
+            width="252"
+            height="208"
+            rx="52"
+            stroke={`url(#${id("bevel-rim")})`}
+            strokeWidth="3.4"
+          />
+          <rect
+            x="68"
+            y="90"
+            width="224"
+            height="180"
+            rx="40"
+            stroke="#ffffff"
+            strokeOpacity="0.24"
+            strokeWidth="1.4"
+          />
+
+          {/* Sculpted 3D crystal play triangle with rounded vertices */}
+          <path
+            d="M150 132 C150 123 160 118 168 123 L236 168 C243 173 243 185 236 190 L168 235 C160 240 150 235 150 226 Z"
+            fill="#000000"
+            fillOpacity="0.36"
+            transform="translate(-6, 8)"
+          />
+          <path
+            d="M150 132 C150 123 160 118 168 123 L236 168 C243 173 243 185 236 190 L168 235 C160 240 150 235 150 226 Z"
+            fill={`url(#${id("caustic")})`}
+            stroke="#ffffff"
+            strokeOpacity="0.92"
             strokeWidth="3.2"
-          />
-          {/* Inner glass bezel */}
-          <rect
-            x="76"
-            y="92"
-            width="208"
-            height="168"
-            rx="36"
-            fill={`url(#${sheenId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.28"
-            strokeWidth="1.5"
-          />
-          {/* Extruded 3D glass play triangle */}
-          <path
-            d="M150 124 L232 176 L150 228 Z"
-            fill="#000000"
-            fillOpacity="0.24"
-            stroke={`url(#${rimId})`}
-            strokeWidth="2.2"
-            strokeLinejoin="round"
-            transform="translate(-5, 6)"
-          />
-          <path
-            d="M152 122 L234 176 L152 230 Z"
-            fill={`url(#${bodyId})`}
-            stroke="#ffffff"
-            strokeOpacity="0.82"
-            strokeWidth="3"
             strokeLinejoin="round"
           />
-          {/* Specular highlight on play edge & top bezel */}
+          {/* Inner glossy triangle highlight */}
           <path
-            d="M162 138 L162 214 L218 176"
+            d="M160 142 L160 216 L218 179"
             stroke="#ffffff"
-            strokeOpacity="0.62"
-            strokeWidth="2.2"
+            strokeOpacity="0.72"
+            strokeWidth="2.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+
+          {/* Top studio bezel specular line */}
           <path
-            d="M98 92 L220 92"
+            d="M104 90 L236 90"
             stroke="#ffffff"
-            strokeOpacity="0.68"
-            strokeWidth="2.6"
+            strokeOpacity="0.86"
+            strokeWidth="3"
             strokeLinecap="round"
           />
         </g>
