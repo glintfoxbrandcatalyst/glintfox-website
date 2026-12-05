@@ -35,11 +35,13 @@ const logos = [
   "z-and-s.png",
 ]
 
-const logosWithSolidBackground = new Set([
-  "contradiction.png",
+const badgeLogos = new Set([
   "mindspace-resilience.png",
-  "perceptions.png",
   "ranyal.png",
+])
+
+const invertedDarkTextLogos = new Set([
+  "contradiction.png",
 ])
 
 const portfolioLogoAssets: Record<string, string> = {
@@ -55,22 +57,23 @@ const portfolioLogoAssets: Record<string, string> = {
 }
 
 function LogoItem({ logo }: { logo: string }) {
-  const hasSolidBackground = logosWithSolidBackground.has(logo)
+  const isBadgeLogo = badgeLogos.has(logo)
+  const isInvertedDarkText = invertedDarkTextLogos.has(logo)
+
+  const filterClass = isInvertedDarkText
+    ? "grayscale invert contrast-125 opacity-80 hover:opacity-100"
+    : isBadgeLogo
+      ? "grayscale brightness-125 contrast-115 opacity-80 hover:opacity-100"
+      : "brightness-0 invert opacity-75 hover:opacity-100"
 
   return (
-    <div
-      className={`relative flex h-20 w-32 shrink-0 items-center justify-center px-3 sm:h-24 sm:w-40 ${
-        hasSolidBackground ? "rounded-md bg-white" : ""
-      }`}
-    >
+    <div className="relative flex h-20 w-32 shrink-0 items-center justify-center px-3 sm:h-24 sm:w-40">
       <Image
         src={`/brands-logos/${logo}`}
         alt={logo.replace(".png", "").replace(/-/g, " ")}
         width={160}
         height={96}
-        className={`max-h-16 w-full object-contain transition-opacity ${
-          hasSolidBackground ? "mix-blend-multiply grayscale opacity-70" : "brightness-0 invert opacity-60 hover:opacity-100"
-        }`}
+        className={`max-h-16 w-full object-contain transition-opacity duration-300 ${filterClass}`}
         sizes="(max-width: 640px) 128px, 160px"
       />
     </div>
@@ -92,9 +95,9 @@ export default function AgencyBrandLogos() {
         </h2>
       </div>
 
-      <div className="agency-marquee-wrap relative flex flex-col gap-3 overflow-hidden">
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#050507] to-transparent sm:w-28" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#050507] to-transparent sm:w-28" />
+      <div className="agency-marquee-wrap relative flex flex-col gap-3 overflow-hidden border-y border-white/[0.08] bg-white/[0.045] py-6 backdrop-blur-xl">
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#050507] via-[#050507]/70 to-transparent sm:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#050507] via-[#050507]/70 to-transparent sm:w-28" />
         <div className="agency-marquee-left items-center gap-8 sm:gap-12">
           {[...firstRow, ...firstRow].map((logo, index) => (
             <LogoItem key={`brand-row-a-${index}`} logo={logo} />

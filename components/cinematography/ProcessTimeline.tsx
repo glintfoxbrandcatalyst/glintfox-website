@@ -1,11 +1,14 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React, { useEffect, useRef, useState } from "react"
+import { AnimatePresence, motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 
 gsap.registerPlugin(ScrollTrigger)
+
+const NUMBER_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
 const STEPS = [
   {
@@ -29,16 +32,15 @@ const STEPS = [
 export default function ProcessTimeline() {
   const containerRef = useRef<HTMLDivElement>(null)
   const lineProgressRef = useRef<HTMLDivElement>(null)
-  const giantNumberRef = useRef<HTMLSpanElement>(null)
   const stepsRef = useRef<(HTMLDivElement | null)[]>([])
+  const [activeStep, setActiveStep] = useState(0)
 
   useEffect(() => {
     const container = containerRef.current
     const progressLine = lineProgressRef.current
-    const giantNum = giantNumberRef.current
     const stepEls = stepsRef.current.filter((el): el is HTMLDivElement => el !== null)
 
-    if (!container || !progressLine || !giantNum || stepEls.length === 0) return
+    if (!container || !progressLine || stepEls.length === 0) return
 
     // Create a GSAP Context to manage ScrollTriggers and cleanup easily
     const ctx = gsap.context(() => {
@@ -93,31 +95,14 @@ export default function ProcessTimeline() {
         }
       })
 
-      // 3. Track active step to transition the massive background step number
+      // 3. Track active step cleanly in both scroll directions without tween races
       stepEls.forEach((stepEl, idx) => {
         ScrollTrigger.create({
           trigger: stepEl,
-          start: "top 45%",
-          end: "bottom 45%",
-          onToggle: (self) => {
-            if (self.isActive && giantNum) {
-              gsap.to(giantNum, {
-                opacity: 0,
-                duration: 0.25,
-                y: -10,
-                onComplete: () => {
-                  if (giantNum) {
-                    giantNum.innerText = `0${idx + 1}`
-                  }
-                  gsap.fromTo(
-                    giantNum,
-                    { y: 10, opacity: 0 },
-                    { y: 0, opacity: 0.20, duration: 0.25 }
-                  )
-                },
-              })
-            }
-          },
+          start: "top 55%",
+          end: "bottom 35%",
+          onEnter: () => setActiveStep(idx),
+          onEnterBack: () => setActiveStep(idx),
         })
       })
 
@@ -196,15 +181,27 @@ export default function ProcessTimeline() {
           </div>
         </div>
 
-        {/* Right column: Sticky container containing the massive step watermark number */}
-        <div className="hidden lg:flex lg:col-span-5 justify-center items-center sticky top-[28%] h-[350px] pointer-events-none select-none">
+        {/* Right column: Sticky container containing the massive glassy grainy step number */}
+        <div className="hidden lg:flex lg:col-span-5 justify-center items-center sticky top-[28%] h-[360px] pointer-events-none select-none">
           <div className="relative flex items-center justify-center">
-            <span
-              ref={giantNumberRef}
-              className="font-anton text-[22vw] leading-none text-foreground opacity-15 tracking-tighter"
-            >
-              01
-            </span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={activeStep}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 0.92, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.28, ease: "easeOut" }}
+                className="relative z-10 inline-block px-8 py-2 font-anton text-[22vw] leading-none tracking-tighter bg-clip-text text-transparent drop-shadow-[0_14px_36px_rgba(171,50,0,0.38)]"
+                style={{
+                  backgroundImage: `${NUMBER_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.72) 0%, rgba(255,152,102,0.58) 38%, rgba(171,50,0,0.82) 72%, rgba(255,255,255,0.16) 100%)`,
+                  backgroundSize: "140px 140px, 100% 100%",
+                  backgroundBlendMode: "overlay, normal",
+                  WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.28)",
+                }}
+              >
+                0{activeStep + 1}
+              </motion.span>
+            </AnimatePresence>
           </div>
         </div>
       </div>

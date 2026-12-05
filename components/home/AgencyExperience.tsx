@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useCallback, useState } from "react"
-import { AUDIT_INTERESTS } from "../../3d-web/glint fox website/src/data/agencyData"
+import { AUDIT_INTERESTS } from "@/lib/agencyData"
 import AgencyBrandLogos from "./AgencyBrandLogos"
 import AgencyContactForm from "./AgencyContactForm"
 import AgencyHero from "./AgencyHero"
@@ -10,7 +10,7 @@ import AgencyServicesStack from "./AgencyServicesStack"
 import AgencyTestimonials from "./AgencyTestimonials"
 
 const ParticleCanvas = dynamic(
-  () => import("../../3d-web/glint fox website/src/components/ParticleCanvas"),
+  () => import("./ParticleCanvas"),
   { ssr: false, loading: () => null }
 )
 
