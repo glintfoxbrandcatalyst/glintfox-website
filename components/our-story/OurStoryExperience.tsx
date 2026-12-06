@@ -109,7 +109,7 @@ export default function OurStoryExperience() {
         {/* ================================================================
             00 / FULL-WIDTH HERO BANNER
            ================================================================ */}
-        <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-between overflow-hidden border-b border-white/[0.1]">
+        <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-end overflow-hidden border-b border-white/[0.1]">
           {/* Full-width edge-to-edge banner image */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -146,7 +146,7 @@ export default function OurStoryExperience() {
           </div>
 
           {/* Top Editorial Metadata Rail (clears fixed header) */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32">
+          {/* <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -162,10 +162,10 @@ export default function OurStoryExperience() {
               <span className="text-white/25">|</span>
               <KarachiClock />
             </motion.div>
-          </div>
+          </div> */}
 
           {/* Bottom Floating Frosted-Glass Editorial Dock */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 sm:pb-12 pt-24">
+          {/* <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 sm:pb-12 pt-24">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
@@ -209,6 +209,17 @@ export default function OurStoryExperience() {
                 </div>
               </div>
             </motion.div>
+          </div> */}
+          {/* Big Hero Title at Bottom of Hero Image */}
+          <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-10 lg:pb-12 text-center">
+            <motion.h1
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, ease: "easeOut" }}
+              className="font-display font-black uppercase text-white text-[clamp(3.75rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_12px_38px_rgba(0,0,0,0.85)] select-none"
+            >
+              {HERO.title}
+            </motion.h1>
           </div>
         </section>
 

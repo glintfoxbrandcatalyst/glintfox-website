@@ -7,6 +7,7 @@
   },
   "sections": {
     "hero": {
+      "title": "OUR STORY",
       "bannerImage": {
         "src": "/our-story-header-image .png",
         "alt": "GlintFox collective silhouettes"
