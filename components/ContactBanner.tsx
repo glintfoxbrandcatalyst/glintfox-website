@@ -4,9 +4,25 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, ChartColumnBig, CheckCircle, Workflow } from "lucide-react"
+import contactContent from "@/content/contact.json"
+
+const BANNER = contactContent.sections.contactBanner
+const FIELDS = BANNER.form.fields
+const NAME_FIELD = FIELDS.find((f) => f.id === "name")
+const EMAIL_FIELD = FIELDS.find((f) => f.id === "email")
+const MESSAGE_FIELD = FIELDS.find((f) => f.id === "message")
+const INTEREST_FIELD = FIELDS.find((f) => f.id === "interest")
+const INTEREST_OPTIONS = INTEREST_FIELD?.options ?? []
+
+const HIGHLIGHT_ICONS = [Workflow, ChartColumnBig]
 
 export function ContactBanner() {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "", interest: "seo" })
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+    interest: INTEREST_OPTIONS[0]?.value ?? "seo",
+  })
   const [isSubmitted, setIsSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -29,32 +45,30 @@ export function ContactBanner() {
         {/* Left Side: Call to Action */}
         <div className="col-span-1 lg:col-span-6">
           <Badge variant="outline" className="mb-4 font-mono tracking-widest text-[10px] uppercase px-4 py-1.5">
-            Connect
+            {BANNER.badge}
           </Badge>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground leading-tight tracking-tight mb-6">
-            Get Your<br />
-            <span className="text-brand-accent">Free Audit.</span>
+            {BANNER.headline.line1}
+            <br />
+            <span className="text-brand-accent">{BANNER.headline.highlight}</span>
           </h2>
           <p className="text-foreground-secondary text-lg leading-relaxed font-sans max-w-lg mb-8 font-medium">
-            Tell us about your brand and your goals. We&apos;ll review your marketing and send you a free growth audit with clear next steps, so you know where to start.
+            {BANNER.description}
           </p>
           <div className="flex flex-col gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center text-brand-accent">
-                <Workflow className="w-4 h-4" />
-              </div>
-              <span className="text-sm font-bold uppercase tracking-wider text-foreground-secondary">
-                Strategic Brand Scaling
-              </span>
-            </div>
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center text-brand-accent">
-                <ChartColumnBig className="w-4 h-4" />
-              </div>
-              <span className="text-sm font-bold uppercase tracking-wider text-foreground-secondary">
-                Data-Driven Execution
-              </span>
-            </div>
+            {BANNER.highlights.map((text, idx) => {
+              const IconComp = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length]
+              return (
+                <div key={text} className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-brand-accent/15 border border-brand-accent/30 flex items-center justify-center text-brand-accent">
+                    <IconComp className="w-4 h-4" />
+                  </div>
+                  <span className="text-sm font-bold uppercase tracking-wider text-foreground-secondary">
+                    {text}
+                  </span>
+                </div>
+              )
+            })}
           </div>
         </div>
 
@@ -71,49 +85,49 @@ export function ContactBanner() {
               >
                 <div>
                   <label htmlFor="name" className="block text-xs font-bold uppercase tracking-widest text-foreground-muted mb-2">
-                    Your Name
+                    {NAME_FIELD?.label ?? "Your Name"}
                   </label>
                   <input
                     id="name"
                     type="text"
-                    required
+                    required={NAME_FIELD?.required ?? true}
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Enter your name"
+                    placeholder={NAME_FIELD?.placeholder ?? "Enter your name"}
                     className="w-full bg-background-elevated/90 border border-border rounded-xl px-5 py-4 text-foreground placeholder:text-foreground-subtle outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all"
                   />
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-xs font-bold uppercase tracking-widest text-foreground-muted mb-2">
-                    Work Email
+                    {EMAIL_FIELD?.label ?? "Work Email"}
                   </label>
                   <input
                     id="email"
                     type="email"
-                    required
+                    required={EMAIL_FIELD?.required ?? true}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="you@company.com"
+                    placeholder={EMAIL_FIELD?.placeholder ?? "you@company.com"}
                     className="w-full bg-background-elevated/90 border border-border rounded-xl px-5 py-4 text-foreground placeholder:text-foreground-subtle outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all"
                   />
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-xs font-bold uppercase tracking-widest text-foreground-muted mb-2">
-                    Message
+                    {MESSAGE_FIELD?.label ?? "Message"}
                   </label>
                   <textarea
                     id="message"
-                    required
+                    required={MESSAGE_FIELD?.required ?? true}
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                    placeholder="Tell us about your project..."
+                    placeholder={MESSAGE_FIELD?.placeholder ?? "Tell us about your project..."}
                     rows={4}
                     className="w-full bg-background-elevated/90 border border-border rounded-xl px-5 py-4 text-foreground placeholder:text-foreground-subtle outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all resize-none"
                   />
                 </div>
                 <div>
                   <label htmlFor="interest" className="block text-xs font-bold uppercase tracking-widest text-foreground-muted mb-2">
-                    Primary Interest
+                    {INTEREST_FIELD?.label ?? "Primary Interest"}
                   </label>
                   <select
                     id="interest"
@@ -121,10 +135,15 @@ export function ContactBanner() {
                     onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                     className="w-full bg-background-elevated/90 border border-border rounded-xl px-5 py-4 text-foreground outline-none focus:border-brand-accent focus:ring-1 focus:ring-brand-accent transition-all cursor-pointer"
                   >
-                    <option value="seo" className="bg-background-elevated text-foreground">SEO Architecture</option>
-                    <option value="ads" className="bg-background-elevated text-foreground">High-ROAS Paid Ads</option>
-                    <option value="social" className="bg-background-elevated text-foreground">Social & Branding</option>
-                    <option value="all" className="bg-background-elevated text-foreground">Full Digital Scaling</option>
+                    {INTEREST_OPTIONS.map((option) => (
+                      <option
+                        key={option.value}
+                        value={option.value}
+                        className="bg-background-elevated text-foreground"
+                      >
+                        {option.label}
+                      </option>
+                    ))}
                   </select>
                 </div>
                 <Button
@@ -133,7 +152,7 @@ export function ContactBanner() {
                   className="w-full mt-4 bg-brand-accent text-background hover:bg-foreground hover:text-background transition-colors duration-300 rounded-xl border-0"
                   disabled={isSubmitting}
                 >
-                  {isSubmitting ? "Sending..." : "Send Message"}
+                  {isSubmitting ? BANNER.form.submittingLabel : BANNER.form.submitLabel}
                   {!isSubmitting && <ArrowRight className="w-5 h-5 ml-1" />}
                 </Button>
               </motion.form>
@@ -149,18 +168,19 @@ export function ContactBanner() {
                   <CheckCircle className="w-10 h-10" />
                 </div>
                 <h3 className="font-display text-2xl font-black uppercase text-foreground mb-3">
-                  Message Sent!
+                  {BANNER.form.successState.heading}
                 </h3>
                 <p className="text-foreground-secondary text-base max-w-sm mb-6 leading-relaxed font-medium">
-                  Thank you, {formData.name}. We&apos;ve received your message and will get back to you at{" "}
-                  <strong className="text-brand-accent font-bold">{formData.email}</strong> very soon.
+                  {BANNER.form.successState.descriptionTemplate
+                    .replace("{{name}}", formData.name)
+                    .replace("{{email}}", formData.email)}
                 </p>
                 <Button
                   size="sm"
                   onClick={() => setIsSubmitted(false)}
                   className="bg-brand-accent text-background hover:bg-foreground transition-colors rounded-xl border-0 px-6"
                 >
-                  Send another message
+                  {BANNER.form.successState.resetButtonLabel}
                 </Button>
               </motion.div>
             )}

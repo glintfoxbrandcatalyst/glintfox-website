@@ -2,7 +2,16 @@
 
 import { useState, type FormEvent } from "react"
 import { ArrowUpRight, MapPin, Phone } from "lucide-react"
-import { AUDIT_INTERESTS, CONTACT_INFO } from "@/lib/agencyData"
+import homeContent from "@/content/home.json"
+
+const CONTACT_SECTION = homeContent.sections.contactForm
+const FORM_FIELDS = CONTACT_SECTION.form.fields
+const NAME_FIELD = FORM_FIELDS.find((f) => f.name === "name")
+const EMAIL_FIELD = FORM_FIELDS.find((f) => f.name === "email")
+const BRAND_FIELD = FORM_FIELDS.find((f) => f.name === "brand")
+const INTEREST_FIELD = FORM_FIELDS.find((f) => f.name === "interest")
+const MESSAGE_FIELD = FORM_FIELDS.find((f) => f.name === "message")
+const AUDIT_INTERESTS = INTEREST_FIELD?.options ?? []
 
 const CONTACT_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -27,7 +36,7 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
     )
 
     setSubmitted(true)
-    window.location.href = `mailto:${CONTACT_INFO.email}?subject=${subject}&body=${body}`
+    window.location.href = `mailto:${CONTACT_SECTION.contactDetails.email}?subject=${subject}&body=${body}`
   }
 
   return (
@@ -37,20 +46,20 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
           <div className="mb-4 flex items-center gap-3">
             <span className="h-px w-8 bg-[#FF6B1A]" />
             <span className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#FF6B1A]">
-              Start a conversation
+              {CONTACT_SECTION.eyebrow}
             </span>
           </div>
           <h2 className="font-display text-[clamp(2.6rem,5.5vw,4.65rem)] font-extrabold uppercase leading-[0.9] text-white">
-            Ready to become <span className="text-gradient-catalyst">impossible to ignore?</span>
+            {CONTACT_SECTION.heading.prefix}{" "}
+            <span className="text-gradient-catalyst">{CONTACT_SECTION.heading.highlight}</span>
           </h2>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
-            Tell us what you are building. Our team will follow up to discuss the right creative
-            and growth strategy for your brand.
+            {CONTACT_SECTION.description}
           </p>
 
           <div className="mt-8 space-y-4">
             <a
-              href={CONTACT_INFO.phoneHref}
+              href={CONTACT_SECTION.contactDetails.phone.href}
               className="glass-panel group flex items-start gap-4 rounded-lg p-5 transition-colors hover:border-[#00B4FF]/50"
             >
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#00B4FF]/15 text-[#00B4FF]">
@@ -58,9 +67,11 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
               </span>
               <span>
                 <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
-                  Direct line
+                  {CONTACT_SECTION.contactDetails.phone.label}
                 </span>
-                <span className="mt-1 block text-base font-semibold text-white">{CONTACT_INFO.phone}</span>
+                <span className="mt-1 block text-base font-semibold text-white">
+                  {CONTACT_SECTION.contactDetails.phone.value}
+                </span>
               </span>
             </a>
             <div className="glass-panel flex items-start gap-4 rounded-lg p-5">
@@ -69,9 +80,11 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
               </span>
               <span>
                 <span className="block font-mono text-[11px] uppercase tracking-[0.18em] text-white/45">
-                  Karachi studio
+                  {CONTACT_SECTION.contactDetails.studio.label}
                 </span>
-                <span className="mt-1 block text-sm leading-snug text-white/90">{CONTACT_INFO.address}</span>
+                <span className="mt-1 block text-sm leading-snug text-white/90">
+                  {CONTACT_SECTION.contactDetails.studio.value}
+                </span>
               </span>
             </div>
           </div>
@@ -113,48 +126,48 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
           <div className="relative z-10">
             <div className="mb-7">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FFA41B]">
-                Growth diagnostic
+                {CONTACT_SECTION.form.eyebrow}
               </p>
               <h3 className="mt-2 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
-                Get your free audit
+                {CONTACT_SECTION.form.heading}
               </h3>
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <label className="text-xs font-medium text-white/70">
-                Full name *
+                {NAME_FIELD?.label ?? "Full name *"}
                 <input
                   name="name"
                   type="text"
                   autoComplete="name"
-                  required
+                  required={NAME_FIELD?.required ?? true}
                   className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
-                  placeholder="Your name"
+                  placeholder={NAME_FIELD?.placeholder ?? "Your name"}
                 />
               </label>
               <label className="text-xs font-medium text-white/70">
-                Work email *
+                {EMAIL_FIELD?.label ?? "Work email *"}
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
-                  required
+                  required={EMAIL_FIELD?.required ?? true}
                   className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
-                  placeholder="you@brand.com"
+                  placeholder={EMAIL_FIELD?.placeholder ?? "you@brand.com"}
                 />
               </label>
               <label className="text-xs font-medium text-white/70">
-                Brand / website
+                {BRAND_FIELD?.label ?? "Brand / website"}
                 <input
                   name="brand"
                   type="text"
                   autoComplete="organization"
                   className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#3A82A4]"
-                  placeholder="Your brand"
+                  placeholder={BRAND_FIELD?.placeholder ?? "Your brand"}
                 />
               </label>
               <label className="text-xs font-medium text-white/70">
-                Primary interest
+                {INTEREST_FIELD?.label ?? "Primary interest"}
                 <select
                   value={interest}
                   onChange={(event) => onInterestChange(event.target.value)}
@@ -168,25 +181,25 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
                 </select>
               </label>
               <label className="text-xs font-medium text-white/70 sm:col-span-2">
-                What are you launching or scaling?
+                {MESSAGE_FIELD?.label ?? "What are you launching or scaling?"}
                 <textarea
                   name="message"
                   rows={4}
                   className="mt-2 w-full resize-y rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FF6B1A]"
-                  placeholder="Share your goals, timeline, or current challenge..."
+                  placeholder={MESSAGE_FIELD?.placeholder ?? "Share your goals, timeline, or current challenge..."}
                 />
               </label>
             </div>
 
             <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
               <p aria-live="polite" className="text-xs leading-relaxed text-white/45">
-                {submitted ? "Your email app should open with your inquiry ready to send." : "Your inquiry opens in your email app."}
+                {submitted ? CONTACT_SECTION.form.submittedNote : CONTACT_SECTION.form.helperNote}
               </p>
               <button
                 type="submit"
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-transform hover:scale-[1.02] sm:w-auto"
               >
-                <span>Send inquiry</span>
+                <span>{CONTACT_SECTION.form.submitLabel}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </button>
             </div>

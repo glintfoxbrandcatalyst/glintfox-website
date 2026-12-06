@@ -5,40 +5,37 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, ArrowRight, Globe, TrendingUp, MessageSquare, Camera } from "lucide-react"
+import prContent from "@/content/services/pr-management.json"
 
-const TABS = [
-  {
-    id: "digital-pr",
-    title: "Media Relations ",
-    desc: "Build relationships with journalists, editors and relevant media outlets through targeted outreach, thoughtful pitching and consistent communication that connects your story with the right publications and audiences.",
-    icon: Users
-  },
-  {
-    id: "media",
-    title: "Press Coverage",
-    desc: "Secure meaningful press coverage through compelling story development, tailored media pitches and publication opportunities that increase visibility, communicate key messages and strengthen public recognition across relevant industry channels and platforms.",
-    icon: Camera
-  },
-  {
-    id: "leadership",
-    title: "Reputation Management",
-    desc: "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization.",
-    icon: Award
-  },
-  {
-    id: "reputation",
-    title: "PR Campaigns & Events",
-    desc: "Plan and coordinate focused PR campaigns, launches and public events that bring brand stories to life, engage relevant audiences and create timely opportunities for meaningful media attention and public engagement.",
-    icon: ShieldAlert
-  }
-]
+const {
+  hero: HERO,
+  capabilities: CAPABILITIES,
+  roadmap: ROADMAP,
+  stats: STATS,
+  cta: CTA,
+} = prContent.sections
 
-const STEPS = [
-  { step: "01", title: ". Research & Discovery", desc: "Understand the brand, audience, industry, reputation and communication goals to identify opportunities." },
-  { step: "02", name: "Strategy & Planning", desc: "Define key messages, target publications, communication channels and campaign direction around objectives." },
-  { step: "03", name: "Media Outreach", desc: "Connect with journalists, editors and relevant publications through tailored pitches and communication." },
-  { step: "04", name: "Coverage & Monitoring", desc: "Track media placements, evaluate campaign performance, monitor public response and identify opportunities." }
-]
+const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "digital-pr": Users,
+  media: Camera,
+  leadership: Award,
+  reputation: ShieldAlert,
+}
+
+const TABS = CAPABILITIES.tabs.map((tab) => ({
+  id: tab.id,
+  title: tab.title,
+  desc: tab.description,
+  icon: TAB_ICONS[tab.id] ?? Users,
+}))
+
+const STEPS = ROADMAP.steps.map((s) => ({
+  step: s.step,
+  title: s.title,
+  desc: s.description,
+}))
+
+const STAT_ICONS = [Camera, CheckCircle, Award]
 
 export default function PrManagementPage() {
   const [activeTab, setActiveTab] = useState("digital-pr")
@@ -54,34 +51,34 @@ export default function PrManagementPage() {
 
           <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
             <Badge variant="outline" className="mb-6 border-[#EDA100]/50 bg-[#EDA100]/15 text-[#EDA100]">
-              PR MANAGEMENT & MEDIA RELATIONS
+              {HERO.badge}
             </Badge>
 
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-6xl">
-              Where Influence<br />
+              {HERO.headline.line1}<br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #EDA100" }}>
-                Meets Impact.
+                {HERO.headline.outlined}
               </span>
             </h1>
 
             <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
-              We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility and establish lasting industry credibility.
+              {HERO.description}
             </p>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
               <Button
                 variant="primary"
                 className="w-full md:w-auto bg-[#EDA100] text-[#050507] border-[#EDA100] hover:bg-accent-hover hover:border-accent-hover hover:text-white uppercase text-xs tracking-wider"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = HERO.ctas[0]?.href ?? "/contact")}
               >
-                Submit Pitch Request <Send className="w-4 h-4 ml-2" />
+                {HERO.ctas[0]?.label} <Send className="w-4 h-4 ml-2" />
               </Button>
               <Button
                 variant="ghost"
                 className="w-full md:w-auto uppercase text-xs tracking-wider"
                 onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Explore Capabilities
+                {HERO.ctas[1]?.label}
               </Button>
             </div>
           </div>
@@ -92,10 +89,10 @@ export default function PrManagementPage() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="dark" className="mb-4 border-neutral-800 bg-neutral-900">
-                Outreach Core
+                {CAPABILITIES.badge}
               </Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-                Strategic Media Capabilities
+                {CAPABILITIES.heading}
               </h2>
             </div>
 
@@ -152,9 +149,9 @@ export default function PrManagementPage() {
         <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4">Roadmap</Badge>
+              <Badge variant="outline" className="mb-4">{ROADMAP.badge}</Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-tight">
-                How we build influence
+                {ROADMAP.heading}
               </h2>
             </div>
 
@@ -165,7 +162,7 @@ export default function PrManagementPage() {
                     {s.step}
                   </span>
                   <h3 className="font-display font-black text-sm uppercase text-foreground tracking-wide mb-3">
-                    {s.title || s.name}
+                    {s.title}
                   </h3>
                   <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
                     {s.desc}
@@ -179,26 +176,19 @@ export default function PrManagementPage() {
         {/* Newspaper Bold Stats */}
         <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">150+</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <Camera className="w-4 h-4 text-[#EDA100]" /> Red Carpet Events
-              </h4>
-            </div>
-
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">85%</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <CheckCircle className="w-4 h-4 text-[#EDA100]" /> Casting Success Rate
-              </h4>
-            </div>
-
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">50+</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <Award className="w-4 h-4 text-[#EDA100]" /> Global Brand Deals
-              </h4>
-            </div>
+            {STATS.items.map((stat, idx) => {
+              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+              return (
+                <div key={stat.label} className="group">
+                  <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">
+                    {stat.value}
+                  </span>
+                  <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
+                    <IconComp className="w-4 h-4 text-[#EDA100]" /> {stat.label}
+                  </h4>
+                </div>
+              )
+            })}
           </div>
         </section>
 
@@ -206,21 +196,21 @@ export default function PrManagementPage() {
         <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
-              Shape How the World <br />
+              {CTA.headline.line1} <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #EDA100" }}>
-                Sees You.
+                {CTA.headline.outlined}
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention and connects your story with the right audience.
+              {CTA.description}
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
                 className="bg-[#EDA100] text-[#050507] border-[#EDA100] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = CTA.button.href)}
               >
-                Start Your PR Journey <ArrowRight className="w-4 h-4" />
+                {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

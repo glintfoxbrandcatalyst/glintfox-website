@@ -1,0 +1,93 @@
+{
+  "page": "Services Directory",
+  "route": "/services",
+  "metadata": {
+    "title": "Services | GlintFox Brand Catalyst",
+    "description": "Explore our core capabilities, production pipelines, and technical specifications across cinematography, CGI, branding, web development, PR, social media, and DVC marketing."
+  },
+  "sections": {
+    "header": {
+      "badge": "EXPERTISE INDEX",
+      "headline": {
+        "line1": "THE SERVICES",
+        "outlined": "DIRECTORY."
+      },
+      "description": "Explore our core capabilities, production pipelines, and technical specifications by choosing a specialized division below."
+    },
+    "catalog": {
+      "actionLabel": "Explore Department",
+      "items": [
+        {
+          "index": "01",
+          "id": "cinematography",
+          "href": "/services/cinematography",
+          "title": "Cinematography",
+          "tag": "CINEMA",
+          "image": "/bts-studio-rig.png",
+          "description": "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
+          "color": "#AB3200"
+        },
+        {
+          "index": "02",
+          "id": "cgi-animation",
+          "href": "/services/cgi-animation",
+          "title": "CGI Animation",
+          "tag": "MOTION DESIGN",
+          "image": "/images/ai.png",
+          "description": "Photorealistic 3D product renders, simulated physical dynamics, fluid rendering, and custom character design.",
+          "color": "#00015F"
+        },
+        {
+          "index": "03",
+          "id": "brand-design",
+          "href": "/services/brand-design",
+          "title": "Branding & Design",
+          "tag": "IDENTITY",
+          "image": "/images/strategy.png",
+          "description": "Custom corporate typography, visual identity systems, brand stories, and multi-format asset guidelines.",
+          "color": "#461248"
+        },
+        {
+          "index": "04",
+          "id": "web-development",
+          "href": "/services/web-development",
+          "title": "Web Development",
+          "tag": "ENGINEERING",
+          "image": "/images/connectivity.png",
+          "description": "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
+          "color": "#3A82A4"
+        },
+        {
+          "index": "05",
+          "id": "pr-management",
+          "href": "/services/pr-management",
+          "title": "PR Management",
+          "tag": "INFLUENCE",
+          "image": "/images/seo.png",
+          "description": "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
+          "color": "#EDA100"
+        },
+        {
+          "index": "06",
+          "id": "social-media",
+          "href": "/services/social-media",
+          "title": "Social Media",
+          "tag": "GROWTH",
+          "image": "/images/ads.png",
+          "description": "Short-form video assets, organic distribution loops, paid campaign optimization, and account audits.",
+          "color": "#D70145"
+        },
+        {
+          "index": "07",
+          "id": "dvc-marketing",
+          "href": "/services/dvc-marketing",
+          "title": "DVC Marketing",
+          "tag": "VIDEO ADS",
+          "image": "/services/carousel/dvc-carousel.jpg",
+          "description": "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
+          "color": "#D70145"
+        }
+      ]
+    }
+  }
+}

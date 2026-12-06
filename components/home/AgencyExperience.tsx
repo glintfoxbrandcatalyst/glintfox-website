@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic"
 import { useCallback, useState } from "react"
-import { AUDIT_INTERESTS } from "@/lib/agencyData"
+import homeContent from "@/content/home.json"
 import AgencyBrandLogos from "./AgencyBrandLogos"
 import AgencyContactForm from "./AgencyContactForm"
 import AgencyHero from "./AgencyHero"
@@ -14,8 +14,11 @@ const ParticleCanvas = dynamic(
   { ssr: false, loading: () => null }
 )
 
+const interestOptions =
+  homeContent.sections.contactForm.form.fields.find((f) => f.name === "interest")?.options ?? []
+
 export default function AgencyExperience() {
-  const [interest, setInterest] = useState(AUDIT_INTERESTS[0])
+  const [interest, setInterest] = useState(interestOptions[0] ?? "")
 
   const handleOpenAudit = useCallback((selectedInterest?: string) => {
     if (selectedInterest) setInterest(selectedInterest)

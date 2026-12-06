@@ -7,44 +7,36 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tv, PlayCircle, TrendingUp, BarChart3, ArrowRight, Target, Quote, Sparkles } from "lucide-react"
+import dvcContent from "@/content/services/dvc-marketing.json"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const PARALLAX_BLOCKS = [
-  {
-    title: "High-Converting Digital Video Commercials",
-    tag: "PRODUCTION & HOOKS",
-    desc: "Purposeful storytelling, compelling opening hooks and carefully crafted visuals bring brand messages to life, capturing attention early and keeping audiences engaged throughout the commercial.",
-    image: "/services/hero/dvcv2.jpg",
-    speed: 30
-  },
-  {
-    title: "Multi-Platform Cutdowns & OTT Distribution",
-    tag: "OMNICHANNEL SCALE",
-    desc: "One commercial, multiple viewing experiences. Adapted formats, durations and creative variations help brands deliver consistent messaging across YouTube, social media and connected TV platforms.",
-    image: "/services/carousel/dvc-carousel.jpg",
-    speed: -40
-  }
-]
+const {
+  hero: HERO,
+  showcase: SHOWCASE,
+  capabilities: CAPABILITIES,
+  stats: STATS,
+  editorialQuote: EDITORIAL_QUOTE,
+  cta: CTA,
+} = dvcContent.sections
 
-const DOMAINS = [
-  {
-    title: "YouTube & OTT Ad Strategy",
-    desc: "Full-funnel TrueView, non-skippable in-stream, and Connected TV campaign architecture designed for maximum reach and qualified traffic."
-  },
-  {
-    title: "Platform-Specific Ad Cutdowns",
-    desc: "Aspect-ratio and pacing adaptations (16:9, 9:16, 1:1) tailored to YouTube, Meta, TikTok, and programmatic video networks."
-  },
-  {
-    title: "Hook & Retention Engineering",
-    desc: "Data-backed A/B variants for opening hooks, voiceovers, captions, and end-card CTAs to lower cost-per-view and drive conversions."
-  },
-  {
-    title: "Video SEO & Paid Promotion",
-    desc: "Metadata optimization, thumbnail split-testing, and targeted media buying to ensure your commercial dominates post-production."
-  }
-]
+const PARALLAX_SPEEDS = [30, -40]
+
+const PARALLAX_BLOCKS = SHOWCASE.blocks.map((block, idx) => ({
+  title: block.title,
+  tag: block.tag,
+  desc: block.description,
+  image: block.image,
+  speed: PARALLAX_SPEEDS[idx % PARALLAX_SPEEDS.length],
+}))
+
+const DOMAINS = CAPABILITIES.domains.map((d) => ({
+  title: d.title,
+  desc: d.description,
+}))
+
+const STAT_ICONS = [TrendingUp, PlayCircle, BarChart3]
+const STAT_ICON_COLORS = ["text-[#D70145]", "text-[#D70145]", "text-[#ff4d84]"]
 
 export default function DvcMarketingPage() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -88,7 +80,7 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8 }}
             >
               <Badge variant="accent" className="mb-6 bg-gradient-to-r from-[#E38900] to-[#CD0140] text-white">
-                DIGITAL VIDEO COMMERCIALS
+                {HERO.badge}
               </Badge>
             </motion.div>
 
@@ -98,9 +90,9 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8, delay: 0.15 }}
               className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-4xl"
             >
-              Where Advertising  <br />
+              {HERO.headline.line1} <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                Meets Cinema.
+                {HERO.headline.outlined}
               </span>
             </motion.h1>
 
@@ -110,7 +102,7 @@ export default function DvcMarketingPage() {
               transition={{ duration: 0.8, delay: 0.3 }}
               className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed"
             >
-              From product launches to brand campaigns, compelling video commercials put products in focus, communicate brand value and inspire audience engagement.
+              {HERO.description}
             </motion.p>
 
             <motion.div
@@ -124,7 +116,7 @@ export default function DvcMarketingPage() {
                 className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
                 onClick={() => document.getElementById("parallax-section")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Explore DVC Strategy
+                {HERO.cta.label}
               </Button>
             </motion.div>
           </div>
@@ -179,9 +171,9 @@ export default function DvcMarketingPage() {
         <section className="relative w-full py-24 md:py-36 bg-background border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4">Capabilities</Badge>
+              <Badge variant="outline" className="mb-4">{CAPABILITIES.badge}</Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
-                DVC Growth Engine
+                {CAPABILITIES.heading}
               </h2>
             </div>
 
@@ -209,29 +201,18 @@ export default function DvcMarketingPage() {
         {/* DVC Performance Stats */}
         <section className="relative w-full py-20 bg-neutral-950 text-white border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
-            <div className="flex flex-col items-center md:items-start">
-              <TrendingUp className="w-8 h-8 text-[#D70145] mb-4" />
-              <span className="font-anton text-5xl font-black text-white tracking-tight">3.8x</span>
-              <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
-                Average Return on Video Ad Spend
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center md:items-start">
-              <PlayCircle className="w-8 h-8 text-[#D70145] mb-4" />
-              <span className="font-anton text-5xl font-black text-white tracking-tight">68%</span>
-              <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
-                Average 3-Second Hook Retention Rate
-              </p>
-            </div>
-
-            <div className="flex flex-col items-center md:items-start">
-              <BarChart3 className="w-8 h-8 text-[#ff4d84] mb-4" />
-              <span className="font-anton text-5xl font-black text-white tracking-tight">-42%</span>
-              <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
-                Reduction in Cost Per Completed View
-              </p>
-            </div>
+            {STATS.items.map((stat, idx) => {
+              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+              return (
+                <div key={stat.label} className="flex flex-col items-center md:items-start">
+                  <IconComp className={`w-8 h-8 ${STAT_ICON_COLORS[idx % STAT_ICON_COLORS.length]} mb-4`} />
+                  <span className="font-anton text-5xl font-black text-white tracking-tight">{stat.value}</span>
+                  <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
+                    {stat.label}
+                  </p>
+                </div>
+              )
+            })}
           </div>
         </section>
 
@@ -240,10 +221,10 @@ export default function DvcMarketingPage() {
           <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
             <Quote className="w-10 h-10 text-[#D70145] opacity-70 mb-6" />
             <p className="font-display font-black text-lg md:text-2xl uppercase tracking-wide text-foreground leading-relaxed">
-              &ldquo;A great commercial without distribution is a hidden masterpiece. We pair cinema-grade DVC production with ruthless media buying to turn views into revenue.&rdquo;
+              &ldquo;{EDITORIAL_QUOTE.quote}&rdquo;
             </p>
             <span className="text-[10px] font-bold tracking-widest text-foreground-muted uppercase mt-4 font-sans">
-              Glintfox Performance & Video Division
+              {EDITORIAL_QUOTE.attribution}
             </span>
           </div>
         </section>
@@ -257,18 +238,18 @@ export default function DvcMarketingPage() {
               <Tv className="w-8 h-8 text-white" />
             </div>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
-              Ready to launch your next DVC?
+              {CTA.heading}
             </h2>
             <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
-              Scale your brand across YouTube, OTT, and paid social feeds with high-converting digital video commercials.
+              {CTA.description}
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
                 className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = CTA.button.href)}
               >
-                Launch DVC Campaign <ArrowRight className="w-4 h-4" />
+                {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

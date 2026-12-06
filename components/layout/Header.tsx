@@ -8,51 +8,12 @@ import { Menu, ChevronDown, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet } from "@/components/ui/sheet"
 import { cn } from "@/components/utils"
+import layoutContent from "@/content/layout.json"
 
-const NAV_LINKS = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Our Story", href: "/our-story" },
-  { name: "Contact", href: "/contact" },
-]
-
-const SERVICES_DROPDOWN_DATA = [
-  {
-    title: "CGI Creation",
-    description: "photorealistic 3D product renders, simulated dynamics, and custom CGI visuals for premium campaigns.",
-    href: "/services/cgi-animation",
-  },
-  {
-    title: "Cinematography & Videography",
-    description: "end-to-end commercial film shoots, high-definition videography, and cinematic storytelling from concept to final cut.",
-    href: "/services/cinematography",
-  },
-  {
-    title: "Branding & Visual Identity",
-    description: "logos, brand systems, guidelines, and brand storytelling.",
-    href: "/services/brand-design",
-  },
-  {
-    title: "Web Development & Digital Experience",
-    description: "high-performance websites built for conversion.",
-    href: "/services/web-development",
-  },
-  {
-    title: "PR Management & Media Relations",
-    description: "press outreach, editorial features, reputation-building campaigns.",
-    href: "/services/pr-management",
-  },
-  {
-    title: "Social Media Growth & Strategy",
-    description: "content calendars, organic growth loops, paid campaign management.",
-    href: "/services/social-media",
-  },
-  {
-    title: "DVC Marketing",
-    description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
-    href: "/services/dvc-marketing",
-  },
-]
+const NAV_LINKS = layoutContent.sections.header.navLinks
+const SERVICES_DROPDOWN_DATA = layoutContent.sections.header.servicesDropdown
+const HEADER_LOGO = layoutContent.sections.header.logo
+const HEADER_CTA = layoutContent.sections.header.cta
 
 export const Header = () => {
   const router = useRouter()
@@ -160,8 +121,8 @@ export const Header = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center focus:outline-none">
               <Image
-                src="/logo-white.png"
-                alt="Glintfox Logo"
+                src={HEADER_LOGO.src}
+                alt={HEADER_LOGO.alt}
                 width={200}
                 height={130}
                 className="h-10 md:h-18 w-auto object-contain"
@@ -208,10 +169,10 @@ export const Header = () => {
                 size="sm"
                 className="hidden lg:inline-flex"
                 onClick={() => {
-                  router.push("/contact")
+                  router.push(HEADER_CTA.href)
                 }}
               >
-                Let's Talk
+                {HEADER_CTA.label}
               </Button>
 
               {/* Mobile Hamburger Menu */}

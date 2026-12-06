@@ -1,0 +1,92 @@
+{
+  "page": "CGI Animation",
+  "route": "/services/cgi-animation",
+  "metadata": {
+    "title": "CGI Animation & 3D Motion Design | Glintfox Brand Catalyst",
+    "description": "Discover how our premium, data-backed cgi animation & 3d motion design can elevate your brand equity, scale acquisitions, and command industry authority."
+  },
+  "sections": {
+    "hero": {
+      "badge": "CGI Animation",
+      "headline": {
+        "line1": "Simulate",
+        "highlight": "New Worlds."
+      },
+      "description": "High-end 3D motion design, fluid simulations and visual effects built for digital platforms. We transform abstract technical concepts into photorealistic sensory experiences.",
+      "cta": {
+        "label": "View Showcase",
+        "action": "scrollTo:#panels-showcase"
+      },
+      "floatingCards": [
+        {
+          "title": "Fluid Mesh Engine",
+          "subtitle": "Realtime particle simulation",
+          "video": "/cgi-2.mp4"
+        },
+        {
+          "title": "Raytraced Shader",
+          "subtitle": "Subsurface scattering v2.4",
+          "video": "/cgi-3.mp4"
+        }
+      ]
+    },
+    "showcasePanels": {
+      "items": [
+        {
+          "tag": "SIMULATION",
+          "title": "Simulated Physics & Fluid Dynamics",
+          "description": "Liquids in motion, objects colliding, structures falling apart. We create complex physical interactions with carefully controlled simulations, turning intricate movements into realistic, visually striking CGI.",
+          "video": "/cgi-2.mp4"
+        },
+        {
+          "tag": "RENDERING",
+          "title": "Photorealistic 3D Product Renders",
+          "description": "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections and cinematic lighting that makes every design stand out.",
+          "video": "/cgi-3.mp4"
+        },
+        {
+          "tag": "CHARACTER",
+          "title": "Character Design & Organic Motion",
+          "description": "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
+          "video": "/cgi-4.mp4"
+        }
+      ]
+    },
+    "pipeline": {
+      "badge": "Pipeline",
+      "heading": "Our Render Architecture",
+      "steps": [
+        {
+          "step": "01",
+          "name": "Greybox & Layout",
+          "description": "Low-polygon drafts detailing camera movement and timing beats."
+        },
+        {
+          "step": "02",
+          "name": "Texturing & Lighting",
+          "description": "Applying advanced materials, textures and HDRI lighting frameworks."
+        },
+        {
+          "step": "03",
+          "name": "Final Compute & Compositing",
+          "description": "Rendering multi-pass EXR files and adding cinematic post effects."
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": "24,000+", "label": "Total Compute Hours" },
+        { "value": "4K UHD", "label": "Standard Resolution Output" },
+        { "value": "150+", "label": "Completed Render Cuts" }
+      ]
+    },
+    "cta": {
+      "heading": "Ready to animate your vision?",
+      "description": "Don't limit your branding to physical constraints. Create surreal CGI sequences that differentiate your brand immediately.",
+      "button": {
+        "label": "Launch Animation Brief",
+        "href": "/contact"
+      }
+    }
+  }
+}

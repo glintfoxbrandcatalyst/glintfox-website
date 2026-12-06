@@ -1,0 +1,127 @@
+{
+  "page": "Our Story",
+  "route": "/our-story",
+  "metadata": {
+    "title": "Our Story | GlintFox Brand Catalyst",
+    "description": "An independent creative and growth studio in Karachi. Meet the team merging cinema-grade brand worlds with data-driven performance architecture."
+  },
+  "sections": {
+    "hero": {
+      "bannerImage": {
+        "src": "/our-story-header-image .png",
+        "alt": "GlintFox collective silhouettes"
+      },
+      "metadataBar": {
+        "index": "00 / Our Story",
+        "location": "Karachi, PK",
+        "timezone": "Asia/Karachi (PKT)"
+      },
+      "headline": {
+        "line1": "One Team.",
+        "highlight": "Built to Catalyze."
+      },
+      "description": "An independent creative & growth studio in Karachi. We pair cinema-grade brand worlds with ruthless performance architecture—under one roof.",
+      "scrollLink": {
+        "label": "Read the Manifesto",
+        "href": "#origin"
+      }
+    },
+    "origin": {
+      "index": "01 / The Origin",
+      "subtitle": "Why We Built GlintFox",
+      "heading": "Tired of cookie-cutter agencies & vanity metrics.",
+      "paragraphs": [
+        "Too many agencies hand you a recycled template and a report full of numbers that never touch your bottom line. We wanted something sharper: cinematic creative that feels unmistakably yours, backed by data you can verify.",
+        "We couldn't find that in one place—so we built it. Munazza leads the creative. Bilal leads the growth. Zero hand-offs means your idea hits the screen exactly as pitched, engineered from frame one to bring in real customers."
+      ],
+      "metrics": [
+        { "index": "01", "value": "200+", "label": "Brands Partnered", "accent": "#EDA100" },
+        { "index": "02", "value": "5x", "label": "Average ROAS", "accent": "#3A82A4" },
+        { "index": "03", "value": "8+", "label": "Years of Craft", "accent": "#D70145" },
+        { "index": "04", "value": "98%", "label": "Client Retention", "accent": "#EDA100" }
+      ]
+    },
+    "studioEthos": {
+      "index": "02 / Studio Ethos",
+      "heading": "How We Operate",
+      "description": "Four non-negotiable rules that govern every brand system, film, and campaign we ship.",
+      "principles": [
+        {
+          "index": "01",
+          "title": "Data-Led Creative",
+          "tag": "Strategy",
+          "summary": "Every creative decision starts with numbers we can show you—never guesswork.",
+          "detail": "Before a single frame is shot or a pixel is placed, we audit your funnel, market positioning, and acquisition economics so creative output compounds measurable revenue."
+        },
+        {
+          "index": "02",
+          "title": "Zero Hand-Offs",
+          "tag": "Velocity",
+          "summary": "One unified team from first strategy call to final cut and live launch.",
+          "detail": "Creative direction and growth engineering sit at the same table. No account-manager telephone game, no diluted briefs, and no waiting weeks between departments."
+        },
+        {
+          "index": "03",
+          "title": "Anti-Template Craft",
+          "tag": "Identity",
+          "summary": "Cinematic work built to feel unmistakably like your brand—and convert.",
+          "detail": "Templates blend in and get scrolled past. We fuse 3D motion, cinema-grade production, and bespoke web systems into category-defining brand presence."
+        },
+        {
+          "index": "04",
+          "title": "Radical Transparency",
+          "tag": "Trust",
+          "summary": "Real figures, plain language, and accountability tied to actual business growth.",
+          "detail": "No vanity decks or bloated impressions. You get live performance clarity and straight answers on what is working, what we are cutting, and what scales next."
+        }
+      ]
+    },
+    "leadership": {
+      "index": "03 / Leadership",
+      "heading": "The Architects",
+      "description": "Two disciplines, one table—merging art direction with conversion architecture.",
+      "founders": [
+        {
+          "index": "01",
+          "badge": "01 / Partner",
+          "name": "Bilal",
+          "role": "Founder & Growth Architect",
+          "image": "/bilal-potrait.jpeg",
+          "bio": "Engineers the data-driven acquisition and performance systems that turn bold creative into predictable, compounding revenue.",
+          "focus": ["Performance Systems", "Paid Acquisition", "Growth Strategy"],
+          "accent": "#3A82A4"
+        },
+        {
+          "index": "02",
+          "badge": "02 / Partner",
+          "name": "Munazza",
+          "role": "Founder & Creative Director",
+          "image": "/munazza-potrait.jpeg",
+          "bio": "Directs the visual language, cinematic storytelling, and conversion-focused brand worlds that make GlintFox clients impossible to ignore.",
+          "focus": ["Art Direction", "Brand Systems", "Cinematic Production"],
+          "accent": "#EDA100"
+        }
+      ]
+    },
+    "cta": {
+      "index": "04 / Start a Project",
+      "headline": {
+        "line1": "One Discipline or",
+        "highlight": "The Full Engine."
+      },
+      "description": "Tell us about your brand and where you want to take it. We'll send back a free growth audit with clear, actionable next steps.",
+      "actions": [
+        {
+          "label": "Book Your Free Audit",
+          "href": "/contact",
+          "variant": "primary"
+        },
+        {
+          "label": "Explore Capabilities",
+          "href": "/services",
+          "variant": "secondary"
+        }
+      ]
+    }
+  }
+}

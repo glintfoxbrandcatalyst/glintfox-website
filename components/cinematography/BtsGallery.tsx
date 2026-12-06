@@ -3,30 +3,17 @@
 import React from "react"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
+import cinematographyContent from "@/content/services/cinematography.json"
 
-const BTS_ITEMS = [
-  {
-    image: "/bts-vid/bts-vid-equip2.jpeg",
-    title: "Gimbal Stabilization",
-    tag: "On Location",
-    desc: "Rigorous stabilizer setups capturing high-speed tracking shots, dynamic camera runs and clean cinematic movement under any conditions.",
-    color: "#E38900",
-  },
-  {
-    image: "/bts-vid/bts-vid-equip3.jpeg",
-    title: "Studio Rigging",
-    tag: "In Studio",
-    desc: "Elite ARRI cinema camera packages coupled with heavy-duty studio rigging and professional overhead DMX-controlled light softboxes.",
-    color: "#CD0140",
-  },
-  {
-    image: "/bts-vid/bts-vid-equip1.jpeg",
-    title: "Post & Monitoring",
-    tag: "In Suite",
-    desc: "Precise on-set field monitoring with color-calibrated LUTs and modular control panels to guarantee exact grading outcomes.",
-    color: "#E38900",
-  },
-]
+const BTS = cinematographyContent.sections.behindTheScenes
+const BTS_COLORS = ["#E38900", "#CD0140", "#E38900"]
+const BTS_ITEMS = BTS.items.map((item, idx) => ({
+  image: item.image,
+  title: item.title,
+  tag: item.tag,
+  desc: item.description,
+  color: BTS_COLORS[idx % BTS_COLORS.length],
+}))
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -68,7 +55,7 @@ export default function BtsGallery() {
             variant="dark"
             className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
-            BEHIND THE SCENES
+            {BTS.badge}
           </Badge>
           <h2
             className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
@@ -79,10 +66,10 @@ export default function BtsGallery() {
               WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
             }}
           >
-            PRODUCTION ENVIRONMENT
+            {BTS.heading}
           </h2>
           <p className="mt-4 text-xs sm:text-sm text-neutral-450 font-sans max-w-md font-semibold leading-relaxed">
-            Take a look at the equipment, set setups, and high-fidelity monitoring that drives our commercial cinema workflows.
+            {BTS.description}
           </p>
         </div>
 

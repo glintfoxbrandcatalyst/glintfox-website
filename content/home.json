@@ -1,0 +1,221 @@
+{
+  "page": "Home",
+  "route": "/",
+  "metadata": {
+    "title": "GlintFox | Digital Marketing Agency in Karachi, Pakistan",
+    "description": "GlintFox is one team for SEO, paid ads, web, branding and cinematic video in Karachi. Get a free growth audit and see where to start."
+  },
+  "sections": {
+    "hero": {
+      "badge": {
+        "logo": "/logo.png",
+        "text": "Karachi, Pakistan · 3D Brand Motion & Growth"
+      },
+      "headline": {
+        "line1": "Catalyze",
+        "highlight": "the future."
+      },
+      "description": "We fuse 3D brand motion, cinematic storytelling, bespoke digital experiences, and aggressive growth strategy to propel ambitious brands.",
+      "ctas": [
+        {
+          "label": "Get Your Free Audit",
+          "action": "scrollTo:#contact-form",
+          "variant": "primary"
+        },
+        {
+          "label": "Explore Services",
+          "href": "#services",
+          "variant": "secondary"
+        }
+      ],
+      "metrics": [
+        {
+          "value": "9,600+",
+          "label": "Real-Time WebGL Particles"
+        },
+        {
+          "value": "7 Core",
+          "label": "Motion & Growth Disciplines"
+        },
+        {
+          "value": "60 FPS",
+          "label": "Scroll-Driven Morphing"
+        }
+      ],
+      "scrollPrompt": "Scroll to Morph"
+    },
+    "servicesStack": {
+      "eyebrow": "Services",
+      "heading": "Everything you need to grow your brand",
+      "services": [
+        {
+          "id": "marketing",
+          "title": "Marketing",
+          "href": "/services/social-media",
+          "tags": ["Social Growth", "Paid Ads", "Content Systems", "Analytics"],
+          "accentColor": "#D70145"
+        },
+        {
+          "id": "web-development",
+          "title": "Web Development",
+          "href": "/services/web-development",
+          "tags": ["Landing Pages", "Animated Sites", "Custom Sites", "SEO"],
+          "accentColor": "#3A82A4"
+        },
+        {
+          "id": "brand-identity",
+          "title": "Brand Identity",
+          "href": "/services/brand-design",
+          "tags": ["Visual Systems", "Typography", "Packaging", "Brand Books"],
+          "accentColor": "#8b3a8f"
+        },
+        {
+          "id": "cgi-creation",
+          "title": "CGI Creation",
+          "href": "/services/cgi-animation",
+          "tags": ["3D Product Films", "FOOH Campaigns", "Motion Worlds", "VFX"],
+          "accentColor": "#3344ff"
+        },
+        {
+          "id": "cinematography",
+          "title": "Cinematography",
+          "href": "/services/cinematography",
+          "tags": ["Brand Films", "Studio Shoots", "Color Grading", "Direction"],
+          "accentColor": "#AB3200"
+        },
+        {
+          "id": "pr-management",
+          "title": "PR Management and Media Relations",
+          "href": "/services/pr-management",
+          "tags": ["Press Placement", "Founder Narrative", "Media Relations", "Authority"],
+          "accentColor": "#EDA100"
+        },
+        {
+          "id": "dvc-marketing",
+          "title": "DVC Marketing",
+          "href": "/services/dvc-marketing",
+          "tags": ["DVC Commercials", "Performance Ads", "Hook Strategy", "ROAS"],
+          "accentColor": "#D70145"
+        }
+      ]
+    },
+    "brandLogos": {
+      "eyebrow": "Trusted partner ecosystem",
+      "heading": "Brands we've scaled",
+      "logos": [
+        { "name": "Borage", "asset": "/brands-logos/borage.png" },
+        { "name": "Built Perception", "asset": "/brands-logos/built-perception.png" },
+        { "name": "Clover", "asset": "/brands-logos/clover.png" },
+        { "name": "Contradiction", "asset": "/brands-logos/contradiction.png" },
+        { "name": "Dear Croissant", "asset": "/brands-logos/dear-croissant.png" },
+        { "name": "Defirio", "asset": "/brands-logos/defirio.png" },
+        { "name": "Eclat de Nova", "asset": "/brands-logos/eclat-de-nova.png" },
+        { "name": "Elara", "asset": "/brands-logos/elara.png" },
+        { "name": "Fossil", "asset": "/brands-logos/fossil.png" },
+        { "name": "Ghazi Security", "asset": "/brands-logos/ghazi-security.png" },
+        { "name": "Imanergy", "asset": "/brands-logos/imanergy.png" },
+        { "name": "Klay", "asset": "/brands-logos/klay.png" },
+        { "name": "Ktore", "asset": "/brands-logos/ktore.png" },
+        { "name": "Lyte", "asset": "/brands-logos/lyte.png" },
+        { "name": "Marcopolo Events", "asset": "/brands-logos/marcopolo-events.png" },
+        { "name": "Marcopolo", "asset": "/brands-logos/marcopolo.png" },
+        { "name": "Mindspace Resilience", "asset": "/brands-logos/mindspace-resilience.png" },
+        { "name": "Mizaaj", "asset": "/brands-logos/mizaaj.png" },
+        { "name": "Nova Color", "asset": "/brands-logos/nova-color.png" },
+        { "name": "Perceptions", "asset": "/brands-logos/perceptions.png" },
+        { "name": "Poet", "asset": "/brands-logos/poet.png" },
+        { "name": "Prime Proper", "asset": "/brands-logos/prime-proper.png" },
+        { "name": "Ranyal", "asset": "/brands-logos/ranyal.png" },
+        { "name": "Real Spice", "asset": "/brands-logos/realspice.png" },
+        { "name": "RT Royale", "asset": "/brands-logos/rt.png" },
+        { "name": "Seasons", "asset": "/brands-logos/seasons.png" },
+        { "name": "The Silo", "asset": "/brands-logos/silo.png" },
+        { "name": "Suriya", "asset": "/brands-logos/suriya.png" },
+        { "name": "The Mansion", "asset": "/brands-logos/the-mansion.png" },
+        { "name": "Vescaro", "asset": "/brands-logos/vescaro.png" },
+        { "name": "Yamata", "asset": "/brands-logos/yamata.png" },
+        { "name": "Z and S", "asset": "/brands-logos/z-and-s.png" }
+      ]
+    },
+    "testimonials": {
+      "eyebrow": "Client voices",
+      "heading": {
+        "prefix": "Trusted by",
+        "highlight": "ambitious founders."
+      },
+      "description": "Leaders across hospitality, fine dining, luxury interiors, audio hardware, and SaaS rely on GLINTFOX to turn brand motion into measurable momentum.",
+      "items": [
+        {
+          "quote": "Glintfox completely restructured our paid ads. Our customer acquisition cost dropped by 42% in just two months while ROAS jumped to 5.4x.",
+          "name": "Marcus Vance",
+          "role": "CEO, Luma Audio"
+        },
+        {
+          "quote": "Their SEO architecture is incredible. We ranked in the top 3 spots for our primary high-intent keywords within four months. High-quality organic leads skyrocketed.",
+          "name": "Sarah Jenkins",
+          "role": "VP Marketing, Synergy Analytics"
+        },
+        {
+          "quote": "The visual rebranding and conversion optimization of our website was flawless. It felt editorial, loaded instantly, and increased conversion rates by 35%.",
+          "name": "Elena Rostova",
+          "role": "Founder, Glow Journal"
+        },
+        {
+          "quote": "Extremely professional, agile, and results-oriented. They didn't dump useless marketing reports on us; they built tools that directly grew our top-line revenue.",
+          "name": "David Chen",
+          "role": "Operations Director, Vertex Co."
+        }
+      ]
+    },
+    "contactForm": {
+      "eyebrow": "Start a conversation",
+      "heading": {
+        "prefix": "Ready to become",
+        "highlight": "impossible to ignore?"
+      },
+      "description": "Tell us what you are building. Our team will follow up to discuss the right creative and growth strategy for your brand.",
+      "contactDetails": {
+        "phone": {
+          "label": "Direct line",
+          "value": "+92 331 8999256",
+          "href": "tel:+923318999256"
+        },
+        "studio": {
+          "label": "Karachi studio",
+          "value": "Z Signature By Z house, DHA Phase 6, Karachi, Pakistan"
+        },
+        "email": "info@glintfoxbrandcatalyst.com"
+      },
+      "form": {
+        "eyebrow": "Growth diagnostic",
+        "heading": "Get your free audit",
+        "fields": [
+          { "name": "name", "label": "Full name *", "type": "text", "placeholder": "Your name", "required": true },
+          { "name": "email", "label": "Work email *", "type": "email", "placeholder": "you@brand.com", "required": true },
+          { "name": "brand", "label": "Brand / website", "type": "text", "placeholder": "Your brand", "required": false },
+          {
+            "name": "interest",
+            "label": "Primary interest",
+            "type": "select",
+            "options": [
+              "SEO Architecture",
+              "High-ROAS Paid Ads",
+              "Social & Branding",
+              "Full Digital Scaling"
+            ]
+          },
+          {
+            "name": "message",
+            "label": "What are you launching or scaling?",
+            "type": "textarea",
+            "placeholder": "Share your goals, timeline, or current challenge...",
+            "required": false
+          }
+        ],
+        "helperNote": "Your inquiry opens in your email app.",
+        "submittedNote": "Your email app should open with your inquiry ready to send.",
+        "submitLabel": "Send inquiry"
+      }
+    }
+  }
+}

@@ -5,77 +5,36 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUpRight, ArrowDown, Plus, Minus } from "lucide-react"
+import ourStoryContent from "@/content/our-story.json"
 
 const GRAIN_TEXTURE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
-const METRICS = [
-  { value: "200+", label: "Brands Partnered", accent: "#EDA100" },
-  { value: "5x", label: "Average ROAS", accent: "#3A82A4" },
-  { value: "8+", label: "Years of Craft", accent: "#D70145" },
-  { value: "98%", label: "Client Retention", accent: "#EDA100" },
-]
+const { hero: HERO, origin: ORIGIN, studioEthos: ETHOS, leadership: LEADERSHIP, cta: CTA } =
+  ourStoryContent.sections
 
-const PRINCIPLES = [
-  {
-    index: "01",
-    title: "Data-Led Creative",
-    tag: "Strategy",
-    summary: "Every creative decision starts with numbers we can show you—never guesswork.",
-    detail:
-      "Before a single frame is shot or a pixel is placed, we audit your funnel, market positioning, and acquisition economics so creative output compounds measurable revenue.",
-    glow: "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.22) 0%, transparent 72%)",
-  },
-  {
-    index: "02",
-    title: "Zero Hand-Offs",
-    tag: "Velocity",
-    summary: "One unified team from first strategy call to final cut and live launch.",
-    detail:
-      "Creative direction and growth engineering sit at the same table. No account-manager telephone game, no diluted briefs, and no waiting weeks between departments.",
-    glow: "radial-gradient(60% 100% at 0% 50%, rgba(58, 130, 164, 0.24) 0%, transparent 72%)",
-  },
-  {
-    index: "03",
-    title: "Anti-Template Craft",
-    tag: "Identity",
-    summary: "Cinematic work built to feel unmistakably like your brand—and convert.",
-    detail:
-      "Templates blend in and get scrolled past. We fuse 3D motion, cinema-grade production, and bespoke web systems into category-defining brand presence.",
-    glow: "radial-gradient(60% 100% at 0% 50%, rgba(215, 1, 69, 0.22) 0%, transparent 72%)",
-  },
-  {
-    index: "04",
-    title: "Radical Transparency",
-    tag: "Trust",
-    summary: "Real figures, plain language, and accountability tied to actual business growth.",
-    detail:
-      "No vanity decks or bloated impressions. You get live performance clarity and straight answers on what is working, what we are cutting, and what scales next.",
-    glow: "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.2) 0%, rgba(58, 130, 164, 0.14) 45%, transparent 75%)",
-  },
-]
+const PRINCIPLE_GLOWS: Record<string, string> = {
+  "01": "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.22) 0%, transparent 72%)",
+  "02": "radial-gradient(60% 100% at 0% 50%, rgba(58, 130, 164, 0.24) 0%, transparent 72%)",
+  "03": "radial-gradient(60% 100% at 0% 50%, rgba(215, 1, 69, 0.22) 0%, transparent 72%)",
+  "04": "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.2) 0%, rgba(58, 130, 164, 0.14) 45%, transparent 75%)",
+}
 
-const FOUNDERS = [
-  {
-    index: "01",
-    name: "Bilal",
-    role: "Founder & Growth Architect",
-    image: "/bilal-potrait.jpeg",
-    bio: "Engineers the data-driven acquisition and performance systems that turn bold creative into predictable, compounding revenue.",
-    focus: ["Performance Systems", "Paid Acquisition", "Growth Strategy"],
-    accent: "#3A82A4",
-    glow: "radial-gradient(70% 80% at 10% 90%, rgba(58, 130, 164, 0.28) 0%, transparent 70%)",
-  },
-  {
-    index: "02",
-    name: "Munazza",
-    role: "Founder & Creative Director",
-    image: "/munazza-potrait.jpeg",
-    bio: "Directs the visual language, cinematic storytelling, and conversion-focused brand worlds that make GlintFox clients impossible to ignore.",
-    focus: ["Art Direction", "Brand Systems", "Cinematic Production"],
-    accent: "#EDA100",
-    glow: "radial-gradient(70% 80% at 90% 90%, rgba(237, 161, 0, 0.26) 0%, transparent 70%)",
-  },
-]
+const FOUNDER_GLOWS: Record<string, string> = {
+  "01": "radial-gradient(70% 80% at 10% 90%, rgba(58, 130, 164, 0.28) 0%, transparent 70%)",
+  "02": "radial-gradient(70% 80% at 90% 90%, rgba(237, 161, 0, 0.26) 0%, transparent 70%)",
+}
+
+const METRICS = ORIGIN.metrics
+
+const PRINCIPLES = ETHOS.principles.map((item) => ({
+  ...item,
+  glow: PRINCIPLE_GLOWS[item.index] ?? PRINCIPLE_GLOWS["01"],
+}))
+
+const FOUNDERS = LEADERSHIP.founders.map((founder) => ({
+  ...founder,
+  glow: FOUNDER_GLOWS[founder.index] ?? FOUNDER_GLOWS["01"],
+}))
 
 function KarachiClock() {
   const [time, setTime] = useState<string>("")
@@ -154,8 +113,8 @@ export default function OurStoryExperience() {
           {/* Full-width edge-to-edge banner image */}
           <div className="absolute inset-0 z-0">
             <Image
-              src="/our-story-header-image .png"
-              alt="GlintFox collective silhouettes"
+              src={HERO.bannerImage.src}
+              alt={HERO.bannerImage.alt}
               fill
               priority
               sizes="100vw"
@@ -196,10 +155,10 @@ export default function OurStoryExperience() {
             >
               <span className="inline-flex items-center gap-2 text-[#EDA100]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#EDA100] animate-pulse" />
-                00 / Our Story
+                {HERO.metadataBar.index}
               </span>
               <span className="text-white/25">|</span>
-              <span>Karachi, PK</span>
+              <span>{HERO.metadataBar.location}</span>
               <span className="text-white/25">|</span>
               <KarachiClock />
             </motion.div>
@@ -226,24 +185,23 @@ export default function OurStoryExperience() {
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
                 <div className="lg:col-span-8">
                   <h1 className="font-display text-[clamp(2.5rem,6.2vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] text-white">
-                    One Team. <br />
+                    {HERO.headline.line1} <br />
                     <span className="bg-gradient-to-r from-white via-[#EDA100] to-[#3A82A4] bg-clip-text text-transparent">
-                      Built to Catalyze.
+                      {HERO.headline.highlight}
                     </span>
                   </h1>
                 </div>
 
                 <div className="lg:col-span-4 flex flex-col justify-between gap-5 lg:border-l lg:border-white/[0.1] lg:pl-8">
                   <p className="font-sans text-sm sm:text-base leading-relaxed text-white/75 tracking-normal">
-                    An independent creative &amp; growth studio in Karachi. We pair cinema-grade
-                    brand worlds with ruthless performance architecture—under one roof.
+                    {HERO.description}
                   </p>
 
                   <a
-                    href="#origin"
+                    href={HERO.scrollLink.href}
                     className="group inline-flex items-center justify-between border-t border-white/[0.1] pt-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/65 hover:text-white transition-colors"
                   >
-                    <span>Read the Manifesto</span>
+                    <span>{HERO.scrollLink.label}</span>
                     <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#EDA100] transition-transform duration-300 group-hover:translate-y-0.5">
                       <ArrowDown className="h-3.5 w-3.5" />
                     </span>
@@ -262,10 +220,10 @@ export default function OurStoryExperience() {
             {/* Section Index Header */}
             <div className="flex items-center justify-between border-b border-white/[0.1] pb-4 mb-10 sm:mb-14">
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100]">
-                01 / The Origin
+                {ORIGIN.index}
               </span>
               <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-                Why We Built GlintFox
+                {ORIGIN.subtitle}
               </span>
             </div>
 
@@ -279,7 +237,7 @@ export default function OurStoryExperience() {
                 className="lg:col-span-5"
               >
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold uppercase leading-[1.02] tracking-[-0.02em] text-white">
-                  Tired of cookie-cutter agencies &amp; vanity metrics.
+                  {ORIGIN.heading}
                 </h2>
                 <div className="mt-6 h-px w-20 bg-gradient-to-r from-[#EDA100] to-transparent" />
               </motion.div>
@@ -294,16 +252,11 @@ export default function OurStoryExperience() {
               >
                 <NoiseLayer opacity={0.26} />
                 <div className="relative z-10 space-y-5 font-sans text-base sm:text-lg leading-relaxed text-white/78">
-                  <p>
-                    Too many agencies hand you a recycled template and a report full of numbers
-                    that never touch your bottom line. We wanted something sharper: cinematic
-                    creative that feels unmistakably yours, backed by data you can verify.
-                  </p>
-                  <p className="text-white/65">
-                    We couldn&apos;t find that in one place—so we built it. Munazza leads the
-                    creative. Bilal leads the growth. Zero hand-offs means your idea hits the
-                    screen exactly as pitched, engineered from frame one to bring in real customers.
-                  </p>
+                  {ORIGIN.paragraphs.map((paragraph, pIdx) => (
+                    <p key={pIdx} className={pIdx > 0 ? "text-white/65" : undefined}>
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </motion.div>
             </div>
@@ -352,14 +305,14 @@ export default function OurStoryExperience() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.1] pb-5 mb-8">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#3A82A4] block mb-2">
-                  02 / Studio Ethos
+                  {ETHOS.index}
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-none text-white">
-                  How We Operate
+                  {ETHOS.heading}
                 </h2>
               </div>
               <p className="font-sans text-sm sm:text-base text-white/55 max-w-sm">
-                Four non-negotiable rules that govern every brand system, film, and campaign we ship.
+                {ETHOS.description}
               </p>
             </div>
 
@@ -459,14 +412,14 @@ export default function OurStoryExperience() {
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.1] pb-5 mb-10">
               <div>
                 <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-2">
-                  03 / Leadership
+                  {LEADERSHIP.index}
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-none text-white">
-                  The Architects
+                  {LEADERSHIP.heading}
                 </h2>
               </div>
               <p className="font-sans text-sm sm:text-base text-white/55 max-w-sm">
-                Two disciplines, one table—merging art direction with conversion architecture.
+                {LEADERSHIP.description}
               </p>
             </div>
 
@@ -568,36 +521,38 @@ export default function OurStoryExperience() {
               <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
                 <div className="lg:col-span-8">
                   <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-4">
-                    04 / Start a Project
+                    {CTA.index}
                   </span>
                   <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-white">
-                    One Discipline or <br />
+                    {CTA.headline.line1} <br />
                     <span className="bg-gradient-to-r from-white via-[#EDA100] to-[#3A82A4] bg-clip-text text-transparent">
-                      The Full Engine.
+                      {CTA.headline.highlight}
                     </span>
                   </h2>
                   <p className="mt-5 font-sans text-base sm:text-lg text-white/72 max-w-xl leading-relaxed">
-                    Tell us about your brand and where you want to take it. We&apos;ll send back a
-                    free growth audit with clear, actionable next steps.
+                    {CTA.description}
                   </p>
                 </div>
 
                 <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 lg:items-end">
-                  <Link
-                    href="/contact"
-                    className="group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_0_32px_rgba(255,107,26,0.35)] transition-transform duration-300 hover:scale-[1.02]"
-                  >
-                    <span>Book Your Free Audit</span>
-                    <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
-
-                  <Link
-                    href="/services"
-                    className="group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full border border-white/20 bg-white/[0.05] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/[0.1]"
-                  >
-                    <span>Explore Capabilities</span>
-                    <ArrowUpRight className="h-4 w-4 text-[#3A82A4] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </Link>
+                  {CTA.actions.map((action) => (
+                    <Link
+                      key={action.href}
+                      href={action.href}
+                      className={
+                        action.variant === "primary"
+                          ? "group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_0_32px_rgba(255,107,26,0.35)] transition-transform duration-300 hover:scale-[1.02]"
+                          : "group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full border border-white/20 bg-white/[0.05] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/[0.1]"
+                      }
+                    >
+                      <span>{action.label}</span>
+                      <ArrowUpRight
+                        className={`h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                          action.variant === "secondary" ? "text-[#3A82A4]" : ""
+                        }`}
+                      />
+                    </Link>
+                  ))}
                 </div>
               </div>
             </motion.div>

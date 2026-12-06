@@ -11,6 +11,9 @@ import {
   type MotionValue,
 } from "framer-motion"
 import ServiceGlassArt, { type ServiceArtVariant } from "./ServiceGlassArt"
+import homeContent from "@/content/home.json"
+
+const SERVICES_SECTION = homeContent.sections.servicesStack
 
 interface ServiceCardItem {
   id: string
@@ -25,14 +28,12 @@ interface ServiceCardItem {
 
 const GRAIN_TEXTURE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
-const SERVICES: ServiceCardItem[] = [
-  {
-    id: "marketing",
-    title: "Marketing",
-    href: "/services/social-media",
-    tags: ["Social Growth", "Paid Ads", "Content Systems", "Analytics"],
+const SERVICE_VISUALS: Record<
+  string,
+  { art: ServiceArtVariant; secondaryColor: string; glowBackground: string }
+> = {
+  marketing: {
     art: "rocket",
-    accentColor: "#D70145",
     secondaryColor: "#7a0027",
     glowBackground: [
       "radial-gradient(56% 90% at 2% 80%, rgba(215, 1, 69, 0.96) 0%, rgba(215, 1, 69, 0.68) 32%, rgba(122, 0, 39, 0.34) 60%, transparent 84%)",
@@ -40,13 +41,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(56% 62% at 38% 96%, rgba(215, 1, 69, 0.44) 0%, transparent 74%)",
     ].join(", "),
   },
-  {
-    id: "web-development",
-    title: "Web Development",
-    href: "/services/web-development",
-    tags: ["Landing Pages", "Animated Sites", "Custom Sites", "SEO"],
+  "web-development": {
     art: "globe",
-    accentColor: "#3A82A4",
     secondaryColor: "#1d4b63",
     glowBackground: [
       "radial-gradient(56% 90% at 2% 82%, rgba(58, 130, 164, 0.96) 0%, rgba(58, 130, 164, 0.7) 32%, rgba(29, 75, 99, 0.36) 60%, transparent 84%)",
@@ -54,13 +50,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(56% 62% at 38% 96%, rgba(58, 130, 164, 0.46) 0%, transparent 74%)",
     ].join(", "),
   },
-  {
-    id: "brand-identity",
-    title: "Brand Identity",
-    href: "/services/brand-design",
-    tags: ["Visual Systems", "Typography", "Packaging", "Brand Books"],
+  "brand-identity": {
     art: "magnifier",
-    accentColor: "#8b3a8f",
     secondaryColor: "#461248",
     glowBackground: [
       "radial-gradient(58% 92% at 2% 80%, rgba(139, 58, 143, 0.88) 0%, rgba(70, 18, 72, 0.88) 34%, rgba(70, 18, 72, 0.46) 62%, transparent 86%)",
@@ -68,13 +59,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(58% 64% at 38% 96%, rgba(70, 18, 72, 0.62) 0%, transparent 76%)",
     ].join(", "),
   },
-  {
-    id: "cgi-creation",
-    title: "CGI Creation",
-    href: "/services/cgi-animation",
-    tags: ["3D Product Films", "FOOH Campaigns", "Motion Worlds", "VFX"],
+  "cgi-creation": {
     art: "cube",
-    accentColor: "#3344ff",
     secondaryColor: "#00015F",
     glowBackground: [
       "radial-gradient(58% 92% at 2% 82%, rgba(51, 68, 255, 0.78) 0%, rgba(0, 1, 95, 0.94) 36%, rgba(0, 1, 95, 0.52) 64%, transparent 86%)",
@@ -82,13 +68,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(58% 64% at 38% 96%, rgba(0, 1, 95, 0.72) 0%, transparent 76%)",
     ].join(", "),
   },
-  {
-    id: "cinematography",
-    title: "Cinematography",
-    href: "/services/cinematography",
-    tags: ["Brand Films", "Studio Shoots", "Color Grading", "Direction"],
+  cinematography: {
     art: "lens",
-    accentColor: "#AB3200",
     secondaryColor: "#5e1b00",
     glowBackground: [
       "radial-gradient(56% 90% at 2% 84%, rgba(224, 86, 26, 0.92) 0%, rgba(171, 50, 0, 0.86) 32%, rgba(94, 27, 0, 0.42) 60%, transparent 84%)",
@@ -96,13 +77,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(56% 62% at 38% 96%, rgba(171, 50, 0, 0.52) 0%, transparent 74%)",
     ].join(", "),
   },
-  {
-    id: "pr-management",
-    title: "PR Management and Media Relations",
-    href: "/services/pr-management",
-    tags: ["Press Placement", "Founder Narrative", "Media Relations", "Authority"],
+  "pr-management": {
     art: "loudspeaker",
-    accentColor: "#EDA100",
     secondaryColor: "#9c6800",
     glowBackground: [
       "radial-gradient(54% 88% at 0% 86%, rgba(255, 212, 92, 0.94) 0%, rgba(237, 161, 0, 0.88) 30%, rgba(156, 104, 0, 0.42) 58%, transparent 84%)",
@@ -110,13 +86,8 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(56% 62% at 40% 96%, rgba(237, 161, 0, 0.48) 0%, transparent 74%)",
     ].join(", "),
   },
-  {
-    id: "dvc-marketing",
-    title: "DVC Marketing",
-    href: "/services/dvc-marketing",
-    tags: ["DVC Commercials", "Performance Ads", "Hook Strategy", "ROAS"],
+  "dvc-marketing": {
     art: "play",
-    accentColor: "#D70145",
     secondaryColor: "#85002b",
     glowBackground: [
       "radial-gradient(56% 90% at 2% 84%, rgba(255, 72, 128, 0.88) 0%, rgba(215, 1, 69, 0.84) 30%, rgba(133, 0, 43, 0.4) 58%, transparent 84%)",
@@ -124,7 +95,12 @@ const SERVICES: ServiceCardItem[] = [
       "radial-gradient(56% 62% at 38% 96%, rgba(215, 1, 69, 0.46) 0%, transparent 74%)",
     ].join(", "),
   },
-]
+}
+
+const SERVICES: ServiceCardItem[] = SERVICES_SECTION.services.map((service) => ({
+  ...service,
+  ...(SERVICE_VISUALS[service.id] ?? SERVICE_VISUALS.marketing),
+}))
 
 interface ServiceStackCardProps {
   service: ServiceCardItem
@@ -341,13 +317,13 @@ export default function AgencyServicesStack() {
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10">
         <div className="mb-12 flex flex-col items-center text-center sm:mb-16">
           <p className="mb-3 font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#04b4f4]">
-            Services
+            {SERVICES_SECTION.eyebrow}
           </p>
           <h2
             id="services-heading"
             className="max-w-4xl font-display text-3xl font-bold uppercase leading-[0.98] text-white sm:text-4xl md:text-5xl"
           >
-            Everything you need to grow your brand
+            {SERVICES_SECTION.heading}
           </h2>
         </div>
 

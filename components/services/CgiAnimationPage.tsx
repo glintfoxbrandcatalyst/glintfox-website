@@ -7,41 +7,35 @@ import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Cpu, Maximize, Zap, Sparkles, Layers, Box, Globe } from "lucide-react"
+import cgiContent from "@/content/services/cgi-animation.json"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const ALTERNATING_PANELS = [
-  {
-    title: "Simulated Physics & Fluid Dynamics",
-    tag: "SIMULATION",
-    desc: "Liquids in motion, objects colliding, structures falling apart. We create complex physical interactions with carefully controlled simulations, turning intricate movements into realistic, visually striking CGI.",
-    image: "",
-    video: "/cgi-2.mp4",
-    color: "from-[#00015F] to-[#2e44ff]"
-  },
-  {
-    title: "Photorealistic 3D Product Renders",
-    tag: "RENDERING",
-    desc: "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections and cinematic lighting that makes every design stand out.",
-    image: "",
-    video: "/cgi-3.mp4",
-    color: "from-[#00015F] to-[#1e3a8a]"
-  },
-  {
-    title: "Character Design & Organic Motion",
-    tag: "CHARACTER",
-    desc: "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
-    image: "",
-    video: "/cgi-4.mp4",
-    color: "from-[#00015F] to-[#4f46e5]"
-  }
+const { hero: HERO, showcasePanels: SHOWCASE, pipeline: PIPELINE, stats: STATS, cta: CTA } =
+  cgiContent.sections
+
+const PANEL_COLORS = [
+  "from-[#00015F] to-[#2e44ff]",
+  "from-[#00015F] to-[#1e3a8a]",
+  "from-[#00015F] to-[#4f46e5]",
 ]
 
-const PROCESS_STEPS = [
-  { step: "01", name: "Greybox & Layout", desc: "Low-polygon drafts detailing camera movement and timing beats." },
-  { step: "02", name: "Texturing & Lighting", desc: "Applying advanced materials, textures and HDRI lighting frameworks." },
-  { step: "03", name: "Final Compute & Compositing", desc: "Rendering multi-pass EXR files and adding cinematic post effects." }
-]
+const ALTERNATING_PANELS = SHOWCASE.items.map((item, idx) => ({
+  title: item.title,
+  tag: item.tag,
+  desc: item.description,
+  image: "",
+  video: item.video,
+  color: PANEL_COLORS[idx % PANEL_COLORS.length],
+}))
+
+const PROCESS_STEPS = PIPELINE.steps.map((s) => ({
+  step: s.step,
+  name: s.name,
+  desc: s.description,
+}))
+
+const STAT_ICONS = [Cpu, Sparkles, Layers]
 
 export default function CgiAnimationPage() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -101,18 +95,18 @@ export default function CgiAnimationPage() {
             {/* Text details */}
             <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
               <Badge variant="accent" className="mb-6 bg-[#00015F] border border-[#4d61ff]/50 text-[#a5b4fc]">
-                CGI Animation
+                {HERO.badge}
               </Badge>
 
               <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-none text-foreground">
-                Simulate <br />
+                {HERO.headline.line1} <br />
                 <span className="bg-gradient-to-r from-[#818cf8] via-[#4d61ff] to-[#00015F] bg-clip-text text-transparent">
-                  New Worlds.
+                  {HERO.headline.highlight}
                 </span>
               </h1>
 
               <p className="mt-6 text-base md:text-lg text-foreground-secondary leading-relaxed font-sans max-w-xl font-medium">
-                High-end 3D motion design, fluid simulations and visual effects built for digital platforms. We transform abstract technical concepts into photorealistic sensory experiences.
+                {HERO.description}
               </p>
 
               <div className="mt-8 flex items-center gap-4">
@@ -121,7 +115,7 @@ export default function CgiAnimationPage() {
                   className="bg-[#00015F] hover:bg-[#1a2299] text-white border border-[#4d61ff]/50"
                   onClick={() => document.getElementById("panels-showcase")?.scrollIntoView({ behavior: "smooth" })}
                 >
-                  View Showcase
+                  {HERO.cta.label}
                 </Button>
               </div>
             </div>
@@ -142,13 +136,13 @@ export default function CgiAnimationPage() {
                 className="absolute w-64 h-76 bg-surface/90 backdrop-blur-xl border border-border-strong rounded-3xl p-6 shadow-2xl z-20 left-4 top-4"
               >
                 <div className="w-full h-40 rounded-2xl overflow-hidden bg-background border border-border mb-4">
-                  <video src="/cgi-2.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                  <video src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
                   <Box className="w-3.5 h-3.5 text-[#6366f1]" />
-                  Fluid Mesh Engine
+                  {HERO.floatingCards[0]?.title}
                 </h4>
-                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">Realtime particle simulation</p>
+                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[0]?.subtitle}</p>
               </motion.div>
 
               {/* Drift Card 2 */}
@@ -166,13 +160,13 @@ export default function CgiAnimationPage() {
                 className="absolute w-56 h-64 bg-surface/90 backdrop-blur-xl border border-border-strong rounded-3xl p-5 shadow-2xl z-10 right-4 bottom-4"
               >
                 <div className="w-full h-32 rounded-xl overflow-hidden bg-background border border-border mb-4">
-                  <video src="/cgi-3.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                  <video src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
                 </div>
                 <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
                   <Cpu className="w-3.5 h-3.5 text-[#6366f1]" />
-                  Raytraced Shader
+                  {HERO.floatingCards[1]?.title}
                 </h4>
-                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">Subsurface scattering v2.4</p>
+                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[1]?.subtitle}</p>
               </motion.div>
             </div>
           </div>
@@ -243,10 +237,10 @@ export default function CgiAnimationPage() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="dark" className="mb-4 border-[#FAF9F6]/20 bg-neutral-900">
-                Pipeline
+                {PIPELINE.badge}
               </Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-                Our Render Architecture
+                {PIPELINE.heading}
               </h2>
             </div>
 
@@ -272,47 +266,27 @@ export default function CgiAnimationPage() {
         {/* Floating Bubble Stats */}
         <section className="relative w-full py-20 bg-background-elevated border-t border-border px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
-                <Cpu className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-anton text-3xl font-black tracking-tight text-foreground">
-                  24,000+
-                </h4>
-                <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans">
-                  Total Compute Hours
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-anton text-3xl font-black tracking-tight text-foreground">
-                  4K UHD
-                </h4>
-                <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans">
-                  Standard Resolution Output
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform">
-              <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
-                <Layers className="w-6 h-6" />
-              </div>
-              <div>
-                <h4 className="font-anton text-3xl font-black tracking-tight text-foreground">
-                  150+
-                </h4>
-                <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans">
-                  Completed Render Cuts
-                </p>
-              </div>
-            </div>
+            {STATS.items.map((stat, idx) => {
+              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+              return (
+                <div
+                  key={stat.label}
+                  className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform"
+                >
+                  <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
+                    <IconComp className="w-6 h-6" />
+                  </div>
+                  <div>
+                    <h4 className="font-anton text-3xl font-black tracking-tight text-foreground">
+                      {stat.value}
+                    </h4>
+                    <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans">
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </section>
 
@@ -323,18 +297,18 @@ export default function CgiAnimationPage() {
 
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-tight">
-              Ready to animate your vision?
+              {CTA.heading}
             </h2>
             <p className="mt-6 text-base md:text-lg text-neutral-400 font-sans max-w-xl font-semibold leading-relaxed">
-              Don&apos;t limit your branding to physical constraints. Create surreal CGI sequences that differentiate your brand immediately.
+              {CTA.description}
             </p>
             <div className="mt-10">
               <Button
                 variant="secondary"
                 className="bg-[#00015F] text-white border-[#4d61ff]/60 hover:bg-[#1a2299] hover:text-white"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = CTA.button.href)}
               >
-                Launch Animation Brief <Zap className="w-4 h-4 text-[#818cf8]" />
+                {CTA.button.label} <Zap className="w-4 h-4 text-[#818cf8]" />
               </Button>
             </div>
           </div>

@@ -1,64 +1,20 @@
 import Image from "next/image"
+import homeContent from "@/content/home.json"
 
-const logos = [
-  "borage.png",
-  "built-perception.png",
-  "clover.png",
-  "contradiction.png",
-  "dear-croissant.png",
-  "defirio.png",
-  "eclat-de-nova.png",
-  "elara.png",
-  "fossil.png",
-  "ghazi-security.png",
-  "imanergy.png",
-  "klay.png",
-  "ktore.png",
-  "lyte.png",
-  "marcopolo-events.png",
-  "marcopolo.png",
-  "mindspace-resilience.png",
-  "mizaaj.png",
-  "nova-color.png",
-  "perceptions.png",
-  "poet.png",
-  "prime-proper.png",
-  "ranyal.png",
-  "realspice.png",
-  "rt.png",
-  "seasons.png",
-  "silo.png",
-  "suriya.png",
-  "the-mansion.png",
-  "vescaro.png",
-  "yamata.png",
-  "z-and-s.png",
-]
+const BRAND_LOGOS_SECTION = homeContent.sections.brandLogos
 
 const badgeLogos = new Set([
-  "mindspace-resilience.png",
-  "ranyal.png",
+  "/brands-logos/mindspace-resilience.png",
+  "/brands-logos/ranyal.png",
 ])
 
 const invertedDarkTextLogos = new Set([
-  "contradiction.png",
+  "/brands-logos/contradiction.png",
 ])
 
-const portfolioLogoAssets: Record<string, string> = {
-  "dear-croissant": "dear-croissant.png",
-  "real-spice": "realspice.png",
-  "built-perceptions": "built-perception.png",
-  contradictions: "contradiction.png",
-  "suriya-catering": "suriya.png",
-  "rt-royale": "rt.png",
-  ktore: "ktore.png",
-  "the-silo": "silo.png",
-  "perceptions-lifestyle": "perceptions.png",
-}
-
-function LogoItem({ logo }: { logo: string }) {
-  const isBadgeLogo = badgeLogos.has(logo)
-  const isInvertedDarkText = invertedDarkTextLogos.has(logo)
+function LogoItem({ logo }: { logo: { name: string; asset: string } }) {
+  const isBadgeLogo = badgeLogos.has(logo.asset)
+  const isInvertedDarkText = invertedDarkTextLogos.has(logo.asset)
 
   const filterClass = isInvertedDarkText
     ? "grayscale invert contrast-125 opacity-80 hover:opacity-100"
@@ -69,8 +25,8 @@ function LogoItem({ logo }: { logo: string }) {
   return (
     <div className="relative flex h-20 w-32 shrink-0 items-center justify-center px-3 sm:h-24 sm:w-40">
       <Image
-        src={`/brands-logos/${logo}`}
-        alt={logo.replace(".png", "").replace(/-/g, " ")}
+        src={logo.asset}
+        alt={logo.name}
         width={160}
         height={96}
         className={`max-h-16 w-full object-contain transition-opacity duration-300 ${filterClass}`}
@@ -81,6 +37,7 @@ function LogoItem({ logo }: { logo: string }) {
 }
 
 export default function AgencyBrandLogos() {
+  const logos = BRAND_LOGOS_SECTION.logos
   const firstRow = logos.filter((_, index) => index % 2 === 0)
   const secondRow = logos.filter((_, index) => index % 2 !== 0)
 
@@ -88,10 +45,10 @@ export default function AgencyBrandLogos() {
     <section id="brands" className="relative overflow-hidden border-y border-white/10 py-20 sm:py-24">
       <div className="mx-auto mb-10 max-w-7xl px-5 text-center sm:px-8 lg:px-12">
         <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#00B4FF]">
-          Trusted partner ecosystem
+          {BRAND_LOGOS_SECTION.eyebrow}
         </p>
         <h2 className="mt-3 font-display text-3xl font-bold uppercase text-white sm:text-4xl">
-          Brands we&apos;ve scaled
+          {BRAND_LOGOS_SECTION.heading}
         </h2>
       </div>
 
@@ -109,8 +66,6 @@ export default function AgencyBrandLogos() {
           ))}
         </div>
       </div>
-
-    
     </section>
   )
 }

@@ -5,6 +5,9 @@ import { usePathname } from "next/navigation"
 import { Separator } from "@/components/ui/separator"
 import { ArrowUp } from "lucide-react"
 import Image from "next/image"
+import layoutContent from "@/content/layout.json"
+
+const FOOTER_CONTENT = layoutContent.sections.footer
 
 const FOOTER_NOISE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -20,10 +23,15 @@ const InstagramIcon = (props: React.SVGProps<SVGSVGElement>) => (
   </svg>
 )
 
-const SOCIAL_LINKS = [
-  { name: "LinkedIn", url: "https://www.linkedin.com/company/glintfox-brand-catalyst/", icon: LinkedinIcon },
-  { name: "Instagram", url: "https://www.instagram.com/glint.fox", icon: InstagramIcon },
-]
+const SOCIAL_ICONS: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+  LinkedIn: LinkedinIcon,
+  Instagram: InstagramIcon,
+}
+
+const SOCIAL_LINKS = FOOTER_CONTENT.brand.socialLinks.map((link) => ({
+  ...link,
+  icon: SOCIAL_ICONS[link.name] || LinkedinIcon,
+}))
 
 export function Footer() {
   const pathname = usePathname()
@@ -99,16 +107,15 @@ export function Footer() {
             <div className="flex flex-col items-start">
               <Link href="/" className="inline-block" onClick={(e) => handleScrollTo(e, "/")}>
                 <Image
-                  src="/logo.png"
-                  alt="GlintFox Logo"
+                  src={FOOTER_CONTENT.brand.logo.src}
+                  alt={FOOTER_CONTENT.brand.logo.alt}
                   width={150}
                   height={50}
                   className="h-auto object-contain"
                 />
               </Link>
               <p className="mt-4 max-w-sm font-sans text-base leading-relaxed text-white/70">
-                A high-fidelity growth engineering and digital marketing studio. We partner with
-                fast-growing brands to dominate modern search engines and paid channels.
+                {FOOTER_CONTENT.brand.description}
               </p>
             </div>
 
@@ -132,86 +139,46 @@ export function Footer() {
           {/* Column 2: Navigation Links */}
           <div className="col-span-1 md:col-span-3">
             <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
-              Navigation
+              {FOOTER_CONTENT.navigation.heading}
             </h4>
             <ul className="flex flex-col gap-4">
-              <li>
-                <Link
-                  href="/"
-                  onClick={(e) => handleScrollTo(e, "/")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
-                >
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/our-story"
-                  onClick={(e) => handleScrollTo(e, "/our-story")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
-                >
-                  Our Story
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/services"
-                  onClick={(e) => handleScrollTo(e, "/services")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
-                >
-                  Services
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/contact"
-                  onClick={(e) => handleScrollTo(e, "/contact")}
-                  className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
-                >
-                  Contact
-                </Link>
-              </li>
+              {FOOTER_CONTENT.navigation.links.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={(e) => handleScrollTo(e, item.href)}
+                    className="inline-block text-sm font-bold text-white/80 transition-all hover:translate-x-1 hover:text-accent-hover"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           {/* Column 3: Contact details */}
           <div className="col-span-1 md:col-span-3">
             <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
-              Contact
+              {FOOTER_CONTENT.contact.heading}
             </h4>
             <ul className="flex flex-col gap-4 font-sans text-sm font-semibold text-white/80">
-              <li>
-                <span className="mb-0.5 block text-xs font-bold uppercase tracking-wider text-white/45">
-                  General Inquiries
-                </span>
-                <a
-                  href="mailto:info@glintfoxbrandcatalyst.com"
-                  className="transition-colors hover:text-accent-hover"
-                >
-                  info@glintfoxbrandcatalyst.com
-                </a>
-              </li>
-              <li>
-                <span className="mb-0.5 block text-xs font-bold uppercase tracking-wider text-white/45">
-                  Direct Line
-                </span>
-                <a
-                  href="tel:+923318999256"
-                  className="transition-colors hover:text-accent-hover"
-                >
-                  +92 331 8999256
-                </a>
-              </li>
-              <li>
-                <span className="mb-0.5 block text-xs font-bold uppercase tracking-wider text-white/45">
-                  Studio Location
-                </span>
-                <span>
-                  Z Signature By Z house, DHA Phase 6,
-                  <br />
-                  Karachi, Pakistan
-                </span>
-              </li>
+              {FOOTER_CONTENT.contact.items.map((item) => (
+                <li key={item.label}>
+                  <span className="mb-0.5 block text-xs font-bold uppercase tracking-wider text-white/45">
+                    {item.label}
+                  </span>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="transition-colors hover:text-accent-hover"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span>{item.value}</span>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
@@ -220,13 +187,13 @@ export function Footer() {
 
         {/* Bottom footer bar */}
         <div className="mt-2 flex flex-col items-center justify-between pt-8 text-xs font-bold uppercase tracking-widest text-white/50 md:flex-row">
-          <span>&copy; {new Date().getFullYear()} GLINTFOX Ltd. All rights reserved.</span>
+          <span>&copy; {new Date().getFullYear()} {FOOTER_CONTENT.bottomBar.copyright}</span>
 
           <button
             onClick={handleScrollToTop}
             className="group mt-4 flex cursor-pointer items-center gap-2 text-white/70 transition-colors hover:text-accent-hover md:mt-0"
           >
-            <span>Back to top</span>
+            <span>{FOOTER_CONTENT.bottomBar.backToTopLabel}</span>
             <ArrowUp className="h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
           </button>
         </div>
