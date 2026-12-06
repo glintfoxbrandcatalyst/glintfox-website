@@ -5,6 +5,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { ArrowUpRight, ArrowDown, Plus, Minus } from "lucide-react"
+import { GrainHeading } from "@/components/ui/GrainHeading"
 import ourStoryContent from "@/content/our-story.json"
 
 const GRAIN_TEXTURE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
@@ -211,16 +212,21 @@ export default function OurStoryExperience() {
             </motion.div>
           </div> */}
           {/* Big Hero Title at Bottom of Hero Image */}
-          <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-10 lg:pb-12 text-center">
-            <motion.h1
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: "easeOut" }}
-              className="font-display font-black uppercase text-white text-[clamp(3.75rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_12px_38px_rgba(0,0,0,0.85)] select-none"
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, ease: "easeOut" }}
+            className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-10 lg:pb-12 text-center"
+          >
+            <GrainHeading
+              as="h1"
+              gradient="linear-gradient(95deg, rgba(255,224,130,0.96) 0%, rgba(237,161,0,0.94) 30%, rgba(248,250,252,0.86) 52%, rgba(58,130,164,0.94) 76%, rgba(0,180,255,0.96) 100%)"
+              stroke="1.5px rgba(255, 255, 255, 0.28)"
+              className="font-display text-[clamp(3.75rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_14px_38px_rgba(0,0,0,0.85)] select-none"
             >
               {HERO.title}
-            </motion.h1>
-          </div>
+            </GrainHeading>
+          </motion.div>
         </section>
 
         {/* ================================================================
