@@ -13,45 +13,55 @@ const STRONG_WHITE_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 
 
 export function OurStoryHero() {
   return (
-    <section className="relative mt-14 md:mt-16 w-full aspect-[16/11] sm:aspect-[16/9] md:aspect-auto md:min-h-[76vh] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-end overflow-hidden border-b border-white/[0.1]">
-      <div className="absolute inset-0 z-0">
+    <section className="relative mt-14 md:mt-16 w-full bg-[#050507] overflow-hidden border-b border-white/[0.1]">
+      <div className="relative w-full md:h-[calc(100vh-4rem)]">
+        {/* Natural full-width widescreen image on mobile so all 6 silhouettes stay completely unclipped */}
         <Image
           src={HERO.bannerImage.src}
           alt={HERO.bannerImage.alt}
-          fill
+          width={1920}
+          height={1080}
           priority
           sizes="100vw"
-          className="object-cover object-top md:scale-[1.01]"
+          className="w-full h-auto md:h-full md:object-cover md:object-top block select-none pointer-events-none"
         />
 
+        {/* Subtle top blend right below the navbar */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-10 sm:h-16 bg-gradient-to-b from-[#050507]/70 to-transparent"
         />
-        <NoiseLayer opacity={0.34} />
-      </div>
 
-      {/* Big Hero Title at Bottom of Hero Image */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 pb-3 sm:pb-7 lg:pb-12 text-center"
-      >
-        <GrainHeading
-          as="h1"
-          gradient="linear-gradient(180deg, #ffffff 0%, #ffffff 100%)"
-          stroke="1px rgba(255, 255, 255, 0.35)"
-          className="font-display px-1 sm:px-3 text-[clamp(2.35rem,13.5vw,13rem)] leading-[0.88] tracking-[-0.03em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] select-none"
-          style={{
-            backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(180deg, #ffffff 0%, #ffffff 100%)`,
-            backgroundSize: "110px 110px, 100% 100%",
-            backgroundBlendMode: "multiply, normal",
-          }}
+        {/* Deep pure-black bottom fade into the next section */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#050507] via-black/70 to-transparent"
+        />
+
+        <NoiseLayer opacity={0.28} />
+
+        {/* Big Hero Title at Bottom of Hero Image */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75, ease: "easeOut" }}
+          className="absolute inset-x-0 bottom-0 z-10 w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 pb-3 sm:pb-7 lg:pb-12 text-center"
         >
-          {HERO.title}
-        </GrainHeading>
-      </motion.div>
+          <GrainHeading
+            as="h1"
+            gradient="linear-gradient(180deg, #ffffff 0%, #ffffff 100%)"
+            stroke="1px rgba(255, 255, 255, 0.35)"
+            className="font-display px-1 sm:px-3 text-[clamp(2.2rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] select-none"
+            style={{
+              backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(180deg, #ffffff 0%, #ffffff 100%)`,
+              backgroundSize: "110px 110px, 100% 100%",
+              backgroundBlendMode: "multiply, normal",
+            }}
+          >
+            {HERO.title}
+          </GrainHeading>
+        </motion.div>
+      </div>
     </section>
   )
 }
