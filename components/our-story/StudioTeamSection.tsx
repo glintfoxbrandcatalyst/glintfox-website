@@ -19,12 +19,8 @@ export function StudioTeamSection() {
           const accentColor = idx % 2 === 0 ? "#EDA100" : "#3A82A4"
 
           const textBlock = (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7, ease: "easeOut" }}
-              className={`relative overflow-hidden flex flex-col justify-center px-7 py-12 sm:px-12 sm:py-16 lg:px-16 xl:px-20 lg:py-16 bg-white/[0.02] backdrop-blur-xl ${
+            <div
+              className={`relative overflow-hidden flex flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.02] backdrop-blur-xl ${
                 isImageLeft
                   ? "lg:order-2 lg:border-l border-white/[0.08]"
                   : "lg:order-1 lg:border-r border-white/[0.08]"
@@ -42,7 +38,13 @@ export function StudioTeamSection() {
               />
               <NoiseLayer opacity={0.22} />
 
-              <div className="relative z-10 max-w-lg">
+              <motion.div
+                initial={{ opacity: 0, y: 26 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 max-w-lg"
+              >
                 <div className="flex items-center gap-3 mb-5">
                   <span
                     className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em]"
@@ -81,37 +83,41 @@ export function StudioTeamSection() {
                     </div>
                   </div>
                 )}
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           )
 
           const imageBlock = (
-            <motion.div
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.75, ease: "easeOut" }}
-              className={`group relative w-full h-[380px] sm:h-[460px] lg:h-[520px] overflow-hidden bg-[#050507] ${
+            <div
+              className={`group relative w-full aspect-[4/3] overflow-hidden bg-[#050507] ${
                 isImageLeft ? "lg:order-1" : "lg:order-2"
               }`}
             >
-              <Image
-                src={member.image}
-                alt={member.name}
-                fill
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover object-top grayscale-[25%] contrast-[1.06] transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/55 via-transparent to-transparent"
-              />
-              <NoiseLayer opacity={0.16} />
-            </motion.div>
+              <motion.div
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
+                viewport={{ once: true, amount: 0.45 }}
+                transition={{ duration: 1.0, delay: 0.55, ease: "easeOut" }}
+                className="relative w-full h-full"
+              >
+                <Image
+                  src={member.image}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover object-top grayscale-[25%] contrast-[1.06] transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/55 via-transparent to-transparent"
+                />
+                <NoiseLayer opacity={0.16} />
+              </motion.div>
+            </div>
           )
 
           return (
-            <div key={member.name} className="grid grid-cols-1 lg:grid-cols-2 items-stretch">
+            <div key={member.name} className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch">
               {textBlock}
               {imageBlock}
             </div>

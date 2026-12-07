@@ -13,7 +13,7 @@ const STRONG_WHITE_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 
 
 export function OurStoryHero() {
   return (
-    <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-end overflow-hidden border-b border-white/[0.1]">
+    <section className="relative mt-14 md:mt-16 w-full aspect-[16/11] sm:aspect-[16/9] md:aspect-auto md:min-h-[76vh] lg:min-h-[calc(100vh-4rem)] flex flex-col justify-end overflow-hidden border-b border-white/[0.1]">
       <div className="absolute inset-0 z-0">
         <Image
           src={HERO.bannerImage.src}
@@ -21,12 +21,7 @@ export function OurStoryHero() {
           fill
           priority
           sizes="100vw"
-          className="object-cover object-center sm:object-[center_35%] scale-[1.01]"
-        />
-
-        <div
-          aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#050507]/85 via-[#050507]/35 to-transparent"
+          className="object-cover object-top md:scale-[1.01]"
         />
 
         <div
@@ -38,16 +33,16 @@ export function OurStoryHero() {
 
       {/* Big Hero Title at Bottom of Hero Image */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.75, ease: "easeOut" }}
-        className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-6 sm:pb-10 lg:pb-12 text-center"
+        className="relative z-10 w-full max-w-7xl mx-auto px-3 sm:px-8 lg:px-12 pb-3 sm:pb-7 lg:pb-12 text-center"
       >
         <GrainHeading
           as="h1"
           gradient="linear-gradient(180deg, #ffffff 0%, #ffffff 100%)"
-          stroke="1.5px rgba(255, 255, 255, 0.35)"
-          className="font-display text-[clamp(3.75rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_14px_38px_rgba(0,0,0,0.85)] select-none"
+          stroke="1px rgba(255, 255, 255, 0.35)"
+          className="font-display px-1 sm:px-3 text-[clamp(2.35rem,13.5vw,13rem)] leading-[0.88] tracking-[-0.03em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] select-none"
           style={{
             backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(180deg, #ffffff 0%, #ffffff 100%)`,
             backgroundSize: "110px 110px, 100% 100%",

@@ -13,6 +13,17 @@
         "alt": "GlintFox collective silhouettes"
       }
     },
+    "storyNarrative": {
+      "image": {
+        "src": "/our-story-placeholder.jpg",
+        "alt": "GlintFox Studio"
+      },
+      "eyebrow": "01 / The Origin",
+      "locationTag": "Karachi · Independent Studio",
+      "headline": "We got tired of cookie-cutter agencies and templates.",
+      "statement": "We started GlintFox because brands deserve more than a template, and clients deserve numbers they can trust.",
+      "scrollLabel": "Scroll to explore our journey"
+    },
     "manifestoStrip": {
       "eyebrow": "01 / STUDIO MANIFESTO",
       "headline": "Dedicated to purpose-driven brand growth.",
