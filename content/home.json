@@ -168,12 +168,16 @@
       ]
     },
     "contactForm": {
-      "eyebrow": "Start a conversation",
+      "eyebrow": "Connect",
       "heading": {
-        "prefix": "Ready to become",
-        "highlight": "impossible to ignore?"
+        "prefix": "Get Your",
+        "highlight": "Free Audit."
       },
-      "description": "Tell us what you are building. Our team will follow up to discuss the right creative and growth strategy for your brand.",
+      "description": "Tell us about your brand and your goals. We'll review your marketing and send you a free growth audit with clear next steps, so you know where to start.",
+      "highlights": [
+        "Strategic Brand Scaling",
+        "Data-Driven Execution"
+      ],
       "contactDetails": {
         "phone": {
           "label": "Direct line",
@@ -187,15 +191,15 @@
         "email": "info@glintfoxbrandcatalyst.com"
       },
       "form": {
-        "eyebrow": "Growth diagnostic",
-        "heading": "Get your free audit",
+        "eyebrow": "Connect",
+        "heading": "Get Your Free Audit.",
         "fields": [
-          { "name": "name", "label": "Full name *", "type": "text", "placeholder": "Your name", "required": true },
-          { "name": "email", "label": "Work email *", "type": "email", "placeholder": "you@brand.com", "required": true },
-          { "name": "brand", "label": "Brand / website", "type": "text", "placeholder": "Your brand", "required": false },
+          { "name": "name", "label": "Your Name *", "type": "text", "placeholder": "Enter your name", "required": true },
+          { "name": "email", "label": "Work Email *", "type": "email", "placeholder": "you@company.com", "required": true },
+          { "name": "brand", "label": "Brand / Website", "type": "text", "placeholder": "Your brand", "required": false },
           {
             "name": "interest",
-            "label": "Primary interest",
+            "label": "Primary Interest",
             "type": "select",
             "options": [
               "SEO Architecture",
@@ -206,15 +210,15 @@
           },
           {
             "name": "message",
-            "label": "What are you launching or scaling?",
+            "label": "Message",
             "type": "textarea",
-            "placeholder": "Share your goals, timeline, or current challenge...",
+            "placeholder": "Tell us about your project...",
             "required": false
           }
         ],
         "helperNote": "Your inquiry opens in your email app.",
         "submittedNote": "Your email app should open with your inquiry ready to send.",
-        "submitLabel": "Send inquiry"
+        "submitLabel": "Send Message"
       }
     }
   }

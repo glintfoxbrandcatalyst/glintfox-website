@@ -1,8 +1,10 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { ArrowUpRight, MapPin, Phone } from "lucide-react"
+import { ArrowUpRight, ChartColumnBig, MapPin, Phone, Workflow } from "lucide-react"
 import homeContent from "@/content/home.json"
+
+const HIGHLIGHT_ICONS = [Workflow, ChartColumnBig]
 
 const CONTACT_SECTION = homeContent.sections.contactForm
 const FORM_FIELDS = CONTACT_SECTION.form.fields
@@ -56,6 +58,24 @@ export default function AgencyContactForm({ interest, onInterestChange }: Agency
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
             {CONTACT_SECTION.description}
           </p>
+
+          {CONTACT_SECTION.highlights && CONTACT_SECTION.highlights.length > 0 && (
+            <div className="mt-6 flex flex-col gap-3">
+              {CONTACT_SECTION.highlights.map((text, idx) => {
+                const IconComp = HIGHLIGHT_ICONS[idx % HIGHLIGHT_ICONS.length]
+                return (
+                  <div key={text} className="flex items-center gap-3">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#FFA41B]/30 bg-[#FFA41B]/15 text-[#FFA41B]">
+                      <IconComp className="h-4 w-4" />
+                    </span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-white/80">
+                      {text}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+          )}
 
           <div className="mt-8 space-y-4">
             <a
