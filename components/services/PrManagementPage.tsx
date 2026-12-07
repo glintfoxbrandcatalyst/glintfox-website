@@ -4,6 +4,7 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { HEADING_GRAIN_URI } from "@/components/ui/GrainHeading"
 import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, ArrowRight, Globe, TrendingUp, MessageSquare, Camera } from "lucide-react"
 import prContent from "@/content/services/pr-management.json"
 
@@ -44,10 +45,153 @@ export default function PrManagementPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#EDA100]/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* Newspaper Editorial Hero */}
-        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden border-b border-[#EDA100]/20">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(237,161,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(237,161,0,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
-          <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-[380px] w-[520px] rounded-full bg-[#EDA100]/15 blur-[130px]" />
+        {/* Newspaper Editorial Hero with Luminous Growth Line BG */}
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-24 px-6 overflow-hidden border-b border-[#EDA100]/20 bg-[#050507]">
+          {/* Subtle atmospheric bottom-right & under-curve glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(58% 62% at 82% 85%, rgba(237, 161, 0, 0.2) 0%, rgba(171, 96, 0, 0.08) 45%, transparent 75%), radial-gradient(45% 45% at 20% 92%, rgba(237, 161, 0, 0.12) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* Glowing S-Curve Growth Line Background */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <svg
+              viewBox="0 0 1440 760"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+              className="w-full h-full"
+            >
+              <defs>
+                {/* Area fill gradient beneath the curve */}
+                <linearGradient id="pr-growth-area" x1="50%" y1="15%" x2="50%" y2="100%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.24" />
+                  <stop offset="48%" stopColor="#EDA100" stopOpacity="0.09" />
+                  <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+                </linearGradient>
+
+                {/* Horizontal fade-in stroke gradient (soft left -> bright luminous right) */}
+                <linearGradient id="pr-growth-stroke" x1="0%" y1="60%" x2="100%" y2="20%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.14" />
+                  <stop offset="18%" stopColor="#EDA100" stopOpacity="0.52" />
+                  <stop offset="52%" stopColor="#FFD26A" stopOpacity="0.92" />
+                  <stop offset="82%" stopColor="#FFE9B0" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#FFF7DF" stopOpacity="1" />
+                </linearGradient>
+
+                {/* Outer glow stroke gradient */}
+                <linearGradient id="pr-growth-glow" x1="0%" y1="60%" x2="100%" y2="20%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0" />
+                  <stop offset="20%" stopColor="#EDA100" stopOpacity="0.35" />
+                  <stop offset="60%" stopColor="#EDA100" stopOpacity="0.75" />
+                  <stop offset="100%" stopColor="#FFD26A" stopOpacity="0.9" />
+                </linearGradient>
+
+                {/* 3D glossy orb sphere gradient */}
+                <radialGradient id="pr-growth-orb" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="32%" stopColor="#FFE7A8" />
+                  <stop offset="70%" stopColor="#EDA100" />
+                  <stop offset="100%" stopColor="#6E4400" />
+                </radialGradient>
+
+                {/* Wide ambient glow blur */}
+                <filter id="pr-growth-blur-wide" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="20" />
+                </filter>
+
+                {/* Mid crisp glow blur */}
+                <filter id="pr-growth-blur-mid" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="7" />
+                </filter>
+              </defs>
+
+              {/* Soft luminous area under the growth curve */}
+              <motion.path
+                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92 L 1490 800 L -40 800 Z"
+                fill="url(#pr-growth-area)"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+              />
+
+              {/* Wide outer glowing aura along the curve */}
+              <motion.path
+                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                stroke="url(#pr-growth-glow)"
+                strokeWidth="22"
+                strokeLinecap="round"
+                filter="url(#pr-growth-blur-wide)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.85 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Mid luminous halo */}
+              <motion.path
+                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                stroke="url(#pr-growth-glow)"
+                strokeWidth="9"
+                strokeLinecap="round"
+                filter="url(#pr-growth-blur-mid)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.9 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Crisp luminous core curve */}
+              <motion.path
+                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                stroke="url(#pr-growth-stroke)"
+                strokeWidth="4.5"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Pulsing halo behind the 3D orb node */}
+              <motion.circle
+                cx="845"
+                cy="482"
+                r="44"
+                fill="#EDA100"
+                filter="url(#pr-growth-blur-wide)"
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: [0.45, 0.78, 0.45], scale: [0.95, 1.12, 0.95] }}
+                transition={{ duration: 3.6, delay: 0.9, repeat: Infinity, ease: "easeInOut" }}
+              />
+
+              {/* 3D glossy illuminated sphere node on the curve */}
+              <motion.circle
+                cx="845"
+                cy="482"
+                r="17"
+                fill="url(#pr-growth-orb)"
+                stroke="rgba(255, 248, 225, 0.75)"
+                strokeWidth="1.25"
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.85, ease: "backOut" }}
+              />
+            </svg>
+          </div>
+
+          {/* Subtle analog matte grain texture */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-[0.22] mix-blend-overlay"
+            style={{
+              backgroundImage: HEADING_GRAIN_URI,
+              backgroundRepeat: "repeat",
+              backgroundSize: "190px 190px",
+              filter: "contrast(155%)",
+            }}
+          />
 
           <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
             <Badge variant="outline" className="mb-6 border-[#EDA100]/50 bg-[#EDA100]/15 text-[#EDA100]">
@@ -61,7 +205,7 @@ export default function PrManagementPage() {
               </span>
             </h1>
 
-            <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
+            <p className="mt-8 text-sm md:text-lg text-foreground-secondary leading-relaxed font-sans max-w-2xl font-semibold">
               {HERO.description}
             </p>
 
@@ -174,7 +318,7 @@ export default function PrManagementPage() {
         </section>
 
         {/* Newspaper Bold Stats */}
-        <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
+        {/* <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
@@ -190,7 +334,7 @@ export default function PrManagementPage() {
               )
             })}
           </div>
-        </section>
+        </section> */}
 
         {/* Trust-Focused CTA Block */}
         <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
