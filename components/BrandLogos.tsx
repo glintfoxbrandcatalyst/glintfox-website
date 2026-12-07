@@ -21,17 +21,7 @@ export interface BrandLogoConfig {
 // You can also set `width`, `height`, or `scale` directly on any logo inside `content/home.json`.
 const LOGO_SIZE_OVERRIDES: Record<string, { width?: number; height?: number; scale?: number }> = {};
 
-// Logos with solid white backgrounds: invert + hue-rotate-180 + mix-blend-screen
-// removes the white box on dark surfaces while keeping brand hues intact.
-const solidBgLogos = new Set([
-  "/brands-logos/mindspace-resilience.png",
-  "/brands-logos/perceptions.png",
-  "/brands-logos/ranyal.png",
-  "/brands-logos/contradiction.png",
-]);
-
 const LogoItem = ({ logo }: { logo: BrandLogoConfig }) => {
-  const isSolidBg = solidBgLogos.has(logo.asset);
   const override = LOGO_SIZE_OVERRIDES[logo.asset];
 
   const customWidth = logo.width ?? override?.width;
@@ -58,11 +48,7 @@ const LogoItem = ({ logo }: { logo: BrandLogoConfig }) => {
           src={logo.asset}
           alt={logo.name}
           fill
-          className={`object-contain select-none pointer-events-none transition-all duration-300 group-hover/logo:scale-105 ${
-            isSolidBg
-              ? "invert hue-rotate-180 mix-blend-screen brightness-110 contrast-110 opacity-90 group-hover/logo:opacity-100"
-              : "brightness-105 contrast-105 drop-shadow-[0_2px_12px_rgba(255,255,255,0.22)] opacity-90 group-hover/logo:opacity-100"
-          }`}
+          className="object-contain select-none pointer-events-none transition-transform duration-300 group-hover/logo:scale-105"
           draggable={false}
           sizes={customWidth ? `${customWidth}px` : "(max-width: 768px) 128px, 160px"}
         />
@@ -90,8 +76,8 @@ export const BrandLogos = () => {
         </h2>
       </div>
 
-      {/* Container for dual transparent marquees */}
-      <div className="relative flex flex-col gap-6 overflow-hidden bg-transparent py-4">
+      {/* Container for dual transparent blurred marquees */}
+      <div className="relative flex flex-col gap-6 overflow-hidden border-y border-white/[0.07] bg-white/[0.02] py-6 backdrop-blur-md">
         {/* Soft edge fade masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#050507] to-transparent md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#050507] to-transparent md:w-32" />
