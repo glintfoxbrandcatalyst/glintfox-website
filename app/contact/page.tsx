@@ -78,7 +78,7 @@ export default function ContactPage() {
               <div className="relative w-full rounded-3xl overflow-hidden border border-border bg-surface shadow-2xl aspect-[16/10] md:aspect-[16/9]">
                 <iframe
                   src={HQ.mapEmbedUrl}
-                  className="absolute inset-0 w-full h-full border-0 grayscale invert-[0.9] contrast-[0.92] transition-opacity duration-300 hover:opacity-95"
+                  className="absolute inset-0 w-full h-full border-0  invert-[0.9] contrast-[0.92] transition-opacity duration-300 hover:opacity-95"
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

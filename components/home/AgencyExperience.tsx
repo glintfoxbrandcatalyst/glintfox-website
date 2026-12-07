@@ -4,7 +4,7 @@ import dynamic from "next/dynamic"
 import { useCallback, useState } from "react"
 import homeContent from "@/content/home.json"
 import AgencyBrandLogos from "./AgencyBrandLogos"
-import AgencyContactForm from "./AgencyContactForm"
+import { ContactBanner } from "@/components/ContactBanner"
 import AgencyHero from "./AgencyHero"
 import AgencyServicesStack from "./AgencyServicesStack"
 import AgencyTestimonials from "./AgencyTestimonials"
@@ -39,7 +39,7 @@ export default function AgencyExperience() {
         <AgencyServicesStack />
         <AgencyBrandLogos />
         <AgencyTestimonials />
-        <AgencyContactForm interest={interest} onInterestChange={setInterest} />
+        <ContactBanner interest={interest} onInterestChange={setInterest} />
       </div>
     </main>
   )
