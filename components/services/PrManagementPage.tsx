@@ -4,41 +4,39 @@ import React, { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { HEADING_GRAIN_URI } from "@/components/ui/GrainHeading"
 import { Newspaper, Send, Users, ShieldAlert, Award, FileText, CheckCircle, ArrowRight, Globe, TrendingUp, MessageSquare, Camera } from "lucide-react"
+import prContent from "@/content/services/pr-management.json"
 
-const TABS = [
-  {
-    id: "digital-pr",
-    title: "Media Relations ",
-    desc: "Build relationships with journalists, editors and relevant media outlets through targeted outreach, thoughtful pitching and consistent communication that connects your story with the right publications and audiences.",
-    icon: Users
-  },
-  {
-    id: "media",
-    title: "Press Coverage",
-    desc: "Secure meaningful press coverage through compelling story development, tailored media pitches and publication opportunities that increase visibility, communicate key messages and strengthen public recognition across relevant industry channels and platforms.",
-    icon: Camera
-  },
-  {
-    id: "leadership",
-    title: "Reputation Management",
-    desc: "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization.",
-    icon: Award
-  },
-  {
-    id: "reputation",
-    title: "PR Campaigns & Events",
-    desc: "Plan and coordinate focused PR campaigns, launches and public events that bring brand stories to life, engage relevant audiences and create timely opportunities for meaningful media attention and public engagement.",
-    icon: ShieldAlert
-  }
-]
+const {
+  hero: HERO,
+  capabilities: CAPABILITIES,
+  roadmap: ROADMAP,
+  stats: STATS,
+  cta: CTA,
+} = prContent.sections
 
-const STEPS = [
-  { step: "01", title: ". Research & Discovery", desc: "Understand the brand, audience, industry, reputation and communication goals to identify opportunities." },
-  { step: "02", name: "Strategy & Planning", desc: "Define key messages, target publications, communication channels and campaign direction around objectives." },
-  { step: "03", name: "Media Outreach", desc: "Connect with journalists, editors and relevant publications through tailored pitches and communication." },
-  { step: "04", name: "Coverage & Monitoring", desc: "Track media placements, evaluate campaign performance, monitor public response and identify opportunities." }
-]
+const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "digital-pr": Users,
+  media: Camera,
+  leadership: Award,
+  reputation: ShieldAlert,
+}
+
+const TABS = CAPABILITIES.tabs.map((tab) => ({
+  id: tab.id,
+  title: tab.title,
+  desc: tab.description,
+  icon: TAB_ICONS[tab.id] ?? Users,
+}))
+
+const STEPS = ROADMAP.steps.map((s) => ({
+  step: s.step,
+  title: s.title,
+  desc: s.description,
+}))
+
+const STAT_ICONS = [Camera, CheckCircle, Award]
 
 export default function PrManagementPage() {
   const [activeTab, setActiveTab] = useState("digital-pr")
@@ -47,41 +45,179 @@ export default function PrManagementPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#EDA100]/30 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* Newspaper Editorial Hero */}
-        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-16 px-6 overflow-hidden border-b border-[#EDA100]/20">
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(237,161,0,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(237,161,0,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
-          <div className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 h-[380px] w-[520px] rounded-full bg-[#EDA100]/15 blur-[130px]" />
+        {/* Newspaper Editorial Hero with Luminous Growth Line BG */}
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-24 pb-24 px-6 overflow-hidden border-b border-[#EDA100]/20 bg-[#050507]">
+          {/* Subtle atmospheric bottom-right & under-curve glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(58% 62% at 82% 85%, rgba(237, 161, 0, 0.2) 0%, rgba(171, 96, 0, 0.08) 45%, transparent 75%), radial-gradient(45% 45% at 20% 92%, rgba(237, 161, 0, 0.12) 0%, transparent 70%)",
+            }}
+          />
+
+          {/* Glowing S-Curve Growth Line Background */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            <svg
+              viewBox="0 0 1440 760"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+              className="w-full h-full"
+            >
+              <defs>
+                {/* Area fill gradient beneath the curve */}
+                <linearGradient id="pr-growth-area" x1="50%" y1="15%" x2="50%" y2="100%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.24" />
+                  <stop offset="48%" stopColor="#EDA100" stopOpacity="0.09" />
+                  <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+                </linearGradient>
+
+                {/* Horizontal fade-in stroke gradient (soft left -> bright luminous right) */}
+                <linearGradient id="pr-growth-stroke" x1="0%" y1="60%" x2="100%" y2="20%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.14" />
+                  <stop offset="18%" stopColor="#EDA100" stopOpacity="0.52" />
+                  <stop offset="52%" stopColor="#FFD26A" stopOpacity="0.92" />
+                  <stop offset="82%" stopColor="#FFE9B0" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#FFF7DF" stopOpacity="1" />
+                </linearGradient>
+
+                {/* Outer glow stroke gradient */}
+                <linearGradient id="pr-growth-glow" x1="0%" y1="60%" x2="100%" y2="20%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0" />
+                  <stop offset="20%" stopColor="#EDA100" stopOpacity="0.16" />
+                  <stop offset="60%" stopColor="#EDA100" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#FFD26A" stopOpacity="0.44" />
+                </linearGradient>
+
+                {/* 3D glossy orb sphere gradient */}
+                <radialGradient id="pr-growth-orb" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="32%" stopColor="#FFE7A8" />
+                  <stop offset="70%" stopColor="#EDA100" />
+                  <stop offset="100%" stopColor="#6E4400" />
+                </radialGradient>
+
+                {/* Wide ambient glow blur */}
+                <filter id="pr-growth-blur-wide" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="20" />
+                </filter>
+
+                {/* Mid crisp glow blur */}
+                <filter id="pr-growth-blur-mid" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="7" />
+                </filter>
+              </defs>
+
+              {/* Soft luminous area under the growth curve */}
+              <motion.path
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155 L 1490 800 L -40 800 Z"
+                fill="url(#pr-growth-area)"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 0.75 }}
+                transition={{ duration: 1.2, ease: "easeOut" }}
+              />
+
+              {/* Subtle outer glowing aura along the curve */}
+              <motion.path
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
+                stroke="url(#pr-growth-glow)"
+                strokeWidth="12"
+                strokeLinecap="round"
+                filter="url(#pr-growth-blur-wide)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.32 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Subtle mid halo */}
+              <motion.path
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
+                stroke="url(#pr-growth-glow)"
+                strokeWidth="5.5"
+                strokeLinecap="round"
+                filter="url(#pr-growth-blur-mid)"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.38 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Crisp luminous core curve */}
+              <motion.path
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
+                stroke="url(#pr-growth-stroke)"
+                strokeWidth="3.8"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 0.88 }}
+                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+              />
+
+              {/* Static subtle halo behind the 3D orb node */}
+              <circle
+                cx="865"
+                cy="498"
+                r="28"
+                fill="#EDA100"
+                opacity="0.28"
+                filter="url(#pr-growth-blur-wide)"
+              />
+
+              {/* 3D glossy illuminated sphere node on the curve */}
+              <circle
+                cx="865"
+                cy="498"
+                r="17"
+                fill="url(#pr-growth-orb)"
+                stroke="rgba(255, 248, 225, 0.7)"
+                strokeWidth="1.25"
+              />
+            </svg>
+          </div>
+
+          {/* Subtle analog matte grain texture */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-[0.22] mix-blend-overlay"
+            style={{
+              backgroundImage: HEADING_GRAIN_URI,
+              backgroundRepeat: "repeat",
+              backgroundSize: "190px 190px",
+              filter: "contrast(155%)",
+            }}
+          />
 
           <div className="max-w-7xl mx-auto w-full relative z-10 flex flex-col items-center text-center">
             <Badge variant="outline" className="mb-6 border-[#EDA100]/50 bg-[#EDA100]/15 text-[#EDA100]">
-              PR MANAGEMENT & MEDIA RELATIONS
+              {HERO.badge}
             </Badge>
 
             <h1 className="text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-6xl">
-              Where Influence<br />
+              {HERO.headline.line1}<br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #EDA100" }}>
-                Meets Impact.
+                {HERO.headline.outlined}
               </span>
             </h1>
 
-            <p className="mt-8 text-sm md:text-lg text-[#0A0A0A]/70 leading-relaxed font-sans max-w-2xl font-semibold">
-              We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility and establish lasting industry credibility.
+            <p className="mt-8 text-sm md:text-lg text-foreground-secondary leading-relaxed font-sans max-w-2xl font-semibold">
+              {HERO.description}
             </p>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-4">
               <Button
                 variant="primary"
                 className="w-full md:w-auto bg-[#EDA100] text-[#050507] border-[#EDA100] hover:bg-accent-hover hover:border-accent-hover hover:text-white uppercase text-xs tracking-wider"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = HERO.ctas[0]?.href ?? "/contact")}
               >
-                Submit Pitch Request <Send className="w-4 h-4 ml-2" />
+                {HERO.ctas[0]?.label} <Send className="w-4 h-4 ml-2" />
               </Button>
               <Button
                 variant="ghost"
                 className="w-full md:w-auto uppercase text-xs tracking-wider"
                 onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
               >
-                Explore Capabilities
+                {HERO.ctas[1]?.label}
               </Button>
             </div>
           </div>
@@ -92,10 +228,10 @@ export default function PrManagementPage() {
           <div className="max-w-5xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="dark" className="mb-4 border-neutral-800 bg-neutral-900">
-                Outreach Core
+                {CAPABILITIES.badge}
               </Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-                Strategic Media Capabilities
+                {CAPABILITIES.heading}
               </h2>
             </div>
 
@@ -152,9 +288,9 @@ export default function PrManagementPage() {
         <section className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
           <div className="max-w-6xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4">Roadmap</Badge>
+              <Badge variant="outline" className="mb-4">{ROADMAP.badge}</Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-tight">
-                How we build influence
+                {ROADMAP.heading}
               </h2>
             </div>
 
@@ -165,7 +301,7 @@ export default function PrManagementPage() {
                     {s.step}
                   </span>
                   <h3 className="font-display font-black text-sm uppercase text-foreground tracking-wide mb-3">
-                    {s.title || s.name}
+                    {s.title}
                   </h3>
                   <p className="text-foreground-secondary text-xs font-sans leading-relaxed font-medium">
                     {s.desc}
@@ -177,50 +313,43 @@ export default function PrManagementPage() {
         </section>
 
         {/* Newspaper Bold Stats */}
-        <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
+        {/* <section className="relative w-full bg-neutral-950 text-white py-16 md:py-24 border-t border-neutral-900">
           <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">150+</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <Camera className="w-4 h-4 text-[#EDA100]" /> Red Carpet Events
-              </h4>
-            </div>
-
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">85%</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <CheckCircle className="w-4 h-4 text-[#EDA100]" /> Casting Success Rate
-              </h4>
-            </div>
-
-            <div className="group">
-              <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">50+</span>
-              <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
-                <Award className="w-4 h-4 text-[#EDA100]" /> Global Brand Deals
-              </h4>
-            </div>
+            {STATS.items.map((stat, idx) => {
+              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+              return (
+                <div key={stat.label} className="group">
+                  <span className="font-anton text-6xl md:text-8xl font-black text-[#EDA100] tracking-tight group-hover:scale-110 transition-transform inline-block">
+                    {stat.value}
+                  </span>
+                  <h4 className="mt-3 text-xs md:text-sm font-bold text-neutral-400 uppercase tracking-widest font-sans flex items-center justify-center gap-1.5">
+                    <IconComp className="w-4 h-4 text-[#EDA100]" /> {stat.label}
+                  </h4>
+                </div>
+              )
+            })}
           </div>
-        </section>
+        </section> */}
 
         {/* Trust-Focused CTA Block */}
         <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6">
           <div className="max-w-4xl mx-auto flex flex-col items-center">
             <h2 className="text-4xl sm:text-5xl md:text-7xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
-              Shape How the World <br />
+              {CTA.headline.line1} <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px #EDA100" }}>
-                Sees You.
+                {CTA.headline.outlined}
               </span>
             </h2>
             <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention and connects your story with the right audience.
+              {CTA.description}
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
                 className="bg-[#EDA100] text-[#050507] border-[#EDA100] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = CTA.button.href)}
               >
-                Start Your PR Journey <ArrowRight className="w-4 h-4" />
+                {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

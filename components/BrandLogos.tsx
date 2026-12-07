@@ -2,100 +2,91 @@
 
 import React from "react";
 import Image from "next/image";
+import homeContent from "@/content/home.json";
 
-const logos = [
-  "borage.png",
-  "built-perception.png",
-  "clover.png",
-  "contradiction.png",
-  "dear-croissant.png",
-  "defirio.png",
-  "eclat-de-nova.png",
-  "elara.png",
-  "fossil.png",
-  "ghazi-security.png",
-  "imanergy.png",
-  "klay.png",
-  "ktore.png",
-  "lyte.png",
-  "marcopolo-events.png",
-  "marcopolo.png",
-  "mindspace-resilience.png",
-  "mizaaj.png",
-  "nova-color.png",
-  "perceptions.png",
-  "poet.png",
-  "prime-proper.png",
-  "ranyal.png",
-  "realspice.png",
-  "rt.png",
-  "seasons.png",
-  "the-mansion.png",
-  "vescaro.png",
-  "yamata.png",
-  "z-and-s.png",
-  "silo.png",
-  "suriya.png"
-];
+const BRAND_LOGOS_SECTION = homeContent.sections.brandLogos;
 
-// These logos have a solid background, so brightness-0 turns the whole background black.
-// We use mix-blend-multiply instead to make their white backgrounds disappear.
-const solidBgLogos = [
-  "mindspace-resilience.png",
-  "perceptions.png",
-  "ranyal.png",
-  "contradiction.png"
+export interface BrandLogoConfig {
+  name: string;
+  asset: string;
+  /** Optional custom width in px (overrides default w-32 md:w-40) */
+  width?: number;
+  /** Optional custom height in px (overrides default h-20 md:h-24) */
+  height?: number;
+  /** Optional scale multiplier (e.g. 1.25 or 0.85) */
+  scale?: number;
+}
 
-];
+// Optional per-logo size overrides by asset path (e.g. "/brands-logos/fossil.png": { width: 180, height: 90 } or { scale: 1.25 })
+// You can also set `width`, `height`, or `scale` directly on any logo inside `content/home.json`.
+const LOGO_SIZE_OVERRIDES: Record<string, { width?: number; height?: number; scale?: number }> = {};
 
-const LogoItem = ({ logo }: { logo: string }) => {
-  const isSolid = solidBgLogos.includes(logo);
+const LogoItem = ({ logo }: { logo: BrandLogoConfig }) => {
+  const override = LOGO_SIZE_OVERRIDES[logo.asset];
+
+  const customWidth = logo.width ?? override?.width;
+  const customHeight = logo.height ?? override?.height;
+  const customScale = logo.scale ?? override?.scale;
+
+  const containerStyle: React.CSSProperties = {
+    ...(customWidth !== undefined ? { width: `${customWidth}px` } : {}),
+    ...(customHeight !== undefined ? { height: `${customHeight}px` } : {}),
+  };
+
+  const innerStyle: React.CSSProperties | undefined =
+    customScale !== undefined ? { transform: `scale(${customScale})` } : undefined;
+
   return (
-    <div 
-      className={`flex-shrink-0 w-32 md:w-40 h-20 md:h-24 relative transition-all duration-300 ${
-        isSolid 
-          ? "mix-blend-multiply grayscale opacity-60 hover:opacity-100" 
-          : "brightness-0 opacity-40 hover:opacity-100"
-      }`}
+    <div
+      style={containerStyle}
+      className={`group/logo relative flex shrink-0 items-center justify-center px-3 ${
+        customWidth === undefined ? "w-32 md:w-40" : ""
+      } ${customHeight === undefined ? "h-20 md:h-24" : ""}`}
     >
-      <Image
-        src={`/brands-logos/${logo}`}
-        alt={logo.replace('.png', '').replace(/-/g, ' ')}
-        fill
-        className="object-contain select-none pointer-events-none"
-        draggable={false}
-        sizes="(max-width: 768px) 128px, 160px"
-      />
+      <div className="relative h-full w-full" style={innerStyle}>
+        <Image
+          src={logo.asset}
+          alt={logo.name}
+          fill
+          className="object-contain select-none pointer-events-none transition-transform duration-300 group-hover/logo:scale-105"
+          draggable={false}
+          sizes={customWidth ? `${customWidth}px` : "(max-width: 768px) 128px, 160px"}
+        />
+      </div>
     </div>
   );
 };
 
 export const BrandLogos = () => {
+  const logos = BRAND_LOGOS_SECTION.logos as BrandLogoConfig[];
   const row1Logos = logos.filter((_, i) => i % 2 === 0);
   const row2Logos = logos.filter((_, i) => i % 2 !== 0);
 
   return (
-    <section className="py-16 bg-[#FAF9F6] overflow-hidden relative">
-      <div className="mb-10 text-center px-4">
-        <h2 className="text-3xl md:text-4xl font-display font-bold text-neutral-800 tracking-tight">
-          Trusted by Top Brands
-        </h2>
-        <p className="text-neutral-500 mt-2 text-sm md:text-base max-w-2xl mx-auto">
-          We collaborate with innovative companies to deliver exceptional digital experiences.
+    <section
+      id="brands"
+      className="relative overflow-hidden border-y border-white/10 bg-transparent py-20 sm:py-24"
+    >
+      <div className="relative z-10 mx-auto mb-12 max-w-7xl px-5 text-center sm:px-8 lg:px-12">
+        <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#00B4FF]">
+          {BRAND_LOGOS_SECTION.eyebrow}
         </p>
+        <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+          {BRAND_LOGOS_SECTION.heading}
+        </h2>
       </div>
-      
-      {/* Container for dual marquees */}
-      <div className="relative flex flex-col gap-6 overflow-hidden">
-        {/* Gradient overlays for smooth fading edges */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 w-16 md:w-32 bg-gradient-to-r from-[#FAF9F6] to-transparent z-10"></div>
-        <div className="pointer-events-none absolute inset-y-0 right-0 w-16 md:w-32 bg-gradient-to-l from-[#FAF9F6] to-transparent z-10"></div>
+
+      {/* Container for dual transparent blurred marquees */}
+      <div className="relative flex flex-col gap-6 overflow-hidden border-y border-white/[0.07] bg-white/[0.02] py-6 backdrop-blur-md">
+        {/* Soft edge fade masks */}
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#050507] to-transparent md:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#050507] to-transparent md:w-32" />
 
         {/* Row 1 - Sliding Left */}
-        <div className="relative flex overflow-x-hidden group">
-          <div 
-            className="animate-marquee flex gap-12 items-center py-2 select-none"
-            style={{ animationDuration: '50s' }}
+        <div className="relative z-[1] flex overflow-x-hidden">
+          <div
+            className="animate-marquee flex items-center gap-10 py-1 select-none md:gap-14"
+            style={{ animationDuration: "55s" }}
           >
             {row1Logos.map((logo, index) => (
               <LogoItem key={`row1-a-${index}`} logo={logo} />
@@ -107,10 +98,10 @@ export const BrandLogos = () => {
         </div>
 
         {/* Row 2 - Sliding Right */}
-        <div className="relative flex overflow-x-hidden group">
-          <div 
-            className="animate-marquee-reverse flex gap-12 items-center py-2 select-none"
-            style={{ animationDuration: '50s' }}
+        <div className="relative z-[1] flex overflow-x-hidden">
+          <div
+            className="animate-marquee-reverse flex items-center gap-10 py-1 select-none md:gap-14"
+            style={{ animationDuration: "55s" }}
           >
             {row2Logos.map((logo, index) => (
               <LogoItem key={`row2-a-${index}`} logo={logo} />

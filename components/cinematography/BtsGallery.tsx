@@ -3,30 +3,18 @@
 import React from "react"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
+import { GrainHeading } from "@/components/ui/GrainHeading"
+import cinematographyContent from "@/content/services/cinematography.json"
 
-const BTS_ITEMS = [
-  {
-    image: "/bts-vid/bts-vid-equip2.jpeg",
-    title: "Gimbal Stabilization",
-    tag: "On Location",
-    desc: "Rigorous stabilizer setups capturing high-speed tracking shots, dynamic camera runs and clean cinematic movement under any conditions.",
-    color: "#E38900",
-  },
-  {
-    image: "/bts-vid/bts-vid-equip3.jpeg",
-    title: "Studio Rigging",
-    tag: "In Studio",
-    desc: "Elite ARRI cinema camera packages coupled with heavy-duty studio rigging and professional overhead DMX-controlled light softboxes.",
-    color: "#CD0140",
-  },
-  {
-    image: "/bts-vid/bts-vid-equip1.jpeg",
-    title: "Post & Monitoring",
-    tag: "In Suite",
-    desc: "Precise on-set field monitoring with color-calibrated LUTs and modular control panels to guarantee exact grading outcomes.",
-    color: "#E38900",
-  },
-]
+const BTS = cinematographyContent.sections.behindTheScenes
+const BTS_COLORS = ["#E38900", "#CD0140", "#E38900"]
+const BTS_ITEMS = BTS.items.map((item, idx) => ({
+  image: item.image,
+  title: item.title,
+  tag: item.tag,
+  desc: item.description,
+  color: BTS_COLORS[idx % BTS_COLORS.length],
+}))
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -50,8 +38,6 @@ const cardVariants = {
   },
 }
 
-const HEADING_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
-
 export default function BtsGallery() {
   return (
     <section
@@ -68,21 +54,11 @@ export default function BtsGallery() {
             variant="dark"
             className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
-            BEHIND THE SCENES
+            {BTS.badge}
           </Badge>
-          <h2
-            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
-            style={{
-              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
-              backgroundSize: "140px 140px, 100% 100%",
-              backgroundBlendMode: "overlay, normal",
-              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
-            }}
-          >
-            PRODUCTION ENVIRONMENT
-          </h2>
+          <GrainHeading>{BTS.heading}</GrainHeading>
           <p className="mt-4 text-xs sm:text-sm text-neutral-450 font-sans max-w-md font-semibold leading-relaxed">
-            Take a look at the equipment, set setups, and high-fidelity monitoring that drives our commercial cinema workflows.
+            {BTS.description}
           </p>
         </div>
 

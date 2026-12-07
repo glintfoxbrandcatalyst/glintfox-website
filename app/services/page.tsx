@@ -5,72 +5,24 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { ArrowRight, Film, Box, PenTool, Terminal, Globe, Share2, Compass } from "lucide-react"
+import servicesContent from "@/content/services.json"
 
-const SERVICES_CATALOG = [
-  {
-    id: "cinematography",
-    title: "Cinematography",
-    tag: "CINEMA",
-    image: "/bts-studio-rig.png",
-    desc: "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
-    color: "#AB3200",
-    icon: Film,
-  },
-  {
-    id: "cgi-animation",
-    title: "CGI Animation",
-    tag: "MOTION DESIGN",
-    image: "/images/ai.png",
-    desc: "Photorealistic 3D product renders, simulated physical dynamics, fluid rendering, and custom character design.",
-    color: "#00015F",
-    icon: Box,
-  },
-  {
-    id: "brand-design",
-    title: "Branding & Design",
-    tag: "IDENTITY",
-    image: "/images/strategy.png",
-    desc: "Custom corporate typography, visual identity systems, brand stories, and multi-format asset guidelines.",
-    color: "#461248",
-    icon: PenTool,
-  },
-  {
-    id: "web-development",
-    title: "Web Development",
-    tag: "ENGINEERING",
-    image: "/images/connectivity.png",
-    desc: "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
-    color: "#3A82A4",
-    icon: Terminal,
-  },
-  {
-    id: "pr-management",
-    title: "PR Management",
-    tag: "INFLUENCE",
-    image: "/images/seo.png",
-    desc: "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
-    color: "#EDA100",
-    icon: Globe,
-  },
-  {
-    id: "social-media",
-    title: "Social Media",
-    tag: "GROWTH",
-    image: "/images/ads.png",
-    desc: "Short-form video assets, organic distribution loops, paid campaign optimization, and account audits.",
-    color: "#D70145",
-    icon: Share2,
-  },
-  {
-    id: "dvc-marketing",
-    title: "DVC Marketing",
-    tag: "VIDEO ADS",
-    image: "/services/carousel/dvc-carousel.jpg",
-    desc: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
-    color: "#D70145",
-    icon: Compass,
-  },
-]
+const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
+  cinematography: Film,
+  "cgi-animation": Box,
+  "brand-design": PenTool,
+  "web-development": Terminal,
+  "pr-management": Globe,
+  "social-media": Share2,
+  "dvc-marketing": Compass,
+}
+
+const SERVICES_HEADER = servicesContent.sections.header
+const SERVICES_CATALOG = servicesContent.sections.catalog.items.map((item) => ({
+  ...item,
+  desc: item.description,
+  icon: SERVICE_ICONS[item.id] ?? Film,
+}))
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -110,16 +62,16 @@ export default function ServicesPage() {
               variant="outline"
               className="mb-4 font-mono tracking-widest text-[10px] uppercase px-4 py-1.5"
             >
-              EXPERTISE INDEX
+              {SERVICES_HEADER.badge}
             </Badge>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-foreground leading-tight font-anton max-w-4xl">
-              THE SERVICES <br />
+              {SERVICES_HEADER.headline.line1} <br />
               <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
-                DIRECTORY.
+                {SERVICES_HEADER.headline.outlined}
               </span>
             </h1>
             <p className="mt-6 text-sm sm:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
-              Explore our core capabilities, production pipelines, and technical specifications by choosing a specialized division below.
+              {SERVICES_HEADER.description}
             </p>
           </div>
 
@@ -200,7 +152,7 @@ export default function ServicesPage() {
                     {/* Bottom Action Trigger */}
                     <div className="flex items-center justify-between pt-4 border-t border-border">
                       <span className="text-[10px] sm:text-xs font-bold tracking-widest text-foreground-muted group-hover:text-accent-hover transition-colors uppercase">
-                        Explore Department
+                        {servicesContent.sections.catalog.actionLabel}
                       </span>
                       <motion.div
                         className="w-8 h-8 rounded-full border border-border flex items-center justify-center bg-surface-glass group-hover:bg-accent-hover group-hover:border-accent-hover transition-all duration-300"

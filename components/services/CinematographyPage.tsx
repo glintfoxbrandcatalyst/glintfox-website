@@ -10,47 +10,20 @@ import { ArrowRight, Sparkles, Film, Video, Radio, Sliders, Camera } from "lucid
 import CameraHero from "@/components/cinematography/CameraHero"
 import ProcessTimeline from "@/components/cinematography/ProcessTimeline"
 import BtsGallery from "@/components/cinematography/BtsGallery"
+import { GrainHeading, HEADING_GRAIN_URI } from "@/components/ui/GrainHeading"
+import cinematographyContent from "@/content/services/cinematography.json"
 
-const HEADING_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+const { whatWeShoot: WHAT_WE_SHOOT, cta: CTA } = cinematographyContent.sections
 
-const WHAT_WE_SHOOT_CARDS = [
-  {
-    icon: Sparkles,
-    title: "Product Shoots",
-    desc: "Professional product cinematography highlighting design, features and overall presentation.",
-    color: "#AB3200",
-  },
-  {
-    icon: Film,
-    title: "Brand Ads",
-    desc: "High-impact narrative commercials crafted to scale brand equity.",
-    color: "#AB3200",
-  },
-  {
-    icon: Video,
-    title: "Social Content",
-    desc: "Authentic, engaging digital assets optimized for platform audiences.",
-    color: "#e05a24",
-  },
-  {
-    icon: Radio,
-    title: "Event Coverage",
-    desc: "High-fidelity coverage capturing key moments, speakers and energy.",
-    color: "#AB3200",
-  },
-  {
-    icon: Sliders,
-    title: "Testimonial Videos",
-    desc: "Credibility-building stories filmed on-site to earn prospect trust.",
-    color: "#AB3200",
-  },
-  {
-    icon: Camera,
-    title: "Reels & Shorts",
-    desc: "Snappy, vertical-first visual hooks engineered for modern attention.",
-    color: "#e05a24",
-  },
-]
+const CARD_ICONS = [Sparkles, Film, Video, Radio, Sliders, Camera]
+const CARD_COLORS = ["#AB3200", "#AB3200", "#e05a24", "#AB3200", "#AB3200", "#e05a24"]
+
+const WHAT_WE_SHOOT_CARDS = WHAT_WE_SHOOT.cards.map((card, idx) => ({
+  icon: CARD_ICONS[idx % CARD_ICONS.length],
+  title: card.title,
+  desc: card.description,
+  color: CARD_COLORS[idx % CARD_COLORS.length],
+}))
 
 // Stagger variants for What We Shoot cards
 const containerVariants = {
@@ -101,21 +74,11 @@ export default function CinematographyClient() {
                 variant="outline"
                 className="mb-4 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
               >
-                DELIVERABLES
+                {WHAT_WE_SHOOT.badge}
               </Badge>
-            <h2
-            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
-            style={{
-              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
-              backgroundSize: "140px 140px, 100% 100%",
-              backgroundBlendMode: "overlay, normal",
-              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
-            }}
-          >
-            COMPREHENSIVE FILM ASSETS
-          </h2>
+              <GrainHeading>{WHAT_WE_SHOOT.heading}</GrainHeading>
               <p className="mt-4 text-xs sm:text-sm text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
-                We equip your brand with a highly diversified asset bundle optimized for web heroes, TV spots, paid ads and social feeds.
+                {WHAT_WE_SHOOT.description}
               </p>
             </div>
 
@@ -221,31 +184,21 @@ export default function CinematographyClient() {
               variant="outline"
               className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
             >
-              LET&apos;S COLLABORATE
+              {CTA.badge}
             </Badge>
-             <h2
-            className="inline-block whitespace-nowrap px-3 py-1 text-[clamp(1.6rem,4.5vw,3.75rem)] font-black uppercase tracking-tight leading-tight font-anton bg-clip-text text-transparent drop-shadow-[0_12px_32px_rgba(171,50,0,0.4)]"
-            style={{
-              backgroundImage: `${HEADING_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.72) 38%, rgba(171,50,0,0.9) 72%, rgba(255,255,255,0.22) 100%)`,
-              backgroundSize: "140px 140px, 100% 100%",
-              backgroundBlendMode: "overlay, normal",
-              WebkitTextStroke: "1px rgba(255, 255, 255, 0.28)",
-            }}
-          >
-            Got a Story Worth Telling?
-          </h2>
+            <GrainHeading>{CTA.heading}</GrainHeading>
             <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
-              Bring your next campaign, product, or brand story to the screen. Let&apos;s turn your vision into a cinematic production that captures attention, sparks interest and leaves a lasting impression.
+              {CTA.description}
             </p>
             <div className="mt-10">
               <Button
                 variant="primary"
                 className="rounded-full bg-[#AB3200] text-white border-[#AB3200] hover:bg-[#c93e06] hover:border-[#e05a24] hover:text-white font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
                 onClick={() => {
-                  window.location.href = "/contact"
+                  window.location.href = CTA.button.href
                 }}
               >
-                Let&apos;s Talk <ArrowRight className="w-4 h-4" />
+                {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </motion.div>

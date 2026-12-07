@@ -2,20 +2,24 @@
 
 import dynamic from "next/dynamic"
 import { useCallback, useState } from "react"
-import { AUDIT_INTERESTS } from "@/lib/agencyData"
-import AgencyBrandLogos from "./AgencyBrandLogos"
-import AgencyContactForm from "./AgencyContactForm"
+import homeContent from "@/content/home.json"
+import { ContactBanner } from "@/components/ContactBanner"
 import AgencyHero from "./AgencyHero"
 import AgencyServicesStack from "./AgencyServicesStack"
 import AgencyTestimonials from "./AgencyTestimonials"
+import { BrandLogos } from "../BrandLogos"
+import { BrandLogosColored } from "../BrandLogosColored"
 
 const ParticleCanvas = dynamic(
   () => import("./ParticleCanvas"),
   { ssr: false, loading: () => null }
 )
 
+const interestOptions =
+  homeContent.sections.contactForm.form.fields.find((f) => f.name === "interest")?.options ?? []
+
 export default function AgencyExperience() {
-  const [interest, setInterest] = useState(AUDIT_INTERESTS[0])
+  const [interest, setInterest] = useState(interestOptions[0] ?? "")
 
   const handleOpenAudit = useCallback((selectedInterest?: string) => {
     if (selectedInterest) setInterest(selectedInterest)
@@ -34,9 +38,9 @@ export default function AgencyExperience() {
       <div className="relative z-10">
         <AgencyHero onOpenAudit={handleOpenAudit} onNavigate={handleNavigate} />
         <AgencyServicesStack />
-        <AgencyBrandLogos />
+         <BrandLogos/>
         <AgencyTestimonials />
-        <AgencyContactForm interest={interest} onInterestChange={setInterest} />
+        <ContactBanner interest={interest} onInterestChange={setInterest} />
       </div>
     </main>
   )

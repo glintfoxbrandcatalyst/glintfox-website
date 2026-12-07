@@ -3,14 +3,17 @@
 import React from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
+import cinematographyContent from "@/content/services/cinematography.json"
+
+const HERO = cinematographyContent.sections.hero
 
 export default function CameraHero() {
   return (
     <section className="relative w-full bg-background text-white overflow-hidden pt-14 md:pt-16">
       <div className="relative w-full">
         <Image
-          src="/new-images/services/cinematography/cinematography-header.png"
-          alt="Cinematography Hero"
+          src={HERO.image.src}
+          alt={HERO.image.alt}
           width={2520}
           height={1080}
           priority
@@ -37,10 +40,10 @@ export default function CameraHero() {
             className="inline-flex flex-col items-start text-left"
           >
             <p className="mb-1 sm:mb-2 font-sans font-extrabold uppercase text-[var(--brand-ember)] text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] ml-3">
-              ART OF
+              {HERO.eyebrow}
             </p>
             <h1 className="font-display font-black uppercase text-white text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]">
-              CINEMATOGRAPHY
+              {HERO.headline}
             </h1>
           </motion.div>
         </div>

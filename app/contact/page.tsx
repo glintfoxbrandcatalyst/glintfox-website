@@ -2,10 +2,19 @@ import React from "react"
 import { ContactBanner } from "@/components/ContactBanner"
 import { Badge } from "@/components/ui/badge"
 import { MapPin, Mail, Phone } from "lucide-react"
+import contactContent from "@/content/contact.json"
 
 export const metadata = {
-  title: "Contact Us | Glintfox Brand Catalyst",
-  description: "Get in touch with Glintfox Brand Catalyst to claim your complimentary growth and competitor strategy audit.",
+  title: contactContent.metadata.title,
+  description: contactContent.metadata.description,
+}
+
+const HQ = contactContent.sections.headquarters
+
+const DETAIL_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  location: MapPin,
+  email: Mail,
+  phone: Phone,
 }
 
 export default function ContactPage() {
@@ -24,51 +33,43 @@ export default function ContactPage() {
             {/* Left Column: Office Details */}
             <div className="col-span-1 lg:col-span-5 flex flex-col items-start">
               <Badge variant="outline" className="mb-6 font-mono tracking-widest text-[10px] uppercase">
-                OUR HEADQUARTERS
+                {HQ.badge}
               </Badge>
               <h2 className="text-3xl md:text-4xl font-black uppercase text-foreground tracking-tight leading-none font-anton mb-8">
-                VISIT THE SUITE
+                {HQ.heading}
               </h2>
 
               <div className="flex flex-col gap-4 w-full">
-                {/* Address */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
-                  <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">Location</h4>
-                    <p className="text-sm font-medium leading-relaxed text-foreground">
-                      Z Signature By Z house, DHA Phase 6,<br />Karachi, Pakistan
-                    </p>
-                  </div>
-                </div>
-
-                {/* Email */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
-                  <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">Inquiries</h4>
-                    <a href="mailto:info@glintfoxbrandcatalyst.com" className="text-sm font-medium text-foreground hover:text-accent-hover transition-colors">
-                      info@glintfoxbrandcatalyst.com
-                    </a>
-                  </div>
-                </div>
-
-                {/* Phone */}
-                <div className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm">
-                  <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div className="flex flex-col justify-center">
-                    <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">Direct Line</h4>
-                    <a href="tel:+923318999256" className="text-sm font-medium text-foreground hover:text-accent-hover transition-colors">
-                      +92 331 8999256
-                    </a>
-                  </div>
-                </div>
+                {HQ.details.map((detail) => {
+                  const IconComponent = DETAIL_ICONS[detail.type] ?? MapPin
+                  return (
+                    <div
+                      key={detail.label}
+                      className="flex items-start gap-4 p-4 rounded-2xl bg-surface/90 border border-border hover:border-accent-hover/50 hover:bg-surface-hover transition-all duration-300 group shadow-sm"
+                    >
+                      <div className="w-12 h-12 rounded-xl bg-surface-glass border border-border flex items-center justify-center text-brand-accent shrink-0 group-hover:scale-110 transition-transform duration-300">
+                        <IconComponent className="w-5 h-5" />
+                      </div>
+                      <div className="flex flex-col justify-center">
+                        <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">
+                          {detail.label}
+                        </h4>
+                        {detail.href ? (
+                          <a
+                            href={detail.href}
+                            className="text-sm font-medium text-foreground hover:text-accent-hover transition-colors"
+                          >
+                            {detail.value}
+                          </a>
+                        ) : (
+                          <p className="text-sm font-medium leading-relaxed text-foreground">
+                            {detail.value}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
               </div>
             </div>
 
@@ -76,8 +77,8 @@ export default function ContactPage() {
             <div className="col-span-1 lg:col-span-7 w-full">
               <div className="relative w-full rounded-3xl overflow-hidden border border-border bg-surface shadow-2xl aspect-[16/10] md:aspect-[16/9]">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.024484800418!2d67.04861199999999!3d24.794615099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dfec5e9f5a5%3A0xde424a2802dfc3b4!2sZ%20Signature%20By%20Z%20house!5e0!3m2!1sen!2s!4v1781532475791!5m2!1sen!2s"
-                  className="absolute inset-0 w-full h-full border-0 grayscale invert-[0.9] contrast-[0.92] transition-opacity duration-300 hover:opacity-95"
+                  src={HQ.mapEmbedUrl}
+                  className="absolute inset-0 w-full h-full border-0  invert-[0.9] contrast-[0.92] transition-opacity duration-300 hover:opacity-95"
                   allowFullScreen={true}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

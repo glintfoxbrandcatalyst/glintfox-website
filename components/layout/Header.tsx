@@ -8,51 +8,13 @@ import { Menu, ChevronDown, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet } from "@/components/ui/sheet"
 import { cn } from "@/components/utils"
+import { HEADING_GRAIN_URI } from "@/components/ui/GrainHeading"
+import layoutContent from "@/content/layout.json"
 
-const NAV_LINKS = [
-  { name: "Home", href: "/" },
-  { name: "Services", href: "/services" },
-  { name: "Our Story", href: "/our-story" },
-  { name: "Contact", href: "/contact" },
-]
-
-const SERVICES_DROPDOWN_DATA = [
-  {
-    title: "CGI Creation",
-    description: "photorealistic 3D product renders, simulated dynamics, and custom CGI visuals for premium campaigns.",
-    href: "/services/cgi-animation",
-  },
-  {
-    title: "Cinematography & Videography",
-    description: "end-to-end commercial film shoots, high-definition videography, and cinematic storytelling from concept to final cut.",
-    href: "/services/cinematography",
-  },
-  {
-    title: "Branding & Visual Identity",
-    description: "logos, brand systems, guidelines, and brand storytelling.",
-    href: "/services/brand-design",
-  },
-  {
-    title: "Web Development & Digital Experience",
-    description: "high-performance websites built for conversion.",
-    href: "/services/web-development",
-  },
-  {
-    title: "PR Management & Media Relations",
-    description: "press outreach, editorial features, reputation-building campaigns.",
-    href: "/services/pr-management",
-  },
-  {
-    title: "Social Media Growth & Strategy",
-    description: "content calendars, organic growth loops, paid campaign management.",
-    href: "/services/social-media",
-  },
-  {
-    title: "DVC Marketing",
-    description: "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
-    href: "/services/dvc-marketing",
-  },
-]
+const NAV_LINKS = layoutContent.sections.header.navLinks
+const SERVICES_DROPDOWN_DATA = layoutContent.sections.header.servicesDropdown
+const HEADER_LOGO = layoutContent.sections.header.logo
+const HEADER_CTA = layoutContent.sections.header.cta
 
 export const Header = () => {
   const router = useRouter()
@@ -160,8 +122,8 @@ export const Header = () => {
             {/* Logo */}
             <Link href="/" className="flex items-center focus:outline-none">
               <Image
-                src="/logo-white.png"
-                alt="Glintfox Logo"
+                src={HEADER_LOGO.src}
+                alt={HEADER_LOGO.alt}
                 width={200}
                 height={130}
                 className="h-10 md:h-18 w-auto object-contain"
@@ -208,10 +170,10 @@ export const Header = () => {
                 size="sm"
                 className="hidden lg:inline-flex"
                 onClick={() => {
-                  router.push("/contact")
+                  router.push(HEADER_CTA.href)
                 }}
               >
-                Let's Talk
+                {HEADER_CTA.label}
               </Button>
 
               {/* Mobile Hamburger Menu */}
@@ -242,15 +204,33 @@ export const Header = () => {
                     {/* Invisible Hover Bridge */}
                     <div className="absolute -top-4 left-0 right-0 h-4 bg-transparent" />
 
-                    {/* Centered Dropdown Card matching Logo-to-Button width */}
-                    <div className="w-full bg-background-elevated/95 backdrop-blur-2xl border border-border-strong shadow-[0_24px_70px_rgba(0,0,0,0.7)] rounded-3xl p-8 md:p-10">
+                    {/* Centered Blurry Grained Glass Dropdown Card */}
+                    <div className="relative overflow-hidden w-full bg-[#07090e]/85 backdrop-blur-2xl border border-white/[0.16] shadow-[0_28px_80px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.18)] rounded-3xl p-8 md:p-10">
+                      {/* Tactile monochrome film grain overlay */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 opacity-[0.3] mix-blend-overlay"
+                        style={{
+                          backgroundImage: HEADING_GRAIN_URI,
+                          backgroundRepeat: "repeat",
+                          backgroundSize: "175px 175px",
+                          filter: "contrast(165%) brightness(105%)",
+                        }}
+                      />
+
+                      {/* Top specular glass highlight */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/35 to-transparent"
+                      />
+
                       {/* 2-Column Grid */}
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                         {SERVICES_DROPDOWN_DATA.map((srv) => (
                           <Link
                             key={srv.title}
                             href={srv.href}
-                            className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-surface-glass transition-colors duration-200 focus:outline-none"
+                            className="group flex flex-col gap-1 p-2.5 -m-2.5 rounded-xl hover:bg-white/[0.06] transition-colors duration-200 focus:outline-none"
                             onClick={() => setIsDropdownOpen(false)}
                           >
                             <h4 className="font-display font-black text-sm uppercase tracking-wider text-foreground group-hover:text-accent-hover transition-colors duration-300">
@@ -264,7 +244,7 @@ export const Header = () => {
                       </div>
 
                       {/* Footer View All Link */}
-                      <div className="mt-8 pt-6 border-t border-border flex justify-end">
+                      <div className="relative z-10 mt-8 pt-6 border-t border-white/10 flex justify-end">
                         <Link
                           href="/services"
                           className="font-display font-black text-xs uppercase tracking-wider text-accent-hover hover:text-foreground transition-colors duration-300 flex items-center gap-1 group/btn"

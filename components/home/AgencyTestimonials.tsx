@@ -1,6 +1,10 @@
 "use client"
 
 import { Quote } from "lucide-react"
+import homeContent from "@/content/home.json"
+
+const TESTIMONIALS_SECTION = homeContent.sections.testimonials
+const CLIENT_TESTIMONIALS = TESTIMONIALS_SECTION.items
 
 const GLASS_NOISE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
@@ -9,29 +13,6 @@ interface TestimonialItem {
   name: string
   role: string
 }
-
-const CLIENT_TESTIMONIALS:TestimonialItem[]  =  [
-  {
-    quote: "Glintfox completely restructured our paid ads. Our customer acquisition cost dropped by 42% in just two months while ROAS jumped to 5.4x.",
-    name: "Marcus Vance",
-    role: "CEO, Luma Audio",
-  },
-  {
-    quote: "Their SEO architecture is incredible. We ranked in the top 3 spots for our primary high-intent keywords within four months. High-quality organic leads skyrocketed.",
-    name: "Sarah Jenkins",
-    role: "VP Marketing, Synergy Analytics",
-  },
-  {
-    quote: "The visual rebranding and conversion optimization of our website was flawless. It felt editorial, loaded instantly, and increased conversion rates by 35%.",
-    name: "Elena Rostova",
-    role: "Founder, Glow Journal",
-  },
-  {
-    quote: "Extremely professional, agile, and results-oriented. They didn't dump useless marketing reports on us; they built tools that directly grew our top-line revenue.",
-    name: "David Chen",
-    role: "Operations Director, Vertex Co.",
-  },
-]
 
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
@@ -96,16 +77,16 @@ export default function AgencyTestimonials() {
             <div className="mb-3 flex items-center gap-3">
               <span className="h-px w-8 bg-[#FFA41B]" />
               <span className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#FFA41B]">
-                Client voices
+                {TESTIMONIALS_SECTION.eyebrow}
               </span>
             </div>
             <h2 className="font-display text-[clamp(2.5rem,5.2vw,4.35rem)] font-extrabold uppercase leading-[0.9] text-white">
-              Trusted by <span className="text-gradient-catalyst">ambitious founders.</span>
+              {TESTIMONIALS_SECTION.heading.prefix}{" "}
+              <span className="text-gradient-catalyst">{TESTIMONIALS_SECTION.heading.highlight}</span>
             </h2>
           </div>
           <p className="max-w-md text-sm leading-relaxed text-white/65 md:text-right">
-            Leaders across hospitality, fine dining, luxury interiors, audio hardware, and SaaS rely
-            on GLINTFOX to turn brand motion into measurable momentum.
+            {TESTIMONIALS_SECTION.description}
           </p>
         </div>
       </div>

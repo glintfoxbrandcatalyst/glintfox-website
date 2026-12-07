@@ -1,0 +1,115 @@
+{
+  "page": "Social Media",
+  "route": "/services/social-media",
+  "metadata": {
+    "title": "Social Media Marketing & Platform Growth | Glintfox Brand Catalyst",
+    "description": "Discover how our premium, data-backed social media marketing & platform growth can elevate your brand equity, scale acquisitions, and command industry authority."
+  },
+  "sections": {
+    "hero": {
+      "badge": "Social Media",
+      "headline": {
+        "line1": "Turn Attention",
+        "highlight": "Into Growth"
+      },
+      "description": "We build strategic social media experiences through engaging content, consistent platform management and audience-focused campaigns that strengthen brand recognition and turn attention into meaningful growth.",
+      "cta": {
+        "label": "Inspect Strategy",
+        "action": "scrollTo:#stack-section"
+      },
+      "floatingPreviews": [
+        {
+          "type": "socialPost",
+          "handle": "glintfox",
+          "timestamp": "2h ago",
+          "content": "How we hit 4.2M views on TikTok in 48 hours without spending a single dollar on ads. (Check comments)",
+          "stats": {
+            "likes": "18.2K",
+            "comments": "842",
+            "shares": "3.1K"
+          }
+        },
+        {
+          "type": "analyticsCard",
+          "platform": "INSTAGRAM ANALYTICS",
+          "metricLabel": "Growth Index",
+          "value": "+312%",
+          "caption": "Account reach vs last 30d"
+        }
+      ]
+    },
+    "roadmap": {
+      "badge": "RoadMap",
+      "heading": "From Strategy To Growth",
+      "phases": [
+        {
+          "step": "PHASE 01",
+          "title": "Research & Discovery",
+          "description": "Understand the brand, audience, competitors and existing social presence to identify growth opportunities."
+        },
+        {
+          "step": "PHASE 02",
+          "title": "Strategy & Planning",
+          "description": "Define content direction, platform priorities, posting schedules and growth objectives around business goals."
+        },
+        {
+          "step": "PHASE 03",
+          "title": "Content & Execution",
+          "description": "Create, publish and manage platform-specific content designed to attract and engage audiences."
+        },
+        {
+          "step": "PHASE 04",
+          "title": "Analysis & Optimization",
+          "description": "Evaluate performance, track audience behaviour and refine strategies to improve ongoing results."
+        }
+      ]
+    },
+    "channels": {
+      "badge": "Channels",
+      "heading": "Platform Breakdown Matrix",
+      "items": [
+        {
+          "name": "Short-Form Video",
+          "platform": "TikTok / Reels / Shorts",
+          "description": "High-hook vertical storytelling built to feed the algorithms and capture cold organic traffic."
+        },
+        {
+          "name": "Authority Writing",
+          "platform": "LinkedIn / X (Twitter)",
+          "description": "Thought leadership essays and analytical breakdowns that position executives as voice leaders."
+        },
+        {
+          "name": "Visual Grid Branding",
+          "platform": "Instagram / Threads",
+          "description": "Aesthetic lifestyle framing and product narratives that build a dedicated organic consumer pool."
+        },
+        {
+          "name": "Community Hubs",
+          "platform": "Discord / Telegram",
+          "description": "Direct consumer relationships, feedback loops and exclusive drops that build customer lifetime value."
+        }
+      ]
+    },
+    "metrics": {
+      "badge": "Metrics",
+      "heading": "Average Growth Vector",
+      "items": [
+        { "label": "Organic Conversion Increase", "value": "+142%", "barPercent": 85 },
+        { "label": "Average Click-Through-Rate (CTR)", "value": "5.8%", "barPercent": 70 },
+        { "label": "Community Interaction Index", "value": "82/100", "barPercent": 82 }
+      ]
+    },
+    "cta": {
+      "headline": {
+        "line1": "Make Your Brand",
+        "outlined": "Stand Out"
+      },
+      "subheadline": "Ready to build a stronger social presence?",
+      "description": "Let's create a strategy that captures attention, grows your audience, strengthens engagement and turns social media activity into real business opportunities.",
+      "button": {
+        "label": "Start Growing Today",
+        "href": "/contact"
+      }
+    }
+  }
+}

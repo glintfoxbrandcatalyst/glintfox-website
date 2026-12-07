@@ -1,10 +1,10 @@
 import type { Metadata } from "next"
 import AgencyExperience from "@/components/home/AgencyExperience"
+import homeContent from "@/content/home.json"
 
 export const metadata: Metadata = {
-  title: "GlintFox | Digital Marketing Agency in Karachi, Pakistan",
-  description:
-    "GlintFox is one team for SEO, paid ads, web, branding and cinematic video in Karachi. Get a free growth audit and see where to start.",
+  title: homeContent.metadata.title,
+  description: homeContent.metadata.description,
 }
 
 export default function Home() {

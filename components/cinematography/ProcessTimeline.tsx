@@ -5,29 +5,14 @@ import { AnimatePresence, motion } from "framer-motion"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
+import cinematographyContent from "@/content/services/cinematography.json"
 
 gsap.registerPlugin(ScrollTrigger)
 
 const NUMBER_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
-const STEPS = [
-  {
-    title: "Building the Narrative",
-    desc: "Every production begins with a clear direction. We develop the storyline, define the visual style and establish creative objectives to shape a focused cinematic experience.",
-  },
-  {
-    title: "Preparing the Shoot",
-    desc: "We bring the production plan together through detailed storyboarding, location scouting, talent coordination, shooting schedules and camera and stabilization equipment planning.",
-  },
-  {
-    title: "Shoot Day",
-    desc: "From precise camera operation to dynamic tracking shots and controlled lighting setups, every scene is filmed with technical expertise and a clear cinematic direction.",
-  },
-  {
-    title: "Edit & Delivery",
-    desc: "We refine every frame through precise editing, custom color grading, professional sound design and motion graphics, delivering polished 4K and 6K films for multiple platforms.",
-  },
-]
+const PROCESS = cinematographyContent.sections.processTimeline
+const STEPS = PROCESS.steps.map((s) => ({ title: s.title, desc: s.description }))
 
 export default function ProcessTimeline() {
   const containerRef = useRef<HTMLDivElement>(null)
@@ -128,10 +113,10 @@ export default function ProcessTimeline() {
             variant="outline"
             className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
-            OUR WORKFLOW
+            {PROCESS.badge}
           </Badge>
           <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-none font-anton mb-16">
-            HOW WE CAPTURE EXCELLENCE
+            {PROCESS.heading}
           </h2>
 
           {/* Timeline Wrapper */}

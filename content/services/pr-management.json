@@ -1,0 +1,100 @@
+{
+  "page": "PR Management",
+  "route": "/services/pr-management",
+  "metadata": {
+    "title": "PR & Authority Media Management | Glintfox Brand Catalyst",
+    "description": "Discover how our premium, data-backed pr & authority media management can elevate your brand equity, scale acquisitions, and command industry authority."
+  },
+  "sections": {
+    "hero": {
+      "badge": "PR MANAGEMENT & MEDIA RELATIONS",
+      "headline": {
+        "line1": "Where Influence",
+        "outlined": "Meets Impact."
+      },
+      "description": "We turn brand stories into meaningful media opportunities, helping businesses and public figures strengthen their reputation, expand public visibility and establish lasting industry credibility.",
+      "ctas": [
+        {
+          "label": "Submit Pitch Request",
+          "href": "/contact",
+          "variant": "primary"
+        },
+        {
+          "label": "Explore Capabilities",
+          "action": "scrollTo:#capabilities",
+          "variant": "ghost"
+        }
+      ]
+    },
+    "capabilities": {
+      "badge": "Outreach Core",
+      "heading": "Strategic Media Capabilities",
+      "tabs": [
+        {
+          "id": "digital-pr",
+          "title": "Media Relations",
+          "description": "Build relationships with journalists, editors and relevant media outlets through targeted outreach, thoughtful pitching and consistent communication that connects your story with the right publications and audiences."
+        },
+        {
+          "id": "media",
+          "title": "Press Coverage",
+          "description": "Secure meaningful press coverage through compelling story development, tailored media pitches and publication opportunities that increase visibility, communicate key messages and strengthen public recognition across relevant industry channels and platforms."
+        },
+        {
+          "id": "leadership",
+          "title": "Reputation Management",
+          "description": "Shape and protect public perception through consistent messaging, reputation monitoring, thoughtful communication and proactive response planning that helps maintain trust during both everyday interactions and challenging moments for your organization."
+        },
+        {
+          "id": "reputation",
+          "title": "PR Campaigns & Events",
+          "description": "Plan and coordinate focused PR campaigns, launches and public events that bring brand stories to life, engage relevant audiences and create timely opportunities for meaningful media attention and public engagement."
+        }
+      ]
+    },
+    "roadmap": {
+      "badge": "Roadmap",
+      "heading": "How we build influence",
+      "steps": [
+        {
+          "step": "01",
+          "title": "Research & Discovery",
+          "description": "Understand the brand, audience, industry, reputation and communication goals to identify opportunities."
+        },
+        {
+          "step": "02",
+          "title": "Strategy & Planning",
+          "description": "Define key messages, target publications, communication channels and campaign direction around objectives."
+        },
+        {
+          "step": "03",
+          "title": "Media Outreach",
+          "description": "Connect with journalists, editors and relevant publications through tailored pitches and communication."
+        },
+        {
+          "step": "04",
+          "title": "Coverage & Monitoring",
+          "description": "Track media placements, evaluate campaign performance, monitor public response and identify opportunities."
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": "150+", "label": "Red Carpet Events" },
+        { "value": "85%", "label": "Casting Success Rate" },
+        { "value": "50+", "label": "Global Brand Deals" }
+      ]
+    },
+    "cta": {
+      "headline": {
+        "line1": "Shape How the World",
+        "outlined": "Sees You."
+      },
+      "description": "Ready to strengthen your public image and expand your media presence? Let's create a PR strategy that builds credibility, earns meaningful attention and connects your story with the right audience.",
+      "button": {
+        "label": "Start Your PR Journey",
+        "href": "/contact"
+      }
+    }
+  }
+}

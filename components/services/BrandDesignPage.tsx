@@ -5,50 +5,29 @@ import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Check, Eye, PenTool, LayoutTemplate, Briefcase, Award } from "lucide-react"
+import brandDesignContent from "@/content/services/brand-design.json"
 
-const BRAND_WORK = [
-  {
-    title: "Brand Strategy",
-    scope: "Purpose, positioning and personality",
-    desc: "Where ideas, research and creative direction come together to establish a clear brand vision and define the thinking behind the identity.",
-    image: "/Brand_strategy.jpeg"
-  }, 
-  {
-    title: "Visual Identity",
-    scope: "Logos, typography and visual language",
-    desc: "Distinctive visual systems that give a brand its own personality, shaping the face and visual language of its identity.",
-    image: "/visual_identity.jpeg"
-  },
-  {
-    title: "Brand Experience",
-    scope: "Packaging, digital and brand applications",
-    desc: "Taking the identity beyond the logo and into every brand interaction, bringing it to life across packaging, digital platforms and brand applications.",
-    image: "/brand_experience.jpeg"
-  }
-]
+const {
+  heroAndShowcase: HERO_SHOWCASE,
+  coreDomains: CORE_DOMAINS,
+  stats: STATS,
+  cta: CTA,
+} = brandDesignContent.sections
 
-const BREAKDOWN_ITEMS = [
-  {
-    id: "strategy",
-    title: "Brand Strategy & Positioning",
-    desc: "Understand the brand's purpose, audience, market, competitors and positioning. Establish a clear strategic foundation that defines what the business stands for and why customers should choose it."
-  },
-  {
-    id: "identity",
-    title: "Brand Personality & Direction",
-    desc: "Define the brand's character, values, voice and creative direction. Establish a distinctive personality that shapes how the brand communicates, connects with its audience and expresses itself."
-  },
-  {
-    id: "collateral",
-    title: "Visual Identity Systems",
-    desc: "Develop a cohesive visual language through logos, typography, colours, graphic elements and imagery. Create a recognizable identity that communicates the brand's character across every visual touchpoint."
-  },
-  {
-    id: "guidelines",
-    title: "Brand Applications & Guidelines",
-    desc: "Bring the identity into everyday use through packaging, stationery, digital assets and marketing materials. Establish clear guidelines to maintain visual consistency across all brand communications."
-  }
-]
+const BRAND_WORK = HERO_SHOWCASE.brandWork.map((item) => ({
+  title: item.title,
+  scope: item.scope,
+  desc: item.description,
+  image: item.image,
+}))
+
+const BREAKDOWN_ITEMS = CORE_DOMAINS.items.map((item) => ({
+  id: item.id,
+  title: item.title,
+  desc: item.description,
+}))
+
+const STAT_ICONS = [Briefcase, Award, Eye]
 
 export default function BrandDesignPage() {
   const [expandedId, setExpandedId] = useState<string | null>("strategy")
@@ -63,27 +42,27 @@ export default function BrandDesignPage() {
             {/* Left Sticky Sidebar */}
             <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col items-start">
               <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">
-                Branding & Design
+                {HERO_SHOWCASE.sidebar.badge}
               </Badge>
 
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-foreground">
-                Create Identity. <br />
+                {HERO_SHOWCASE.sidebar.headline.line1} <br />
                 <span className="text-transparent" style={{ WebkitTextStroke: "1px #b565b9" }}>
-                  Define Difference.
+                  {HERO_SHOWCASE.sidebar.headline.outlined}
                 </span>
               </h1>
 
               <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans font-semibold max-w-sm">
-               We transform business ideas into distinctive brands through strategic thinking, original creative direction and purposeful design. Every identity is built to express its own character and stand apart.
+                {HERO_SHOWCASE.sidebar.description}
               </p>
 
               <div className="mt-8">
                 <Button
                   variant="primary"
                   className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
-                  onClick={() => window.location.href = "/contact"}
+                  onClick={() => (window.location.href = HERO_SHOWCASE.sidebar.cta.href)}
                 >
-                  Initiate Design Audit <PenTool className="w-4 h-4" />
+                  {HERO_SHOWCASE.sidebar.cta.label} <PenTool className="w-4 h-4" />
                 </Button>
               </div>
             </div>
@@ -123,10 +102,10 @@ export default function BrandDesignPage() {
           <div className="max-w-5xl mx-auto px-6 relative z-10">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="dark" className="mb-4 border-[#8b3a8f]/40 bg-[#461248]/45 text-[#e0a8e3]">
-                Core Domains
+                {CORE_DOMAINS.badge}
               </Badge>
               <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
-                How We Architect Brands
+                {CORE_DOMAINS.heading}
               </h2>
             </div>
 
@@ -175,35 +154,20 @@ export default function BrandDesignPage() {
         {/* Swiss Grid Stats */}
         <section className="relative w-full bg-background-elevated border-t border-border py-16 md:py-24">
           <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#461248]/50 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#461248]/50">
-            <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-[#c86dd7]" /> Portfolio Assets
-              </span>
-              <div>
-                <span className="font-anton text-5xl font-black text-foreground">35+</span>
-                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Identities Registered</p>
-              </div>
-            </div>
-
-            <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Award className="w-3.5 h-3.5 text-[#c86dd7]" /> Visual Quality
-              </span>
-              <div>
-                <span className="font-anton text-5xl font-black text-foreground">100%</span>
-                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Custom Typography</p>
-              </div>
-            </div>
-
-            <div className="p-8 flex flex-col justify-between h-44">
-              <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                <Eye className="w-3.5 h-3.5 text-[#c86dd7]" /> Industry Authority
-              </span>
-              <div>
-                <span className="font-anton text-5xl font-black text-foreground">8.4x</span>
-                <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">Logo recognition factor</p>
-              </div>
-            </div>
+            {STATS.items.map((stat, idx) => {
+              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+              return (
+                <div key={stat.label} className="p-8 flex flex-col justify-between h-44">
+                  <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
+                    <IconComp className="w-3.5 h-3.5 text-[#c86dd7]" /> {stat.category}
+                  </span>
+                  <div>
+                    <span className="font-anton text-5xl font-black text-foreground">{stat.value}</span>
+                    <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">{stat.label}</p>
+                  </div>
+                </div>
+              )
+            })}
           </div>
         </section>
 
@@ -211,20 +175,22 @@ export default function BrandDesignPage() {
         <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6 overflow-hidden">
           <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#461248]/45 blur-[130px]" />
           <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-            <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">LET&apos;S CREATE SOMETHING DISTINCTIVE</Badge>
+            <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">
+              {CTA.badge}
+            </Badge>
             <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-foreground tracking-tighter leading-none">
-              Ready to Be Recognized?
+              {CTA.heading}
             </h2>
             <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              Your brand deserves an identity that feels original, communicates with purpose and stands apart. Let’s build a visual presence that people remember.
+              {CTA.description}
             </p>
             <div className="mt-12">
               <Button
                 variant="primary"
                 className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
-                onClick={() => window.location.href = "/contact"}
+                onClick={() => (window.location.href = CTA.button.href)}
               >
-                Let&apos;s Talk <ArrowRight className="w-4 h-4" />
+                {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
           </div>

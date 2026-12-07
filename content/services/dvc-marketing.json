@@ -1,0 +1,79 @@
+{
+  "page": "DVC Marketing",
+  "route": "/services/dvc-marketing",
+  "metadata": {
+    "title": "DVC Marketing & Digital Video Commercials | Glintfox Brand Catalyst",
+    "description": "Discover how our premium, data-backed dvc marketing & digital video commercials can elevate your brand equity, scale acquisitions, and command industry authority."
+  },
+  "sections": {
+    "hero": {
+      "badge": "DIGITAL VIDEO COMMERCIALS",
+      "headline": {
+        "line1": "Where Advertising",
+        "outlined": "Meets Cinema."
+      },
+      "description": "From product launches to brand campaigns, compelling video commercials put products in focus, communicate brand value and inspire audience engagement.",
+      "cta": {
+        "label": "Explore DVC Strategy",
+        "action": "scrollTo:#parallax-section"
+      }
+    },
+    "showcase": {
+      "blocks": [
+        {
+          "tag": "PRODUCTION & HOOKS",
+          "title": "High-Converting Digital Video Commercials",
+          "description": "Purposeful storytelling, compelling opening hooks and carefully crafted visuals bring brand messages to life, capturing attention early and keeping audiences engaged throughout the commercial.",
+          "image": "/services/hero/dvcv2.jpg"
+        },
+        {
+          "tag": "OMNICHANNEL SCALE",
+          "title": "Multi-Platform Cutdowns & OTT Distribution",
+          "description": "One commercial, multiple viewing experiences. Adapted formats, durations and creative variations help brands deliver consistent messaging across YouTube, social media and connected TV platforms.",
+          "image": "/services/carousel/dvc-carousel.jpg"
+        }
+      ]
+    },
+    "capabilities": {
+      "badge": "Capabilities",
+      "heading": "DVC Growth Engine",
+      "domains": [
+        {
+          "title": "YouTube & OTT Ad Strategy",
+          "description": "Full-funnel TrueView, non-skippable in-stream, and Connected TV campaign architecture designed for maximum reach and qualified traffic."
+        },
+        {
+          "title": "Platform-Specific Ad Cutdowns",
+          "description": "Aspect-ratio and pacing adaptations (16:9, 9:16, 1:1) tailored to YouTube, Meta, TikTok, and programmatic video networks."
+        },
+        {
+          "title": "Hook & Retention Engineering",
+          "description": "Data-backed A/B variants for opening hooks, voiceovers, captions, and end-card CTAs to lower cost-per-view and drive conversions."
+        },
+        {
+          "title": "Video SEO & Paid Promotion",
+          "description": "Metadata optimization, thumbnail split-testing, and targeted media buying to ensure your commercial dominates post-production."
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": "3.8x", "label": "Average Return on Video Ad Spend" },
+        { "value": "68%", "label": "Average 3-Second Hook Retention Rate" },
+        { "value": "-42%", "label": "Reduction in Cost Per Completed View" }
+      ]
+    },
+    "editorialQuote": {
+      "quote": "A great commercial without distribution is a hidden masterpiece. We pair cinema-grade DVC production with ruthless media buying to turn views into revenue.",
+      "attribution": "Glintfox Performance & Video Division"
+    },
+    "cta": {
+      "heading": "Ready to launch your next DVC?",
+      "description": "Scale your brand across YouTube, OTT, and paid social feeds with high-converting digital video commercials.",
+      "button": {
+        "label": "Launch DVC Campaign",
+        "href": "/contact"
+      }
+    }
+  }
+}
