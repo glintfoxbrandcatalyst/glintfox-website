@@ -136,14 +136,26 @@
           "name": "Bilal",
           "role": "Founder & Growth Architect",
           "image": "/bilal-potrait.jpeg",
-          "bio": "Engineers data-driven acquisition systems that convert creative attention into compounding revenue."
+          "bio": "Engineers data-driven acquisition systems that convert creative attention into compounding revenue. His expertise in performance marketing ensures every campaign scales with measurable precision.",
+          "qualities": [
+            "Performance Systems",
+            "Paid Acquisition",
+            "Conversion Architecture",
+            "Revenue Analytics"
+          ]
         },
         {
           "index": "02",
           "name": "Munazza",
           "role": "Founder & Creative Director",
           "image": "/munazza-potrait.jpeg",
-          "bio": "Directs the visual language, cinema, and brand worlds that make GlintFox clients impossible to ignore."
+          "bio": "Directs the visual language, cinema, and brand worlds that make GlintFox clients impossible to ignore. Her eye for design merges storytelling with conversion psychology.",
+          "qualities": [
+            "Art Direction",
+            "Brand Systems",
+            "Cinematic Storytelling",
+            "Visual Identity"
+          ]
         }
       ]
     },
