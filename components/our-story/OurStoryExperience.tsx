@@ -4,38 +4,20 @@ import React, { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
-import { ArrowUpRight, ArrowDown, Plus, Minus } from "lucide-react"
+import { ArrowUpRight, LayoutGrid, List } from "lucide-react"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import ourStoryContent from "@/content/our-story.json"
 
 const GRAIN_TEXTURE_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
-const { hero: HERO, origin: ORIGIN, studioEthos: ETHOS, leadership: LEADERSHIP, cta: CTA } =
-  ourStoryContent.sections
-
-const PRINCIPLE_GLOWS: Record<string, string> = {
-  "01": "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.22) 0%, transparent 72%)",
-  "02": "radial-gradient(60% 100% at 0% 50%, rgba(58, 130, 164, 0.24) 0%, transparent 72%)",
-  "03": "radial-gradient(60% 100% at 0% 50%, rgba(215, 1, 69, 0.22) 0%, transparent 72%)",
-  "04": "radial-gradient(60% 100% at 0% 50%, rgba(237, 161, 0, 0.2) 0%, rgba(58, 130, 164, 0.14) 45%, transparent 75%)",
-}
-
-const FOUNDER_GLOWS: Record<string, string> = {
-  "01": "radial-gradient(70% 80% at 10% 90%, rgba(58, 130, 164, 0.28) 0%, transparent 70%)",
-  "02": "radial-gradient(70% 80% at 90% 90%, rgba(237, 161, 0, 0.26) 0%, transparent 70%)",
-}
-
-const METRICS = ORIGIN.metrics
-
-const PRINCIPLES = ETHOS.principles.map((item) => ({
-  ...item,
-  glow: PRINCIPLE_GLOWS[item.index] ?? PRINCIPLE_GLOWS["01"],
-}))
-
-const FOUNDERS = LEADERSHIP.founders.map((founder) => ({
-  ...founder,
-  glow: FOUNDER_GLOWS[founder.index] ?? FOUNDER_GLOWS["01"],
-}))
+const {
+  hero: HERO,
+  manifestoStrip: MANIFESTO,
+  selectedWorks: WORKS,
+  capabilities: CAPABILITIES,
+  studioAndTeam: STUDIO,
+  closing: CLOSING,
+} = ourStoryContent.sections
 
 function KarachiClock() {
   const [time, setTime] = useState<string>("")
@@ -47,6 +29,7 @@ function KarachiClock() {
           timeZone: "Asia/Karachi",
           hour: "2-digit",
           minute: "2-digit",
+          second: "2-digit",
           hour12: false,
         }).format(new Date())
         setTime(`${formatted} PKT`)
@@ -55,14 +38,14 @@ function KarachiClock() {
       }
     }
     update()
-    const id = setInterval(update, 30000)
+    const id = setInterval(update, 1000)
     return () => clearInterval(id)
   }, [])
 
-  return <span>{time || "— PKT"}</span>
+  return <span className="tabular-nums">{time || "--:--:-- PKT"}</span>
 }
 
-function NoiseLayer({ opacity = 0.28 }: { opacity?: number }) {
+function NoiseLayer({ opacity = 0.24 }: { opacity?: number }) {
   return (
     <div
       aria-hidden="true"
@@ -79,7 +62,13 @@ function NoiseLayer({ opacity = 0.28 }: { opacity?: number }) {
 }
 
 export default function OurStoryExperience() {
-  const [activePrinciple, setActivePrinciple] = useState<number>(0)
+  const [viewMode, setViewMode] = useState<"list" | "grid">("list")
+  const [activeFilter, setActiveFilter] = useState<string>(WORKS.filters[0] ?? "All")
+
+  const filteredWorks =
+    activeFilter === "All"
+      ? WORKS.items
+      : WORKS.items.filter((item) => item.category === activeFilter)
 
   return (
     <div className="relative min-h-screen w-full bg-[#050507] text-[#F8FAFC] overflow-x-clip selection:bg-[#EDA100]/30 selection:text-white">
@@ -89,9 +78,9 @@ export default function OurStoryExperience() {
         className="pointer-events-none fixed inset-0 z-0"
         style={{
           backgroundImage: [
-            "radial-gradient(720px circle at 8% 22%, rgba(237, 161, 0, 0.08), transparent 62%)",
-            "radial-gradient(760px circle at 92% 60%, rgba(58, 130, 164, 0.09), transparent 64%)",
-            "radial-gradient(540px circle at 48% 88%, rgba(215, 1, 69, 0.055), transparent 65%)",
+            "radial-gradient(720px circle at 8% 22%, rgba(237, 161, 0, 0.075), transparent 62%)",
+            "radial-gradient(760px circle at 92% 60%, rgba(58, 130, 164, 0.085), transparent 64%)",
+            "radial-gradient(540px circle at 48% 88%, rgba(215, 1, 69, 0.05), transparent 65%)",
           ].join(", "),
         }}
       />
@@ -108,10 +97,9 @@ export default function OurStoryExperience() {
 
       <main className="relative z-10 w-full">
         {/* ================================================================
-            00 / FULL-WIDTH HERO BANNER
+            00 / FULL-WIDTH HERO BANNER (KEPT INTACT)
            ================================================================ */}
         <section className="relative w-full min-h-[82vh] sm:min-h-[88vh] lg:min-h-[94vh] flex flex-col justify-end overflow-hidden border-b border-white/[0.1]">
-          {/* Full-width edge-to-edge banner image */}
           <div className="absolute inset-0 z-0">
             <Image
               src={HERO.bannerImage.src}
@@ -122,19 +110,16 @@ export default function OurStoryExperience() {
               className="object-cover object-center sm:object-[center_35%] scale-[1.01]"
             />
 
-            {/* Top scrim so the fixed site navigation stays crisp */}
             <div
               aria-hidden="true"
               className="absolute inset-x-0 top-0 h-36 bg-gradient-to-b from-[#050507]/85 via-[#050507]/35 to-transparent"
             />
 
-            {/* Bottom cinematic vignette melting into dark obsidian page */}
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-t from-[#050507] via-[#050507]/55 to-transparent"
             />
 
-            {/* Subtle warm/cool signature tint + grain over banner */}
             <div
               aria-hidden="true"
               className="absolute inset-0"
@@ -146,71 +131,6 @@ export default function OurStoryExperience() {
             <NoiseLayer opacity={0.34} />
           </div>
 
-          {/* Top Editorial Metadata Rail (clears fixed header) */}
-          {/* <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-28 sm:pt-32">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: "easeOut" }}
-              className="inline-flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-full border border-white/15 bg-[#050507]/65 px-4 py-2 backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/85"
-            >
-              <span className="inline-flex items-center gap-2 text-[#EDA100]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#EDA100] animate-pulse" />
-                {HERO.metadataBar.index}
-              </span>
-              <span className="text-white/25">|</span>
-              <span>{HERO.metadataBar.location}</span>
-              <span className="text-white/25">|</span>
-              <KarachiClock />
-            </motion.div>
-          </div> */}
-
-          {/* Bottom Floating Frosted-Glass Editorial Dock */}
-          {/* <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pb-8 sm:pb-12 pt-24">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, delay: 0.12, ease: "easeOut" }}
-              className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] border border-white/[0.15] bg-[#07080c]/72 backdrop-blur-2xl p-6 sm:p-8 lg:p-10 shadow-[0_28px_80px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.18)]"
-            >
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background:
-                    "radial-gradient(50% 90% at 0% 100%, rgba(237, 161, 0, 0.14), transparent 70%), radial-gradient(45% 85% at 100% 0%, rgba(58, 130, 164, 0.14), transparent 72%)",
-                }}
-              />
-              <NoiseLayer opacity={0.32} />
-
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end">
-                <div className="lg:col-span-8">
-                  <h1 className="font-display text-[clamp(2.5rem,6.2vw,5.4rem)] font-extrabold uppercase leading-[0.9] tracking-[-0.03em] text-white">
-                    {HERO.headline.line1} <br />
-                    <span className="bg-gradient-to-r from-white via-[#EDA100] to-[#3A82A4] bg-clip-text text-transparent">
-                      {HERO.headline.highlight}
-                    </span>
-                  </h1>
-                </div>
-
-                <div className="lg:col-span-4 flex flex-col justify-between gap-5 lg:border-l lg:border-white/[0.1] lg:pl-8">
-                  <p className="font-sans text-sm sm:text-base leading-relaxed text-white/75 tracking-normal">
-                    {HERO.description}
-                  </p>
-
-                  <a
-                    href={HERO.scrollLink.href}
-                    className="group inline-flex items-center justify-between border-t border-white/[0.1] pt-3.5 font-mono text-[11px] uppercase tracking-[0.18em] text-white/65 hover:text-white transition-colors"
-                  >
-                    <span>{HERO.scrollLink.label}</span>
-                    <span className="flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#EDA100] transition-transform duration-300 group-hover:translate-y-0.5">
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </span>
-                  </a>
-                </div>
-              </div>
-            </motion.div>
-          </div> */}
           {/* Big Hero Title at Bottom of Hero Image */}
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -230,269 +150,185 @@ export default function OurStoryExperience() {
         </section>
 
         {/* ================================================================
-            01 / THE ORIGIN & METRICS (UNANIM PRECISION GRID)
+            01 / UNANIM-STYLE EDITORIAL STATEMENT + LIVE TELEMETRY GRID
            ================================================================ */}
-        <section id="origin" className="relative w-full py-16 sm:py-24 lg:py-28">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            {/* Section Index Header */}
-            <div className="flex items-center justify-between border-b border-white/[0.1] pb-4 mb-10 sm:mb-14">
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100]">
-                {ORIGIN.index}
-              </span>
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-white/40">
-                {ORIGIN.subtitle}
-              </span>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-              {/* Left Statement */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.65 }}
-                className="lg:col-span-5"
-              >
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] font-bold uppercase leading-[1.02] tracking-[-0.02em] text-white">
-                  {ORIGIN.heading}
+        <section className="relative w-full border-b border-white/[0.1]">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12">
+            {/* Left Editorial Statement */}
+            <div className="lg:col-span-8 p-6 sm:p-10 lg:p-14 border-b lg:border-b-0 lg:border-r border-white/[0.08] relative overflow-hidden bg-white/[0.015] backdrop-blur-xl">
+              <NoiseLayer opacity={0.2} />
+              <div className="relative z-10">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-6">
+                  {MANIFESTO.eyebrow}
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl lg:text-[3.2rem] font-bold uppercase leading-[0.98] tracking-[-0.025em] text-white max-w-3xl">
+                  {MANIFESTO.headline}
                 </h2>
-                <div className="mt-6 h-px w-20 bg-gradient-to-r from-[#EDA100] to-transparent" />
-              </motion.div>
-
-              {/* Right Concise Manifesto Glass Card */}
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.7, delay: 0.08 }}
-                className="lg:col-span-7 relative overflow-hidden rounded-[22px] border border-white/[0.12] bg-white/[0.03] backdrop-blur-xl p-6 sm:p-8 lg:p-10 shadow-[0_24px_64px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.14)]"
-              >
-                <NoiseLayer opacity={0.26} />
-                <div className="relative z-10 space-y-5 font-sans text-base sm:text-lg leading-relaxed text-white/78">
-                  {ORIGIN.paragraphs.map((paragraph, pIdx) => (
-                    <p key={pIdx} className={pIdx > 0 ? "text-white/65" : undefined}>
-                      {paragraph}
-                    </p>
-                  ))}
-                </div>
-              </motion.div>
+                <p className="mt-6 font-sans text-base sm:text-lg leading-relaxed text-white/70 max-w-2xl">
+                  {MANIFESTO.description}
+                </p>
+              </div>
             </div>
 
-            {/* 4-Cell Glassy Metrics Strip */}
-            <div className="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 overflow-hidden rounded-[22px] border border-white/[0.12] bg-white/[0.025] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-              {METRICS.map((metric, idx) => (
-                <motion.div
-                  key={metric.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: idx * 0.07 }}
-                  className={`relative p-6 sm:p-8 flex flex-col justify-between gap-4 border-white/[0.08] ${
-                    idx % 2 === 1 ? "border-l" : ""
-                  } ${idx >= 2 ? "border-t lg:border-t-0" : ""} ${
-                    idx > 0 ? "lg:border-l" : ""
-                  }`}
-                >
-                  <NoiseLayer opacity={0.2} />
-                  <span className="relative z-10 font-mono text-[10px] uppercase tracking-[0.2em] text-white/35">
-                    0{idx + 1}
-                  </span>
-                  <div className="relative z-10">
-                    <div
-                      className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight"
-                      style={{ color: metric.accent }}
-                    >
-                      {metric.value}
-                    </div>
-                    <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/65">
-                      {metric.label}
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+            {/* Right Live Studio Telemetry Panel */}
+            <div className="lg:col-span-4 relative overflow-hidden bg-white/[0.025] backdrop-blur-2xl divide-y divide-white/[0.08] flex flex-col justify-between">
+              <NoiseLayer opacity={0.24} />
+              <div className="relative z-10 p-6 sm:px-8 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                  {MANIFESTO.telemetry.availabilityLabel}
+                </span>
+                <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#EDA100]">
+                  <span className="h-2 w-2 rounded-full bg-[#EDA100] animate-pulse" />
+                  {MANIFESTO.telemetry.availabilityStatus}
+                </span>
+              </div>
+
+              <div className="relative z-10 p-6 sm:px-8 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                  {MANIFESTO.telemetry.timezoneLabel}
+                </span>
+                <span className="font-mono text-xs uppercase tracking-[0.14em] text-white/90">
+                  <KarachiClock />
+                </span>
+              </div>
+
+              <div className="relative z-10 p-6 sm:px-8 flex items-center justify-between gap-4">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                  {MANIFESTO.telemetry.locationLabel}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-white/80 text-right">
+                  {MANIFESTO.telemetry.locationValue}
+                </span>
+              </div>
+
+              <div className="relative z-10 p-6 sm:px-8 flex items-center justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/45">
+                  {MANIFESTO.telemetry.foundedLabel}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/75">
+                  {MANIFESTO.telemetry.foundedValue}
+                </span>
+              </div>
             </div>
           </div>
         </section>
 
         {/* ================================================================
-            02 / HOW WE WORK — NUMBERED INTERACTIVE INDEX
+            02 / UNANIM-STYLE "WORKS" INDEX WITH SUPERSCRIPT COUNTER + TOGGLE
            ================================================================ */}
-        <section className="relative w-full py-14 sm:py-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.1] pb-5 mb-8">
+        <section className="relative w-full border-b border-white/[0.1]">
+          <div className="w-full">
+            {/* Top Bar: Giant WORKS (04) + Filters + List/Grid Toggle */}
+            <div className="p-6 sm:p-10 lg:px-14 lg:py-12 border-b border-white/[0.08] flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
               <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#3A82A4] block mb-2">
-                  {ETHOS.index}
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#3A82A4] block mb-3">
+                  {WORKS.eyebrow}
                 </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-none text-white">
-                  {ETHOS.heading}
-                </h2>
+                <div className="inline-flex items-start gap-2">
+                  <h2 className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold uppercase leading-[0.88] tracking-[-0.03em] text-white">
+                    {WORKS.heading}
+                  </h2>
+                  <span className="font-mono text-sm sm:text-base font-semibold text-[#EDA100] mt-1">
+                    ({String(filteredWorks.length).padStart(2, "0")})
+                  </span>
+                </div>
               </div>
-              <p className="font-sans text-sm sm:text-base text-white/55 max-w-sm">
-                {ETHOS.description}
-              </p>
+
+              <div className="flex flex-wrap items-center justify-between lg:justify-end gap-3">
+                {/* Category Filter Pills */}
+                <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.03] p-1 backdrop-blur-xl">
+                  {WORKS.filters.map((filter) => {
+                    const isActive = activeFilter === filter
+                    return (
+                      <button
+                        key={filter}
+                        type="button"
+                        onClick={() => setActiveFilter(filter)}
+                        className={`rounded-full px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+                          isActive
+                            ? "bg-white text-[#050507] font-semibold"
+                            : "text-white/60 hover:text-white"
+                        }`}
+                      >
+                        {filter}
+                      </button>
+                    )
+                  })}
+                </div>
+
+                {/* List / Grid View Switch */}
+                <div className="inline-flex items-center gap-1 rounded-full border border-white/[0.12] bg-white/[0.03] p-1 backdrop-blur-xl">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("list")}
+                    aria-label="List view"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                      viewMode === "list"
+                        ? "bg-[#EDA100] text-[#050507] font-semibold"
+                        : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    <List className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">List</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode("grid")}
+                    aria-label="Grid view"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                      viewMode === "grid"
+                        ? "bg-[#EDA100] text-[#050507] font-semibold"
+                        : "text-white/60 hover:text-white"
+                    }`}
+                  >
+                    <LayoutGrid className="h-3.5 w-3.5" />
+                    <span className="hidden sm:inline">Grid</span>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div className="relative overflow-hidden rounded-[24px] border border-white/[0.12] bg-[#090a0e]/75 backdrop-blur-2xl shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)]">
-              <NoiseLayer opacity={0.26} />
-              <div className="relative z-10 divide-y divide-white/[0.08]">
-                {PRINCIPLES.map((item, idx) => {
-                  const isOpen = activePrinciple === idx
-                  return (
+            {/* Works Items (List or Grid) */}
+            <AnimatePresence mode="wait">
+              {viewMode === "list" ? (
+                <motion.div
+                  key="list-view"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="divide-y divide-white/[0.08]"
+                >
+                  {filteredWorks.map((item) => (
                     <div
                       key={item.index}
-                      className="relative transition-colors duration-300"
+                      className="group relative overflow-hidden px-6 sm:px-10 lg:px-14 py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-6 items-center bg-white/[0.01] hover:bg-white/[0.04] backdrop-blur-xl transition-colors duration-300"
                     >
-                      {/* Active directional glass glow */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+                        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
                         style={{
-                          background: item.glow,
-                          opacity: isOpen ? 1 : 0,
+                          background:
+                            "radial-gradient(50% 100% at 0% 50%, rgba(237, 161, 0, 0.14), transparent 70%), radial-gradient(45% 100% at 100% 50%, rgba(58, 130, 164, 0.14), transparent 70%)",
                         }}
                       />
+                      <NoiseLayer opacity={0.18} />
 
-                      <button
-                        type="button"
-                        onClick={() => setActivePrinciple(isOpen ? -1 : idx)}
-                        aria-expanded={isOpen}
-                        className="relative z-10 w-full text-left px-5 sm:px-8 py-6 sm:py-7 grid grid-cols-12 items-center gap-4 group cursor-pointer"
-                      >
-                        <span className="col-span-2 sm:col-span-1 font-mono text-xs sm:text-sm tracking-[0.18em] text-[#EDA100]">
-                          {item.index}
-                        </span>
+                      <span className="relative z-10 md:col-span-1 font-mono text-xs tracking-[0.18em] text-white/40 group-hover:text-[#EDA100] transition-colors">
+                        {item.index}
+                      </span>
 
-                        <div className="col-span-8 sm:col-span-5">
-                          <h3 className="font-display text-xl sm:text-2xl lg:text-[1.7rem] font-bold uppercase tracking-tight text-white group-hover:text-[#EDA100] transition-colors">
-                            {item.title}
-                          </h3>
-                        </div>
-
-                        <p className="hidden sm:block sm:col-span-5 font-sans text-sm text-white/60 pr-4">
+                      <div className="relative z-10 md:col-span-4">
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                          {item.client}
+                        </h3>
+                        <p className="mt-1 font-sans text-xs sm:text-sm text-white/60 leading-relaxed">
                           {item.summary}
                         </p>
-
-                        <div className="col-span-2 sm:col-span-1 flex justify-end">
-                          <span
-                            className={`flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 ${
-                              isOpen
-                                ? "border-[#EDA100]/60 bg-[#EDA100]/15 text-[#EDA100]"
-                                : "border-white/15 bg-white/[0.03] text-white/60 group-hover:border-white/35 group-hover:text-white"
-                            }`}
-                          >
-                            {isOpen ? (
-                              <Minus className="h-4 w-4" />
-                            ) : (
-                              <Plus className="h-4 w-4" />
-                            )}
-                          </span>
-                        </div>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.32, ease: "easeOut" }}
-                            className="overflow-hidden relative z-10"
-                          >
-                            <div className="px-5 sm:px-8 pb-7 pt-1 grid grid-cols-12 gap-4">
-                              <div className="hidden sm:block sm:col-span-1" />
-                              <div className="col-span-12 sm:col-span-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/[0.08] pt-5">
-                                <p className="font-sans text-sm sm:text-base leading-relaxed text-white/78 max-w-2xl">
-                                  {item.detail}
-                                </p>
-                                <span className="self-start sm:self-center shrink-0 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/75">
-                                  {item.tag}
-                                </span>
-                              </div>
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  )
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================
-            03 / THE ARCHITECTS (COMPACT FOUNDERS DUO)
-           ================================================================ */}
-        <section className="relative w-full py-14 sm:py-20">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-white/[0.1] pb-5 mb-10">
-              <div>
-                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-2">
-                  {LEADERSHIP.index}
-                </span>
-                <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold uppercase leading-none text-white">
-                  {LEADERSHIP.heading}
-                </h2>
-              </div>
-              <p className="font-sans text-sm sm:text-base text-white/55 max-w-sm">
-                {LEADERSHIP.description}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-              {FOUNDERS.map((founder, idx) => (
-                <motion.article
-                  key={founder.name}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-80px" }}
-                  transition={{ duration: 0.65, delay: idx * 0.1 }}
-                  className="group relative overflow-hidden rounded-[24px] border border-white/[0.13] bg-[#0a0b10]/80 backdrop-blur-2xl p-5 sm:p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.14)] transition-[border-color] duration-500 hover:border-white/[0.25]"
-                >
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 opacity-70 transition-opacity duration-500 group-hover:opacity-100"
-                    style={{ background: founder.glow }}
-                  />
-                  <NoiseLayer opacity={0.28} />
-
-                  <div className="relative z-10 flex flex-col gap-5">
-                    {/* Portrait Frame */}
-                    <div className="relative aspect-[16/11] sm:aspect-[4/3] w-full overflow-hidden rounded-[16px] border border-white/[0.1] bg-[#050507]">
-                      <Image
-                        src={founder.image}
-                        alt={founder.name}
-                        fill
-                        sizes="(max-width: 768px) 100vw, 50vw"
-                        className="object-cover object-top grayscale-[35%] contrast-[1.06] transition-all duration-700 ease-out group-hover:grayscale-0 group-hover:scale-[1.03]"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/85 via-transparent to-transparent" />
-                      <span className="absolute top-3.5 left-3.5 rounded-full border border-white/15 bg-[#050507]/70 backdrop-blur-md px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-white/80">
-                        {founder.index} / Partner
-                      </span>
-                    </div>
-
-                    {/* Details */}
-                    <div className="flex flex-col gap-3 px-1">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                          {founder.name}
-                        </h3>
-                        <span
-                          className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em]"
-                          style={{ color: founder.accent }}
-                        >
-                          {founder.role}
-                        </span>
                       </div>
 
-                      <p className="font-sans text-sm sm:text-base leading-relaxed text-white/70">
-                        {founder.bio}
-                      </p>
-
-                      <div className="flex flex-wrap gap-2 pt-2 border-t border-white/[0.08]">
-                        {founder.focus.map((tag) => (
+                      <div className="relative z-10 md:col-span-4 flex flex-wrap gap-1.5">
+                        {item.tags.map((tag) => (
                           <span
                             key={tag}
                             className="rounded-full border border-white/[0.12] bg-white/[0.04] px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70"
@@ -501,78 +337,291 @@ export default function OurStoryExperience() {
                           </span>
                         ))}
                       </div>
+
+                      <div className="relative z-10 md:col-span-3 flex items-center justify-between md:justify-end gap-4">
+                        <div className="text-left md:text-right">
+                          <span className="block font-display text-sm sm:text-base font-bold uppercase text-[#EDA100]">
+                            {item.metric}
+                          </span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/40">
+                            {item.category} · {item.year}
+                          </span>
+                        </div>
+                      </div>
                     </div>
+                  ))}
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="grid-view"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.2 }}
+                  className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 divide-white/[0.08]"
+                >
+                  {filteredWorks.map((item, idx) => (
+                    <div
+                      key={item.index}
+                      className={`group relative overflow-hidden p-7 sm:p-10 flex flex-col justify-between gap-6 bg-white/[0.02] hover:bg-white/[0.045] backdrop-blur-xl transition-colors duration-300 border-white/[0.08] ${
+                        idx % 2 === 1 ? "md:border-l" : ""
+                      } ${idx >= 2 ? "md:border-t" : ""}`}
+                    >
+                      <NoiseLayer opacity={0.22} />
+                      <div className="relative z-10 flex items-center justify-between">
+                        <span className="font-mono text-xs tracking-[0.18em] text-[#EDA100]">
+                          {item.index} / {item.category}
+                        </span>
+                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-white/45">
+                          {item.year}
+                        </span>
+                      </div>
+
+                      <div className="relative z-10">
+                        <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                          {item.client}
+                        </h3>
+                        <p className="mt-3 font-sans text-sm sm:text-base leading-relaxed text-white/70">
+                          {item.summary}
+                        </p>
+                      </div>
+
+                      <div className="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full border border-white/[0.12] bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-white/65"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <span className="font-display text-sm font-bold uppercase text-[#3A82A4]">
+                          {item.metric}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </section>
+
+        {/* ================================================================
+            03 / UNANIM-STYLE NUMBERED CAPABILITIES MATRIX (01 - 06)
+           ================================================================ */}
+        <section className="relative w-full border-b border-white/[0.1]">
+          <div className="w-full">
+            <div className="p-6 sm:p-10 lg:px-14 lg:py-12 border-b border-white/[0.08] flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div>
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-3">
+                  {CAPABILITIES.eyebrow}
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase leading-[0.95] tracking-[-0.02em] text-white">
+                  {CAPABILITIES.heading}
+                </h2>
+              </div>
+              <p className="font-sans text-sm sm:text-base text-white/60 max-w-md">
+                {CAPABILITIES.description}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+              {CAPABILITIES.items.map((service, idx) => (
+                <Link
+                  key={service.index}
+                  href={service.href}
+                  className={`group relative overflow-hidden p-7 sm:p-9 flex flex-col justify-between gap-7 bg-white/[0.015] hover:bg-white/[0.045] backdrop-blur-xl transition-colors duration-300 border-white/[0.08] border-b ${
+                    idx % 2 === 1 ? "md:border-l" : ""
+                  } ${idx % 3 !== 0 ? "lg:border-l" : "lg:border-l-0"} ${
+                    idx >= CAPABILITIES.items.length - 3 ? "lg:border-b-0" : ""
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+                    style={{
+                      background:
+                        "radial-gradient(70% 80% at 0% 100%, rgba(237, 161, 0, 0.14), transparent 70%), radial-gradient(60% 70% at 100% 0%, rgba(58, 130, 164, 0.14), transparent 72%)",
+                    }}
+                  />
+                  <NoiseLayer opacity={0.2} />
+
+                  <div className="relative z-10 flex items-center justify-between">
+                    <span className="font-mono text-xs tracking-[0.2em] text-[#EDA100]">
+                      {service.index}
+                    </span>
+                    <ArrowUpRight className="h-4 w-4 text-white/40 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
                   </div>
-                </motion.article>
+
+                  <div className="relative z-10">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold uppercase tracking-tight text-white group-hover:text-[#EDA100] transition-colors">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 font-sans text-sm leading-relaxed text-white/65">
+                      {service.summary}
+                    </p>
+                  </div>
+
+                  <ul className="relative z-10 pt-4 border-t border-white/[0.08] flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                    {service.deliverables.map((del) => (
+                      <li key={del}>· {del}</li>
+                    ))}
+                  </ul>
+                </Link>
               ))}
             </div>
           </div>
         </section>
 
         {/* ================================================================
-            04 / CONCISE STUDIO CTA (UNANIM SIGN-OFF IN SIGNATURE GLASS)
+            04 / UNANIM-STYLE STUDIO STATS & LEADERSHIP SPLIT
            ================================================================ */}
-        <section className="relative w-full pt-8 pb-20 sm:pb-28">
-          <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.7 }}
-              className="relative overflow-hidden rounded-[26px] border border-white/[0.16] bg-[#0a0b10]/85 backdrop-blur-2xl p-8 sm:p-12 lg:p-16 shadow-[0_32px_90px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.18)]"
-            >
-              {/* Luminous signature multi-stop glow */}
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0"
-                style={{
-                  background: [
-                    "radial-gradient(55% 95% at 0% 100%, rgba(237, 161, 0, 0.28) 0%, rgba(171, 50, 0, 0.14) 40%, transparent 75%)",
-                    "radial-gradient(55% 90% at 100% 0%, rgba(58, 130, 164, 0.3) 0%, rgba(0, 1, 95, 0.18) 45%, transparent 78%)",
-                    "radial-gradient(45% 65% at 55% 100%, rgba(215, 1, 69, 0.16) 0%, transparent 72%)",
-                  ].join(", "),
-                }}
-              />
-              <NoiseLayer opacity={0.38} />
+        <section className="relative w-full border-b border-white/[0.1]">
+          <div className="w-full grid grid-cols-1 lg:grid-cols-12">
+            {/* Left: Studio Intro + 2x2 Metrics Grid */}
+            <div className="lg:col-span-5 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+              <div className="p-6 sm:p-10 lg:p-12">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#3A82A4] block mb-3">
+                  {STUDIO.eyebrow}
+                </span>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold uppercase leading-[0.98] tracking-[-0.02em] text-white">
+                  {STUDIO.heading}
+                </h2>
+                <p className="mt-4 font-sans text-sm sm:text-base leading-relaxed text-white/65">
+                  {STUDIO.description}
+                </p>
+              </div>
 
-              <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-                <div className="lg:col-span-8">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-4">
-                    {CTA.index}
-                  </span>
-                  <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-white">
-                    {CTA.headline.line1} <br />
-                    <span className="bg-gradient-to-r from-white via-[#EDA100] to-[#3A82A4] bg-clip-text text-transparent">
-                      {CTA.headline.highlight}
-                    </span>
-                  </h2>
-                  <p className="mt-5 font-sans text-base sm:text-lg text-white/72 max-w-xl leading-relaxed">
-                    {CTA.description}
-                  </p>
+              <div className="grid grid-cols-2 border-t border-white/[0.08]">
+                {STUDIO.stats.map((stat, idx) => (
+                  <div
+                    key={stat.label}
+                    className={`relative overflow-hidden p-6 sm:p-8 bg-white/[0.02] backdrop-blur-xl border-white/[0.08] ${
+                      idx % 2 === 1 ? "border-l" : ""
+                    } ${idx >= 2 ? "border-t" : ""}`}
+                  >
+                    <NoiseLayer opacity={0.18} />
+                    <div className="relative z-10 font-display text-3xl sm:text-4xl font-extrabold text-white">
+                      {stat.value}
+                    </div>
+                    <p className="relative z-10 mt-1 font-mono text-[10px] uppercase tracking-[0.16em] text-white/55">
+                      {stat.label}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right: Minimalist Editorial Founders Columns */}
+            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-white/[0.08]">
+              {STUDIO.team.map((member) => (
+                <article
+                  key={member.name}
+                  className="group relative overflow-hidden p-6 sm:p-8 lg:p-10 flex flex-col justify-between gap-6 bg-white/[0.015] backdrop-blur-xl"
+                >
+                  <NoiseLayer opacity={0.22} />
+                  <div className="relative z-10">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#EDA100]">
+                        {member.index} / Partner
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-white/45">
+                        {member.role}
+                      </span>
+                    </div>
+
+                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/[0.1] bg-[#050507]">
+                      <Image
+                        src={member.image}
+                        alt={member.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 35vw"
+                        className="object-cover object-top grayscale-[45%] contrast-[1.08] transition-all duration-700 group-hover:grayscale-0 group-hover:scale-[1.03]"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#050507]/75 via-transparent to-transparent" />
+                    </div>
+                  </div>
+
+                  <div className="relative z-10">
+                    <h3 className="font-display text-2xl font-bold uppercase text-white">
+                      {member.name}
+                    </h3>
+                    <p className="mt-2 font-sans text-sm leading-relaxed text-white/65">
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ================================================================
+            05 / UNANIM-STYLE CLOSING & BOOK A CALL DOCK
+           ================================================================ */}
+        <section className="relative w-full">
+          <div className="w-full relative overflow-hidden bg-white/[0.025] backdrop-blur-2xl">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "radial-gradient(50% 95% at 0% 100%, rgba(237, 161, 0, 0.22), transparent 72%), radial-gradient(50% 95% at 100% 0%, rgba(58, 130, 164, 0.24), transparent 72%)",
+              }}
+            />
+            <NoiseLayer opacity={0.3} />
+
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
+              <div className="lg:col-span-8 p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
+                <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-4">
+                  {CLOSING.eyebrow}
+                </span>
+                <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-white max-w-2xl">
+                  {CLOSING.heading}
+                </h2>
+                <p className="mt-5 font-sans text-base text-white/70 max-w-xl leading-relaxed">
+                  {CLOSING.description}
+                </p>
+              </div>
+
+              <div className="lg:col-span-4 p-8 sm:p-12 flex flex-col justify-between gap-6">
+                <div className="flex flex-col gap-3">
+                  <Link
+                    href={CLOSING.primaryAction.href}
+                    className="group inline-flex items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-6 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_0_32px_rgba(255,107,26,0.32)] transition-transform duration-300 hover:scale-[1.02]"
+                  >
+                    <span>{CLOSING.primaryAction.label}</span>
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
+
+                  <Link
+                    href={CLOSING.secondaryAction.href}
+                    className="group inline-flex items-center justify-between gap-4 rounded-full border border-white/20 bg-white/[0.05] px-6 py-4 text-xs font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/[0.1]"
+                  >
+                    <span>{CLOSING.secondaryAction.label}</span>
+                    <ArrowUpRight className="h-4 w-4 text-[#3A82A4] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </Link>
                 </div>
 
-                <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3.5 lg:items-end">
-                  {CTA.actions.map((action) => (
-                    <Link
-                      key={action.href}
-                      href={action.href}
-                      className={
-                        action.variant === "primary"
-                          ? "group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white shadow-[0_0_32px_rgba(255,107,26,0.35)] transition-transform duration-300 hover:scale-[1.02]"
-                          : "group inline-flex w-full sm:w-auto lg:w-full items-center justify-between gap-4 rounded-full border border-white/20 bg-white/[0.05] px-7 py-4 text-xs font-medium uppercase tracking-[0.16em] text-white/90 backdrop-blur-md transition-colors hover:border-white/40 hover:bg-white/[0.1]"
-                      }
-                    >
-                      <span>{action.label}</span>
-                      <ArrowUpRight
-                        className={`h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                          action.variant === "secondary" ? "text-[#3A82A4]" : ""
-                        }`}
-                      />
-                    </Link>
-                  ))}
+                <div className="pt-5 border-t border-white/[0.1] flex flex-col gap-1.5 font-mono text-[11px] text-white/65">
+                  <a
+                    href={`mailto:${CLOSING.directContact.email}`}
+                    className="hover:text-[#EDA100] transition-colors"
+                  >
+                    {CLOSING.directContact.email}
+                  </a>
+                  <a
+                    href={CLOSING.directContact.phoneHref}
+                    className="hover:text-[#3A82A4] transition-colors"
+                  >
+                    {CLOSING.directContact.phone}
+                  </a>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
       </main>

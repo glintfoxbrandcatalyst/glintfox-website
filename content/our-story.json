@@ -11,118 +11,159 @@
       "bannerImage": {
         "src": "/our-story-header-image .png",
         "alt": "GlintFox collective silhouettes"
-      },
-      "metadataBar": {
-        "index": "00 / Our Story",
-        "location": "Karachi, PK",
-        "timezone": "Asia/Karachi (PKT)"
-      },
-      "headline": {
-        "line1": "One Team.",
-        "highlight": "Built to Catalyze."
-      },
-      "description": "An independent creative & growth studio in Karachi. We pair cinema-grade brand worlds with ruthless performance architecture—under one roof.",
-      "scrollLink": {
-        "label": "Read the Manifesto",
-        "href": "#origin"
       }
     },
-    "origin": {
-      "index": "01 / The Origin",
-      "subtitle": "Why We Built GlintFox",
-      "heading": "Tired of cookie-cutter agencies & vanity metrics.",
-      "paragraphs": [
-        "Too many agencies hand you a recycled template and a report full of numbers that never touch your bottom line. We wanted something sharper: cinematic creative that feels unmistakably yours, backed by data you can verify.",
-        "We couldn't find that in one place—so we built it. Munazza leads the creative. Bilal leads the growth. Zero hand-offs means your idea hits the screen exactly as pitched, engineered from frame one to bring in real customers."
-      ],
-      "metrics": [
-        { "index": "01", "value": "200+", "label": "Brands Partnered", "accent": "#EDA100" },
-        { "index": "02", "value": "5x", "label": "Average ROAS", "accent": "#3A82A4" },
-        { "index": "03", "value": "8+", "label": "Years of Craft", "accent": "#D70145" },
-        { "index": "04", "value": "98%", "label": "Client Retention", "accent": "#EDA100" }
-      ]
+    "manifestoStrip": {
+      "eyebrow": "01 / STUDIO MANIFESTO",
+      "headline": "Dedicated to purpose-driven brand growth.",
+      "description": "We built GlintFox in Karachi because ambitious brands deserve more than recycled templates and vanity reports. One unified team—merging cinema-grade creative with verifiable performance architecture, zero hand-offs from first call to final cut.",
+      "telemetry": {
+        "locationLabel": "Studio",
+        "locationValue": "DHA Phase 6, Karachi, PK",
+        "timezoneLabel": "Local Time",
+        "availabilityLabel": "Availability",
+        "availabilityStatus": "2 Project Slots Open",
+        "foundedLabel": "Established",
+        "foundedValue": "2018 · Independent"
+      }
     },
-    "studioEthos": {
-      "index": "02 / Studio Ethos",
-      "heading": "How We Operate",
-      "description": "Four non-negotiable rules that govern every brand system, film, and campaign we ship.",
-      "principles": [
+    "selectedWorks": {
+      "eyebrow": "02 / SELECTED PROOF",
+      "heading": "WORKS",
+      "count": "04",
+      "filters": ["All", "Branding", "Motion", "Growth"],
+      "items": [
         {
           "index": "01",
-          "title": "Data-Led Creative",
-          "tag": "Strategy",
-          "summary": "Every creative decision starts with numbers we can show you—never guesswork.",
-          "detail": "Before a single frame is shot or a pixel is placed, we audit your funnel, market positioning, and acquisition economics so creative output compounds measurable revenue."
+          "client": "Signature Hospitality",
+          "category": "Branding",
+          "year": "2025",
+          "metric": "+240% Direct Bookings",
+          "summary": "Elevated an ultra-luxury hospitality portfolio with tactile 3D spatial identity, editorial positioning, and a frictionless direct-booking engine.",
+          "tags": ["Brand Identity", "3D Motion", "Web UX"]
         },
         {
           "index": "02",
-          "title": "Zero Hand-Offs",
-          "tag": "Velocity",
-          "summary": "One unified team from first strategy call to final cut and live launch.",
-          "detail": "Creative direction and growth engineering sit at the same table. No account-manager telephone game, no diluted briefs, and no waiting weeks between departments."
+          "client": "Connectivity Telecom",
+          "category": "Growth",
+          "year": "2025",
+          "metric": "3.8x Pipeline Velocity",
+          "summary": "Re-architected a next-generation infrastructure brand with real-time interactive web layers and full-funnel performance acquisition.",
+          "tags": ["Web Engineering", "Paid Growth", "SEO"]
         },
         {
           "index": "03",
-          "title": "Anti-Template Craft",
-          "tag": "Identity",
-          "summary": "Cinematic work built to feel unmistakably like your brand—and convert.",
-          "detail": "Templates blend in and get scrolled past. We fuse 3D motion, cinema-grade production, and bespoke web systems into category-defining brand presence."
+          "client": "NS Farms",
+          "category": "Motion",
+          "year": "2024",
+          "metric": "100% Retail Launch Lift",
+          "summary": "Unified sustainable agriculture with cinematic DVC storytelling, packaging systems, and omnichannel consumer launch campaigns.",
+          "tags": ["Cinematography", "DVC", "Packaging"]
         },
         {
           "index": "04",
-          "title": "Radical Transparency",
-          "tag": "Trust",
-          "summary": "Real figures, plain language, and accountability tied to actual business growth.",
-          "detail": "No vanity decks or bloated impressions. You get live performance clarity and straight answers on what is working, what we are cutting, and what scales next."
+          "client": "Luma Audio",
+          "category": "Growth",
+          "year": "2024",
+          "metric": "5.4x Blended ROAS",
+          "summary": "Restructured paid acquisition and launched a photoreal CGI product film that cut customer acquisition cost by 42% in 60 days.",
+          "tags": ["CGI Creation", "Paid Ads", "Conversion"]
         }
       ]
     },
-    "leadership": {
-      "index": "03 / Leadership",
-      "heading": "The Architects",
-      "description": "Two disciplines, one table—merging art direction with conversion architecture.",
-      "founders": [
+    "capabilities": {
+      "eyebrow": "03 / CAPABILITIES",
+      "heading": "One discipline or all six.",
+      "description": "Every craft under one roof so strategy, cinema, design, and engineering move at the same speed.",
+      "items": [
         {
           "index": "01",
-          "badge": "01 / Partner",
-          "name": "Bilal",
-          "role": "Founder & Growth Architect",
-          "image": "/bilal-potrait.jpeg",
-          "bio": "Engineers the data-driven acquisition and performance systems that turn bold creative into predictable, compounding revenue.",
-          "focus": ["Performance Systems", "Paid Acquisition", "Growth Strategy"],
-          "accent": "#3A82A4"
+          "title": "Branding & Identity",
+          "href": "/services/brand-design",
+          "summary": "Category-defining visual systems built to be recognized instantly.",
+          "deliverables": ["Brand Strategy", "Visual Systems", "Typography & Guidelines"]
         },
         {
           "index": "02",
-          "badge": "02 / Partner",
-          "name": "Munazza",
-          "role": "Founder & Creative Director",
-          "image": "/munazza-potrait.jpeg",
-          "bio": "Directs the visual language, cinematic storytelling, and conversion-focused brand worlds that make GlintFox clients impossible to ignore.",
-          "focus": ["Art Direction", "Brand Systems", "Cinematic Production"],
-          "accent": "#EDA100"
+          "title": "Web & Digital Platforms",
+          "href": "/services/web-development",
+          "summary": "High-velocity websites, headless stores, and interactive experiences.",
+          "deliverables": ["Next.js & React", "Shopify Plus", "Technical SEO"]
+        },
+        {
+          "index": "03",
+          "title": "CGI & 3D Motion",
+          "href": "/services/cgi-animation",
+          "summary": "Photoreal 3D product films, fluid simulations, and FOOH campaigns.",
+          "deliverables": ["3D Product Renders", "Physics & VFX", "Motion Worlds"]
+        },
+        {
+          "index": "04",
+          "title": "Cinematography",
+          "href": "/services/cinematography",
+          "summary": "End-to-end commercial film production from storyboard to 6K master.",
+          "deliverables": ["Brand Films", "Studio Production", "Color & Sound"]
+        },
+        {
+          "index": "05",
+          "title": "Social & Performance",
+          "href": "/services/social-media",
+          "summary": "Organic distribution loops paired with ruthless paid acquisition.",
+          "deliverables": ["Short-Form Content", "Paid Media", "Retention Loops"]
+        },
+        {
+          "index": "06",
+          "title": "PR & DVC Distribution",
+          "href": "/services/pr-management",
+          "summary": "Authority media relations and multi-platform commercial distribution.",
+          "deliverables": ["Press Coverage", "YouTube / OTT DVCs", "Reputation Strategy"]
         }
       ]
     },
-    "cta": {
-      "index": "04 / Start a Project",
-      "headline": {
-        "line1": "One Discipline or",
-        "highlight": "The Full Engine."
-      },
-      "description": "Tell us about your brand and where you want to take it. We'll send back a free growth audit with clear, actionable next steps.",
-      "actions": [
+    "studioAndTeam": {
+      "eyebrow": "04 / THE STUDIO",
+      "heading": "Small senior table. Outsized output.",
+      "description": "No junior hand-offs or bloated account layers. You work directly with the founders leading creative and growth.",
+      "stats": [
+        { "value": "200+", "label": "Brands Partnered" },
+        { "value": "5x", "label": "Average ROAS" },
+        { "value": "8+", "label": "Years of Craft" },
+        { "value": "98%", "label": "Client Retention" }
+      ],
+      "team": [
         {
-          "label": "Book Your Free Audit",
-          "href": "/contact",
-          "variant": "primary"
+          "index": "01",
+          "name": "Bilal",
+          "role": "Founder & Growth Architect",
+          "image": "/bilal-potrait.jpeg",
+          "bio": "Engineers data-driven acquisition systems that convert creative attention into compounding revenue."
         },
         {
-          "label": "Explore Capabilities",
-          "href": "/services",
-          "variant": "secondary"
+          "index": "02",
+          "name": "Munazza",
+          "role": "Founder & Creative Director",
+          "image": "/munazza-potrait.jpeg",
+          "bio": "Directs the visual language, cinema, and brand worlds that make GlintFox clients impossible to ignore."
         }
       ]
+    },
+    "closing": {
+      "eyebrow": "05 / START A PROJECT",
+      "heading": "One service or all six? Tell us about your project.",
+      "description": "Share where your brand is headed. We will respond within 24 hours with a complimentary growth audit and clear next steps.",
+      "primaryAction": {
+        "label": "Book a Discovery Call",
+        "href": "/contact"
+      },
+      "secondaryAction": {
+        "label": "View All Services",
+        "href": "/services"
+      },
+      "directContact": {
+        "email": "info@glintfoxbrandcatalyst.com",
+        "phone": "+92 331 8999256",
+        "phoneHref": "tel:+923318999256"
+      }
     }
   }
 }
