@@ -86,9 +86,9 @@ export default function PrManagementPage() {
                 {/* Outer glow stroke gradient */}
                 <linearGradient id="pr-growth-glow" x1="0%" y1="60%" x2="100%" y2="20%">
                   <stop offset="0%" stopColor="#EDA100" stopOpacity="0" />
-                  <stop offset="20%" stopColor="#EDA100" stopOpacity="0.35" />
-                  <stop offset="60%" stopColor="#EDA100" stopOpacity="0.75" />
-                  <stop offset="100%" stopColor="#FFD26A" stopOpacity="0.9" />
+                  <stop offset="20%" stopColor="#EDA100" stopOpacity="0.16" />
+                  <stop offset="60%" stopColor="#EDA100" stopOpacity="0.34" />
+                  <stop offset="100%" stopColor="#FFD26A" stopOpacity="0.44" />
                 </linearGradient>
 
                 {/* 3D glossy orb sphere gradient */}
@@ -112,71 +112,66 @@ export default function PrManagementPage() {
 
               {/* Soft luminous area under the growth curve */}
               <motion.path
-                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92 L 1490 800 L -40 800 Z"
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155 L 1490 800 L -40 800 Z"
                 fill="url(#pr-growth-area)"
                 initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                animate={{ opacity: 0.75 }}
                 transition={{ duration: 1.2, ease: "easeOut" }}
               />
 
-              {/* Wide outer glowing aura along the curve */}
+              {/* Subtle outer glowing aura along the curve */}
               <motion.path
-                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#pr-growth-glow)"
-                strokeWidth="22"
+                strokeWidth="12"
                 strokeLinecap="round"
                 filter="url(#pr-growth-blur-wide)"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.85 }}
+                animate={{ pathLength: 1, opacity: 0.32 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               />
 
-              {/* Mid luminous halo */}
+              {/* Subtle mid halo */}
               <motion.path
-                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#pr-growth-glow)"
-                strokeWidth="9"
+                strokeWidth="5.5"
                 strokeLinecap="round"
                 filter="url(#pr-growth-blur-mid)"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.9 }}
+                animate={{ pathLength: 1, opacity: 0.38 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               />
 
               {/* Crisp luminous core curve */}
               <motion.path
-                d="M -40 575 C 85 485, 175 505, 265 565 C 345 615, 435 605, 525 515 C 615 430, 715 478, 845 482 C 995 485, 1085 280, 1215 198 C 1300 144, 1385 114, 1490 92"
+                d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#pr-growth-stroke)"
-                strokeWidth="4.5"
+                strokeWidth="3.8"
                 strokeLinecap="round"
                 initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
+                animate={{ pathLength: 1, opacity: 0.88 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               />
 
-              {/* Pulsing halo behind the 3D orb node */}
-              <motion.circle
-                cx="845"
-                cy="482"
-                r="44"
+              {/* Static subtle halo behind the 3D orb node */}
+              <circle
+                cx="865"
+                cy="498"
+                r="28"
                 fill="#EDA100"
+                opacity="0.28"
                 filter="url(#pr-growth-blur-wide)"
-                initial={{ opacity: 0, scale: 0.6 }}
-                animate={{ opacity: [0.45, 0.78, 0.45], scale: [0.95, 1.12, 0.95] }}
-                transition={{ duration: 3.6, delay: 0.9, repeat: Infinity, ease: "easeInOut" }}
               />
 
               {/* 3D glossy illuminated sphere node on the curve */}
-              <motion.circle
-                cx="845"
-                cy="482"
+              <circle
+                cx="865"
+                cy="498"
                 r="17"
                 fill="url(#pr-growth-orb)"
-                stroke="rgba(255, 248, 225, 0.75)"
+                stroke="rgba(255, 248, 225, 0.7)"
                 strokeWidth="1.25"
-                initial={{ opacity: 0, scale: 0 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.6, delay: 0.85, ease: "backOut" }}
               />
             </svg>
           </div>
