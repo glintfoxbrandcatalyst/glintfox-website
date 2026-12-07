@@ -3,11 +3,12 @@
 import dynamic from "next/dynamic"
 import { useCallback, useState } from "react"
 import homeContent from "@/content/home.json"
-import AgencyBrandLogos from "./AgencyBrandLogos"
 import { ContactBanner } from "@/components/ContactBanner"
 import AgencyHero from "./AgencyHero"
 import AgencyServicesStack from "./AgencyServicesStack"
 import AgencyTestimonials from "./AgencyTestimonials"
+import { BrandLogos } from "../BrandLogos"
+import { BrandLogosColored } from "../BrandLogosColored"
 
 const ParticleCanvas = dynamic(
   () => import("./ParticleCanvas"),
@@ -37,7 +38,7 @@ export default function AgencyExperience() {
       <div className="relative z-10">
         <AgencyHero onOpenAudit={handleOpenAudit} onNavigate={handleNavigate} />
         <AgencyServicesStack />
-        <AgencyBrandLogos />
+         <BrandLogos/>
         <AgencyTestimonials />
         <ContactBanner interest={interest} onInterestChange={setInterest} />
       </div>
