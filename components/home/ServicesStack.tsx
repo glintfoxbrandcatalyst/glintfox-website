@@ -301,7 +301,7 @@ function ServiceStackCard({
   )
 }
 
-export default function AgencyServicesStack() {
+export default function ServicesStack() {
   const stackRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: stackRef,
@@ -312,7 +312,7 @@ export default function AgencyServicesStack() {
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative w-full overflow-x-clip border-y border-white/10 bg-transparent py-20 md:py-32"
+      className="relative w-full overflow-x-clip bg-transparent py-20 md:py-32"
     >
       <div className="mx-auto max-w-[1180px] px-4 sm:px-6 lg:px-10">
         <div className="mb-12 flex flex-col items-center text-center sm:mb-16">

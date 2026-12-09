@@ -8,12 +8,12 @@ import homeContent from "@/content/home.json"
 
 const HERO = homeContent.sections.hero
 
-type AgencyHeroProps = {
+type HeroProps = {
   onOpenAudit: () => void
   onNavigate: (selector: string) => void
 }
 
-export default function AgencyHero({ onOpenAudit, onNavigate }: AgencyHeroProps) {
+export default function Hero({ onOpenAudit, onNavigate }: HeroProps) {
   const sectionRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
