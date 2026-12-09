@@ -23,40 +23,18 @@ export default function StoryNarrative({
 }: StoryNarrativeProps) {
   return (
     <section className="relative w-full border-b border-white/[0.1] bg-[#050507] text-foreground overflow-hidden">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-2 items-stretch">
+      <div className="w-full flex justify-center items-center">
         {/* Left Side: Full-Bleed 4:3 Placeholder Image (exact Unanim 50/50 split ratio) */}
-        <div className="w-full aspect-[4/3] border-b lg:border-b-0 lg:border-r border-white/[0.1] bg-[#0a0b10] overflow-hidden">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true, amount: 0.45 }}
-            transition={{ duration: 1.0, delay: 0.55, ease: "easeOut" }}
-            className="relative w-full h-full"
-          >
-            <Image
-              src={imageSrc}
-              alt={imageAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"
-            />
-            <NoiseLayer opacity={0.18} />
-          </motion.div>
-        </div>
-
+        
         {/* Right Side: Refined Unanim-Style Editorial Typography Column */}
-        <div className="relative flex flex-col justify-between px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.015] backdrop-blur-xl">
+        <div className="relative flex w-full justify-center  items-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.015] backdrop-blur-xl">
           <NoiseLayer opacity={0.18} />
           <motion.div
             initial={{ opacity: 0, y: 26 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.45 }}
             transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-10 flex flex-col justify-between h-full"
+            className="relative z-10 flex flex-col justify-between h-full w-full"
           >
 
           {/* Top Eyebrow */}
@@ -65,7 +43,7 @@ export default function StoryNarrative({
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="relative z-10 flex items-center justify-between border-b border-white/[0.08] pb-4"
+            className="relative z-10 flex justify-between  border-b border-white/[0.08] pb-4"
           >
             <span className="font-mono text-[11px] font-semibold tracking-[0.22em] text-[#EDA100] uppercase">
               {STORY.eyebrow}
@@ -76,7 +54,7 @@ export default function StoryNarrative({
           </motion.div>
 
           {/* Center Indented Editorial Headline + Clean Body Stack */}
-          <div className="relative z-10 my-6 lg:my-6 max-w-[540px]">
+          <div className="relative z-10 my-6 lg:my-6  max-w-[540px]">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}

@@ -145,7 +145,7 @@ export default function SocialMediaPage() {
           <div className="max-w-4xl mx-auto px-6">
             <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
               <Badge variant="outline" className="mb-4 border-black/10 text-neutral-600">{ROADMAP.badge}</Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase text-[#0A0A0A] tracking-tight leading-tight">
+              <h2 className="text-4xl md:text-5xl font-black uppercase text-white tracking-tight leading-tight">
                 {ROADMAP.heading}
               </h2>
             </div>
