@@ -1,5 +1,3 @@
-"use client"
-
 import React from "react"
 import { GRAIN_TEXTURE_URI } from "./NoiseLayer"
 import { OurStoryHero } from "./OurStoryHero"

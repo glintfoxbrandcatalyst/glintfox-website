@@ -1,10 +1,6 @@
-"use client"
-
 import React from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import { PlayCircle, TrendingUp, BarChart3, Quote, Sparkles } from "lucide-react"
 import dvcContent from "@/content/services/dvc-marketing.json"
@@ -12,7 +8,7 @@ import {
   GlassyNoiseCard,
   ServiceCtaSection,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
+} from "./ServiceThemeServer"
 
 const {
   hero: HERO,
@@ -74,13 +70,12 @@ export default function DvcMarketingPage() {
             </p>
 
             <div className="mt-10">
-              <Button
-                variant="primary"
-                className="rounded-full bg-[#D70145] text-white border-[#D70145] hover:bg-[#ef195d] font-bold px-8 py-4 cursor-pointer"
-                onClick={() => document.getElementById("dvc-showcase")?.scrollIntoView({ behavior: "smooth" })}
+              <a
+                href="#dvc-showcase"
+                className="inline-flex items-center justify-center rounded-full bg-[#D70145] text-white border border-[#D70145] hover:bg-[#ef195d] font-bold px-8 py-4 transition-colors"
               >
                 {HERO.cta.label}
-              </Button>
+              </a>
             </div>
           </div>
         </section>
@@ -108,9 +103,8 @@ export default function DvcMarketingPage() {
                     </p>
                   </div>
 
-                  <motion.div
-                    whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(215, 1, 69, 0.42)" }}
-                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
+                  <div
+                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_-12px_rgba(215,1,69,0.42)] ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-900">
                       <Image
@@ -122,7 +116,7 @@ export default function DvcMarketingPage() {
                         className="object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               )
             })}

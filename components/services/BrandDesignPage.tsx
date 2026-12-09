@@ -1,18 +1,16 @@
-"use client"
-
-import React, { useState } from "react"
+import React from "react"
 import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
+import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
-import { Check, Eye, PenTool, Briefcase, Award } from "lucide-react"
+import { Eye, PenTool, Briefcase, Award } from "lucide-react"
 import brandDesignContent from "@/content/services/brand-design.json"
 import {
   GlassyNoiseCard,
   ServiceCtaSection,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
+} from "./ServiceThemeServer"
+import { BrandDesignDomains } from "./BrandDesignDomains"
 
 const {
   hero: HERO,
@@ -28,8 +26,6 @@ const PLUM_BADGE_CLASS = "border-[#a852ad]/60 bg-[#461248]/45 text-[#e0a8e3]"
 const STAT_ICONS = [Briefcase, Award, Eye]
 
 export default function BrandDesignPage() {
-  const [expandedId, setExpandedId] = useState<string | null>("strategy")
-
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#a852ad]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
@@ -58,12 +54,7 @@ export default function BrandDesignPage() {
 
             {/* Bottom-Centered Hero Typography */}
             <div className="pointer-events-none absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-6 text-center sm:px-10 sm:pb-10 md:pb-14 lg:pb-16">
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, ease: "easeOut" }}
-                className="inline-flex flex-col items-start text-left"
-              >
+              <div className="inline-flex flex-col items-start text-left">
                 <GrainHeading
                   as="p"
                   gradient={PLUM_GRADIENT}
@@ -83,7 +74,7 @@ export default function BrandDesignPage() {
                 >
                   {HERO.headline}
                 </GrainHeading>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -132,23 +123,21 @@ export default function BrandDesignPage() {
               </p>
 
               <div className="mt-8">
-                <Button
-                  variant="primary"
-                  className="rounded-full bg-[#6d2470] text-white border-[#a852ad]/60 hover:bg-[#8b3a8f] font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
-                  onClick={() => (window.location.href = HERO_SHOWCASE.sidebar.cta.href)}
+                <Link
+                  href={HERO_SHOWCASE.sidebar.cta.href}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#6d2470] text-white border border-[#a852ad]/60 hover:bg-[#8b3a8f] font-bold px-8 py-4 transition-colors"
                 >
                   {HERO_SHOWCASE.sidebar.cta.label} <PenTool className="w-4 h-4" />
-                </Button>
+                </Link>
               </div>
             </div>
 
             {/* Right Borderless Brand Showcase Cards (BTS Gallery style) */}
             <div className="lg:col-span-7 flex flex-col gap-12 md:gap-16 pl-0 lg:pl-6">
               {HERO_SHOWCASE.brandWork.map((work) => (
-                <motion.div
+                <div
                   key={work.title}
-                  whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(168, 82, 173, 0.42)" }}
-                  className="group relative rounded-3xl overflow-hidden bg-neutral-950 p-4 transition-all duration-300 flex flex-col"
+                  className="group relative rounded-3xl overflow-hidden bg-neutral-950 p-4 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_-12px_rgba(168,82,173,0.42)] flex flex-col"
                 >
                   <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-neutral-900">
                     <Image
@@ -159,7 +148,7 @@ export default function BrandDesignPage() {
                       className="object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-70" />
-                    <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-widest bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/10">
+                    <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-widest bg-black/60 md:backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/10">
                       {work.scope}
                     </span>
                   </div>
@@ -172,13 +161,13 @@ export default function BrandDesignPage() {
                       {work.description}
                     </p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* SECTION 2 — CORE DOMAINS (GLASSY NOISY ACCORDIONS) */}
+        {/* SECTION 3 — CORE DOMAINS (Client Island) */}
         <section className="relative w-full py-24 md:py-32 bg-background px-6">
           <div className="max-w-5xl mx-auto relative z-10">
             <div className="text-center mb-16 flex flex-col items-center">
@@ -194,42 +183,7 @@ export default function BrandDesignPage() {
               </GrainHeading>
             </div>
 
-            <div className="flex flex-col gap-4">
-              {CORE_DOMAINS.items.map((item) => {
-                const isOpen = expandedId === item.id
-                return (
-                  <GlassyNoiseCard key={item.id} accentHex="#a852ad" hoverLift={false} className="cursor-pointer select-none">
-                    <div className="p-6 md:p-8" onClick={() => setExpandedId(isOpen ? null : item.id)}>
-                      <div className="flex justify-between items-center gap-4">
-                        <h3 className="font-display font-black text-base md:text-xl uppercase text-white tracking-wide flex items-center gap-3">
-                          <Check className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? "text-[#e0a8e3] scale-110" : "text-white/35"}`} />
-                          {item.title}
-                        </h3>
-                        <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-[#e0a8e3]">
-                          {isOpen ? "Collapse" : "Expand"}
-                        </span>
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen && (
-                          <motion.div
-                            initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                            animate={{ height: "auto", opacity: 1, marginTop: 16 }}
-                            exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <p className="text-foreground-secondary text-xs md:text-sm font-sans leading-relaxed max-w-3xl font-medium">
-                              {item.description}
-                            </p>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </GlassyNoiseCard>
-                )
-              })}
-            </div>
+            <BrandDesignDomains items={CORE_DOMAINS.items} />
           </div>
         </section>
 

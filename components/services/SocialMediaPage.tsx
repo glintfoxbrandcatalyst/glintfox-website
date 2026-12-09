@@ -1,18 +1,14 @@
-"use client"
-
 import React from "react"
-import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import { MessageCircle, BarChart3, TrendingUp, Sparkles, Heart, Share2, Smartphone } from "lucide-react"
 import socialContent from "@/content/services/social-media.json"
 import {
   GlassyNoiseCard,
   ServiceCtaSection,
-  ServiceProcessTimeline,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
+} from "./ServiceThemeServer"
+import { ServiceProcessTimeline } from "./ServiceProcessTimeline"
 
 const {
   hero: HERO,
@@ -75,23 +71,17 @@ export default function SocialMediaPage() {
             </p>
 
             <div className="mt-8">
-              <Button
-                variant="primary"
-                className="rounded-full bg-[#D70145] border-[#D70145] hover:bg-[#ef195d] text-white font-bold px-8 py-4 cursor-pointer"
-                onClick={() => document.getElementById("social-roadmap")?.scrollIntoView({ behavior: "smooth" })}
+              <a
+                href="#social-roadmap"
+                className="inline-flex items-center justify-center rounded-full bg-[#D70145] border border-[#D70145] hover:bg-[#ef195d] text-white font-bold px-8 py-4 transition-colors"
               >
                 {HERO.cta.label}
-              </Button>
+              </a>
             </div>
 
             {/* Floating Glassy Preview Cards on Desktop */}
             <div className="hidden xl:block">
-              <motion.div
-                initial={{ x: -120, opacity: 0, rotate: -10 }}
-                animate={{ x: -250, opacity: 0.92, rotate: -5 }}
-                transition={{ duration: 1.1, delay: 0.35, ease: "easeOut" }}
-                className="absolute w-64 left-8 top-1/4 text-left"
-              >
+              <div className="absolute w-64 left-8 top-1/4 -translate-x-28 -rotate-6 text-left opacity-92">
                 <GlassyNoiseCard accentHex="#D70145" hoverLift={false} className="p-5 font-sans text-xs">
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-8 h-8 rounded-full bg-[#D70145] flex items-center justify-center font-bold text-white">G</div>
@@ -109,14 +99,9 @@ export default function SocialMediaPage() {
                     <span className="flex items-center gap-1"><Share2 className="w-3.5 h-3.5" /> {SOCIAL_POST_PREVIEW?.stats?.shares}</span>
                   </div>
                 </GlassyNoiseCard>
-              </motion.div>
+              </div>
 
-              <motion.div
-                initial={{ x: 120, opacity: 0, rotate: 10 }}
-                animate={{ x: 250, opacity: 0.92, rotate: 5 }}
-                transition={{ duration: 1.1, delay: 0.45, ease: "easeOut" }}
-                className="absolute w-56 right-8 top-1/3 text-left"
-              >
+              <div className="absolute w-56 right-8 top-1/3 translate-x-28 rotate-6 text-left opacity-92">
                 <GlassyNoiseCard accentHex="#D70145" hoverLift={false} className="p-5 font-sans text-xs">
                   <div className="flex items-center gap-2 mb-3">
                     <Smartphone className="w-4 h-4 text-[#ff6b98]" />
@@ -126,7 +111,7 @@ export default function SocialMediaPage() {
                   <span className="font-anton text-3xl font-black text-white">{ANALYTICS_PREVIEW?.value}</span>
                   <p className="text-[9px] text-emerald-400 font-bold mt-1">{ANALYTICS_PREVIEW?.caption}</p>
                 </GlassyNoiseCard>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>

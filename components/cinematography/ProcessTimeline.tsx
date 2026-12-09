@@ -9,7 +9,7 @@ import cinematographyContent from "@/content/services/cinematography.json"
 
 gsap.registerPlugin(ScrollTrigger)
 
-const NUMBER_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+const NUMBER_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
 const PROCESS = cinematographyContent.sections.processTimeline
 const STEPS = PROCESS.steps.map((s) => ({ title: s.title, desc: s.description }))
@@ -22,6 +22,9 @@ export default function ProcessTimeline() {
 
   useEffect(() => {
     const container = containerRef.current
+    // Skip GSAP scroll-scrubbing on mobile/tablet so all steps render immediately
+    if (!window.matchMedia("(min-width: 1024px)").matches) return
+
     const progressLine = lineProgressRef.current
     const stepEls = stepsRef.current.filter((el): el is HTMLDivElement => el !== null)
 
