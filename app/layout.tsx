@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Oswald } from "next/font/google";
 import "./globals.css";
-import SmokeCursor from "@/components/SmokeCursor";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Footer } from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -40,7 +39,6 @@ export default function RootLayout({
         <Header/>
         {children}
         <Footer />
-        {/* <SmokeCursor /> */}
       </body>
     </html>
   );
