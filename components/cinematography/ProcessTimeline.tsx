@@ -104,7 +104,7 @@ export default function ProcessTimeline() {
     <section
       id="process-timeline"
       ref={containerRef}
-      className="relative w-full py-24 md:py-36 bg-background text-foreground px-6 md:px-12 border-t border-border overflow-hidden"
+      className="relative w-full py-24 md:py-36 bg-background text-foreground px-6 md:px-12 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
         {/* Left column: Badge, Title & Vertical Timeline */}
@@ -140,8 +140,8 @@ export default function ProcessTimeline() {
                 className="relative flex items-start gap-6 group"
               >
                 {/* Timeline node/dot */}
-                <div className="timeline-dot absolute left-[-24px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-border-strong group-hover:border-accent-hover transition-colors duration-300 z-10 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-foreground-muted group-hover:bg-accent-hover transition-colors duration-300" />
+                <div className="timeline-dot absolute left-[-24px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-border-strong group-hover:border-[#e05a24] transition-colors duration-300 z-10 flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-foreground-muted group-hover:bg-[#e05a24] transition-colors duration-300" />
                 </div>
 
                 {/* Step contents */}
@@ -153,7 +153,7 @@ export default function ProcessTimeline() {
 
                   {/* Step text */}
                   <div className="timeline-content flex flex-col items-start max-w-xl">
-                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-foreground mb-2 group-hover:text-accent-hover transition-colors duration-300">
+                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-foreground mb-2 group-hover:text-[#e05a24] transition-colors duration-300">
                       {step.title}
                     </h3>
                     <p className="text-foreground-secondary font-sans text-sm font-medium leading-relaxed">

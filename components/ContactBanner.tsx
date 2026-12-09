@@ -161,44 +161,44 @@ export function ContactBanner({ interest: controlledInterest, onInterestChange }
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <label className="text-xs font-medium text-white/70">
+              <label className="text-sm font-medium text-white/80">
                 {NAME_FIELD?.label ?? "Your Name *"}
                 <input
                   name="name"
                   type="text"
                   autoComplete="name"
                   required={NAME_FIELD?.required ?? true}
-                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
+                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
                   placeholder={NAME_FIELD?.placeholder ?? "Enter your name"}
                 />
               </label>
-              <label className="text-xs font-medium text-white/70">
+              <label className="text-sm font-medium text-white/80">
                 {EMAIL_FIELD?.label ?? "Work Email *"}
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
                   required={EMAIL_FIELD?.required ?? true}
-                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
+                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FFA41B]"
                   placeholder={EMAIL_FIELD?.placeholder ?? "you@company.com"}
                 />
               </label>
-              <label className="text-xs font-medium text-white/70">
+              <label className="text-sm font-medium text-white/80">
                 {BRAND_FIELD?.label ?? "Brand / Website"}
                 <input
                   name="brand"
                   type="text"
                   autoComplete="organization"
-                  className="mt-2 w-full rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#3A82A4]"
+                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#3A82A4]"
                   placeholder={BRAND_FIELD?.placeholder ?? "Your brand"}
                 />
               </label>
-              <label className="text-xs font-medium text-white/70">
+              <label className="text-sm font-medium text-white/80">
                 {INTEREST_FIELD?.label ?? "Primary Interest"}
                 <select
                   value={interest}
                   onChange={(event) => handleInterestChange(event.target.value)}
-                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12]/90 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors focus:border-[#3A82A4]"
+                  className="mt-2 w-full rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors focus:border-[#3A82A4]"
                 >
                   {AUDIT_INTERESTS.map((option) => (
                     <option key={option} value={option}>
@@ -207,12 +207,12 @@ export function ContactBanner({ interest: controlledInterest, onInterestChange }
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-medium text-white/70 sm:col-span-2">
+              <label className="text-sm font-medium text-white/80 sm:col-span-2">
                 {MESSAGE_FIELD?.label ?? "Message"}
                 <textarea
                   name="message"
                   rows={4}
-                  className="mt-2 w-full resize-y rounded-md border border-white/15 bg-black/30 px-4 py-3 text-sm text-white backdrop-blur-md outline-none transition-colors placeholder:text-white/30 focus:border-[#FF6B1A]"
+                  className="mt-2 w-full resize-y rounded-md border border-white/15 bg-[#0b0c12] px-4 py-3 text-sm text-white outline-none transition-colors placeholder:text-white/30 focus:border-[#FF6B1A]"
                   placeholder={MESSAGE_FIELD?.placeholder ?? "Tell us about your project..."}
                 />
               </label>
@@ -220,7 +220,7 @@ export function ContactBanner({ interest: controlledInterest, onInterestChange }
 
             <div className="mt-6 flex flex-col-reverse items-start justify-between gap-4 border-t border-white/10 pt-5 sm:flex-row sm:items-center">
               <p aria-live="polite" className="text-xs leading-relaxed text-white/45">
-                {submitted ? CONTACT_SECTION.form.submittedNote : CONTACT_SECTION.form.helperNote}
+                {submitted ?? CONTACT_SECTION.form.submittedNote }
               </p>
               <button
                 type="submit"

@@ -26,8 +26,15 @@ export default function ContactPage() {
         <ContactBanner />
 
         {/* Embedded Map Section */}
-        <section className="relative w-full pb-20 md:pb-28 bg-background text-foreground overflow-hidden px-6">
-          <div className="absolute top-0 left-0 w-[300px] h-[300px] bg-brand-accent/10 rounded-full blur-[110px] pointer-events-none z-0" />
+        <section className="relative w-full pb-20 md:pb-28 bg-background text-foreground px-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(28% 45% at 10% 55%, rgba(237, 161, 0, 0.1) 0%, rgba(237, 161, 0, 0.03) 45%, transparent 75%)",
+            }}
+          />
 
           <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
             {/* Left Column: Office Details */}

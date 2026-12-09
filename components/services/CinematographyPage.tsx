@@ -102,7 +102,7 @@ export default function CinematographyClient() {
                       borderColor: hoverColor,
                       boxShadow: `0 22px 54px -12px ${hoverColor}45, inset 0 1px 0 rgba(255,255,255,0.28)`,
                     }}
-                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 border border-white/[0.14] backdrop-blur-2xl shadow-[0_20px_54px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 relative group overflow-hidden"
+                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45  backdrop-blur-2xl shadow-[0_20px_54px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 relative group overflow-hidden"
                   >
                     {/* Subtle ember glass refraction glow */}
                     <div
@@ -163,8 +163,15 @@ export default function CinematographyClient() {
         <BtsGallery />
 
         {/* SECTION 5 — CTA BANNER */}
-        <section className="relative w-full py-28 md:py-36 bg-background border-t border-[#AB3200]/30 overflow-hidden px-6 text-center">
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#AB3200]/25 blur-[130px]" />
+        <section className="relative w-full py-28 md:py-36 bg-background px-6 text-center">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(42% 48% at 50% 50%, rgba(171, 50, 0, 0.24) 0%, rgba(171, 50, 0, 0.08) 45%, transparent 75%)",
+            }}
+          />
           {/* Subtle noise/grain texture overlay */}
           <div
             className="absolute inset-0 z-0 opacity-[0.08] pointer-events-none mix-blend-overlay"
