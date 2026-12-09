@@ -3,9 +3,12 @@
 import React from "react"
 import Image from "next/image"
 import { motion } from "framer-motion"
+import { GrainHeading } from "@/components/ui/GrainHeading"
 import cinematographyContent from "@/content/services/cinematography.json"
 
 const HERO = cinematographyContent.sections.hero
+
+const STRONG_WHITE_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncG type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncB type='linear' slope='0.65' intercept='0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
 export default function CameraHero() {
   return (
@@ -39,12 +42,27 @@ export default function CameraHero() {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="inline-flex flex-col items-start text-left"
           >
-            <p className="mb-1 sm:mb-2 font-sans font-extrabold uppercase text-[var(--brand-ember)] text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] ml-3">
+            <GrainHeading
+              as="p"
+              gradient="linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.78) 38%, rgba(171,50,0,0.95) 72%, rgba(255,255,255,0.25) 100%)"
+              stroke="0.75px rgba(255, 255, 255, 0.28)"
+              className="mb-1 sm:mb-2 ml-3 px-0 py-0 font-sans font-extrabold uppercase text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+            >
               {HERO.eyebrow}
-            </p>
-            <h1 className="font-display font-black uppercase text-white text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]">
+            </GrainHeading>
+            <GrainHeading
+              as="h1"
+              gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)"
+              stroke="0.75px rgba(255, 255, 255, 0.16)"
+              className="px-0 py-0 font-display font-black uppercase text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]"
+              style={{
+                backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)`,
+                backgroundSize: "110px 110px, 100% 100%",
+                backgroundBlendMode: "multiply, normal",
+              }}
+            >
               {HERO.headline}
-            </h1>
+            </GrainHeading>
           </motion.div>
         </div>
       </div>

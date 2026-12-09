@@ -42,7 +42,7 @@ export default function BtsGallery() {
   return (
     <section
       id="bts-gallery"
-      className="relative w-full py-24 md:py-36 bg-background text-white border-t border-border overflow-hidden px-6"
+      className="relative w-full py-24 md:py-36 bg-background text-white overflow-hidden px-6"
     >
       {/* Background radial ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#AB3200]/12 blur-[120px] rounded-full pointer-events-none select-none z-0" />
@@ -76,10 +76,9 @@ export default function BtsGallery() {
               variants={cardVariants}
               whileHover={{
                 y: -8,
-                borderColor: item.color,
-                boxShadow: `0 15px 35px -15px ${item.color}44`,
+                boxShadow: "0 20px 50px -12px rgba(171, 50, 0, 0.45)",
               }}
-              className="group relative rounded-3xl overflow-hidden bg-neutral-950 border border-neutral-900/60 p-4 transition-all duration-300 flex flex-col"
+              className="group relative rounded-3xl overflow-hidden bg-neutral-950 p-4 transition-all duration-300 flex flex-col"
             >
               {/* Image Container */}
               <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-6 bg-neutral-900">
@@ -106,12 +105,6 @@ export default function BtsGallery() {
                   {item.desc}
                 </p>
               </div>
-
-              {/* Glowing hover accent line at the bottom */}
-              <div
-                className="absolute bottom-0 left-0 right-0 h-[3px] scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"
-                style={{ backgroundColor: item.color }}
-              />
             </motion.div>
           ))}
         </motion.div>
