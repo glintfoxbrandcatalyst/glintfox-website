@@ -1,118 +1,77 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React from "react"
 import { motion } from "framer-motion"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Cpu, Maximize, Zap, Sparkles, Layers, Box, Globe } from "lucide-react"
+import { GrainHeading } from "@/components/ui/GrainHeading"
+import { Cpu, Zap, Sparkles, Layers, Box } from "lucide-react"
 import cgiContent from "@/content/services/cgi-animation.json"
-
-gsap.registerPlugin(ScrollTrigger)
+import {
+  GlassyNoiseCard,
+  ServiceCtaSection,
+  ServiceProcessTimeline,
+  STRONG_WHITE_GRAIN_URI,
+} from "./ServiceThemePrimitives"
 
 const { hero: HERO, showcasePanels: SHOWCASE, pipeline: PIPELINE, stats: STATS, cta: CTA } =
   cgiContent.sections
 
-const PANEL_COLORS = [
-  "from-[#00015F] to-[#2e44ff]",
-  "from-[#00015F] to-[#1e3a8a]",
-  "from-[#00015F] to-[#4f46e5]",
-]
-
-const ALTERNATING_PANELS = SHOWCASE.items.map((item, idx) => ({
-  title: item.title,
-  tag: item.tag,
-  desc: item.description,
-  image: "",
-  video: item.video,
-  color: PANEL_COLORS[idx % PANEL_COLORS.length],
-}))
-
-const PROCESS_STEPS = PIPELINE.steps.map((s) => ({
-  step: s.step,
-  name: s.name,
-  desc: s.description,
-}))
-
+const CGI_GRADIENT =
+  "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(165,180,252,0.8) 38%, rgba(77,97,255,0.95) 72%, rgba(255,255,255,0.22) 100%)"
+const CGI_BADGE_CLASS = "border-[#4d61ff]/60 bg-[#00015F]/45 text-[#a5b4fc]"
 const STAT_ICONS = [Cpu, Sparkles, Layers]
 
 export default function CgiAnimationPage() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const panels = gsap.utils.toArray(".split-panel")
-    const ctx = gsap.context(() => {
-      panels.forEach((panel: any) => {
-        const text = panel.querySelector(".panel-text")
-        const img = panel.querySelector(".panel-img")
-
-        gsap.fromTo(text, 
-          { x: -50, opacity: 0 },
-          {
-            x: 0,
-            opacity: 1,
-            duration: 1,
-            scrollTrigger: {
-              trigger: panel,
-              start: "top 80%",
-              toggleActions: "play none none none"
-            }
-          }
-        )
-
-        gsap.fromTo(img, 
-          { scale: 0.9, opacity: 0, rotate: -2 },
-          {
-            scale: 1,
-            opacity: 1,
-            rotate: 0,
-            duration: 1.2,
-            ease: "back.out(1.2)",
-            scrollTrigger: {
-              trigger: panel,
-              start: "top 75%",
-              toggleActions: "play none none none"
-            }
-          }
-        )
-      })
-    }, containerRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-[#040514] text-foreground selection:bg-[#00015F]/60 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#4d61ff]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* Dynamic Typography Hero + Floating Drift Cards */}
-        <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6 overflow-hidden">
-          {/* Cyber grid bg */}
-          <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(77,97,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(77,97,255,0.08)_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none z-0" />
-          <div className="absolute top-1/4 left-1/4 w-[460px] h-[460px] bg-gradient-to-tr from-[#00015F]/75 to-[#3b52ff]/30 blur-[130px] rounded-full pointer-events-none z-0 animate-pulse" />
+        {/* SECTION 1 — HERO */}
+        <section className="relative min-h-[90vh] flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden bg-background">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(48% 52% at 24% 35%, rgba(77, 97, 255, 0.22) 0%, rgba(0, 1, 95, 0.14) 45%, transparent 75%), radial-gradient(45% 50% at 80% 70%, rgba(77, 97, 255, 0.16) 0%, transparent 72%)",
+            }}
+          />
 
-          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
-            {/* Text details */}
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 w-full">
             <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left">
-              <Badge variant="accent" className="mb-6 bg-[#00015F] border border-[#4d61ff]/50 text-[#a5b4fc]">
+              <Badge variant="outline" className={`mb-6 font-mono tracking-widest text-[10px] uppercase ${CGI_BADGE_CLASS}`}>
                 {HERO.badge}
               </Badge>
 
-              <h1 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black uppercase tracking-tight leading-none text-foreground">
-                {HERO.headline.line1} <br />
-                <span className="bg-gradient-to-r from-[#818cf8] via-[#4d61ff] to-[#00015F] bg-clip-text text-transparent">
-                  {HERO.headline.highlight}
-                </span>
-              </h1>
+              <GrainHeading
+                as="h1"
+                gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
+                className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(3rem,7.5vw,6.4rem)] leading-[0.9] tracking-tight drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]"
+                style={{
+                  backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)`,
+                  backgroundSize: "110px 110px, 100% 100%",
+                  backgroundBlendMode: "multiply, normal",
+                }}
+              >
+                {HERO.headline.line1}
+              </GrainHeading>
 
-              <p className="mt-6 text-base md:text-lg text-foreground-secondary leading-relaxed font-sans max-w-xl font-medium">
+              <GrainHeading
+                as="span"
+                gradient={CGI_GRADIENT}
+                className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(3rem,7.5vw,6.4rem)] leading-[0.92] tracking-tight"
+              >
+                {HERO.headline.highlight}
+              </GrainHeading>
+
+              <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans max-w-xl font-medium">
                 {HERO.description}
               </p>
 
               <div className="mt-8 flex items-center gap-4">
                 <Button
-                  variant="secondary"
-                  className="bg-[#00015F] hover:bg-[#1a2299] text-white border border-[#4d61ff]/50"
+                  variant="primary"
+                  className="rounded-full bg-[#3344ff] text-white border-[#4d61ff] hover:bg-[#4d61ff] font-bold px-8 py-4 cursor-pointer"
                   onClick={() => document.getElementById("panels-showcase")?.scrollIntoView({ behavior: "smooth" })}
                 >
                   {HERO.cta.label}
@@ -120,199 +79,138 @@ export default function CgiAnimationPage() {
               </div>
             </div>
 
-            {/* Drifting Floating Cards Deck */}
+            {/* Drifting Glassy Noisy Video Cards */}
             <div className="lg:col-span-5 relative h-[400px] flex items-center justify-center md:h-[450px]">
-              {/* Drift Card 1 */}
               <motion.div
-                animate={{
-                  y: [0, -18, 0],
-                  rotate: [-3, -1, -3]
-                }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: "easeInOut"
-                }}
-                className="absolute w-64 h-76 bg-surface/90 backdrop-blur-xl border border-border-strong rounded-3xl p-6 shadow-2xl z-20 left-4 top-4"
+                animate={{ y: [0, -14, 0], rotate: [-3, -1, -3] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute w-64 z-20 left-2 sm:left-4 top-4"
               >
-                <div className="w-full h-40 rounded-2xl overflow-hidden bg-background border border-border mb-4">
-                  <video src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-                </div>
-                <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
-                  <Box className="w-3.5 h-3.5 text-[#6366f1]" />
-                  {HERO.floatingCards[0]?.title}
-                </h4>
-                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[0]?.subtitle}</p>
+                <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-5">
+                  <div className="w-full h-40 rounded-2xl overflow-hidden bg-black mb-4">
+                    <video src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                  </div>
+                  <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <Box className="w-3.5 h-3.5 text-[#818cf8]" />
+                    {HERO.floatingCards[0]?.title}
+                  </h4>
+                  <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[0]?.subtitle}</p>
+                </GlassyNoiseCard>
               </motion.div>
 
-              {/* Drift Card 2 */}
               <motion.div
-                animate={{
-                  y: [0, 15, 0],
-                  rotate: [6, 4, 6]
-                }}
-                transition={{
-                  duration: 5,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                  delay: 0.5
-                }}
-                className="absolute w-56 h-64 bg-surface/90 backdrop-blur-xl border border-border-strong rounded-3xl p-5 shadow-2xl z-10 right-4 bottom-4"
+                animate={{ y: [0, 14, 0], rotate: [5, 3, 5] }}
+                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+                className="absolute w-56 z-10 right-2 sm:right-4 bottom-4"
               >
-                <div className="w-full h-32 rounded-xl overflow-hidden bg-background border border-border mb-4">
-                  <video src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
-                </div>
-                <h4 className="font-display font-black text-xs uppercase tracking-wider text-foreground flex items-center gap-1">
-                  <Cpu className="w-3.5 h-3.5 text-[#6366f1]" />
-                  {HERO.floatingCards[1]?.title}
-                </h4>
-                <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[1]?.subtitle}</p>
+                <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-4">
+                  <div className="w-full h-32 rounded-xl overflow-hidden bg-black mb-3">
+                    <video src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                  </div>
+                  <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
+                    <Cpu className="w-3.5 h-3.5 text-[#818cf8]" />
+                    {HERO.floatingCards[1]?.title}
+                  </h4>
+                  <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[1]?.subtitle}</p>
+                </GlassyNoiseCard>
               </motion.div>
             </div>
           </div>
         </section>
 
-        {/* Alternating Panels Section */}
-        <section id="panels-showcase" className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
-          <div className="max-w-7xl mx-auto px-6 flex flex-col gap-24 md:gap-32">
-            {ALTERNATING_PANELS.map((panel, idx) => {
+        {/* SECTION 2 — BORDERLESS VIDEO SHOWCASE PANELS */}
+        <section id="panels-showcase" className="relative w-full py-24 md:py-32 bg-background px-6">
+          <div className="max-w-7xl mx-auto flex flex-col gap-20 md:gap-28">
+            {SHOWCASE.items.map((panel, idx) => {
               const isEven = idx % 2 === 0
               return (
-                <div
-                  key={idx}
-                  className={`split-panel grid grid-cols-1 lg:grid-cols-12 gap-12 items-center ${
-                    isEven ? "" : "lg:flex-row-reverse"
-                  }`}
-                >
-                  {/* Text Container */}
-                  <div className={`panel-text lg:col-span-5 flex flex-col items-start ${
-                    isEven ? "lg:order-1" : "lg:order-2"
-                  }`}>
-                    <Badge variant="outline" className="mb-4 border-[#4d61ff]/45 text-[#818cf8] bg-[#00015F]/45">
+                <div key={panel.title} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                  <div className={`lg:col-span-5 flex flex-col items-start ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                    <Badge variant="outline" className={`mb-4 font-mono tracking-widest text-[10px] uppercase ${CGI_BADGE_CLASS}`}>
                       {panel.tag}
                     </Badge>
-                    <h3 className="text-3xl md:text-4xl font-black uppercase text-foreground leading-tight tracking-tight">
+                    <GrainHeading
+                      as="h3"
+                      gradient={CGI_GRADIENT}
+                      className="whitespace-normal px-0 py-0 text-[clamp(1.6rem,3.2vw,2.6rem)]"
+                    >
                       {panel.title}
-                    </h3>
-                    <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium">
-                      {panel.desc}
+                    </GrainHeading>
+                    <p className="mt-5 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium">
+                      {panel.description}
                     </p>
                   </div>
 
-                  {/* Image Container with Dynamic Background Border */}
-                  <div className={`panel-img lg:col-span-7 relative ${
-                    isEven ? "lg:order-2" : "lg:order-1"
-                  }`}>
-                    <div className="relative rounded-3xl overflow-hidden shadow-2xl border border-border aspect-[16/10]">
-                      {/* Gradient Backdrop Accent */}
-                      <div className={`absolute inset-0 bg-gradient-to-tr ${panel.color} opacity-85 z-0`} />
-                      {panel.video ? (
-                        <video
-                          src={panel.video}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
-                        />
-                      ) : (
-                        <img
-                          src={panel.image}
-                          alt=""
-                          className="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-90 transition-transform duration-700 hover:scale-105"
-                        />
-                      )}
+                  <motion.div
+                    whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(77, 97, 255, 0.42)" }}
+                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
+                  >
+                    <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-black">
+                      <video
+                        src={panel.video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                      />
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               )
             })}
           </div>
         </section>
 
-        {/* Geometric Node Process Map */}
-        <section className="relative w-full py-24 md:py-36 bg-neutral-950 text-white overflow-hidden">
-          <div className="absolute inset-0 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] opacity-[0.03] [background-size:32px_32px] pointer-events-none" />
+        {/* SECTION 3 — RENDER ARCHITECTURE TIMELINE */}
+        <ServiceProcessTimeline
+          badge={PIPELINE.badge}
+          heading={PIPELINE.heading}
+          steps={PIPELINE.steps.map((s) => ({ step: s.step, title: s.name, description: s.description }))}
+          accentHex="#00015F"
+          accentLightHex="#6366f1"
+          gradient={CGI_GRADIENT}
+          badgeClassName={CGI_BADGE_CLASS}
+        />
 
-          <div className="max-w-5xl mx-auto px-6">
-            <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="dark" className="mb-4 border-[#FAF9F6]/20 bg-neutral-900">
-                {PIPELINE.badge}
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-                {PIPELINE.heading}
-              </h2>
-            </div>
-
-            {/* Steps Nodes */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 relative">
-              {PROCESS_STEPS.map((step, idx) => (
-                <div key={idx} className="flex flex-col items-center md:items-start text-center md:text-left relative group">
-                  <div className="w-14 h-14 rounded-full bg-gradient-to-tr from-[#00015F] to-[#4d61ff] border border-[#6366f1]/40 flex items-center justify-center text-white font-bold text-lg mb-6 shadow-lg shadow-[#00015F]/50 group-hover:scale-110 transition-transform">
-                    {step.step}
-                  </div>
-                  <h3 className="font-display font-black text-lg uppercase tracking-wide text-white mb-3">
-                    {step.name}
-                  </h3>
-                  <p className="text-neutral-455 text-xs font-sans leading-relaxed font-semibold">
-                    {step.desc}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Floating Bubble Stats */}
-        <section className="relative w-full py-20 bg-background-elevated border-t border-border px-6">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        {/* SECTION 4 — GLASSY NOISY COMPUTE STATS */}
+        <section className="relative w-full py-20 bg-background px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
               return (
-                <div
-                  key={stat.label}
-                  className="bg-surface/90 border border-[#00015F]/60 rounded-3xl p-8 shadow-xl flex items-center gap-6 group hover:-translate-y-1 transition-transform"
-                >
-                  <div className="w-16 h-16 rounded-full bg-[#00015F]/50 border border-[#4d61ff]/40 flex items-center justify-center text-[#818cf8]">
-                    <IconComp className="w-6 h-6" />
+                <GlassyNoiseCard key={stat.label} accentHex="#4d61ff" className="p-8">
+                  <div className="flex items-center gap-6">
+                    <div className="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 backdrop-blur-md flex items-center justify-center text-[#818cf8]">
+                      <IconComp className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="font-anton text-3xl font-black tracking-tight text-white">
+                        {stat.value}
+                      </h4>
+                      <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans mt-1">
+                        {stat.label}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h4 className="font-anton text-3xl font-black tracking-tight text-foreground">
-                      {stat.value}
-                    </h4>
-                    <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans">
-                      {stat.label}
-                    </p>
-                  </div>
-                </div>
+                </GlassyNoiseCard>
               )
             })}
           </div>
         </section>
 
-        {/* CTA Cyber Glassmorphism Block */}
-        <section className="relative w-full py-24 md:py-36 bg-[#0A0A0A] overflow-hidden px-6 text-center text-white">
-          <div className="absolute inset-0 bg-[radial-gradient(#FAF9F6_1px,transparent_1px)] opacity-[0.03] [background-size:24px_24px] pointer-events-none" />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[460px] h-[460px] bg-gradient-to-tr from-[#00015F]/75 to-[#4d61ff]/25 blur-[120px] rounded-full pointer-events-none" />
-
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white tracking-tight leading-tight">
-              {CTA.heading}
-            </h2>
-            <p className="mt-6 text-base md:text-lg text-neutral-400 font-sans max-w-xl font-semibold leading-relaxed">
-              {CTA.description}
-            </p>
-            <div className="mt-10">
-              <Button
-                variant="secondary"
-                className="bg-[#00015F] text-white border-[#4d61ff]/60 hover:bg-[#1a2299] hover:text-white"
-                onClick={() => (window.location.href = CTA.button.href)}
-              >
-                {CTA.button.label} <Zap className="w-4 h-4 text-[#818cf8]" />
-              </Button>
-            </div>
-          </div>
-        </section>
+        {/* SECTION 5 — CTA */}
+        <ServiceCtaSection
+          heading={CTA.heading}
+          description={CTA.description}
+          buttonLabel={CTA.button.label}
+          buttonHref={CTA.button.href}
+          accentRgb="77, 97, 255"
+          gradient={CGI_GRADIENT}
+          badgeClassName={CGI_BADGE_CLASS}
+          buttonClassName="bg-[#3344ff] text-white border-[#4d61ff] hover:bg-[#4d61ff]"
+          icon={<Zap className="w-4 h-4" />}
+        />
       </main>
     </div>
   )

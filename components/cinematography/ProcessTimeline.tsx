@@ -181,7 +181,6 @@ export default function ProcessTimeline() {
                   backgroundImage: `${NUMBER_GRAIN_URI}, linear-gradient(145deg, rgba(255,255,255,0.72) 0%, rgba(255,152,102,0.58) 38%, rgba(171,50,0,0.82) 72%, rgba(255,255,255,0.16) 100%)`,
                   backgroundSize: "140px 140px, 100% 100%",
                   backgroundBlendMode: "overlay, normal",
-                  WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.28)",
                 }}
               >
                 0{activeStep + 1}

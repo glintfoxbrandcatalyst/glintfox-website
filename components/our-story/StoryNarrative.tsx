@@ -46,7 +46,6 @@ export default function StoryNarrative() {
             <GrainHeading
               as="h2"
               gradient="linear-gradient(125deg, #ffffff 0%, #f1f5f9 28%, #8ea4c2 52%, #e89b63 76%, #d96b38 100%)"
-              stroke="0.5px rgba(255, 255, 255, 0.14)"
               className="block whitespace-normal px-0 py-1 font-display text-[clamp(1.85rem,5.4vw,4.35rem)] font-medium normal-case leading-[1.08] tracking-[-0.03em] drop-shadow-none"
             >
               {STORY.headline}

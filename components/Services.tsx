@@ -246,7 +246,7 @@ export function Services() {
           </Badge>
           <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-[#0A0A0A] leading-tight tracking-tight">
             Everything your brand <br />
-            <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
+            <span className="text-[#0A0A0A]/70">
               needs to grow
             </span>
           </h2>

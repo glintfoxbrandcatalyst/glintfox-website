@@ -67,7 +67,7 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
   )
 }
 
-export default function AgencyTestimonials() {
+export default function Testimonials() {
   return (
     <section id="testimonials" className="relative overflow-hidden py-16 sm:py-28 lg:py-32">
       <div className="mx-auto max-w-7xl px-4 sm:px-8 lg:px-12">

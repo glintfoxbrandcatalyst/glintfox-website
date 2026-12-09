@@ -1,65 +1,140 @@
 "use client"
 
 import React, { useState } from "react"
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Check, Eye, PenTool, LayoutTemplate, Briefcase, Award } from "lucide-react"
+import { GrainHeading } from "@/components/ui/GrainHeading"
+import { Check, Eye, PenTool, Briefcase, Award } from "lucide-react"
 import brandDesignContent from "@/content/services/brand-design.json"
+import {
+  GlassyNoiseCard,
+  ServiceCtaSection,
+  STRONG_WHITE_GRAIN_URI,
+} from "./ServiceThemePrimitives"
 
 const {
+  hero: HERO,
   heroAndShowcase: HERO_SHOWCASE,
   coreDomains: CORE_DOMAINS,
   stats: STATS,
   cta: CTA,
 } = brandDesignContent.sections
 
-const BRAND_WORK = HERO_SHOWCASE.brandWork.map((item) => ({
-  title: item.title,
-  scope: item.scope,
-  desc: item.description,
-  image: item.image,
-}))
-
-const BREAKDOWN_ITEMS = CORE_DOMAINS.items.map((item) => ({
-  id: item.id,
-  title: item.title,
-  desc: item.description,
-}))
-
+const PLUM_GRADIENT =
+  "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(224,168,227,0.82) 38%, rgba(168,82,173,0.92) 72%, rgba(255,255,255,0.22) 100%)"
+const PLUM_BADGE_CLASS = "border-[#a852ad]/60 bg-[#461248]/45 text-[#e0a8e3]"
 const STAT_ICONS = [Briefcase, Award, Eye]
 
 export default function BrandDesignPage() {
   const [expandedId, setExpandedId] = useState<string | null>("strategy")
 
   return (
-    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#461248]/50 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#a852ad]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* Sticky Sidebar Split Hero */}
-        <section className="relative max-w-7xl mx-auto px-6 py-20 md:py-28">
-          <div className="pointer-events-none absolute -top-10 left-0 h-[420px] w-[420px] rounded-full bg-[#461248]/45 blur-[140px]" />
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
+        {/* SECTION 1 — CINEMATOGRAPHY-STYLE FULL-WIDTH HERO BANNER */}
+        <section className="relative w-full bg-background text-white overflow-hidden pt-14 md:pt-16">
+          <div className="relative w-full">
+            <Image
+              src={HERO.image.src}
+              alt={HERO.image.alt}
+              width={2520}
+              height={1080}
+              priority
+              sizes="100vw"
+              className="w-full h-auto block select-none pointer-events-none"
+            />
+
+            {/* Deep seamless bottom fade to merge hero into next section */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 -bottom-px h-[62%]"
+              style={{
+                background:
+                  "linear-gradient(to top, var(--background) 0%, var(--background) 12%, rgba(5, 5, 7, 0.85) 36%, rgba(5, 5, 7, 0.36) 66%, transparent 100%)",
+              }}
+            />
+
+            {/* Bottom-Centered Hero Typography */}
+            <div className="pointer-events-none absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-6 text-center sm:px-10 sm:pb-10 md:pb-14 lg:pb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="inline-flex flex-col items-start text-left"
+              >
+                <GrainHeading
+                  as="p"
+                  gradient={PLUM_GRADIENT}
+                  className="mb-1 sm:mb-2 ml-3 px-0 py-0 font-sans font-extrabold uppercase text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+                >
+                  {HERO.eyebrow}
+                </GrainHeading>
+                <GrainHeading
+                  as="h1"
+                  gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)"
+                  className="px-0 py-0 font-display font-black uppercase text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]"
+                  style={{
+                    backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)`,
+                    backgroundSize: "110px 110px, 100% 100%",
+                    backgroundBlendMode: "multiply, normal",
+                  }}
+                >
+                  {HERO.headline}
+                </GrainHeading>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2 — STICKY SIDEBAR + BORDERLESS SHOWCASE */}
+        <section className="relative w-full py-24 md:py-32 px-6 bg-background">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(45% 45% at 14% 24%, rgba(168, 82, 173, 0.2) 0%, rgba(70, 18, 72, 0.14) 48%, transparent 75%)",
+            }}
+          />
+
+          <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
             {/* Left Sticky Sidebar */}
             <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col items-start">
-              <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">
+              <Badge variant="outline" className={`mb-6 font-mono tracking-widest text-[10px] uppercase ${PLUM_BADGE_CLASS}`}>
                 {HERO_SHOWCASE.sidebar.badge}
               </Badge>
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight leading-none text-foreground">
-                {HERO_SHOWCASE.sidebar.headline.line1} <br />
-                <span className="text-transparent" style={{ WebkitTextStroke: "1px #b565b9" }}>
-                  {HERO_SHOWCASE.sidebar.headline.outlined}
-                </span>
-              </h1>
+              <GrainHeading
+                as="h2"
+                gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
+                className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.92] tracking-tight"
+                style={{
+                  backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)`,
+                  backgroundSize: "110px 110px, 100% 100%",
+                  backgroundBlendMode: "multiply, normal",
+                }}
+              >
+                {HERO_SHOWCASE.sidebar.headline.line1}
+              </GrainHeading>
 
-              <p className="mt-6 text-sm md:text-base text-[#0A0A0A]/70 leading-relaxed font-sans font-semibold max-w-sm">
+              <GrainHeading
+                as="span"
+                gradient={PLUM_GRADIENT}
+                className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.94] tracking-tight"
+              >
+                {HERO_SHOWCASE.sidebar.headline.outlined}
+              </GrainHeading>
+
+              <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium max-w-sm">
                 {HERO_SHOWCASE.sidebar.description}
               </p>
 
               <div className="mt-8">
                 <Button
                   variant="primary"
-                  className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
+                  className="rounded-full bg-[#6d2470] text-white border-[#a852ad]/60 hover:bg-[#8b3a8f] font-bold px-8 py-4 cursor-pointer flex items-center gap-2"
                   onClick={() => (window.location.href = HERO_SHOWCASE.sidebar.cta.href)}
                 >
                   {HERO_SHOWCASE.sidebar.cta.label} <PenTool className="w-4 h-4" />
@@ -67,134 +142,131 @@ export default function BrandDesignPage() {
               </div>
             </div>
 
-            {/* Right Scrollable Content (Case Studies) */}
-            <div className="lg:col-span-7 flex flex-col gap-16 md:gap-24 pl-0 lg:pl-6">
-              {BRAND_WORK.map((work, idx) => (
-                <div key={idx} className="group flex flex-col">
-                  {/* Photo frame */}
-                  <div className="w-full aspect-[16/10] rounded-3xl overflow-hidden bg-surface border border-border relative shadow-xl">
+            {/* Right Borderless Brand Showcase Cards (BTS Gallery style) */}
+            <div className="lg:col-span-7 flex flex-col gap-12 md:gap-16 pl-0 lg:pl-6">
+              {HERO_SHOWCASE.brandWork.map((work) => (
+                <motion.div
+                  key={work.title}
+                  whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(168, 82, 173, 0.42)" }}
+                  className="group relative rounded-3xl overflow-hidden bg-neutral-950 p-4 transition-all duration-300 flex flex-col"
+                >
+                  <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden mb-6 bg-neutral-900">
                     <img
                       src={work.image}
                       alt={work.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  </div>
-                  <div className="mt-6 flex justify-between items-baseline border-b border-border pb-4">
-                    <h3 className="font-display font-black text-lg sm:text-xl uppercase text-foreground">
-                      {work.title}
-                    </h3>
-                    <span className="text-[10px] sm:text-xs font-semibold tracking-wider text-foreground-muted font-sans uppercase">
+                    <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-70" />
+                    <span className="absolute top-4 left-4 font-mono text-[9px] uppercase tracking-widest bg-black/60 backdrop-blur-md text-white px-3 py-1.5 rounded-full border border-white/10">
                       {work.scope}
                     </span>
                   </div>
-                  <p className="mt-4 text-xs sm:text-sm text-foreground-secondary leading-relaxed font-sans font-medium">
-                    {work.desc}
-                  </p>
-                </div>
+
+                  <div className="px-2 pb-2">
+                    <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-white mb-2">
+                      {work.title}
+                    </h3>
+                    <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
+                      {work.description}
+                    </p>
+                  </div>
+                </motion.div>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Accordion / Expanding Service Breakdown */}
-        <section className="relative w-full py-24 md:py-36 bg-[#120714] text-white overflow-hidden border-t border-[#461248]/50">
-          <div className="pointer-events-none absolute right-0 top-1/3 h-[380px] w-[380px] rounded-full bg-[#461248]/45 blur-[130px]" />
-          <div className="max-w-5xl mx-auto px-6 relative z-10">
-            <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="dark" className="mb-4 border-[#8b3a8f]/40 bg-[#461248]/45 text-[#e0a8e3]">
+        {/* SECTION 2 — CORE DOMAINS (GLASSY NOISY ACCORDIONS) */}
+        <section className="relative w-full py-24 md:py-32 bg-background px-6">
+          <div className="max-w-5xl mx-auto relative z-10">
+            <div className="text-center mb-16 flex flex-col items-center">
+              <Badge variant="outline" className={`mb-4 font-mono tracking-widest text-[10px] uppercase ${PLUM_BADGE_CLASS}`}>
                 {CORE_DOMAINS.badge}
               </Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-white">
+              <GrainHeading
+                as="h2"
+                gradient={PLUM_GRADIENT}
+                className="whitespace-normal px-2 text-[clamp(1.75rem,4.4vw,3.5rem)]"
+              >
                 {CORE_DOMAINS.heading}
-              </h2>
+              </GrainHeading>
             </div>
 
-            {/* Expanding List Cards */}
             <div className="flex flex-col gap-4">
-              {BREAKDOWN_ITEMS.map((item) => {
+              {CORE_DOMAINS.items.map((item) => {
                 const isOpen = expandedId === item.id
                 return (
-                  <div
-                    key={item.id}
-                    className="border border-[#461248]/70 rounded-3xl p-6 md:p-8 bg-[#1b0b1d]/80 overflow-hidden cursor-pointer select-none transition-colors duration-300 hover:bg-[#461248]/40"
-                    onClick={() => setExpandedId(isOpen ? null : item.id)}
-                  >
-                    <div className="flex justify-between items-center">
-                      <h3 className="font-display font-black text-base md:text-xl uppercase text-white tracking-wide flex items-center gap-3">
-                        <Check className={`w-5 h-5 transition-transform duration-300 ${isOpen ? "text-[#d580da] scale-110" : "text-neutral-500"}`} />
-                        {item.title}
-                      </h3>
-                      <span className="text-xs uppercase font-sans font-bold tracking-widest text-[#d580da]">
-                        {isOpen ? "Collapse" : "Expand"}
-                      </span>
-                    </div>
+                  <GlassyNoiseCard key={item.id} accentHex="#a852ad" hoverLift={false} className="cursor-pointer select-none">
+                    <div className="p-6 md:p-8" onClick={() => setExpandedId(isOpen ? null : item.id)}>
+                      <div className="flex justify-between items-center gap-4">
+                        <h3 className="font-display font-black text-base md:text-xl uppercase text-white tracking-wide flex items-center gap-3">
+                          <Check className={`w-5 h-5 shrink-0 transition-transform duration-300 ${isOpen ? "text-[#e0a8e3] scale-110" : "text-white/35"}`} />
+                          {item.title}
+                        </h3>
+                        <span className="text-[10px] font-mono uppercase font-bold tracking-widest text-[#e0a8e3]">
+                          {isOpen ? "Collapse" : "Expand"}
+                        </span>
+                      </div>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                          animate={{ height: "auto", opacity: 1, marginTop: 16 }}
-                          exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <p className="text-neutral-400 text-xs md:text-sm font-sans leading-relaxed max-w-3xl font-semibold">
-                            {item.desc}
-                          </p>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                            animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                            exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                            className="overflow-hidden"
+                          >
+                            <p className="text-foreground-secondary text-xs md:text-sm font-sans leading-relaxed max-w-3xl font-medium">
+                              {item.description}
+                            </p>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </GlassyNoiseCard>
                 )
               })}
             </div>
           </div>
         </section>
 
-        {/* Swiss Grid Stats */}
-        <section className="relative w-full bg-background-elevated border-t border-border py-16 md:py-24">
-          <div className="max-w-6xl mx-auto px-6 border-l border-r border-[#461248]/50 grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-[#461248]/50">
+        {/* SECTION 3 — GLASSY NOISY STATS */}
+        <section className="relative w-full py-20 bg-background px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
               return (
-                <div key={stat.label} className="p-8 flex flex-col justify-between h-44">
-                  <span className="text-xs font-bold tracking-widest text-foreground-muted uppercase font-sans flex items-center gap-1.5">
-                    <IconComp className="w-3.5 h-3.5 text-[#c86dd7]" /> {stat.category}
-                  </span>
-                  <div>
-                    <span className="font-anton text-5xl font-black text-foreground">{stat.value}</span>
-                    <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1">{stat.label}</p>
+                <GlassyNoiseCard key={stat.label} accentHex="#a852ad" className="p-8">
+                  <div className="flex flex-col justify-between gap-6">
+                    <span className="text-[11px] font-mono font-bold tracking-widest text-foreground-muted uppercase flex items-center gap-2">
+                      <IconComp className="w-4 h-4 text-[#e0a8e3]" /> {stat.category}
+                    </span>
+                    <div>
+                      <span className="font-anton text-5xl font-black text-white">{stat.value}</span>
+                      <p className="text-[10px] text-foreground-muted font-sans font-bold uppercase mt-1.5 tracking-widest">
+                        {stat.label}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </GlassyNoiseCard>
               )
             })}
           </div>
         </section>
 
-        {/* CTA Minimal Typography Block */}
-        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6 overflow-hidden">
-          <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[420px] w-[420px] rounded-full bg-[#461248]/45 blur-[130px]" />
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-            <Badge variant="outline" className="mb-6 border-[#8b3a8f]/50 bg-[#461248]/40 text-[#e0a8e3]">
-              {CTA.badge}
-            </Badge>
-            <h2 className="text-5xl sm:text-6xl md:text-8xl font-black uppercase text-foreground tracking-tighter leading-none">
-              {CTA.heading}
-            </h2>
-            <p className="mt-8 text-sm md:text-base text-[#0A0A0A]/60 font-sans max-w-md font-semibold leading-relaxed">
-              {CTA.description}
-            </p>
-            <div className="mt-12">
-              <Button
-                variant="primary"
-                className="bg-[#461248] text-white border-[#8b3a8f]/60 hover:bg-[#5e1a61] hover:border-[#b565b9] hover:text-white"
-                onClick={() => (window.location.href = CTA.button.href)}
-              >
-                {CTA.button.label} <ArrowRight className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </section>
+        {/* SECTION 4 — CTA */}
+        <ServiceCtaSection
+          badge={CTA.badge}
+          heading={CTA.heading}
+          description={CTA.description}
+          buttonLabel={CTA.button.label}
+          buttonHref={CTA.button.href}
+          accentRgb="168, 82, 173"
+          gradient={PLUM_GRADIENT}
+          badgeClassName={PLUM_BADGE_CLASS}
+          buttonClassName="bg-[#6d2470] text-white border-[#a852ad]/60 hover:bg-[#8b3a8f]"
+        />
       </main>
     </div>
   )

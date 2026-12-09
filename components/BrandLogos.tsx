@@ -65,7 +65,7 @@ export const BrandLogos = () => {
   return (
     <section
       id="brands"
-      className="relative overflow-hidden border-y border-white/10 bg-transparent py-14 sm:py-20 md:py-24"
+      className="relative overflow-hidden bg-transparent py-14 sm:py-20 md:py-24"
     >
       <div className="relative z-10 mx-auto mb-8 max-w-7xl px-4 text-center sm:mb-12 sm:px-8 lg:px-12">
         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#00B4FF] sm:text-xs sm:tracking-[0.22em]">
@@ -77,7 +77,7 @@ export const BrandLogos = () => {
       </div>
 
       {/* Container for dual transparent blurred marquees */}
-      <div className="relative flex flex-col gap-4 overflow-hidden border-y border-white/[0.07] bg-white/[0.02] py-5 backdrop-blur-md sm:gap-6 sm:py-6">
+      <div className="relative flex flex-col gap-4 overflow-hidden bg-white/[0.02] py-5 backdrop-blur-md sm:gap-6 sm:py-6">
         {/* Soft edge fade masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050507] to-transparent sm:w-16 md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#050507] to-transparent sm:w-16 md:w-32" />

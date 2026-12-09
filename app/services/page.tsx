@@ -66,7 +66,7 @@ export default function ServicesPage() {
             </Badge>
             <h1 className="text-5xl sm:text-6xl md:text-7xl font-black uppercase tracking-tight text-foreground leading-tight font-anton max-w-4xl">
               {SERVICES_HEADER.headline.line1} <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px var(--foreground)" }}>
+              <span className="text-foreground/75">
                 {SERVICES_HEADER.headline.outlined}
               </span>
             </h1>

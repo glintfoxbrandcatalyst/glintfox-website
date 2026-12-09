@@ -6,6 +6,14 @@
     "description": "Discover how our premium, data-backed branding & visual identity design can elevate your brand equity, scale acquisitions, and command industry authority."
   },
   "sections": {
+    "hero": {
+      "image": {
+        "src": "/services/hero/brand-design-banner.jpg",
+        "alt": "Brand Design Hero"
+      },
+      "eyebrow": "ART OF",
+      "headline": "BRAND DESIGN"
+    },
     "heroAndShowcase": {
       "sidebar": {
         "badge": "Branding & Design",

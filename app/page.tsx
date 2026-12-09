@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import AgencyExperience from "@/components/home/AgencyExperience"
+import HomeExperience from "@/components/home/HomeExperience"
 import homeContent from "@/content/home.json"
 
 export const metadata: Metadata = {
@@ -9,6 +9,6 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <AgencyExperience />
+    <HomeExperience />
   )
 }

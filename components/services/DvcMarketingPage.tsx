@@ -1,15 +1,17 @@
 "use client"
 
-import React, { useEffect, useRef } from "react"
+import React from "react"
 import { motion } from "framer-motion"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Tv, PlayCircle, TrendingUp, BarChart3, ArrowRight, Target, Quote, Sparkles } from "lucide-react"
+import { GrainHeading } from "@/components/ui/GrainHeading"
+import { PlayCircle, TrendingUp, BarChart3, Quote, Sparkles } from "lucide-react"
 import dvcContent from "@/content/services/dvc-marketing.json"
-
-gsap.registerPlugin(ScrollTrigger)
+import {
+  GlassyNoiseCard,
+  ServiceCtaSection,
+  STRONG_WHITE_GRAIN_URI,
+} from "./ServiceThemePrimitives"
 
 const {
   hero: HERO,
@@ -20,242 +22,195 @@ const {
   cta: CTA,
 } = dvcContent.sections
 
-const PARALLAX_SPEEDS = [30, -40]
-
-const PARALLAX_BLOCKS = SHOWCASE.blocks.map((block, idx) => ({
-  title: block.title,
-  tag: block.tag,
-  desc: block.description,
-  image: block.image,
-  speed: PARALLAX_SPEEDS[idx % PARALLAX_SPEEDS.length],
-}))
-
-const DOMAINS = CAPABILITIES.domains.map((d) => ({
-  title: d.title,
-  desc: d.description,
-}))
-
+const DVC_GRADIENT =
+  "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(255,142,174,0.82) 38%, rgba(215,1,69,0.95) 72%, rgba(255,255,255,0.22) 100%)"
+const DVC_BADGE_CLASS = "border-[#D70145]/60 bg-[#D70145]/20 text-[#ff84ab]"
 const STAT_ICONS = [TrendingUp, PlayCircle, BarChart3]
-const STAT_ICON_COLORS = ["text-[#D70145]", "text-[#D70145]", "text-[#ff4d84]"]
 
 export default function DvcMarketingPage() {
-  const containerRef = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const items = gsap.utils.toArray(".parallax-item")
-      items.forEach((item: any) => {
-        const speed = parseFloat(item.dataset.speed || "20")
-        gsap.fromTo(item,
-          { y: speed },
-          {
-            y: -speed,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              scrub: true,
-              start: "top bottom",
-              end: "bottom top",
-              invalidateOnRefresh: true
-            }
-          }
-        )
-      })
-    }, containerRef)
-
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <div ref={containerRef} className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#D70145]/30 selection:text-foreground overflow-x-clip">
+    <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#D70145]/35 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* DVC Marketing Hero */}
-        <section className="relative min-h-[90vh] flex items-center justify-center py-20 px-6">
-          <div className="absolute top-0 left-0 right-0 h-96 bg-gradient-to-b from-[#D70145]/20 to-transparent pointer-events-none z-0" />
+        {/* SECTION 1 — HERO */}
+        <section className="relative min-h-[88vh] flex items-center justify-center pt-28 pb-20 px-6 overflow-hidden bg-background">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(50% 52% at 50% 38%, rgba(215, 1, 69, 0.22) 0%, rgba(133, 0, 43, 0.08) 46%, transparent 74%)",
+            }}
+          />
 
           <div className="max-w-5xl mx-auto text-center flex flex-col items-center relative z-10">
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <Badge variant="accent" className="mb-6 bg-gradient-to-r from-[#E38900] to-[#CD0140] text-white">
-                {HERO.badge}
-              </Badge>
-            </motion.div>
+            <Badge variant="outline" className={`mb-6 font-mono tracking-widest text-[10px] uppercase ${DVC_BADGE_CLASS}`}>
+              {HERO.badge}
+            </Badge>
 
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.15 }}
-              className="text-5xl sm:text-7xl md:text-8xl font-black uppercase tracking-tight leading-none text-foreground font-anton max-w-4xl"
+            <GrainHeading
+              as="h1"
+              gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
+              className="whitespace-normal px-2 py-0 font-display font-black uppercase text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.9] tracking-tight"
+              style={{
+                backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)`,
+                backgroundSize: "110px 110px, 100% 100%",
+                backgroundBlendMode: "multiply, normal",
+              }}
             >
-              {HERO.headline.line1} <br />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1px #0A0A0A" }}>
-                {HERO.headline.outlined}
-              </span>
-            </motion.h1>
+              {HERO.headline.line1}
+            </GrainHeading>
 
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed"
+            <GrainHeading
+              as="span"
+              gradient={DVC_GRADIENT}
+              className="whitespace-normal px-2 py-0 font-display font-black uppercase text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.92] tracking-tight"
             >
+              {HERO.headline.outlined}
+            </GrainHeading>
+
+            <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
               {HERO.description}
-            </motion.p>
+            </p>
 
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.6, delay: 0.45 }}
-              className="mt-10"
-            >
+            <div className="mt-10">
               <Button
                 variant="primary"
-                className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
-                onClick={() => document.getElementById("parallax-section")?.scrollIntoView({ behavior: "smooth" })}
+                className="rounded-full bg-[#D70145] text-white border-[#D70145] hover:bg-[#ef195d] font-bold px-8 py-4 cursor-pointer"
+                onClick={() => document.getElementById("dvc-showcase")?.scrollIntoView({ behavior: "smooth" })}
               >
                 {HERO.cta.label}
               </Button>
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        {/* Alternating Parallax Images (GSAP ScrollTrigger) */}
-        <section id="parallax-section" className="relative w-full py-24 md:py-36 bg-background-elevated border-t border-border">
-          <div className="max-w-6xl mx-auto px-6 flex flex-col gap-24 md:gap-36">
-            {PARALLAX_BLOCKS.map((block, idx) => {
+        {/* SECTION 2 — BORDERLESS SHOWCASE BLOCKS */}
+        <section id="dvc-showcase" className="relative w-full py-24 md:py-32 bg-background px-6">
+          <div className="max-w-7xl mx-auto flex flex-col gap-20 md:gap-28">
+            {SHOWCASE.blocks.map((block, idx) => {
               const isEven = idx % 2 === 0
               return (
-                <div
-                  key={idx}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
-                >
-                  {/* Text panel */}
-                  <div
-                    data-speed={isEven ? -22 : 22}
-                    className={`parallax-item lg:col-span-5 flex flex-col items-start ${isEven ? "lg:order-1" : "lg:order-2"}`}
-                  >
-                    <Badge variant="outline" className="mb-4 border-[#D70145]/50 text-[#ff4d84] bg-[#D70145]/15">
+                <div key={block.title} className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                  <div className={`lg:col-span-5 flex flex-col items-start ${isEven ? "lg:order-1" : "lg:order-2"}`}>
+                    <Badge variant="outline" className={`mb-4 font-mono tracking-widest text-[10px] uppercase ${DVC_BADGE_CLASS}`}>
                       {block.tag}
                     </Badge>
-                    <h3 className="text-3xl md:text-4xl font-black uppercase text-foreground leading-tight tracking-tight">
+                    <GrainHeading
+                      as="h3"
+                      gradient={DVC_GRADIENT}
+                      className="whitespace-normal px-0 py-0 text-[clamp(1.6rem,3.2vw,2.6rem)]"
+                    >
                       {block.title}
-                    </h3>
-                    <p className="mt-6 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium">
-                      {block.desc}
+                    </GrainHeading>
+                    <p className="mt-5 text-sm md:text-base text-foreground-secondary leading-relaxed font-sans font-medium">
+                      {block.description}
                     </p>
                   </div>
 
-                  {/* Parallax Image Block */}
-                  <div className={`lg:col-span-7 flex justify-center ${isEven ? "lg:order-2" : "lg:order-1"}`}>
-                    <div
-                      data-speed={block.speed}
-                      className="parallax-item w-full aspect-[16/10] rounded-[48px] overflow-hidden bg-surface border border-border relative shadow-2xl"
-                    >
+                  <motion.div
+                    whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(215, 1, 69, 0.42)" }}
+                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
+                  >
+                    <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-900">
                       <img
                         src={block.image}
                         alt={block.title}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
+                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>
-                  </div>
+                  </motion.div>
                 </div>
               )
             })}
           </div>
         </section>
 
-        {/* DVC Capabilities Grid */}
-        <section className="relative w-full py-24 md:py-36 bg-background border-t border-border">
-          <div className="max-w-6xl mx-auto px-6">
-            <div className="text-center mb-16 md:mb-24 flex flex-col items-center">
-              <Badge variant="outline" className="mb-4">{CAPABILITIES.badge}</Badge>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-foreground leading-tight">
+        {/* SECTION 3 — DVC CAPABILITIES GLASSY GRID */}
+        <section className="relative w-full py-24 md:py-32 bg-background px-6">
+          <div className="max-w-6xl mx-auto">
+            <div className="text-center mb-16 flex flex-col items-center">
+              <Badge variant="outline" className={`mb-4 font-mono tracking-widest text-[10px] uppercase ${DVC_BADGE_CLASS}`}>
+                {CAPABILITIES.badge}
+              </Badge>
+              <GrainHeading
+                as="h2"
+                gradient={DVC_GRADIENT}
+                className="whitespace-normal px-2 text-[clamp(1.75rem,4.4vw,3.5rem)]"
+              >
                 {CAPABILITIES.heading}
-              </h2>
+              </GrainHeading>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {DOMAINS.map((domain, idx) => (
-                <div
-                  key={idx}
-                  className="bg-surface/90 border border-border rounded-[32px] p-8 flex flex-col justify-between hover:border-accent-hover/50 transition-colors"
-                >
-                  <div className="flex items-center gap-2 mb-4">
-                    <Sparkles className="w-4 h-4 text-[#D70145]" />
-                    <h3 className="font-display font-black text-sm uppercase text-foreground tracking-wider">
-                      {domain.title}
-                    </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {CAPABILITIES.domains.map((domain, idx) => (
+                <GlassyNoiseCard key={domain.title} accentHex="#D70145" className="p-8">
+                  <div className="flex items-center justify-between mb-5">
+                    <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ff6b98]">
+                      <Sparkles className="w-5 h-5" />
+                    </div>
+                    <span className="font-anton text-lg text-foreground-subtle">0{idx + 1}</span>
                   </div>
+                  <h3 className="font-display font-black text-lg uppercase text-white tracking-wide mb-2">
+                    {domain.title}
+                  </h3>
                   <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
-                    {domain.desc}
+                    {domain.description}
                   </p>
-                </div>
+                </GlassyNoiseCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* DVC Performance Stats */}
-        <section className="relative w-full py-20 bg-neutral-950 text-white border-t border-neutral-900">
-          <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+        {/* SECTION 4 — DVC PERFORMANCE STATS */}
+        <section className="relative w-full py-20 bg-background px-6">
+          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
               return (
-                <div key={stat.label} className="flex flex-col items-center md:items-start">
-                  <IconComp className={`w-8 h-8 ${STAT_ICON_COLORS[idx % STAT_ICON_COLORS.length]} mb-4`} />
-                  <span className="font-anton text-5xl font-black text-white tracking-tight">{stat.value}</span>
-                  <p className="mt-2 text-[10px] font-bold text-neutral-400 uppercase tracking-widest font-sans">
-                    {stat.label}
-                  </p>
-                </div>
+                <GlassyNoiseCard key={stat.label} accentHex="#D70145" className="p-8">
+                  <div className="flex flex-col items-center md:items-start text-center md:text-left">
+                    <IconComp className="w-7 h-7 text-[#ff6b98] mb-4" />
+                    <span className="font-anton text-5xl font-black text-white tracking-tight">{stat.value}</span>
+                    <p className="mt-2 text-[10px] font-mono font-bold text-white/60 uppercase tracking-widest">
+                      {stat.label}
+                    </p>
+                  </div>
+                </GlassyNoiseCard>
               )
             })}
           </div>
         </section>
 
-        {/* Editorial Quote Block */}
-        <section className="relative w-full py-24 bg-background-elevated border-t border-border px-6">
-          <div className="max-w-3xl mx-auto flex flex-col items-center text-center">
-            <Quote className="w-10 h-10 text-[#D70145] opacity-70 mb-6" />
-            <p className="font-display font-black text-lg md:text-2xl uppercase tracking-wide text-foreground leading-relaxed">
-              &ldquo;{EDITORIAL_QUOTE.quote}&rdquo;
-            </p>
-            <span className="text-[10px] font-bold tracking-widest text-foreground-muted uppercase mt-4 font-sans">
-              {EDITORIAL_QUOTE.attribution}
-            </span>
+        {/* SECTION 5 — GLASSY EDITORIAL QUOTE */}
+        <section className="relative w-full py-20 bg-background px-6">
+          <div className="max-w-4xl mx-auto">
+            <GlassyNoiseCard accentHex="#D70145" hoverLift={false} className="p-10 md:p-14 text-center">
+              <div className="flex flex-col items-center">
+                <Quote className="w-9 h-9 text-[#ff6b98] opacity-80 mb-5" />
+                <p className="font-display font-black text-lg md:text-2xl uppercase tracking-wide text-white leading-relaxed">
+                  &ldquo;{EDITORIAL_QUOTE.quote}&rdquo;
+                </p>
+                <span className="font-mono text-[10px] font-bold tracking-widest text-white/55 uppercase mt-5">
+                  {EDITORIAL_QUOTE.attribution}
+                </span>
+              </div>
+            </GlassyNoiseCard>
           </div>
         </section>
 
-        {/* CTA Section */}
-        <section className="relative w-full py-28 md:py-40 bg-background border-t border-border text-center px-6 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-gradient-to-tr from-[#D70145]/25 to-[#ff4d84]/10 blur-[100px] rounded-full pointer-events-none" />
-
-          <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
-            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-[#D70145] to-[#8a002c] flex items-center justify-center shadow-lg hover:scale-105 transition-transform mb-8">
-              <Tv className="w-8 h-8 text-white" />
-            </div>
-            <h2 className="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-foreground tracking-tight leading-none font-anton">
-              {CTA.heading}
-            </h2>
-            <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
-              {CTA.description}
-            </p>
-            <div className="mt-10">
-              <Button
-                variant="primary"
-                className="bg-[#D70145] text-white border-[#D70145] hover:bg-accent-hover hover:border-accent-hover hover:text-white"
-                onClick={() => (window.location.href = CTA.button.href)}
-              >
-                {CTA.button.label} <ArrowRight className="w-4 h-4" />
-              </Button>
-            </div>
-          </div>
-        </section>
+        {/* SECTION 6 — CTA */}
+        <ServiceCtaSection
+          heading={CTA.heading}
+          description={CTA.description}
+          buttonLabel={CTA.button.label}
+          buttonHref={CTA.button.href}
+          accentRgb="215, 1, 69"
+          gradient={DVC_GRADIENT}
+          badgeClassName={DVC_BADGE_CLASS}
+          buttonClassName="bg-[#D70145] text-white border-[#D70145] hover:bg-[#ef195d]"
+        />
       </main>
     </div>
   )
 }
-
