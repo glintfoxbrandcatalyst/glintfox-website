@@ -46,20 +46,7 @@ export default function AgencyHero({ onOpenAudit, onNavigate }: AgencyHeroProps)
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
-          <div className="home-hero-stagger mb-6 inline-flex max-w-full items-center gap-3 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-2 backdrop-blur-md">
-            <Image
-              src={HERO.badge.logo}
-              alt="Glintfox"
-              width={105}
-              height={42}
-              priority
-              className="h-7 w-auto max-w-[105px] object-contain"
-            />
-            <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-white/85 sm:text-[11px] sm:tracking-[0.18em]">
-              {HERO.badge.text}
-            </span>
-          </div>
-
+          
           <h1 className="home-hero-stagger font-display text-[clamp(3.35rem,7.8vw,6.85rem)] font-extrabold uppercase leading-[0.88] text-white">
             {HERO.headline.line1} <br />
             <span className="text-gradient-catalyst">{HERO.headline.highlight}</span>
@@ -95,30 +82,7 @@ export default function AgencyHero({ onOpenAudit, onNavigate }: AgencyHeroProps)
               </a>
             )}
           </div>
-
-          <div className="home-hero-stagger mt-12 grid grid-cols-2 gap-6 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.12em] text-white/50 sm:grid-cols-3 sm:tracking-[0.14em]">
-            {HERO.metrics.map((metric, idx) => (
-              <div
-                key={metric.label}
-                className={
-                  idx === 0
-                    ? ""
-                    : idx === 1
-                      ? "sm:border-l sm:border-white/10 sm:pl-6"
-                      : "col-span-2 sm:col-span-1 sm:border-l sm:border-white/10 sm:pl-6"
-                }
-              >
-                <span
-                  className={`block font-display text-2xl font-bold ${
-                    idx === 0 ? "text-white" : idx === 1 ? "text-[#FFA41B]" : "text-[#00B4FF]"
-                  }`}
-                >
-                  {metric.value}
-                </span>
-                <span className="font-mono text-[10px]">{metric.label}</span>
-              </div>
-            ))}
-          </div>
+{/*  */}
         </div>
         <div className="hidden min-h-[420px] lg:col-span-5 lg:block" aria-hidden="true" />
       </div>
