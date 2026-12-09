@@ -65,24 +65,7 @@ export default function StoryNarrative() {
         </div>
 
         {/* Subtle Bottom Scroll Cue */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
-          className="relative z-10 flex items-center justify-center gap-2.5 text-white/45"
-        >
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
-            {STORY.scrollLabel}
-          </span>
-          <motion.span
-            animate={{ y: [0, 3, 0] }}
-            transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-            className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/15 text-[#EDA100]"
-          >
-            <ArrowDown className="h-3 w-3" />
-          </motion.span>
-        </motion.div>
+       
       </motion.div>
     </section>
   )
