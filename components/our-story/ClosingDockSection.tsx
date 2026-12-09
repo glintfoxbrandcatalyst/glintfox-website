@@ -11,7 +11,7 @@ const CLOSING = ourStoryContent.sections.closing
 export function ClosingDockSection() {
   return (
     <section className="relative w-full">
-      <div className="w-full relative overflow-hidden bg-white/[0.025] backdrop-blur-2xl">
+      <div className="w-full relative overflow-hidden bg-white/[0.025] md:backdrop-blur-xl">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"

@@ -20,7 +20,7 @@ export function StudioTeamSection() {
 
           const textBlock = (
             <div
-              className={`relative overflow-hidden flex flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.02] backdrop-blur-xl ${
+              className={`relative overflow-hidden flex flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.02] md:backdrop-blur-xl ${
                 isImageLeft
                   ? "lg:order-2 lg:border-l border-white/[0.08]"
                   : "lg:order-1 lg:border-r border-white/[0.08]"

@@ -95,7 +95,7 @@ export default function ServicesPage() {
                       borderColor: hoverColor,
                       boxShadow: `0 20px 45px -15px ${hoverColor}40`,
                     }}
-                    className="w-full bg-surface/90 backdrop-blur-xl border border-border rounded-3xl p-6 transition-all duration-300 relative flex flex-col justify-between overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
+                    className="w-full bg-surface/90 md:backdrop-blur-xl border border-border rounded-3xl p-6 transition-all duration-300 relative flex flex-col justify-between overflow-hidden shadow-[0_18px_45px_rgba(0,0,0,0.45)]"
                   >
                     {/* Hover Glow Effect */}
                     <div

@@ -46,7 +46,14 @@ export default function BtsGallery() {
       className="relative w-full py-24 md:py-36 bg-background text-white overflow-hidden px-6"
     >
       {/* Background radial ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#AB3200]/12 blur-[120px] rounded-full pointer-events-none select-none z-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none z-0"
+        style={{
+          background:
+            "radial-gradient(48% 48% at 50% 50%, rgba(171, 50, 0, 0.14) 0%, rgba(171, 50, 0, 0.04) 48%, transparent 74%)",
+        }}
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}

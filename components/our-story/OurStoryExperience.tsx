@@ -25,12 +25,11 @@ export default function OurStoryExperience() {
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none fixed inset-0 z-[1] opacity-[0.22] mix-blend-overlay"
+        className="pointer-events-none fixed inset-0 z-[1] hidden opacity-[0.2] mix-blend-overlay md:block"
         style={{
           backgroundImage: GRAIN_TEXTURE_URI,
           backgroundRepeat: "repeat",
           backgroundSize: "200px 200px",
-          filter: "contrast(150%)",
         }}
       />
 
