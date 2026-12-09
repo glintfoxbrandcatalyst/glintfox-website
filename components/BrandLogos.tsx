@@ -39,9 +39,9 @@ const LogoItem = ({ logo }: { logo: BrandLogoConfig }) => {
   return (
     <div
       style={containerStyle}
-      className={`group/logo relative flex shrink-0 items-center justify-center px-3 ${
-        customWidth === undefined ? "w-32 md:w-40" : ""
-      } ${customHeight === undefined ? "h-20 md:h-24" : ""}`}
+      className={`group/logo relative flex shrink-0 items-center justify-center px-1.5 sm:px-3 ${
+        customWidth === undefined ? "w-24 sm:w-32 md:w-40" : ""
+      } ${customHeight === undefined ? "h-14 sm:h-20 md:h-24" : ""}`}
     >
       <div className="relative h-full w-full" style={innerStyle}>
         <Image
@@ -50,7 +50,7 @@ const LogoItem = ({ logo }: { logo: BrandLogoConfig }) => {
           fill
           className="object-contain select-none pointer-events-none transition-transform duration-300 group-hover/logo:scale-105"
           draggable={false}
-          sizes={customWidth ? `${customWidth}px` : "(max-width: 768px) 128px, 160px"}
+          sizes={customWidth ? `${customWidth}px` : "(max-width: 640px) 96px, (max-width: 768px) 128px, 160px"}
         />
       </div>
     </div>
@@ -65,27 +65,27 @@ export const BrandLogos = () => {
   return (
     <section
       id="brands"
-      className="relative overflow-hidden border-y border-white/10 bg-transparent py-20 sm:py-24"
+      className="relative overflow-hidden border-y border-white/10 bg-transparent py-14 sm:py-20 md:py-24"
     >
-      <div className="relative z-10 mx-auto mb-12 max-w-7xl px-5 text-center sm:px-8 lg:px-12">
-        <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-[#00B4FF]">
+      <div className="relative z-10 mx-auto mb-8 max-w-7xl px-4 text-center sm:mb-12 sm:px-8 lg:px-12">
+        <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#00B4FF] sm:text-xs sm:tracking-[0.22em]">
           {BRAND_LOGOS_SECTION.eyebrow}
         </p>
-        <h2 className="mt-3 font-display text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">
+        <h2 className="mt-2.5 font-display text-2xl font-bold uppercase tracking-tight text-white sm:mt-3 sm:text-3xl md:text-4xl">
           {BRAND_LOGOS_SECTION.heading}
         </h2>
       </div>
 
       {/* Container for dual transparent blurred marquees */}
-      <div className="relative flex flex-col gap-6 overflow-hidden border-y border-white/[0.07] bg-white/[0.02] py-6 backdrop-blur-md">
+      <div className="relative flex flex-col gap-4 overflow-hidden border-y border-white/[0.07] bg-white/[0.02] py-5 backdrop-blur-md sm:gap-6 sm:py-6">
         {/* Soft edge fade masks */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#050507] to-transparent md:w-32" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#050507] to-transparent md:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050507] to-transparent sm:w-16 md:w-32" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#050507] to-transparent sm:w-16 md:w-32" />
 
         {/* Row 1 - Sliding Left */}
-        <div className="relative z-[1] flex overflow-x-hidden">
+        <div className="relative z-[1] flex overflow-x-hidden py-1">
           <div
-            className="animate-marquee flex items-center gap-10 py-1 select-none md:gap-14"
+            className="animate-marquee flex items-center gap-6 py-1 select-none sm:gap-10 md:gap-14"
             style={{ animationDuration: "55s" }}
           >
             {row1Logos.map((logo, index) => (
@@ -98,9 +98,9 @@ export const BrandLogos = () => {
         </div>
 
         {/* Row 2 - Sliding Right */}
-        <div className="relative z-[1] flex overflow-x-hidden">
+        <div className="relative z-[1] flex overflow-x-hidden py-1">
           <div
-            className="animate-marquee-reverse flex items-center gap-10 py-1 select-none md:gap-14"
+            className="animate-marquee-reverse flex items-center gap-6 py-1 select-none sm:gap-10 md:gap-14"
             style={{ animationDuration: "55s" }}
           >
             {row2Logos.map((logo, index) => (
