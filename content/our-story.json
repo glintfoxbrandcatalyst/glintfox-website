@@ -9,7 +9,7 @@
     "hero": {
       "title": "OUR STORY",
       "bannerImage": {
-        "src": "/our-story-header-image .png",
+        "src": "/new-images/our-story/our-story-header-image.webp",
         "alt": "GlintFox collective silhouettes"
       }
     },
@@ -146,7 +146,7 @@
           "index": "01",
           "name": "Bilal",
           "role": "Founder & Growth Architect",
-          "image": "/bilal-v2.png",
+          "image": "/new-images/our-story/bilal-v2.webp",
           "bio": "Engineers data-driven acquisition systems that convert creative attention into compounding revenue. His expertise in performance marketing ensures every campaign scales with measurable precision.",
           "qualities": [
             "Performance Systems",
@@ -159,7 +159,7 @@
           "index": "02",
           "name": "Munazza",
           "role": "Founder & Creative Director",
-          "image": "/munazza-v2.png",
+          "image": "/new-images/our-story/munazza-v2.webp",
           "bio": "Directs the visual language, cinema, and brand worlds that make GlintFox clients impossible to ignore. Her eye for design merges storytelling with conversion psychology.",
           "qualities": [
             "Art Direction",

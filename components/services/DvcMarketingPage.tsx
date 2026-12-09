@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -112,10 +113,13 @@ export default function DvcMarketingPage() {
                     className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-neutral-900">
-                      <img
+                      <Image
                         src={block.image}
                         alt={block.title}
-                        className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        fill
+                        priority={idx === 0}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        className="object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>
                   </motion.div>

@@ -17,18 +17,17 @@ interface TestimonialItem {
 function TestimonialCard({ item }: { item: TestimonialItem }) {
   return (
     <div className="flex w-[195px] shrink-0 self-stretch pr-2.5 sm:w-[410px] sm:pr-6 lg:w-[450px]">
-      <blockquote className="group relative flex h-full min-h-[135px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 p-3 shadow-[0_20px_54px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl transition-[border-color,box-shadow] duration-300 hover:border-white/[0.28] hover:shadow-[0_24px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.28)] sm:min-h-[285px] sm:rounded-2xl sm:p-8">
+      <blockquote className="group relative flex h-full min-h-[135px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 p-3 shadow-[0_14px_36px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.2)] transition-[border-color,box-shadow] duration-300 hover:border-white/[0.28] md:backdrop-blur-xl sm:min-h-[285px] sm:rounded-2xl sm:p-8">
       
 
         {/* Subtle analog noise / grain overlay */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-overlay"
+          className="pointer-events-none absolute inset-0 opacity-[0.18] mix-blend-overlay"
           style={{
             backgroundImage: GLASS_NOISE_URI,
             backgroundRepeat: "repeat",
             backgroundSize: "170px 170px",
-            filter: "contrast(155%) brightness(104%)",
           }}
         />
 
@@ -102,7 +101,7 @@ export default function Testimonials() {
         />
 
         <div
-          className="agency-marquee-left items-stretch"
+          className="agency-marquee-left items-stretch will-change-transform"
           style={{ animationDuration: "42s" }}
         >
           <div className="flex shrink-0 items-stretch">

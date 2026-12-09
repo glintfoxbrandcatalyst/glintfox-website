@@ -14,13 +14,20 @@ export default function SmoothScroll() {
   const pathname = usePathname()
 
   useEffect(() => {
-    // Initialize Lenis
+    const isDesktopFine =
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+
+    // Use native hardware-accelerated touch scrolling on mobile & tablets
+    if (!isDesktopFine) return
+
+    // Initialize Lenis on desktop only
     const lenis = new Lenis({
-      duration: 1.2,         // Standard natural scrolling duration
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
-      wheelMultiplier: 1.0,  // Natural scroll multiplier
-      autoRaf: false,        // Synchronized to GSAP ticker
+      wheelMultiplier: 1.0,
+      autoRaf: false,
     })
 
     // Connect Lenis to GSAP ScrollTrigger
@@ -53,8 +60,13 @@ export default function SmoothScroll() {
     }
   }, [])
 
-  // Global scroll-scrub parallax effect on text and section headers across the site
+  // Global scroll-scrub parallax effect on desktop only (native fast scroll on mobile)
   useEffect(() => {
+    const isDesktopFine =
+      window.matchMedia("(min-width: 1024px) and (pointer: fine)").matches &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (!isDesktopFine) return
+
     let ctx: gsap.Context | null = null
 
     const timer = setTimeout(() => {

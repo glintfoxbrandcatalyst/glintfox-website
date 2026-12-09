@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { GrainHeading } from "@/components/ui/GrainHeading"
@@ -67,7 +68,7 @@ export default function BtsGallery() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.08 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6"
         >
           {BTS_ITEMS.map((item, idx) => (
@@ -82,10 +83,12 @@ export default function BtsGallery() {
             >
               {/* Image Container */}
               <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-6 bg-neutral-900">
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 {/* Dark color gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />

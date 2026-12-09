@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
@@ -120,10 +121,13 @@ export default function ServicesPage() {
 
                       {/* Image Frame */}
                       <div className="w-full aspect-[16/10] rounded-2xl overflow-hidden bg-background-elevated border border-border relative mb-6">
-                        <img
+                        <Image
                           src={srv.image}
                           alt={srv.title}
-                          className="w-full h-full object-cover transition-transform duration-750 group-hover:scale-105"
+                          fill
+                          priority={idx < 2}
+                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                          className="object-cover transition-transform duration-750 group-hover:scale-105"
                         />
                       </div>
 

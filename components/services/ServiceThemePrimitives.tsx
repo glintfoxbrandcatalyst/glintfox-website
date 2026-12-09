@@ -39,7 +39,7 @@ export function GlassyNoiseCard({
           : undefined
       }
       className={cn(
-        "relative group overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 border border-white/[0.14] backdrop-blur-2xl shadow-[0_20px_54px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300",
+        "relative group overflow-hidden rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 border border-white/[0.14] md:backdrop-blur-xl shadow-[0_18px_46px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300",
         className
       )}
     >
@@ -60,7 +60,6 @@ export function GlassyNoiseCard({
           backgroundImage: HEADING_GRAIN_URI,
           backgroundRepeat: "repeat",
           backgroundSize: "165px 165px",
-          filter: "contrast(160%) brightness(105%)",
         }}
       />
 
@@ -279,8 +278,8 @@ export function ServiceCtaSection({
       <motion.div
         initial={{ opacity: 0, scale: 0.96 }}
         whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.75, ease: "easeOut" }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
         className="relative z-10 max-w-4xl mx-auto flex flex-col items-center"
       >
         {badge && (

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useRef, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import {
   motion,
@@ -107,6 +107,7 @@ interface ServiceStackCardProps {
   index: number
   total: number
   scrollYProgress: MotionValue<number>
+  isDesktop: boolean
 }
 
 function ServiceStackCard({
@@ -114,6 +115,7 @@ function ServiceStackCard({
   index,
   total,
   scrollYProgress,
+  isDesktop,
 }: ServiceStackCardProps) {
   const cardRef = useRef<HTMLAnchorElement>(null)
   const [isHovered, setIsHovered] = useState(false)
@@ -175,20 +177,24 @@ function ServiceStackCard({
 
   return (
     <div
-      className="sticky"
-      style={{
-        top: `calc(var(--stack-top-base) + ${index} * var(--stack-top-step))`,
-        zIndex: index + 1,
-      }}
+      className={isDesktop ? "sticky" : "relative"}
+      style={
+        isDesktop
+          ? {
+              top: `calc(var(--stack-top-base) + ${index} * var(--stack-top-step))`,
+              zIndex: index + 1,
+            }
+          : undefined
+      }
     >
-      <motion.div style={{ scale }} className="origin-top will-change-transform">
+      <motion.div style={isDesktop ? { scale } : undefined} className="origin-top md:will-change-transform">
         <Link
           ref={cardRef}
           href={service.href}
           onPointerEnter={handlePointerEnter}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          className="group relative flex h-[430px] w-full flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.15] bg-[#0a0b0d] p-6 text-white shadow-[0_28px_80px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.16)] transition-[border-color] duration-500 hover:border-white/[0.28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 sm:h-[490px] sm:rounded-[26px] sm:p-8 md:h-[550px] md:p-10"
+          className="group relative flex h-[380px] w-full flex-col justify-between overflow-hidden rounded-[22px] border border-white/[0.15] bg-[#0a0b0d] p-5 text-white shadow-[0_18px_42px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.16)] transition-[border-color] duration-300 hover:border-white/[0.28] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-400 sm:h-[460px] sm:rounded-[26px] sm:p-8 md:h-[550px] md:p-10 md:shadow-[0_28px_80px_rgba(0,0,0,0.72),inset_0_1px_0_rgba(255,255,255,0.16)]"
         >
           {/* 1. Luminous directional gradient glow (left & bottom-left fading to obsidian charcoal) */}
           <div
@@ -223,25 +229,14 @@ function ServiceStackCard({
             </div>
           </motion.div>
 
-          {/* 4. Dual-layer monochrome film grain / noise overlay for tactile analog texture */}
+          {/* 4. Lightweight monochrome film grain / noise overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.46] mix-blend-overlay"
+            className="pointer-events-none absolute inset-0 opacity-[0.26] mix-blend-overlay md:opacity-[0.38]"
             style={{
               backgroundImage: GRAIN_TEXTURE_URI,
               backgroundRepeat: "repeat",
               backgroundSize: "190px 190px",
-              filter: "contrast(165%) brightness(106%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.22] mix-blend-soft-light"
-            style={{
-              backgroundImage: GRAIN_TEXTURE_URI,
-              backgroundRepeat: "repeat",
-              backgroundSize: "140px 140px",
-              filter: "contrast(185%)",
             }}
           />
 
@@ -272,8 +267,8 @@ function ServiceStackCard({
           </motion.div>
 
           {/* 7. Bottom bar: mobile consultation pill + bottom-right crisp outlined tags */}
-          <div className="relative z-20 flex flex-wrap items-end justify-between gap-3 md:justify-end">
-            <span className="inline-flex items-center rounded-full border border-cyan-300/35 bg-gradient-to-b from-[#0b3347]/90 to-[#04141e]/90 px-3.5 py-1.5 text-[11px] font-medium text-white shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-md md:hidden">
+          <div className="relative z-20 flex flex-wrap items-end justify-between gap-2.5 md:justify-end">
+            <span className="inline-flex items-center rounded-full border border-cyan-300/35 bg-[#072332]/95 px-3.5 py-1.5 text-[11px] font-medium text-white shadow-[0_6px_18px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] md:hidden">
               Get Free Consultation
             </span>
 
@@ -281,7 +276,7 @@ function ServiceStackCard({
               {service.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center rounded-full border border-white/45 bg-black/25 px-3.5 py-1.5 text-[12px] font-normal leading-none tracking-[-0.01em] text-white/92 backdrop-blur-md transition-colors duration-300 group-hover:border-white/75 group-hover:bg-black/40 sm:px-4 sm:py-2 sm:text-[13px]"
+                  className="inline-flex items-center rounded-full border border-white/45 bg-black/40 px-3 py-1.5 text-[11.5px] font-normal leading-none tracking-[-0.01em] text-white/92 transition-colors duration-300 group-hover:border-white/75 group-hover:bg-black/50 sm:px-4 sm:py-2 sm:text-[13px] md:bg-black/25 md:backdrop-blur-md"
                 >
                   {tag}
                 </span>
@@ -289,12 +284,14 @@ function ServiceStackCard({
             </div>
           </div>
 
-          {/* 8. Subtle scroll-depth darkening scrim when buried under newer cards */}
-          <motion.div
-            aria-hidden="true"
-            style={{ opacity: dimOpacity }}
-            className="pointer-events-none absolute inset-0 z-20 bg-black"
-          />
+          {/* 8. Subtle scroll-depth darkening scrim when buried under newer cards (desktop only) */}
+          {isDesktop && (
+            <motion.div
+              aria-hidden="true"
+              style={{ opacity: dimOpacity }}
+              className="pointer-events-none absolute inset-0 z-20 bg-black"
+            />
+          )}
         </Link>
       </motion.div>
     </div>
@@ -303,6 +300,16 @@ function ServiceStackCard({
 
 export default function ServicesStack() {
   const stackRef = useRef<HTMLDivElement>(null)
+  const [isDesktop, setIsDesktop] = useState(false)
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)")
+    const update = () => setIsDesktop(mq.matches)
+    update()
+    mq.addEventListener("change", update)
+    return () => mq.removeEventListener("change", update)
+  }, [])
+
   const { scrollYProgress } = useScroll({
     target: stackRef,
     offset: ["start start", "end end"],
@@ -338,6 +345,7 @@ export default function ServicesStack() {
               index={index}
               total={SERVICES.length}
               scrollYProgress={scrollYProgress}
+              isDesktop={isDesktop}
             />
           ))}
         </div>
