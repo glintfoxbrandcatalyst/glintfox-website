@@ -13,6 +13,10 @@ const STAGE_OFFSETS_X = [1.85, 0.0, -1.9, 0.0, 1.85, 0.0, 1.65]
 const STAGE_OFFSETS_Y = [0.05, 0.0, 0.0, 0.0, 0.0, 0.05, 0.0]
 const STAGE_SCATTER = [0.35, 1.55, 0.55, 0.85, 0.55, 0.7, 0.5]
 
+// Hover effect timing (delay before engaging + smooth transition duration)
+const HOVER_DELAY_MS = 140
+const HOVER_DURATION_S = 0.65
+
 const PARTICLE_VERTEX_SHADER = /* glsl */ `
   attribute vec3 aTargetPos;
   attribute vec3 aColorFrom;
@@ -26,6 +30,9 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
   uniform float uBaseSize;
   uniform vec2 uOffset;
   uniform vec2 uMouse;
+  uniform vec2 uCursorNdc;
+  uniform float uAspect;
+  uniform float uCursorActive;
   uniform float uMotionScale;
 
   varying vec3 vColor;
@@ -45,17 +52,24 @@ const PARTICLE_VERTEX_SHADER = /* glsl */ `
     );
     pos += swirl * (arc * uScatter + 0.045 * uMotionScale);
 
-    // Subtle mouse parallax & reactive field repulsion
-    vec2 mPos = uMouse * vec2(2.6, 1.7);
-    vec2 delta = (pos.xy + uOffset) - mPos;
-    float dist = length(delta);
-    float push = smoothstep(1.5, 0.0, dist) * 0.24 * uMotionScale;
-    pos.xy += normalize(delta + vec2(0.0001)) * push;
+    // Stage offset & subtle mouse parallax
     pos.xy += uOffset;
     pos.x += uMouse.x * 0.14 * uMotionScale;
     pos.y += uMouse.y * 0.1 * uMotionScale;
 
     vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
+    vec4 clipPos = projectionMatrix * mvPosition;
+    vec2 ndc = clipPos.xy / max(0.0001, clipPos.w);
+
+    // Exact screen-space cursor repulsion aligned 1:1 with the mouse pointer
+    vec2 cursorDelta = ndc - uCursorNdc;
+    cursorDelta.x *= uAspect;
+    float screenDist = length(cursorDelta);
+    float falloff = smoothstep(0.28, 0.0, screenDist);
+    float push = falloff * falloff * 0.18 * uMotionScale * uCursorActive;
+    vec2 pushDir = normalize(cursorDelta + vec2(0.0001));
+    mvPosition.xy += pushDir * push;
+
     gl_Position = projectionMatrix * mvPosition;
 
     float depthScale = 1.0 / max(0.8, -mvPosition.z);
@@ -204,6 +218,9 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
           ),
         },
         uMouse: { value: new THREE.Vector2(0, 0) },
+        uCursorNdc: { value: new THREE.Vector2(0, 0) },
+        uAspect: { value: window.innerWidth / window.innerHeight },
+        uCursorActive: { value: 0 },
         uMotionScale: { value: prefersReducedMotion ? 0.15 : 1.0 },
       },
       vertexShader: PARTICLE_VERTEX_SHADER,
@@ -219,6 +236,12 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
     const scrollState = { targetProgress: 0, currentProgress: 0 }
     const mouseTarget = new THREE.Vector2(0, 0)
     const mouseCurrent = new THREE.Vector2(0, 0)
+    const cursorNdcTarget = new THREE.Vector2(0, 0)
+    const cursorNdcCurrent = new THREE.Vector2(0, 0)
+    let cursorActiveTarget = 0
+    let cursorActiveCurrent = 0
+    let hoverDelayTimer: ReturnType<typeof setTimeout> | null = null
+    let hoverPending = false
     let activeSegment = 0
 
     const scrollTrigger = ScrollTrigger.create({
@@ -232,10 +255,29 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
     })
 
     const handlePointerMove = (e: PointerEvent) => {
-      mouseTarget.x = (e.clientX / window.innerWidth) * 2 - 1
-      mouseTarget.y = -((e.clientY / window.innerHeight) * 2 - 1)
+      const nx = (e.clientX / window.innerWidth) * 2 - 1
+      const ny = -((e.clientY / window.innerHeight) * 2 - 1)
+      mouseTarget.set(nx, ny)
+      cursorNdcTarget.set(nx, ny)
+
+      if (cursorActiveTarget === 0 && !hoverPending) {
+        hoverPending = true
+        hoverDelayTimer = setTimeout(() => {
+          cursorActiveTarget = 1
+          hoverPending = false
+        }, HOVER_DELAY_MS)
+      }
+    }
+    const handlePointerLeave = () => {
+      if (hoverDelayTimer) {
+        clearTimeout(hoverDelayTimer)
+        hoverDelayTimer = null
+      }
+      hoverPending = false
+      cursorActiveTarget = 0
     }
     window.addEventListener("pointermove", handlePointerMove, { passive: true })
+    document.addEventListener("pointerleave", handlePointerLeave)
 
     let mobileFlag = isMobile
     const handleResize = () => {
@@ -250,17 +292,21 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
       camera.updateProjectionMatrix()
       material.uniforms.uPixelRatio.value = pr
       material.uniforms.uBaseSize.value = mobileFlag ? 16.0 : 18.5
+      material.uniforms.uAspect.value = w / h
       starMat.uniforms.uPixelRatio.value = pr
       ScrollTrigger.refresh()
     }
     window.addEventListener("resize", handleResize)
 
     const clock = new THREE.Clock()
+    let prevElapsed = 0
     let rafId = 0
 
     const animate = () => {
       rafId = requestAnimationFrame(animate)
       const elapsed = clock.getElapsedTime()
+      const dt = Math.min(elapsed - prevElapsed, 0.1)
+      prevElapsed = elapsed
 
       scrollState.currentProgress +=
         (scrollState.targetProgress - scrollState.currentProgress) * 0.085
@@ -277,8 +323,15 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
         geometry.setAttribute("aColorTo", colAttrs[seg + 1])
       }
 
-      mouseCurrent.x += (mouseTarget.x - mouseCurrent.x) * 0.06
-      mouseCurrent.y += (mouseTarget.y - mouseCurrent.y) * 0.06
+      // Frame-rate independent exponential smoothing driven by HOVER_DURATION_S
+      const hoverLerp = 1 - Math.exp((-dt * 3.5) / HOVER_DURATION_S)
+      const activeLerp = 1 - Math.exp((-dt * 2.5) / HOVER_DURATION_S)
+
+      mouseCurrent.x += (mouseTarget.x - mouseCurrent.x) * 0.08
+      mouseCurrent.y += (mouseTarget.y - mouseCurrent.y) * 0.08
+      cursorNdcCurrent.x += (cursorNdcTarget.x - cursorNdcCurrent.x) * hoverLerp
+      cursorNdcCurrent.y += (cursorNdcTarget.y - cursorNdcCurrent.y) * hoverLerp
+      cursorActiveCurrent += (cursorActiveTarget - cursorActiveCurrent) * activeLerp
 
       const offsetScale = mobileFlag ? 0.0 : 1.0
       const ox =
@@ -296,6 +349,8 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
       material.uniforms.uScatter.value = scatter
       material.uniforms.uOffset.value.set(ox, oy)
       material.uniforms.uMouse.value.copy(mouseCurrent)
+      material.uniforms.uCursorNdc.value.copy(cursorNdcCurrent)
+      material.uniforms.uCursorActive.value = cursorActiveCurrent
 
       points.rotation.y = Math.sin(elapsed * 0.22) * 0.14 + mouseCurrent.x * 0.12
       points.rotation.x = Math.cos(elapsed * 0.17) * 0.06 - mouseCurrent.y * 0.08
@@ -310,8 +365,10 @@ function ParticleRenderer({ logoImageData }: { logoImageData: ImageData }) {
 
     return () => {
       cancelAnimationFrame(rafId)
+      if (hoverDelayTimer) clearTimeout(hoverDelayTimer)
       scrollTrigger.kill()
       window.removeEventListener("pointermove", handlePointerMove)
+      document.removeEventListener("pointerleave", handlePointerLeave)
       window.removeEventListener("resize", handleResize)
       geometry.dispose()
       material.dispose()
