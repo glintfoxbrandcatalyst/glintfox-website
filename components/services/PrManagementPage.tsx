@@ -1,18 +1,16 @@
-"use client"
-
-import React, { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import React from "react"
+import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading, HEADING_GRAIN_URI } from "@/components/ui/GrainHeading"
-import { Send, Users, ShieldAlert, Award, CheckCircle, Camera } from "lucide-react"
+import { Send, Award, CheckCircle, Camera } from "lucide-react"
 import prContent from "@/content/services/pr-management.json"
 import {
   GlassyNoiseCard,
   ServiceCtaSection,
-  ServiceProcessTimeline,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
+} from "./ServiceThemeServer"
+import { ServiceProcessTimeline } from "./ServiceProcessTimeline"
+import { PrCapabilitiesDeck } from "./PrCapabilitiesDeck"
 
 const {
   hero: HERO,
@@ -25,26 +23,9 @@ const {
 const GOLD_GRADIENT =
   "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(255,216,120,0.84) 38%, rgba(237,161,0,0.95) 72%, rgba(255,255,255,0.22) 100%)"
 const GOLD_BADGE_CLASS = "border-[#EDA100]/60 bg-[#EDA100]/20 text-[#ffd26a]"
-
-const TAB_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
-  "digital-pr": Users,
-  media: Camera,
-  leadership: Award,
-  reputation: ShieldAlert,
-}
-
-const TABS = CAPABILITIES.tabs.map((tab) => ({
-  id: tab.id,
-  title: tab.title,
-  desc: tab.description,
-  icon: TAB_ICONS[tab.id] ?? Users,
-}))
-
 const STAT_ICONS = [Camera, CheckCircle, Award]
 
 export default function PrManagementPage() {
-  const [activeTab, setActiveTab] = useState("digital-pr")
-  const currentTab = TABS.find((t) => t.id === activeTab) || TABS[0]
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#EDA100]/30 selection:text-foreground overflow-x-clip">
@@ -102,41 +83,33 @@ export default function PrManagementPage() {
                 </filter>
               </defs>
 
-              <motion.path
+              <path
                 d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155 L 1490 800 L -40 800 Z"
                 fill="url(#new-pr-growth-area)"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 0.75 }}
-                transition={{ duration: 1.2, ease: "easeOut" }}
+                opacity="0.75"
               />
-              <motion.path
+              <path
                 d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#new-pr-growth-glow)"
                 strokeWidth="12"
                 strokeLinecap="round"
+                opacity="0.32"
                 filter="url(#new-pr-growth-blur-wide)"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.32 }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               />
-              <motion.path
+              <path
                 d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#new-pr-growth-glow)"
                 strokeWidth="5.5"
                 strokeLinecap="round"
+                opacity="0.38"
                 filter="url(#new-pr-growth-blur-mid)"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.38 }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
               />
-              <motion.path
+              <path
                 d="M -40 640 C 95 565, 195 580, 290 628 C 375 670, 465 658, 560 560 C 655 465, 745 495, 865 498 C 1015 502, 1110 325, 1240 250 C 1320 204, 1395 175, 1490 155"
                 stroke="url(#new-pr-growth-stroke)"
                 strokeWidth="3.8"
                 strokeLinecap="round"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 0.88 }}
-                transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
+                opacity="0.88"
               />
               <circle cx="865" cy="498" r="28" fill="#EDA100" opacity="0.28" filter="url(#new-pr-growth-blur-wide)" />
               <circle cx="865" cy="498" r="17" fill="url(#new-pr-growth-orb)" stroke="rgba(255, 248, 225, 0.7)" strokeWidth="1.25" />
@@ -184,25 +157,23 @@ export default function PrManagementPage() {
             </p>
 
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                variant="primary"
-                className="w-full sm:w-auto rounded-full bg-[#EDA100] text-[#050507] border-[#EDA100] hover:bg-[#ffb724] font-bold px-8 py-4 uppercase text-xs tracking-wider cursor-pointer flex items-center gap-2"
-                onClick={() => (window.location.href = HERO.ctas[0]?.href ?? "/contact")}
+              <Link
+                href={HERO.ctas[0]?.href ?? "/contact"}
+                className="w-full sm:w-auto rounded-full bg-[#EDA100] text-[#050507] border border-[#EDA100] hover:bg-[#ffb724] font-bold px-8 py-4 uppercase text-xs tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
               >
                 {HERO.ctas[0]?.label} <Send className="w-4 h-4" />
-              </Button>
-              <Button
-                variant="ghost"
-                className="w-full sm:w-auto rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] px-8 py-4 uppercase text-xs tracking-wider cursor-pointer"
-                onClick={() => document.getElementById("capabilities")?.scrollIntoView({ behavior: "smooth" })}
+              </Link>
+              <a
+                href="#capabilities"
+                className="w-full sm:w-auto rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/[0.1] px-8 py-4 uppercase text-xs tracking-wider inline-flex items-center justify-center transition-colors"
               >
                 {HERO.ctas[1]?.label}
-              </Button>
+              </a>
             </div>
           </div>
         </section>
 
-        {/* SECTION 2 — CAPABILITIES GLASSY TAB DECK */}
+        {/* SECTION 2 — CAPABILITIES GLASSY TAB DECK (Client Island) */}
         <section id="capabilities" className="relative w-full py-24 md:py-32 bg-background px-6">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-14 flex flex-col items-center">
@@ -218,52 +189,7 @@ export default function PrManagementPage() {
               </GrainHeading>
             </div>
 
-            <div className="flex border-b border-white/10 justify-center gap-4 md:gap-8 mb-10 flex-wrap">
-              {TABS.map((tab) => {
-                const Icon = tab.icon
-                const isActive = activeTab === tab.id
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`pb-4 px-2 text-xs md:text-sm font-bold tracking-wider uppercase font-sans flex items-center gap-2 cursor-pointer transition-all border-b-2 ${
-                      isActive
-                        ? "border-[#EDA100] text-[#ffd26a]"
-                        : "border-transparent text-white/45 hover:text-white/80"
-                    }`}
-                  >
-                    <Icon className="w-4 h-4" />
-                    {tab.title}
-                  </button>
-                )
-              })}
-            </div>
-
-            <GlassyNoiseCard accentHex="#EDA100" hoverLift={false} className="min-h-[210px] p-8 md:p-12">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTab.id}
-                  initial={{ opacity: 0, x: 14 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  exit={{ opacity: 0, x: -14 }}
-                  transition={{ duration: 0.3, ease: "easeOut" }}
-                  className="flex flex-col gap-5"
-                >
-                  <div className="flex items-center gap-3.5">
-                    <div className="w-12 h-12 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#EDA100]">
-                      {React.createElement(currentTab.icon, { className: "w-5 h-5" })}
-                    </div>
-                    <h3 className="font-display text-2xl font-black uppercase text-white">
-                      {currentTab.title}
-                    </h3>
-                  </div>
-                  <p className="text-foreground-secondary text-sm md:text-base font-medium font-sans leading-relaxed max-w-3xl">
-                    {currentTab.desc}
-                  </p>
-                </motion.div>
-              </AnimatePresence>
-            </GlassyNoiseCard>
+            <PrCapabilitiesDeck tabs={CAPABILITIES.tabs} />
           </div>
         </section>
 

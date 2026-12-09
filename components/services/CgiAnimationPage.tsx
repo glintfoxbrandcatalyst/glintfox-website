@@ -1,9 +1,5 @@
-"use client"
-
 import React from "react"
-import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import { OptimizedVideo } from "@/components/ui/OptimizedVideo"
 import { Cpu, Zap, Sparkles, Layers, Box } from "lucide-react"
@@ -11,9 +7,9 @@ import cgiContent from "@/content/services/cgi-animation.json"
 import {
   GlassyNoiseCard,
   ServiceCtaSection,
-  ServiceProcessTimeline,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
+} from "./ServiceThemeServer"
+import { ServiceProcessTimeline } from "./ServiceProcessTimeline"
 
 const { hero: HERO, showcasePanels: SHOWCASE, pipeline: PIPELINE, stats: STATS, cta: CTA } =
   cgiContent.sections
@@ -70,26 +66,21 @@ export default function CgiAnimationPage() {
               </p>
 
               <div className="mt-8 flex items-center gap-4">
-                <Button
-                  variant="primary"
-                  className="rounded-full bg-[#3344ff] text-white border-[#4d61ff] hover:bg-[#4d61ff] font-bold px-8 py-4 cursor-pointer"
-                  onClick={() => document.getElementById("panels-showcase")?.scrollIntoView({ behavior: "smooth" })}
+                <a
+                  href="#panels-showcase"
+                  className="inline-flex items-center justify-center rounded-full bg-[#3344ff] text-white border border-[#4d61ff] hover:bg-[#4d61ff] font-bold px-8 py-4 transition-colors"
                 >
                   {HERO.cta.label}
-                </Button>
+                </a>
               </div>
             </div>
 
-            {/* Drifting Glassy Noisy Video Cards */}
+            {/* Glassy Noisy Video Cards */}
             <div className="lg:col-span-5 relative h-[400px] flex items-center justify-center md:h-[450px]">
-              <motion.div
-                animate={{ y: [0, -14, 0], rotate: [-3, -1, -3] }}
-                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-                className="absolute w-64 z-20 left-2 sm:left-4 top-4"
-              >
+              <div className="absolute w-64 z-20 left-2 sm:left-4 top-4 -rotate-2 transition-transform duration-500 hover:-translate-y-2">
                 <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-5">
                   <div className="w-full h-40 rounded-2xl overflow-hidden bg-black mb-4">
-                    <OptimizedVideo src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} priority className="w-full h-full object-cover" />
+                    <OptimizedVideo src={HERO.floatingCards[0]?.video ?? "/new-images/services/cgi/cgi-2.mp4"} priority className="w-full h-full object-cover" />
                   </div>
                   <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Box className="w-3.5 h-3.5 text-[#818cf8]" />
@@ -97,16 +88,12 @@ export default function CgiAnimationPage() {
                   </h4>
                   <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[0]?.subtitle}</p>
                 </GlassyNoiseCard>
-              </motion.div>
+              </div>
 
-              <motion.div
-                animate={{ y: [0, 14, 0], rotate: [5, 3, 5] }}
-                transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                className="absolute w-56 z-10 right-2 sm:right-4 bottom-4"
-              >
+              <div className="absolute w-56 z-10 right-2 sm:right-4 bottom-4 rotate-3 transition-transform duration-500 hover:-translate-y-2">
                 <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-4">
                   <div className="w-full h-32 rounded-xl overflow-hidden bg-black mb-3">
-                    <OptimizedVideo src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} priority className="w-full h-full object-cover" />
+                    <OptimizedVideo src={HERO.floatingCards[1]?.video ?? "/new-images/services/cgi/cgi-3.mp4"} priority className="w-full h-full object-cover" />
                   </div>
                   <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Cpu className="w-3.5 h-3.5 text-[#818cf8]" />
@@ -114,7 +101,7 @@ export default function CgiAnimationPage() {
                   </h4>
                   <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[1]?.subtitle}</p>
                 </GlassyNoiseCard>
-              </motion.div>
+              </div>
             </div>
           </div>
         </section>
@@ -142,9 +129,8 @@ export default function CgiAnimationPage() {
                     </p>
                   </div>
 
-                  <motion.div
-                    whileHover={{ y: -8, boxShadow: "0 20px 50px -12px rgba(77, 97, 255, 0.42)" }}
-                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
+                  <div
+                    className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_20px_50px_-12px_rgba(77,97,255,0.42)] ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-black">
                       <OptimizedVideo
@@ -152,7 +138,7 @@ export default function CgiAnimationPage() {
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>
-                  </motion.div>
+                  </div>
                 </div>
               )
             })}
@@ -178,7 +164,7 @@ export default function CgiAnimationPage() {
               return (
                 <GlassyNoiseCard key={stat.label} accentHex="#4d61ff" className="p-8">
                   <div className="flex items-center gap-6">
-                    <div className="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 backdrop-blur-md flex items-center justify-center text-[#818cf8]">
+                    <div className="w-14 h-14 rounded-2xl bg-white/[0.06] border border-white/15 md:backdrop-blur-md flex items-center justify-center text-[#818cf8]">
                       <IconComp className="w-6 h-6" />
                     </div>
                     <div>

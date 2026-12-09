@@ -1,8 +1,5 @@
-"use client"
-
 import React from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { NoiseLayer } from "./NoiseLayer"
 import ourStoryContent from "@/content/our-story.json"
 
@@ -13,8 +10,6 @@ export function StudioTeamSection() {
     <section className="relative w-full border-b border-white/[0.1] bg-[#050507] text-white overflow-hidden">
       <div className="w-full divide-y divide-white/[0.08]">
         {TEAM.map((member, idx) => {
-          // Row 1 (idx 0): Text Left, Image Right
-          // Row 2 (idx 1): Image Left, Text Right
           const isImageLeft = idx % 2 === 1
           const accentColor = idx % 2 === 0 ? "#EDA100" : "#3A82A4"
 
@@ -38,13 +33,7 @@ export function StudioTeamSection() {
               />
               <NoiseLayer opacity={0.22} />
 
-              <motion.div
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
-                className="relative z-10 max-w-lg"
-              >
+              <div className="relative z-10 max-w-lg">
                 <div className="flex items-center gap-3 mb-5">
                   <span
                     className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em]"
@@ -75,7 +64,7 @@ export function StudioTeamSection() {
                       {member.qualities.map((quality) => (
                         <span
                           key={quality}
-                          className="rounded-full border border-white/[0.14] bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80 backdrop-blur-md"
+                          className="rounded-full border border-white/[0.14] bg-white/[0.04] px-3.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-white/80"
                         >
                           {quality}
                         </span>
@@ -83,7 +72,7 @@ export function StudioTeamSection() {
                     </div>
                   </div>
                 )}
-              </motion.div>
+              </div>
             </div>
           )
 
@@ -93,13 +82,7 @@ export function StudioTeamSection() {
                 isImageLeft ? "lg:order-1" : "lg:order-2"
               }`}
             >
-              <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.08 }}
-                transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
-                className="relative w-full h-full"
-              >
+              <div className="relative w-full h-full">
                 <Image
                   src={member.image}
                   alt={member.name}
@@ -112,7 +95,7 @@ export function StudioTeamSection() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#050507]/55 via-transparent to-transparent"
                 />
                 <NoiseLayer opacity={0.16} />
-              </motion.div>
+              </div>
             </div>
           )
 

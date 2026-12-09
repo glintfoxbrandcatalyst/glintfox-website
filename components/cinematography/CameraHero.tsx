@@ -1,14 +1,10 @@
-"use client"
-
 import React from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import cinematographyContent from "@/content/services/cinematography.json"
 
 const HERO = cinematographyContent.sections.hero
-
-const STRONG_WHITE_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncG type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncB type='linear' slope='0.65' intercept='0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+const STRONG_WHITE_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncG type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncB type='linear' slope='0.65' intercept='0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
 
 export default function CameraHero() {
   return (
@@ -24,7 +20,6 @@ export default function CameraHero() {
           className="w-full h-auto block select-none pointer-events-none"
         />
 
-        {/* Deep seamless bottom fade to merge hero into next section */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -bottom-px h-[62%]"
@@ -34,14 +29,8 @@ export default function CameraHero() {
           }}
         />
 
-        {/* Bottom-Centered Hero Typography */}
         <div className="pointer-events-none absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-6 text-center sm:px-10 sm:pb-10 md:pb-14 lg:pb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="inline-flex flex-col items-start text-left"
-          >
+          <div className="inline-flex flex-col items-start text-left">
             <GrainHeading
               as="p"
               gradient="linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.78) 38%, rgba(171,50,0,0.95) 72%, rgba(255,255,255,0.25) 100%)"
@@ -61,7 +50,7 @@ export default function CameraHero() {
             >
               {HERO.headline}
             </GrainHeading>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

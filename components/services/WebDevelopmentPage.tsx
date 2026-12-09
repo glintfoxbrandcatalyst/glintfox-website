@@ -1,13 +1,7 @@
-"use client"
-
-import React, { useEffect, useState } from "react"
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
+import React from "react"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
 import {
-  Terminal,
   Cpu,
   Code2,
   Layers,
@@ -23,9 +17,8 @@ import {
   GlassyNoiseCard,
   ServiceCtaSection,
   STRONG_WHITE_GRAIN_URI,
-} from "./ServiceThemePrimitives"
-
-gsap.registerPlugin(ScrollTrigger)
+} from "./ServiceThemeServer"
+import { WebDevIdeTerminal } from "./WebDevIdeTerminal"
 
 const {
   hero: HERO,
@@ -57,40 +50,6 @@ const PANELS = CAPABILITIES.panels.map((p) => ({
 }))
 
 export default function WebDevelopmentPage() {
-  const [activePanel, setActivePanel] = useState("perf")
-  const [typedCode, setTypedCode] = useState("")
-
-  useEffect(() => {
-    const code = JSON.stringify(HERO.terminalPreview.payload, null, 2)
-    let i = 0
-    const interval = setInterval(() => {
-      setTypedCode(code.substring(0, i))
-      i++
-      if (i > code.length) clearInterval(interval)
-    }, 25)
-    return () => clearInterval(interval)
-  }, [])
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      PANELS.forEach((panel) => {
-        ScrollTrigger.create({
-          trigger: `#content-${panel.id}`,
-          start: "top 40%",
-          end: "bottom 40%",
-          onToggle: (self) => {
-            if (self.isActive) setActivePanel(panel.id)
-          },
-        })
-      })
-    })
-    return () => ctx.revert()
-  }, [])
-
-  const handleSidebarClick = (id: string) => {
-    document.getElementById(`content-${id}`)?.scrollIntoView({ behavior: "smooth" })
-    setActivePanel(id)
-  }
 
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#3A82A4]/40 selection:text-white overflow-x-clip">
@@ -138,35 +97,21 @@ export default function WebDevelopmentPage() {
               </p>
 
               <div className="mt-8">
-                <Button
-                  variant="primary"
-                  className="rounded-full bg-[#3A82A4] text-white border-[#3A82A4] hover:bg-[#4c9ac0] font-bold px-8 py-4 cursor-pointer"
-                  onClick={() => document.getElementById("tech-breakdown")?.scrollIntoView({ behavior: "smooth" })}
+                <a
+                  href="#tech-breakdown"
+                  className="inline-flex items-center justify-center rounded-full bg-[#3A82A4] text-white border border-[#3A82A4] hover:bg-[#4c9ac0] font-bold px-8 py-4 transition-colors"
                 >
                   {HERO.cta.label}
-                </Button>
+                </a>
               </div>
             </div>
 
-            {/* Glassy Noisy IDE Mockup */}
+            {/* Glassy Noisy IDE Mockup (Client Island) */}
             <div className="lg:col-span-6 w-full">
-              <GlassyNoiseCard accentHex="#3A82A4" hoverLift={false}>
-                <div className="border-b border-white/10 px-6 py-4 flex items-center justify-between bg-black/30">
-                  <div className="flex items-center gap-2">
-                    <span className="w-3 h-3 rounded-full bg-red-500/80" />
-                    <span className="w-3 h-3 rounded-full bg-yellow-500/80" />
-                    <span className="w-3 h-3 rounded-full bg-green-500/80" />
-                  </div>
-                  <span className="text-xs font-mono text-white/60 flex items-center gap-1.5">
-                    <Terminal className="w-3.5 h-3.5 text-[#6ec2e8]" /> {HERO.terminalPreview.windowTitle}
-                  </span>
-                  <div className="w-8" />
-                </div>
-                <div className="p-6 md:p-8 font-mono text-xs sm:text-sm text-[#7dd3fc] min-h-[260px] select-none whitespace-pre-wrap leading-relaxed">
-                  {typedCode}
-                  <span className="animate-pulse bg-[#3A82A4] w-2 h-4 inline-block ml-0.5" />
-                </div>
-              </GlassyNoiseCard>
+              <WebDevIdeTerminal
+                filename={HERO.terminalPreview.windowTitle}
+                payload={HERO.terminalPreview.payload}
+              />
             </div>
           </div>
         </section>
@@ -187,24 +132,22 @@ export default function WebDevelopmentPage() {
               </GrainHeading>
 
               <div className="mt-6 flex flex-col gap-2">
-                {PANELS.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    onClick={() => handleSidebarClick(p.id)}
-                    className={`text-left py-3 px-4 rounded-2xl border transition-all text-xs font-bold tracking-wider uppercase font-sans flex items-center justify-between cursor-pointer ${
-                      activePanel === p.id
-                        ? "bg-[#3A82A4]/20 border-[#3A82A4]/60 text-[#6ec2e8]"
-                        : "border-transparent text-white/45 hover:text-white/80"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2.5">
-                      {React.createElement(p.icon, { className: "w-4 h-4" })}
-                      {p.title}
-                    </span>
-                    <ChevronRight className={`w-4 h-4 transition-transform ${activePanel === p.id ? "translate-x-1" : "opacity-0"}`} />
-                  </button>
-                ))}
+                {PANELS.map((p) => {
+                  const Icon = p.icon
+                  return (
+                    <a
+                      key={p.id}
+                      href={`#content-${p.id}`}
+                      className="text-left py-3 px-4 rounded-2xl border border-transparent hover:bg-[#3A82A4]/15 hover:border-[#3A82A4]/45 text-white/65 hover:text-[#6ec2e8] transition-all text-xs font-bold tracking-wider uppercase font-sans flex items-center justify-between"
+                    >
+                      <span className="flex items-center gap-2.5">
+                        <Icon className="w-4 h-4" />
+                        {p.title}
+                      </span>
+                      <ChevronRight className="w-4 h-4 opacity-50" />
+                    </a>
+                  )
+                })}
               </div>
             </div>
 
