@@ -1,6 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
+import Image from "next/image"
 import { motion, AnimatePresence } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -14,6 +15,7 @@ import {
 } from "./ServiceThemePrimitives"
 
 const {
+  hero: HERO,
   heroAndShowcase: HERO_SHOWCASE,
   coreDomains: CORE_DOMAINS,
   stats: STATS,
@@ -31,8 +33,65 @@ export default function BrandDesignPage() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#a852ad]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* SECTION 1 — STICKY SIDEBAR HERO + BORDERLESS SHOWCASE */}
-        <section className="relative w-full pt-28 pb-24 md:py-32 px-6 bg-background">
+        {/* SECTION 1 — CINEMATOGRAPHY-STYLE FULL-WIDTH HERO BANNER */}
+        <section className="relative w-full bg-background text-white overflow-hidden pt-14 md:pt-16">
+          <div className="relative w-full">
+            <Image
+              src={HERO.image.src}
+              alt={HERO.image.alt}
+              width={2520}
+              height={1080}
+              priority
+              sizes="100vw"
+              className="w-full h-auto block select-none pointer-events-none"
+            />
+
+            {/* Deep seamless bottom fade to merge hero into next section */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 -bottom-px h-[62%]"
+              style={{
+                background:
+                  "linear-gradient(to top, var(--background) 0%, var(--background) 12%, rgba(5, 5, 7, 0.85) 36%, rgba(5, 5, 7, 0.36) 66%, transparent 100%)",
+              }}
+            />
+
+            {/* Bottom-Centered Hero Typography */}
+            <div className="pointer-events-none absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-6 text-center sm:px-10 sm:pb-10 md:pb-14 lg:pb-16">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: "easeOut" }}
+                className="inline-flex flex-col items-start text-left"
+              >
+                <GrainHeading
+                  as="p"
+                  gradient={PLUM_GRADIENT}
+                  stroke="0.75px rgba(255, 255, 255, 0.28)"
+                  className="mb-1 sm:mb-2 ml-3 px-0 py-0 font-sans font-extrabold uppercase text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+                >
+                  {HERO.eyebrow}
+                </GrainHeading>
+                <GrainHeading
+                  as="h1"
+                  gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)"
+                  stroke="0.75px rgba(255, 255, 255, 0.16)"
+                  className="px-0 py-0 font-display font-black uppercase text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]"
+                  style={{
+                    backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)`,
+                    backgroundSize: "110px 110px, 100% 100%",
+                    backgroundBlendMode: "multiply, normal",
+                  }}
+                >
+                  {HERO.headline}
+                </GrainHeading>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* SECTION 2 — STICKY SIDEBAR + BORDERLESS SHOWCASE */}
+        <section className="relative w-full py-24 md:py-32 px-6 bg-background">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0"
@@ -50,7 +109,7 @@ export default function BrandDesignPage() {
               </Badge>
 
               <GrainHeading
-                as="h1"
+                as="h2"
                 gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
                 stroke="0.75px rgba(255, 255, 255, 0.18)"
                 className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(2.6rem,5.4vw,4.6rem)] leading-[0.92] tracking-tight"
