@@ -50,7 +50,6 @@ export function OurStoryHero() {
           <GrainHeading
             as="h1"
             gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)"
-            stroke="0.75px rgba(255, 255, 255, 0.16)"
             className="font-display px-1 sm:px-3 text-[clamp(2.2rem,13vw,13rem)] leading-[0.86] tracking-[-0.03em] drop-shadow-[0_10px_28px_rgba(0,0,0,0.85)] select-none"
             style={{
               backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)`,

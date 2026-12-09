@@ -217,7 +217,6 @@ export function ServiceProcessTimeline({
                 backgroundImage: `${HEADING_GRAIN_URI}, ${gradient}`,
                 backgroundSize: "140px 140px, 100% 100%",
                 backgroundBlendMode: "overlay, normal",
-                WebkitTextStroke: "1.5px rgba(255, 255, 255, 0.26)",
                 filter: `drop-shadow(0 14px 36px ${accentHex}55)`,
               }}
             >

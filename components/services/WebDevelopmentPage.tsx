@@ -115,7 +115,6 @@ export default function WebDevelopmentPage() {
               <GrainHeading
                 as="h1"
                 gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
-                stroke="0.75px rgba(255, 255, 255, 0.18)"
                 className="whitespace-normal px-0 py-0 font-display font-black uppercase text-[clamp(2.8rem,6.4vw,5.4rem)] leading-[0.92] tracking-tight"
                 style={{
                   backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)`,

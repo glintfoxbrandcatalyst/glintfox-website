@@ -10,7 +10,6 @@ export interface GrainHeadingProps {
   children: React.ReactNode
   as?: "h1" | "h2" | "h3" | "h4" | "span" | "p"
   gradient?: string
-  stroke?: string
   className?: string
   style?: React.CSSProperties
 }
@@ -19,7 +18,6 @@ export function GrainHeading({
   children,
   as: Component = "h2",
   gradient = DEFAULT_GRADIENT,
-  stroke = "1px rgba(255, 255, 255, 0.28)",
   className,
   style,
 }: GrainHeadingProps) {
@@ -33,7 +31,6 @@ export function GrainHeading({
         backgroundImage: `${HEADING_GRAIN_URI}, ${gradient}`,
         backgroundSize: "140px 140px, 100% 100%",
         backgroundBlendMode: "overlay, normal",
-        WebkitTextStroke: stroke,
         ...style,
       }}
     >

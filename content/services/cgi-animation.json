@@ -32,24 +32,25 @@
     },
     "showcasePanels": {
       "items": [
+            {
+          "tag": "CHARACTER",
+          "title": "Character Design & Organic Motion",
+          "description": "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
+          "video": "/new-images/services/cgi/character-design.mp4"
+        },
         {
           "tag": "SIMULATION",
           "title": "Simulated Physics & Fluid Dynamics",
           "description": "Liquids in motion, objects colliding, structures falling apart. We create complex physical interactions with carefully controlled simulations, turning intricate movements into realistic, visually striking CGI.",
-          "video": "/cgi-2.mp4"
+          "video": "/new-images/services/cgi/simulated-physics.mp4"
         },
         {
           "tag": "RENDERING",
           "title": "Photorealistic 3D Product Renders",
           "description": "Transform product concepts into photorealistic CGI visuals with detailed 3D modelling, lifelike textures, realistic reflections and cinematic lighting that makes every design stand out.",
-          "video": "/cgi-3.mp4"
-        },
-        {
-          "tag": "CHARACTER",
-          "title": "Character Design & Organic Motion",
-          "description": "From detailed 3D sculpting and character modelling to advanced rigging and expressive animation, every element is crafted to create distinctive characters with believable movement.",
-          "video": "/cgi-4.mp4"
+          "video": "/new-images/services/cgi/product-renders.mp4"
         }
+    
       ]
     },
     "pipeline": {

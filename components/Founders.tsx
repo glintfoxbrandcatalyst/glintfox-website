@@ -32,7 +32,7 @@ export default function Founders() {
             </span>
             <h2 className="text-4xl md:text-6xl lg:text-7xl font-black uppercase leading-none tracking-tight text-foreground">
               Meet The <br className="hidden md:block" />
-              <span className="text-transparent" style={{ WebkitTextStroke: "1.5px var(--foreground)" }}>Founders</span>
+              <span className="text-foreground/75">Founders</span>
             </h2>
           </div>
           <p className="text-foreground-secondary text-base md:text-xl max-w-md font-medium leading-relaxed">
