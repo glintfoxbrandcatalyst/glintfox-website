@@ -77,7 +77,7 @@ export const BrandLogos = () => {
       </div>
 
       {/* Container for dual transparent blurred marquees */}
-      <div className="relative flex flex-col gap-4 overflow-hidden bg-white/[0.02] py-5 backdrop-blur-md sm:gap-6 sm:py-6">
+      <div className="relative flex flex-col gap-4 overflow-hidden bg-white/[0.02] py-5 md:backdrop-blur-md sm:gap-6 sm:py-6">
         {/* Soft edge fade masks */}
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050507] to-transparent sm:w-16 md:w-32" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#050507] to-transparent sm:w-16 md:w-32" />
@@ -85,7 +85,7 @@ export const BrandLogos = () => {
         {/* Row 1 - Sliding Left */}
         <div className="relative z-[1] flex overflow-x-hidden py-1">
           <div
-            className="animate-marquee flex items-center gap-6 py-1 select-none sm:gap-10 md:gap-14"
+            className="animate-marquee flex items-center gap-6 py-1 select-none will-change-transform sm:gap-10 md:gap-14"
             style={{ animationDuration: "55s" }}
           >
             {row1Logos.map((logo, index) => (
@@ -100,7 +100,7 @@ export const BrandLogos = () => {
         {/* Row 2 - Sliding Right */}
         <div className="relative z-[1] flex overflow-x-hidden py-1">
           <div
-            className="animate-marquee-reverse flex items-center gap-6 py-1 select-none sm:gap-10 md:gap-14"
+            className="animate-marquee-reverse flex items-center gap-6 py-1 select-none will-change-transform sm:gap-10 md:gap-14"
             style={{ animationDuration: "55s" }}
           >
             {row2Logos.map((logo, index) => (

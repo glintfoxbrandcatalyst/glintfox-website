@@ -150,7 +150,6 @@ export default function PrManagementPage() {
               backgroundImage: HEADING_GRAIN_URI,
               backgroundRepeat: "repeat",
               backgroundSize: "190px 190px",
-              filter: "contrast(155%)",
             }}
           />
 

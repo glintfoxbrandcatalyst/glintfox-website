@@ -23,7 +23,7 @@
           "href": "/services/cinematography",
           "title": "Cinematography",
           "tag": "CINEMA",
-          "image": "/new-images/services/cinematography.png",
+          "image": "/new-images/services/cinematography.webp",
           "description": "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
           "color": "#AB3200"
         },
@@ -33,7 +33,7 @@
           "href": "/services/cgi-animation",
           "title": "CGI Animation",
           "tag": "MOTION DESIGN",
-          "image": "/new-images/services/cgi-animation.png",
+          "image": "/new-images/services/cgi-animation.webp",
           "description": "Photorealistic 3D product renders, simulated physical dynamics, fluid rendering, and custom character design.",
           "color": "#00015F"
         },
@@ -43,7 +43,7 @@
           "href": "/services/brand-design",
           "title": "Branding & Design",
           "tag": "IDENTITY",
-          "image": "/new-images/services/brand-design.png",
+          "image": "/new-images/services/brand-design.webp",
           "description": "Custom corporate typography, visual identity systems, brand stories, and multi-format asset guidelines.",
           "color": "#461248"
         },
@@ -53,7 +53,7 @@
           "href": "/services/web-development",
           "title": "Web Development",
           "tag": "ENGINEERING",
-          "image": "/new-images/services/web-development.png",
+          "image": "/new-images/services/web-development.webp",
           "description": "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
           "color": "#3A82A4"
         },

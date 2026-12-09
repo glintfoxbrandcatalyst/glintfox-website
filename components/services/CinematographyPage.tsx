@@ -57,7 +57,14 @@ export default function CinematographyClient() {
 
         {/* SECTION 2 — WHAT WE SHOOT */}
         <section className="relative w-full py-24 md:py-36 bg-background px-6 overflow-hidden">
-          <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 h-[340px] w-[520px] rounded-full bg-[#AB3200]/20 blur-[130px]" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(50% 42% at 50% 6%, rgba(171, 50, 0, 0.2) 0%, rgba(171, 50, 0, 0.06) 45%, transparent 72%)",
+            }}
+          />
           {/* Top fade overlay to blend smoothly from hero */}
           <div
             aria-hidden="true"
@@ -102,7 +109,7 @@ export default function CinematographyClient() {
                       borderColor: hoverColor,
                       boxShadow: `0 22px 54px -12px ${hoverColor}45, inset 0 1px 0 rgba(255,255,255,0.28)`,
                     }}
-                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45  backdrop-blur-2xl shadow-[0_20px_54px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 relative group overflow-hidden"
+                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 md:backdrop-blur-xl shadow-[0_18px_46px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 relative group overflow-hidden"
                   >
                     {/* Subtle ember glass refraction glow */}
                     <div
@@ -121,7 +128,6 @@ export default function CinematographyClient() {
                         backgroundImage: HEADING_GRAIN_URI,
                         backgroundRepeat: "repeat",
                         backgroundSize: "165px 165px",
-                        filter: "contrast(160%) brightness(105%)",
                       }}
                     />
 

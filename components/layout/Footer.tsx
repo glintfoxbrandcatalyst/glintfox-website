@@ -65,7 +65,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="relative z-20 w-full overflow-hidden border-t border-white/[0.14] bg-[#07090e]/75 px-6 py-14 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] backdrop-blur-2xl md:px-12 md:py-16">
+    <footer className="relative z-20 w-full overflow-hidden border-t border-white/[0.14] bg-[#07090e]/85 px-6 py-14 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] md:bg-[#07090e]/75 md:backdrop-blur-xl md:px-12 md:py-16">
       {/* Frosted glass tonal gradient */}
       <div
         aria-hidden="true"
@@ -90,7 +90,6 @@ export function Footer() {
           backgroundImage: FOOTER_NOISE_URI,
           backgroundRepeat: "repeat",
           backgroundSize: "180px 180px",
-          filter: "contrast(165%) brightness(105%)",
         }}
       />
 

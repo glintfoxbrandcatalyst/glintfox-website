@@ -5,6 +5,7 @@ import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { GrainHeading } from "@/components/ui/GrainHeading"
+import { OptimizedVideo } from "@/components/ui/OptimizedVideo"
 import { Cpu, Zap, Sparkles, Layers, Box } from "lucide-react"
 import cgiContent from "@/content/services/cgi-animation.json"
 import {
@@ -88,7 +89,7 @@ export default function CgiAnimationPage() {
               >
                 <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-5">
                   <div className="w-full h-40 rounded-2xl overflow-hidden bg-black mb-4">
-                    <video src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    <OptimizedVideo src={HERO.floatingCards[0]?.video ?? "/cgi-2.mp4"} priority className="w-full h-full object-cover" />
                   </div>
                   <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Box className="w-3.5 h-3.5 text-[#818cf8]" />
@@ -105,7 +106,7 @@ export default function CgiAnimationPage() {
               >
                 <GlassyNoiseCard accentHex="#4d61ff" hoverLift={false} className="p-4">
                   <div className="w-full h-32 rounded-xl overflow-hidden bg-black mb-3">
-                    <video src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} autoPlay loop muted playsInline className="w-full h-full object-cover" />
+                    <OptimizedVideo src={HERO.floatingCards[1]?.video ?? "/cgi-3.mp4"} priority className="w-full h-full object-cover" />
                   </div>
                   <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Cpu className="w-3.5 h-3.5 text-[#818cf8]" />
@@ -146,12 +147,8 @@ export default function CgiAnimationPage() {
                     className={`lg:col-span-7 relative rounded-3xl overflow-hidden bg-neutral-950 p-3 transition-all duration-300 ${isEven ? "lg:order-2" : "lg:order-1"}`}
                   >
                     <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-black">
-                      <video
+                      <OptimizedVideo
                         src={panel.video}
-                        autoPlay
-                        loop
-                        muted
-                        playsInline
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                       />
                     </div>

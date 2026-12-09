@@ -8,7 +8,7 @@
   "sections": {
     "hero": {
       "image": {
-        "src": "/new-images/services/branding-and-visual-identity/brand-design-banner.jpg",
+        "src": "/new-images/services/branding-and-visual-identity/brand-design-banner.webp",
         "alt": "Brand Design Hero"
       },
       "eyebrow": "ART OF",
@@ -32,19 +32,19 @@
           "title": "Brand Strategy",
           "scope": "Purpose, positioning and personality",
           "description": "Where ideas, research and creative direction come together to establish a clear brand vision and define the thinking behind the identity.",
-          "image": "/new-images/services/branding-and-visual-identity/brand-strategy.png"
+          "image": "/new-images/services/branding-and-visual-identity/brand-strategy.webp"
         },
         {
           "title": "Visual Identity",
           "scope": "Logos, typography and visual language",
           "description": "Distinctive visual systems that give a brand its own personality, shaping the face and visual language of its identity.",
-          "image": "/new-images/services/branding-and-visual-identity/brand-identity.png"
+          "image": "/new-images/services/branding-and-visual-identity/brand-identity.webp"
         },
         {
           "title": "Brand Experience",
           "scope": "Packaging, digital and brand applications",
           "description": "Taking the identity beyond the logo and into every brand interaction, bringing it to life across packaging, digital platforms and brand applications.",
-          "image": "/new-images/services/branding-and-visual-identity/brand-experience.png"
+          "image": "/new-images/services/branding-and-visual-identity/brand-experience.webp"
         }
       ]
     },

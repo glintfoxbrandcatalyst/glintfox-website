@@ -16,10 +16,10 @@ export default function StoryNarrative() {
 
       {/* Full-Width & Full-Height Obsidian Editorial Canvas */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
+        initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.35 }}
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+        viewport={{ once: true, amount: 0.08 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="relative z-10 w-full flex-1 flex flex-col justify-between px-6 py-8 sm:px-12 sm:py-12 md:px-16 md:py-14 lg:px-20 lg:py-16"
       >
 
@@ -27,20 +27,20 @@ export default function StoryNarrative() {
         {/* Center Editorial Statement */}
         <div className="relative z-10 mx-auto my-12 sm:my-16 md:my-20 flex max-w-4xl flex-col items-center text-center">
           <motion.p
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.4, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
             className="mb-5 sm:mb-7 font-display text-xs sm:text-sm md:text-base font-normal tracking-wide text-white/65"
           >
             {STORY.eyebrow}
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="w-full"
           >
             <GrainHeading
@@ -53,10 +53,10 @@ export default function StoryNarrative() {
           </motion.div>
 
           <motion.p
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.35 }}
-            transition={{ duration: 0.75, delay: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
             className="mt-7 sm:mt-10 max-w-lg font-display text-xs sm:text-sm md:text-[15px] font-normal leading-[1.7] text-white/55"
           >
             {STORY.statement}

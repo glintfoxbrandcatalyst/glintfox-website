@@ -12,7 +12,6 @@ export function NoiseLayer({ opacity = 0.24 }: { opacity?: number }) {
         backgroundImage: GRAIN_TEXTURE_URI,
         backgroundRepeat: "repeat",
         backgroundSize: "180px 180px",
-        filter: "contrast(160%) brightness(105%)",
       }}
     />
   )

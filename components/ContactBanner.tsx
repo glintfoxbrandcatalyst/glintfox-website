@@ -120,7 +120,7 @@ export function ContactBanner({ interest: controlledInterest, onInterestChange }
         <form
           id="contact-form"
           onSubmit={handleSubmit}
-          className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/50 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] backdrop-blur-2xl sm:p-8 lg:col-span-7"
+          className="relative overflow-hidden rounded-2xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/50 p-6 shadow-[0_24px_70px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.2)] md:backdrop-blur-xl sm:p-8 lg:col-span-7"
         >
           {/* Ambient glass refraction glow */}
           <div
@@ -140,7 +140,6 @@ export function ContactBanner({ interest: controlledInterest, onInterestChange }
               backgroundImage: CONTACT_GRAIN_URI,
               backgroundRepeat: "repeat",
               backgroundSize: "175px 175px",
-              filter: "contrast(165%) brightness(105%)",
             }}
           />
 

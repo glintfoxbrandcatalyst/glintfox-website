@@ -111,7 +111,7 @@ export const Header = () => {
       <header
         ref={headerRef}
         className={cn(
-          "fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-xl border-b transition-all duration-200",
+          "fixed top-0 left-0 right-0 z-50 w-full backdrop-blur-md md:backdrop-blur-xl border-b transition-all duration-200",
           isScrolled
             ? "bg-background/90 border-border shadow-[0_8px_32px_rgba(0,0,0,0.45)]"
             : "bg-background/75 border-border/80"
@@ -214,7 +214,6 @@ export const Header = () => {
                           backgroundImage: HEADING_GRAIN_URI,
                           backgroundRepeat: "repeat",
                           backgroundSize: "175px 175px",
-                          filter: "contrast(165%) brightness(105%)",
                         }}
                       />
 

@@ -1,6 +1,7 @@
 "use client"
 
 import React from "react"
+import Image from "next/image"
 import { motion } from "framer-motion"
 import { Badge } from "@/components/ui/badge"
 import { GrainHeading } from "@/components/ui/GrainHeading"
@@ -45,7 +46,14 @@ export default function BtsGallery() {
       className="relative w-full py-24 md:py-36 bg-background text-white overflow-hidden px-6"
     >
       {/* Background radial ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-[#AB3200]/12 blur-[120px] rounded-full pointer-events-none select-none z-0" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 select-none z-0"
+        style={{
+          background:
+            "radial-gradient(48% 48% at 50% 50%, rgba(171, 50, 0, 0.14) 0%, rgba(171, 50, 0, 0.04) 48%, transparent 74%)",
+        }}
+      />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Header */}
@@ -67,7 +75,7 @@ export default function BtsGallery() {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
+          viewport={{ once: true, amount: 0.08 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6"
         >
           {BTS_ITEMS.map((item, idx) => (
@@ -82,10 +90,12 @@ export default function BtsGallery() {
             >
               {/* Image Container */}
               <div className="relative aspect-square w-full rounded-2xl overflow-hidden mb-6 bg-neutral-900">
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 {/* Dark color gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent opacity-80" />

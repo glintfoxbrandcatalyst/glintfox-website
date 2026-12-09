@@ -20,7 +20,7 @@ export function StudioTeamSection() {
 
           const textBlock = (
             <div
-              className={`relative overflow-hidden flex flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.02] backdrop-blur-xl ${
+              className={`relative overflow-hidden flex flex-col justify-center px-8 py-10 sm:px-14 sm:py-12 lg:px-16 xl:px-20 lg:py-11 bg-white/[0.02] md:backdrop-blur-xl ${
                 isImageLeft
                   ? "lg:order-2 lg:border-l border-white/[0.08]"
                   : "lg:order-1 lg:border-r border-white/[0.08]"
@@ -39,10 +39,10 @@ export function StudioTeamSection() {
               <NoiseLayer opacity={0.22} />
 
               <motion.div
-                initial={{ opacity: 0, y: 26 }}
+                initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.45 }}
-                transition={{ duration: 0.85, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.45, delay: 0.04, ease: [0.22, 1, 0.36, 1] }}
                 className="relative z-10 max-w-lg"
               >
                 <div className="flex items-center gap-3 mb-5">
@@ -96,8 +96,8 @@ export function StudioTeamSection() {
               <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
-                viewport={{ once: true, amount: 0.45 }}
-                transition={{ duration: 1.0, delay: 0.55, ease: "easeOut" }}
+                viewport={{ once: true, amount: 0.08 }}
+                transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
                 className="relative w-full h-full"
               >
                 <Image
