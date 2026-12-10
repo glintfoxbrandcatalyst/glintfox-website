@@ -1,7 +1,15 @@
 import React from "react"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
-import { ArrowRight, Sparkles, Film, Video, Radio, Sliders, Camera } from "lucide-react"
+import {
+  ArrowRight,
+  Camera,
+  Clapperboard,
+  Share2,
+  Video,
+  MessageSquareQuote,
+  Smartphone,
+} from "lucide-react"
 import CameraHero from "@/components/cinematography/CameraHero"
 import ProcessTimeline from "@/components/cinematography/ProcessTimeline"
 import BtsGallery from "@/components/cinematography/BtsGallery"
@@ -10,11 +18,18 @@ import cinematographyContent from "@/content/services/cinematography.json"
 
 const { whatWeShoot: WHAT_WE_SHOOT, cta: CTA } = cinematographyContent.sections
 
-const CARD_ICONS = [Sparkles, Film, Video, Radio, Sliders, Camera]
+const CARD_ICONS_BY_TITLE: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
+  "Product Shoots": Camera,
+  "Brand Ads": Clapperboard,
+  "Social Content": Share2,
+  "Event Coverage": Video,
+  "Testimonial Videos": MessageSquareQuote,
+  "Reels & Shorts": Smartphone,
+}
 const CARD_COLORS = ["#AB3200", "#AB3200", "#e05a24", "#AB3200", "#AB3200", "#e05a24"]
 
 const WHAT_WE_SHOOT_CARDS = WHAT_WE_SHOOT.cards.map((card, idx) => ({
-  icon: CARD_ICONS[idx % CARD_ICONS.length],
+  icon: CARD_ICONS_BY_TITLE[card.title] ?? Camera,
   title: card.title,
   desc: card.description,
   color: CARD_COLORS[idx % CARD_COLORS.length],

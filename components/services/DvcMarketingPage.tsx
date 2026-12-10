@@ -2,7 +2,7 @@ import React from "react"
 import Image from "next/image"
 import { Badge } from "@/components/ui/badge"
 import { GrainHeading } from "@/components/ui/GrainHeading"
-import { PlayCircle, TrendingUp, BarChart3, Quote, Sparkles } from "lucide-react"
+import { PlayCircle, TrendingUp, BarChart3, Quote, Tv, Scissors, Magnet, Megaphone } from "lucide-react"
 import dvcContent from "@/content/services/dvc-marketing.json"
 import {
   GlassyNoiseCard,
@@ -23,6 +23,12 @@ const EMBER_GRADIENT =
   "linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(255,152,102,0.78) 38%, rgba(171,50,0,0.95) 72%, rgba(255,255,255,0.25) 100%)"
 const EMBER_BADGE_CLASS = "border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c]"
 const STAT_ICONS = [TrendingUp, PlayCircle, BarChart3]
+const DOMAIN_ICONS_BY_TITLE: Record<string, React.ComponentType<{ className?: string }>> = {
+  "YouTube & OTT Ad Strategy": Tv,
+  "Platform-Specific Ad Cutdowns": Scissors,
+  "Hook & Retention Engineering": Magnet,
+  "Video SEO & Paid Promotion": Megaphone,
+}
 
 export default function DvcMarketingPage() {
   const secondLineRaw = HERO.headline.outlined.trim()
@@ -169,22 +175,25 @@ export default function DvcMarketingPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CAPABILITIES.domains.map((domain, idx) => (
-                <GlassyNoiseCard key={domain.title} accentHex="#AB3200" className="p-8">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ff8b5c]">
-                      <Sparkles className="w-5 h-5" />
+              {CAPABILITIES.domains.map((domain, idx) => {
+                const DomainIcon = DOMAIN_ICONS_BY_TITLE[domain.title] ?? Tv
+                return (
+                  <GlassyNoiseCard key={domain.title} accentHex="#AB3200" className="p-8">
+                    <div className="flex items-center justify-between mb-5">
+                      <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ff8b5c]">
+                        <DomainIcon className="w-5 h-5" />
+                      </div>
+                      <span className="font-anton text-lg text-foreground-subtle">0{idx + 1}</span>
                     </div>
-                    <span className="font-anton text-lg text-foreground-subtle">0{idx + 1}</span>
-                  </div>
-                  <h3 className="font-display font-black text-lg uppercase text-white tracking-wide mb-2">
-                    {domain.title}
-                  </h3>
-                  <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
-                    {domain.description}
-                  </p>
-                </GlassyNoiseCard>
-              ))}
+                    <h3 className="font-display font-black text-lg uppercase text-white tracking-wide mb-2">
+                      {domain.title}
+                    </h3>
+                    <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
+                      {domain.description}
+                    </p>
+                  </GlassyNoiseCard>
+                )
+              })}
             </div>
           </div>
         </section>

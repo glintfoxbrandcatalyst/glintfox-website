@@ -1,7 +1,18 @@
 import React from "react"
 import { Badge } from "@/components/ui/badge"
 import { GrainHeading } from "@/components/ui/GrainHeading"
-import { MessageCircle, BarChart3, TrendingUp, Sparkles, Heart, Share2, Smartphone } from "lucide-react"
+import {
+  MessageCircle,
+  BarChart3,
+  TrendingUp,
+  Heart,
+  Share2,
+  Smartphone,
+  Video,
+  Feather,
+  LayoutGrid,
+  Users,
+} from "lucide-react"
 import socialContent from "@/content/services/social-media.json"
 import {
   GlassyNoiseCard,
@@ -22,6 +33,12 @@ const CRIMSON_GRADIENT =
   "linear-gradient(145deg, rgba(255,255,255,0.88) 0%, rgba(255,140,175,0.82) 38%, rgba(215,1,69,0.95) 72%, rgba(255,255,255,0.22) 100%)"
 const CRIMSON_BADGE_CLASS = "border-[#D70145]/60 bg-[#D70145]/20 text-[#ff84ab]"
 const METRIC_ICONS = [TrendingUp, BarChart3, MessageCircle]
+const CHANNEL_ICONS_BY_NAME: Record<string, React.ComponentType<{ className?: string }>> = {
+  "Short-Form Video": Video,
+  "Authority Writing": Feather,
+  "Visual Grid Branding": LayoutGrid,
+  "Community Hubs": Users,
+}
 const SOCIAL_POST_PREVIEW = HERO.floatingPreviews[0]
 const ANALYTICS_PREVIEW = HERO.floatingPreviews[1]
 
@@ -150,29 +167,32 @@ export default function SocialMediaPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CHANNELS_SECTION.items.map((chan, idx) => (
-                <GlassyNoiseCard key={chan.name} accentHex="#D70145" className="p-8">
-                  <div className="flex flex-col justify-between h-full gap-6">
-                    <div>
-                      <div className="flex items-center justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ff6b98]">
-                          <Sparkles className="w-5 h-5" />
+              {CHANNELS_SECTION.items.map((chan, idx) => {
+                const ChannelIcon = CHANNEL_ICONS_BY_NAME[chan.name] ?? Video
+                return (
+                  <GlassyNoiseCard key={chan.name} accentHex="#D70145" className="p-8">
+                    <div className="flex flex-col justify-between h-full gap-6">
+                      <div>
+                        <div className="flex items-center justify-between mb-5">
+                          <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-center text-[#ff6b98]">
+                            <ChannelIcon className="w-5 h-5" />
+                          </div>
+                          <span className="font-anton text-lg text-foreground-subtle">0{idx + 1}</span>
                         </div>
-                        <span className="font-anton text-lg text-foreground-subtle">0{idx + 1}</span>
+                        <h3 className="font-display font-black text-lg uppercase text-white tracking-wide mb-2">
+                          {chan.name}
+                        </h3>
+                        <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
+                          {chan.description}
+                        </p>
                       </div>
-                      <h3 className="font-display font-black text-lg uppercase text-white tracking-wide mb-2">
-                        {chan.name}
-                      </h3>
-                      <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium">
-                        {chan.description}
-                      </p>
+                      <span className="font-mono text-[10px] text-[#ff84ab] font-bold uppercase tracking-widest">
+                        {chan.platform}
+                      </span>
                     </div>
-                    <span className="font-mono text-[10px] text-[#ff84ab] font-bold uppercase tracking-widest">
-                      {chan.platform}
-                    </span>
-                  </div>
-                </GlassyNoiseCard>
-              ))}
+                  </GlassyNoiseCard>
+                )
+              })}
             </div>
           </div>
         </section>
