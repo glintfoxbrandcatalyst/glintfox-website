@@ -9,12 +9,9 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion"
-import type { HeroMode } from "./HeroInteractiveShell"
 
 interface HeroShapesProps {
   heroRef: React.RefObject<HTMLElement | null>
-  mode: HeroMode
-  onToggleMode: () => void
   clickPulse: number
 }
 
@@ -93,26 +90,16 @@ function DraggableShape({
 const PHONE_SCREENS = ["Feed layout", "Activity chart", "Profile grid"] as const
 const PHONE_ANGLES = [0, -10, 10] as const
 
-export function HeroShapes({
-  heroRef,
-  mode,
-  onToggleMode,
-  clickPulse,
-}: HeroShapesProps) {
+export function HeroShapes({ heroRef, clickPulse }: HeroShapesProps) {
   const prefersReducedMotion = useReducedMotion() ?? false
   const [isFinePointer, setIsFinePointer] = useState(false)
 
-  // Interactive states for each craft shape
   const [phoneScreen, setPhoneScreen] = useState(0)
   const [browserCompact, setBrowserCompact] = useState(false)
   const [bracketsOpen, setBracketsOpen] = useState(false)
   const [cursorLocalPulse, setCursorLocalPulse] = useState(0)
-
-  // Hover/focus active states so colour becomes richer on hover, tap, or focus
   const [activeShape, setActiveShape] = useState<string | null>(null)
 
-  // Track if user has flipped mode so wireframe -> finished plays the staggered fill-in
-  const hasToggledRef = useRef(false)
   const draggedRef = useRef(false)
 
   const rawX = useMotionValue(0)
@@ -163,16 +150,7 @@ export function HeroShapes({
   }, [prefersReducedMotion, isFinePointer, heroRef, rawX, rawY])
 
   const canDrag = isFinePointer && !prefersReducedMotion
-  const isWireframe = mode === "wireframe"
   const activePulse = clickPulse + cursorLocalPulse
-
-  // Staggered fill-in delay when flipping from wireframe -> finished
-  const fillTransition = (stepIndex: number) => {
-    if (prefersReducedMotion) return { duration: 0 }
-    if (isWireframe) return { duration: 0.2 }
-    const delay = hasToggledRef.current ? stepIndex * 0.09 : 0
-    return { duration: 0.32, delay, ease: "easeOut" as const }
-  }
 
   const markDragStart = () => {
     draggedRef.current = true
@@ -192,7 +170,6 @@ export function HeroShapes({
   const cursorActive = activeShape === "cursor"
   const phoneActive = activeShape === "phone"
   const bracketsActive = activeShape === "brackets" || bracketsOpen
-  const toggleActive = activeShape === "toggle"
   const browserActive = activeShape === "browser" || browserCompact
 
   return (
@@ -251,28 +228,22 @@ export function HeroShapes({
             }
             transition={{ duration: 0.24, ease: "easeOut" }}
           >
-            {/* Flat darker coral base + coral outline */}
-            <motion.path
+            <path
               d="M8 6L28 16.5L18.5 19.5L14.5 29L8 6Z"
               fill={cursorActive ? "var(--wm-coral-rich)" : "var(--wm-coral-dark)"}
               stroke={cursorActive ? "var(--wm-coral-light)" : "var(--wm-coral)"}
               strokeWidth="1.75"
-              strokeDasharray={isWireframe ? "3 2" : undefined}
               strokeLinejoin="round"
-              animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-              transition={fillTransition(3)}
             />
-            {/* Inner accent notch that shifts slightly on hover/focus */}
             <motion.circle
               cx="14.5"
               cy="14.5"
               r="2"
               fill={cursorActive ? "var(--wm-coral-dark)" : "var(--wm-coral)"}
               animate={{
-                opacity: isWireframe ? 0 : 1,
                 scale: cursorActive && !prefersReducedMotion ? 1.25 : 1,
               }}
-              transition={fillTransition(3)}
+              transition={{ duration: 0.2 }}
               style={{ transformOrigin: "14.5px 14.5px" }}
             />
           </motion.svg>
@@ -321,7 +292,7 @@ export function HeroShapes({
             }
             transition={{ type: "spring", stiffness: 280, damping: 18 }}
           >
-            <motion.rect
+            <rect
               x="2"
               y="2"
               width="30"
@@ -330,9 +301,6 @@ export function HeroShapes({
               fill="var(--wm-violet-dark)"
               stroke={phoneActive ? "var(--wm-violet-rich)" : "var(--wm-violet)"}
               strokeWidth="1.65"
-              strokeDasharray={isWireframe ? "3 2" : undefined}
-              animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-              transition={fillTransition(1)}
             />
             <line
               x1="13"
@@ -353,20 +321,18 @@ export function HeroShapes({
               strokeLinecap="round"
             />
 
-            {/* 3 tiny cycling app screens */}
             {phoneScreen === 0 && (
               <g>
-                <motion.rect
+                <rect
                   x="7"
                   y="13"
                   width="20"
                   height="6"
                   rx="2"
                   fill={phoneActive ? "var(--wm-violet-rich)" : "var(--wm-violet)"}
+                  fillOpacity="0.9"
                   stroke="var(--wm-violet-light)"
                   strokeWidth="0.9"
-                  animate={{ fillOpacity: isWireframe ? 0 : 0.9 }}
-                  transition={fillTransition(1)}
                 />
                 <motion.rect
                   x="7"
@@ -375,19 +341,10 @@ export function HeroShapes({
                   height="4"
                   rx="1.5"
                   fill="var(--wm-violet)"
-                  animate={{ fillOpacity: isWireframe ? 0.35 : 0.7, x: phoneActive && !prefersReducedMotion ? 1 : 0 }}
-                  transition={fillTransition(1)}
+                  fillOpacity="0.7"
+                  animate={{ x: phoneActive && !prefersReducedMotion ? 1 : 0 }}
                 />
-                <motion.rect
-                  x="7"
-                  y="30"
-                  width="14"
-                  height="4"
-                  rx="1.5"
-                  fill="var(--wm-violet-light)"
-                  animate={{ fillOpacity: isWireframe ? 0.25 : 0.65 }}
-                  transition={fillTransition(1)}
-                />
+                <rect x="7" y="30" width="14" height="4" rx="1.5" fill="var(--wm-violet-light)" fillOpacity="0.65" />
                 <rect x="7" y="37" width="18" height="2.5" rx="1.25" fill="var(--wm-violet)" fillOpacity="0.45" />
               </g>
             )}
@@ -395,61 +352,19 @@ export function HeroShapes({
             {phoneScreen === 1 && (
               <g>
                 <line x1="7" y1="38" x2="27" y2="38" stroke="var(--wm-violet)" strokeWidth="1" />
-                <motion.rect
-                  x="8"
-                  y="27"
-                  width="4.5"
-                  height="11"
-                  rx="1.2"
-                  fill="var(--wm-violet)"
-                  stroke="var(--wm-violet-light)"
-                  strokeWidth="0.9"
-                  animate={{ fillOpacity: isWireframe ? 0 : 0.8 }}
-                  transition={fillTransition(1)}
-                />
-                <motion.rect
-                  x="14.75"
-                  y="19"
-                  width="4.5"
-                  height="19"
-                  rx="1.2"
-                  fill={phoneActive ? "var(--wm-violet-light)" : "var(--wm-violet-rich)"}
-                  stroke="var(--wm-violet-light)"
-                  strokeWidth="0.9"
-                  animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-                  transition={fillTransition(1)}
-                />
-                <motion.rect
-                  x="21.5"
-                  y="23"
-                  width="4.5"
-                  height="15"
-                  rx="1.2"
-                  fill="var(--wm-violet)"
-                  stroke="var(--wm-violet-light)"
-                  strokeWidth="0.9"
-                  animate={{ fillOpacity: isWireframe ? 0 : 0.8 }}
-                  transition={fillTransition(1)}
-                />
+                <rect x="8" y="27" width="4.5" height="11" rx="1.2" fill="var(--wm-violet)" fillOpacity="0.8" stroke="var(--wm-violet-light)" strokeWidth="0.9" />
+                <rect x="14.75" y="19" width="4.5" height="19" rx="1.2" fill={phoneActive ? "var(--wm-violet-light)" : "var(--wm-violet-rich)"} stroke="var(--wm-violet-light)" strokeWidth="0.9" />
+                <rect x="21.5" y="23" width="4.5" height="15" rx="1.2" fill="var(--wm-violet)" fillOpacity="0.8" stroke="var(--wm-violet-light)" strokeWidth="0.9" />
               </g>
             )}
 
             {phoneScreen === 2 && (
               <g>
-                <motion.circle
-                  cx="17"
-                  cy="17"
-                  r="4"
-                  fill={phoneActive ? "var(--wm-violet-rich)" : "var(--wm-violet)"}
-                  stroke="var(--wm-violet-light)"
-                  strokeWidth="1.1"
-                  animate={{ fillOpacity: isWireframe ? 0 : 0.9 }}
-                  transition={fillTransition(1)}
-                />
-                <motion.rect x="7" y="25" width="9" height="6" rx="1.5" fill="var(--wm-violet)" stroke="var(--wm-violet-light)" strokeWidth="0.9" animate={{ fillOpacity: isWireframe ? 0 : 0.85 }} transition={fillTransition(1)} />
-                <motion.rect x="18" y="25" width="9" height="6" rx="1.5" fill="var(--wm-violet-dark)" stroke="var(--wm-violet)" strokeWidth="0.9" animate={{ fillOpacity: isWireframe ? 0 : 1 }} transition={fillTransition(1)} />
-                <motion.rect x="7" y="33" width="9" height="6" rx="1.5" fill="var(--wm-violet-dark)" stroke="var(--wm-violet)" strokeWidth="0.9" animate={{ fillOpacity: isWireframe ? 0 : 1 }} transition={fillTransition(1)} />
-                <motion.rect x="18" y="33" width="9" height="6" rx="1.5" fill="var(--wm-violet-light)" stroke="var(--wm-violet-light)" strokeWidth="0.9" animate={{ fillOpacity: isWireframe ? 0 : 0.9 }} transition={fillTransition(1)} />
+                <circle cx="17" cy="17" r="4" fill={phoneActive ? "var(--wm-violet-rich)" : "var(--wm-violet)"} fillOpacity="0.9" stroke="var(--wm-violet-light)" strokeWidth="1.1" />
+                <rect x="7" y="25" width="9" height="6" rx="1.5" fill="var(--wm-violet)" fillOpacity="0.85" stroke="var(--wm-violet-light)" strokeWidth="0.9" />
+                <rect x="18" y="25" width="9" height="6" rx="1.5" fill="var(--wm-violet-dark)" stroke="var(--wm-violet)" strokeWidth="0.9" />
+                <rect x="7" y="33" width="9" height="6" rx="1.5" fill="var(--wm-violet-dark)" stroke="var(--wm-violet)" strokeWidth="0.9" />
+                <rect x="18" y="33" width="9" height="6" rx="1.5" fill="var(--wm-violet-light)" fillOpacity="0.9" stroke="var(--wm-violet-light)" strokeWidth="0.9" />
               </g>
             )}
           </motion.svg>
@@ -533,7 +448,7 @@ export function HeroShapes({
               }
               style={{ transformOrigin: "37px 17px" }}
             >
-              <motion.rect
+              <rect
                 x="19"
                 y="9"
                 width="36"
@@ -542,24 +457,9 @@ export function HeroShapes({
                 fill="var(--wm-blue-light)"
                 stroke="var(--wm-blue-light)"
                 strokeWidth="1.25"
-                strokeDasharray={isWireframe ? "2.5 2" : undefined}
-                animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-                transition={fillTransition(4)}
               />
-              <rect
-                x="26"
-                y="15.75"
-                width="14"
-                height="2.5"
-                rx="1.25"
-                fill={isWireframe ? "var(--wm-blue-light)" : "#050507"}
-              />
-              <circle
-                cx="45.5"
-                cy="17"
-                r="2"
-                fill={isWireframe ? "var(--wm-blue-light)" : "#050507"}
-              />
+              <rect x="26" y="15.75" width="14" height="2.5" rx="1.25" fill="#050507" />
+              <circle cx="45.5" cy="17" r="2" fill="#050507" />
             </motion.g>
 
             <motion.path
@@ -579,13 +479,13 @@ export function HeroShapes({
         </button>
       </DraggableShape>
 
-      {/* 4. TOGGLE SWITCH (MINT) — Main interaction (wireframe <-> finished) + quiet hint */}
+      {/* 4. TOGGLE SHAPE (MINT) — Static floating decorative craft element (desktop & tablet) */}
       <DraggableShape
-        className="bottom-8 left-5 md:bottom-12 md:left-14 lg:bottom-[14%] lg:left-[15%]"
+        className="hidden md:block md:bottom-12 md:left-14 lg:bottom-[14%] lg:left-[15%]"
         heroRef={heroRef}
         canDrag={canDrag}
         reducedMotion={prefersReducedMotion}
-        floatDistance={3}
+        floatDistance={4}
         floatDuration={7.5}
         floatDelay={0.25}
         offsetX={subtleX}
@@ -593,73 +493,28 @@ export function HeroShapes({
         onDragStart={markDragStart}
         onDragEnd={markDragEnd}
       >
-        <button
-          type="button"
-          role="switch"
-          aria-checked={isWireframe}
-          aria-label="Flip hero between finished and wireframe view"
-          onMouseEnter={() => setActiveShape("toggle")}
-          onMouseLeave={() => setActiveShape((s) => (s === "toggle" ? null : s))}
-          onFocus={() => setActiveShape("toggle")}
-          onBlur={() => setActiveShape((s) => (s === "toggle" ? null : s))}
-          onClick={(e) => {
-            e.stopPropagation()
-            runIfNotDragged(() => {
-              hasToggledRef.current = true
-              onToggleMode()
-            })
-          }}
-          className="group/toggle flex min-h-[44px] items-center gap-3 rounded-full px-1 py-1 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-mint)]"
-        >
-          <svg width="52" height="28" viewBox="0 0 52 28" fill="none" className="shrink-0">
-            <motion.rect
+        <div aria-hidden="true" className="flex items-center justify-center p-2">
+          <svg width="52" height="28" viewBox="0 0 52 28" fill="none">
+            <rect
               x="1.5"
               y="1.5"
               width="49"
               height="25"
               rx="12.5"
               fill="var(--wm-mint-dark)"
-              stroke={toggleActive ? "var(--wm-mint-rich)" : "var(--wm-mint)"}
+              stroke="var(--wm-mint)"
               strokeWidth="1.65"
-              strokeDasharray={isWireframe ? "3 2" : undefined}
-              animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-              transition={fillTransition(0)}
             />
-            <motion.circle
-              cx="15"
+            <circle
+              cx="37"
               cy="14"
               r="7.5"
-              fill={toggleActive ? "var(--wm-mint-rich)" : "var(--wm-mint)"}
-              stroke={toggleActive ? "var(--wm-mint-light)" : "var(--wm-mint)"}
-              strokeWidth="1.6"
-              animate={{
-                x: isWireframe ? 0 : 22,
-                scale: toggleActive && !prefersReducedMotion ? 1.08 : 1,
-                fillOpacity: isWireframe ? 0 : 1,
-              }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : {
-                      x: { type: "spring", stiffness: 360, damping: 26 },
-                      fillOpacity: fillTransition(0),
-                      scale: { duration: 0.2 },
-                    }
-              }
-              style={{ transformOrigin: "15px 14px" }}
+              fill="var(--wm-mint)"
+              stroke="var(--wm-mint-light)"
+              strokeWidth="1.4"
             />
           </svg>
-
-          <span
-            className={`text-xs font-medium tracking-wide transition-colors duration-200 ${
-              isWireframe
-                ? "text-[var(--wm-mint)]"
-                : "text-foreground-muted group-hover/toggle:text-[var(--wm-mint-light)]"
-            }`}
-          >
-            Flip to see how we build
-          </span>
-        </button>
+        </div>
       </DraggableShape>
 
       {/* 5. BROWSER WINDOW (AMBER) — Mobile (top-right) & Desktop (bottom-right); hover/tap rearranges desktop <-> mobile blocks */}
@@ -703,7 +558,7 @@ export function HeroShapes({
           className="flex min-h-[44px] min-w-[60px] items-center justify-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-amber)]"
         >
           <svg width="62" height="44" viewBox="0 0 62 44" fill="none">
-            <motion.rect
+            <rect
               x="1.5"
               y="1.5"
               width="59"
@@ -712,9 +567,6 @@ export function HeroShapes({
               fill="var(--wm-amber-dark)"
               stroke={browserActive ? "var(--wm-amber-rich)" : "var(--wm-amber)"}
               strokeWidth="1.6"
-              strokeDasharray={isWireframe ? "3 2" : undefined}
-              animate={{ fillOpacity: isWireframe ? 0 : 1 }}
-              transition={fillTransition(2)}
             />
             <line
               x1="2"
@@ -729,7 +581,6 @@ export function HeroShapes({
             <circle cx="13" cy="6.25" r="1.4" fill="var(--wm-amber)" />
             <circle cx="18" cy="6.25" r="1.4" fill="var(--wm-amber)" fillOpacity="0.5" />
 
-            {/* Subtle mobile viewport guide frame when rearranged to mobile */}
             <motion.rect
               x="19"
               y="13.5"
@@ -744,7 +595,6 @@ export function HeroShapes({
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.25 }}
             />
 
-            {/* Block A: Desktop sidebar -> Mobile top header */}
             <motion.rect
               x="7"
               y="15.5"
@@ -756,23 +606,17 @@ export function HeroShapes({
               strokeWidth="0.9"
               animate={
                 browserCompact
-                  ? { x: 15, y: 0.5, scaleX: 1.5, scaleY: 0.26, fillOpacity: isWireframe ? 0 : 0.9 }
-                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: isWireframe ? 0 : 0.5 }
+                  ? { x: 15, y: 0.5, scaleX: 1.5, scaleY: 0.26, fillOpacity: 0.9 }
+                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: 0.5 }
               }
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : {
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 24,
-                      fillOpacity: fillTransition(2),
-                    }
+                  : { type: "spring", stiffness: 260, damping: 24 }
               }
               style={{ transformOrigin: "7px 15.5px" }}
             />
 
-            {/* Block B: Desktop top-right hero -> Mobile middle block */}
             <motion.rect
               x="23"
               y="15.5"
@@ -784,23 +628,17 @@ export function HeroShapes({
               strokeWidth="0.9"
               animate={
                 browserCompact
-                  ? { x: -1, y: 8.5, scaleX: 0.56, scaleY: 0.65, fillOpacity: isWireframe ? 0 : 0.95 }
-                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: isWireframe ? 0 : 0.85 }
+                  ? { x: -1, y: 8.5, scaleX: 0.56, scaleY: 0.65, fillOpacity: 0.95 }
+                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: 0.85 }
               }
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : {
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 24,
-                      fillOpacity: fillTransition(2),
-                    }
+                  : { type: "spring", stiffness: 260, damping: 24 }
               }
               style={{ transformOrigin: "23px 15.5px" }}
             />
 
-            {/* Block C: Desktop bottom-right card -> Mobile bottom block */}
             <motion.rect
               x="23"
               y="28"
@@ -812,23 +650,17 @@ export function HeroShapes({
               strokeWidth="0.9"
               animate={
                 browserCompact
-                  ? { x: -1, y: 4.5, scaleX: 1.24, scaleY: 0.52, fillOpacity: isWireframe ? 0 : 0.8 }
-                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: isWireframe ? 0 : 0.65 }
+                  ? { x: -1, y: 4.5, scaleX: 1.24, scaleY: 0.52, fillOpacity: 0.8 }
+                  : { x: 0, y: 0, scaleX: 1, scaleY: 1, fillOpacity: 0.65 }
               }
               transition={
                 prefersReducedMotion
                   ? { duration: 0 }
-                  : {
-                      type: "spring",
-                      stiffness: 260,
-                      damping: 24,
-                      fillOpacity: fillTransition(2),
-                    }
+                  : { type: "spring", stiffness: 260, damping: 24 }
               }
               style={{ transformOrigin: "23px 28px" }}
             />
 
-            {/* Block D: Desktop second bottom card -> fades cleanly in mobile stack */}
             <motion.rect
               x="40.5"
               y="28"
@@ -840,8 +672,8 @@ export function HeroShapes({
               strokeWidth="0.9"
               animate={
                 browserCompact
-                  ? { opacity: 0, scale: 0.7, fillOpacity: 0 }
-                  : { opacity: 1, scale: 1, fillOpacity: isWireframe ? 0 : 0.45 }
+                  ? { opacity: 0, scale: 0.7 }
+                  : { opacity: 1, scale: 1 }
               }
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.2 }}
               style={{ transformOrigin: "47.75px 32.75px" }}

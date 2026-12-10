@@ -10,6 +10,7 @@ import {
 } from "./web-mobile/content"
 import { HeroInteractiveShell } from "./web-mobile/HeroInteractiveShell"
 import { LazyLiveMobileFrame, LazyLiveWebFrame } from "./web-mobile/LazyFrames"
+import { ClickSwarmController } from "./web-mobile/ClickSwarmController"
 
 export default function WebDevelopmentPage() {
   return (
@@ -17,26 +18,31 @@ export default function WebDevelopmentPage() {
       style={WEB_MOBILE_TOKENS}
       className="relative flex min-h-screen w-full flex-col overflow-x-clip bg-background font-display text-foreground selection:bg-[var(--wm-blue)]/35 selection:text-foreground"
     >
-      <main data-no-scroll-parallax className="relative flex-grow overflow-x-clip">
+      <main
+        data-no-scroll-parallax
+        data-swarm-scope
+        className="relative flex-grow overflow-x-clip"
+      >
+        <ClickSwarmController />
         {/* SECTION 1 — HERO */}
         <HeroInteractiveShell>
-          <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-start rounded-2xl border border-transparent p-3 text-left transition-colors duration-300 group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue)]/45 md:items-center md:p-6 md:text-center lg:max-w-3xl">
-            <p className="mb-6 rounded-full border border-transparent px-3 py-1 text-xs font-medium uppercase tracking-[0.18em] text-[var(--wm-blue-light)] transition-colors duration-300 group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue)]/60">
+          <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-start text-left md:items-center md:text-center lg:max-w-3xl">
+            <p className="mb-6 text-xs font-medium uppercase tracking-[0.18em] text-[var(--wm-blue-light)]">
               Web &amp; Mobile Development
             </p>
 
             <h1
               id="web-mobile-hero-heading"
-              className="font-display normal-case font-semibold leading-[1.08] tracking-[-0.03em] text-foreground text-[clamp(2.1rem,5.6vw,4.65rem)] transition-colors duration-300 group-data-[hero-mode=wireframe]/hero:text-[var(--wm-blue-light)]/18 group-data-[hero-mode=wireframe]/hero:[-webkit-text-stroke:1.15px_var(--wm-blue-light)]"
+              className="font-display normal-case font-semibold leading-[1.08] tracking-[-0.03em] text-foreground text-[clamp(2.1rem,5.6vw,4.65rem)]"
             >
               We build websites and apps people{" "}
-              <span className="inline-block rounded-2xl border border-[var(--wm-blue)]/40 bg-[var(--wm-blue)]/20 px-3 py-0.5 text-[var(--wm-blue-light)] transition-colors duration-300 group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue-light)]/80 group-data-[hero-mode=wireframe]/hero:bg-transparent group-data-[hero-mode=wireframe]/hero:text-[var(--wm-blue-light)]/20 md:px-4">
+              <span className="inline-block rounded-2xl border border-[var(--wm-blue)]/40 bg-[var(--wm-blue)]/20 px-3 py-0.5 text-[var(--wm-blue-light)] md:px-4">
                 enjoy
               </span>{" "}
               using.
             </h1>
 
-            <p className="mt-7 max-w-xl rounded-lg border border-transparent px-3 py-1.5 text-base leading-relaxed text-foreground-secondary transition-colors duration-300 group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue)]/40 group-data-[hero-mode=wireframe]/hero:text-[var(--wm-blue-light)]/85 md:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground-secondary md:text-lg">
               Websites, web applications, and iOS and Android apps crafted to feel
               clear, fast, and dependable from the first tap.
             </p>
@@ -44,7 +50,7 @@ export default function WebDevelopmentPage() {
             <div className="mt-10 flex flex-wrap items-center gap-4 md:justify-center md:gap-6">
               <Link
                 href="/contact"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-transparent bg-[var(--wm-blue)] px-7 py-3 text-base font-semibold text-[#050507] transition-colors duration-200 hover:bg-[var(--wm-blue-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-blue-light)] group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue-light)] group-data-[hero-mode=wireframe]/hero:bg-transparent group-data-[hero-mode=wireframe]/hero:text-[var(--wm-blue-light)] group-data-[hero-mode=wireframe]/hero:hover:bg-[var(--wm-blue)]/15"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[var(--wm-blue)] px-7 py-3 text-base font-semibold text-[#050507] transition-colors duration-200 hover:bg-[var(--wm-blue-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-blue-light)]"
               >
                 <span>Start a project</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -52,7 +58,7 @@ export default function WebDevelopmentPage() {
 
               <a
                 href="#what-we-build"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-transparent px-2.5 py-2 text-base font-medium text-foreground-secondary underline decoration-[var(--wm-blue)]/60 underline-offset-8 transition-colors duration-200 hover:text-foreground hover:decoration-[var(--wm-blue-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-blue-light)] group-data-[hero-mode=wireframe]/hero:border-dashed group-data-[hero-mode=wireframe]/hero:border-[var(--wm-blue)]/50 group-data-[hero-mode=wireframe]/hero:text-[var(--wm-blue-light)] group-data-[hero-mode=wireframe]/hero:no-underline"
+                className="inline-flex min-h-[44px] items-center gap-2 px-2.5 py-2 text-base font-medium text-foreground-secondary underline decoration-[var(--wm-blue)]/60 underline-offset-8 transition-colors duration-200 hover:text-foreground hover:decoration-[var(--wm-blue-light)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-blue-light)]"
               >
                 <span>What we build</span>
                 <ArrowRight className="h-4 w-4 text-[var(--wm-blue-light)]" aria-hidden="true" />
@@ -119,14 +125,14 @@ export default function WebDevelopmentPage() {
                   </ul>
                 </div>
 
-                <div className="lg:col-span-7">
+                <div data-swarm-target className="lg:col-span-7">
                   <LazyLiveWebFrame />
                 </div>
               </article>
 
               {/* Panel 2: MOBILE (Offset portrait-led editorial split, violet accent) */}
               <article className="grid grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-[#0b0d13] p-6 sm:p-8 lg:ml-12 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-11">
-                <div className="order-2 lg:order-1 lg:col-span-5">
+                <div data-swarm-target className="order-2 lg:order-1 lg:col-span-5">
                   <LazyLiveMobileFrame />
                 </div>
 
