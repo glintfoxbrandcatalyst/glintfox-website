@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { GrainHeading } from "@/components/ui/GrainHeading"
-import { Eye, PenTool, Briefcase, Award } from "lucide-react"
+import { ArrowUpRight, Eye, PenTool, Briefcase, Award } from "lucide-react"
 import brandDesignContent from "@/content/services/brand-design.json"
 import {
   GlassyNoiseCard,
@@ -25,56 +25,158 @@ const PLUM_GRADIENT =
 const PLUM_BADGE_CLASS = "border-[#a852ad]/60 bg-[#461248]/45 text-[#e0a8e3]"
 const STAT_ICONS = [Briefcase, Award, Eye]
 
+const HERO_GRAIN_URI = `url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`
+
+function CursorArrow({ color }: { color: string }) {
+  return (
+    <svg
+      aria-hidden="true"
+      width="13"
+      height="13"
+      viewBox="0 0 14 14"
+      fill="none"
+      className="shrink-0 drop-shadow-[0_2px_6px_rgba(0,0,0,0.45)]"
+    >
+      <path d="M1.5 1.5L12.5 5.8L7.2 7.6L5.4 12.8L1.5 1.5Z" fill={color} />
+    </svg>
+  )
+}
+
 export default function BrandDesignPage() {
+  const pillLabels = HERO_SHOWCASE.brandWork.map((w) => w.title)
+
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-background text-foreground selection:bg-[#a852ad]/40 selection:text-foreground overflow-x-clip">
       <main className="flex-grow">
-        {/* SECTION 1 — CINEMATOGRAPHY-STYLE FULL-WIDTH HERO BANNER */}
-        <section className="relative w-full bg-background text-white overflow-hidden pt-14 md:pt-16">
-          <div className="relative w-full">
-            <Image
-              src={HERO.image.src}
-              alt={HERO.image.alt}
-              width={2520}
-              height={1080}
-              priority
-              sizes="100vw"
-              className="w-full h-auto block select-none pointer-events-none"
-            />
+        {/* SECTION 1 — EDITORIAL WIREFRAME HERO */}
+        <section className="relative w-full min-h-[88vh] flex flex-col items-center justify-center bg-background text-white pt-28 pb-20 md:pt-32 md:pb-24 px-5 sm:px-8">
+          {/* Bottom Royal Plum Horizon Glow (matching Growaz atmospheric fade) */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0"
+            style={{
+              background:
+                "radial-gradient(90% 48% at 50% 96%, rgba(168, 82, 173, 0.34) 0%, rgba(70, 18, 72, 0.24) 36%, rgba(5, 5, 7, 0) 74%)",
+            }}
+          />
 
-            {/* Deep seamless bottom fade to merge hero into next section */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 -bottom-px h-[62%]"
-              style={{
-                background:
-                  "linear-gradient(to top, var(--background) 0%, var(--background) 12%, rgba(5, 5, 7, 0.85) 36%, rgba(5, 5, 7, 0.36) 66%, transparent 100%)",
-              }}
-            />
+          {/* Tactile monochrome noise grain across hero */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-[0.14] mix-blend-overlay"
+            style={{
+              backgroundImage: HERO_GRAIN_URI,
+              backgroundRepeat: "repeat",
+              backgroundSize: "180px 180px",
+            }}
+          />
 
-            {/* Bottom-Centered Hero Typography */}
-            <div className="pointer-events-none absolute inset-0 z-10 flex w-full flex-col items-center justify-end px-4 pb-6 text-center sm:px-10 sm:pb-10 md:pb-14 lg:pb-16">
-              <div className="inline-flex flex-col items-start text-left">
-                <GrainHeading
-                  as="p"
-                  gradient={PLUM_GRADIENT}
-                  className="mb-1 sm:mb-2 ml-3 px-0 py-0 font-sans font-extrabold uppercase text-[clamp(1.2rem,3.2vw,3.25rem)] leading-none tracking-wide drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
-                >
-                  {HERO.eyebrow}
-                </GrainHeading>
+          {/* Seamless bottom edge merge into next section */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-20 bg-gradient-to-t from-background to-transparent"
+          />
+
+          <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+            {/* Rectangular Artboard Frame with 4 Corner Nodes */}
+            <div className="relative w-full border border-[#a852ad]/35 bg-[#09060b]/35 px-6 py-14 sm:px-14 sm:py-20 md:px-20 md:py-24 text-center">
+              {/* 4 Square Corner Anchor Nodes */}
+              <span aria-hidden="true" className="absolute -top-1 -left-1 h-2 w-2 bg-[#a852ad]" />
+              <span aria-hidden="true" className="absolute -top-1 -right-1 h-2 w-2 bg-[#a852ad]" />
+              <span aria-hidden="true" className="absolute -bottom-1 -left-1 h-2 w-2 bg-[#a852ad]" />
+              <span aria-hidden="true" className="absolute -bottom-1 -right-1 h-2 w-2 bg-[#a852ad]" />
+
+              {/* Floating Cursor Pill 1 — Left (Royal Plum) */}
+              {pillLabels[0] && (
+                <div className="hidden sm:flex items-start gap-1 absolute -left-5 md:-left-10 bottom-[26%] z-20 pointer-events-none select-none">
+                  <span className="mt-2 rounded-full bg-[#a852ad] px-4 py-1.5 text-[11px] font-semibold tracking-wide text-white shadow-[0_8px_24px_rgba(168,82,173,0.45)]">
+                    {pillLabels[0]}
+                  </span>
+                  <div className="-scale-x-100">
+                    <CursorArrow color="#a852ad" />
+                  </div>
+                </div>
+              )}
+
+              {/* Floating Cursor Pill 2 — Top Right (Crisp White) */}
+              {pillLabels[1] && (
+                <div className="hidden sm:flex items-start gap-1 absolute -right-4 md:-right-10 top-[24%] z-20 pointer-events-none select-none">
+                  <CursorArrow color="#ffffff" />
+                  <span className="mt-2 rounded-full bg-white px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#050507] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+                    {pillLabels[1]}
+                  </span>
+                </div>
+              )}
+
+              {/* Floating Cursor Pill 3 — Bottom Right (Soft Orchid) */}
+              {pillLabels[2] && (
+                <div className="hidden sm:flex items-start gap-1 absolute right-[8%] md:right-[14%] -bottom-5 z-20 pointer-events-none select-none">
+                  <CursorArrow color="#f0d4f2" />
+                  <span className="mt-2 rounded-full bg-[#f0d4f2] px-4 py-1.5 text-[11px] font-semibold tracking-wide text-[#240926] shadow-[0_8px_24px_rgba(0,0,0,0.45)]">
+                    {pillLabels[2]}
+                  </span>
+                </div>
+              )}
+
+              {/* Centered Editorial Two-Line Display Headline */}
+              <div className="flex flex-col items-center">
                 <GrainHeading
                   as="h1"
-                  gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)"
-                  className="px-0 py-0 font-display font-black uppercase text-[clamp(3rem,10.8vw,11.5rem)] tracking-tight leading-[0.88] drop-shadow-[0_10px_36px_rgba(0,0,0,0.85)]"
+                  gradient="linear-gradient(to top, #c4c9d4 0%, #f1f3f7 45%, #ffffff 100%)"
+                  className="whitespace-normal px-2 py-0 font-display font-black text-[clamp(2.5rem,7.2vw,5.4rem)] leading-[0.98] tracking-tight normal-case drop-shadow-[0_10px_32px_rgba(0,0,0,0.6)]"
                   style={{
-                    backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.92) 18%, rgba(220, 224, 232, 0.85) 58%, #ffffff 100%)`,
+                    backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #c4c9d4 0%, #f1f3f7 45%, #ffffff 100%)`,
                     backgroundSize: "110px 110px, 100% 100%",
                     backgroundBlendMode: "multiply, normal",
                   }}
                 >
-                  {HERO.headline}
+                  {HERO.headline.line1}
+                </GrainHeading>
+
+                <GrainHeading
+                  as="span"
+                  gradient={PLUM_GRADIENT}
+                  className="whitespace-normal px-3 py-0 font-display font-black italic text-[clamp(2.5rem,7.2vw,5.4rem)] leading-[1.02] tracking-tight normal-case drop-shadow-[0_10px_32px_rgba(168,82,173,0.35)]"
+                >
+                  {HERO.headline.highlight}
                 </GrainHeading>
               </div>
+
+              {/* Hero Description */}
+              <p className="mt-6 mx-auto max-w-xl text-xs sm:text-sm md:text-base text-white/75 font-sans font-normal leading-relaxed">
+                {HERO.description}
+              </p>
+
+              {/* Mobile Pills Row */}
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-2 sm:hidden">
+                {pillLabels.map((label, idx) => (
+                  <span
+                    key={label}
+                    className={
+                      idx === 0
+                        ? "rounded-full bg-[#a852ad] px-3 py-1 text-[10px] font-semibold text-white"
+                        : idx === 1
+                          ? "rounded-full bg-white px-3 py-1 text-[10px] font-semibold text-[#050507]"
+                          : "rounded-full bg-[#f0d4f2] px-3 py-1 text-[10px] font-semibold text-[#240926]"
+                    }
+                  >
+                    {label}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Capsule CTA Below Frame */}
+            <div className="mt-8 sm:mt-10 flex justify-center">
+              <Link
+                href={HERO_SHOWCASE.sidebar.cta.href}
+                className="group inline-flex items-center gap-3.5 rounded-full border border-[#a852ad]/45 bg-[#120814]/85 p-1.5 pr-6 text-xs font-bold uppercase tracking-[0.14em] text-white md:backdrop-blur-md shadow-[0_12px_36px_rgba(168,82,173,0.28)] transition-all duration-300 hover:scale-[1.03] hover:border-[#e0a8e3]/75"
+              >
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#c86dcf] to-[#6d2470] text-white shadow-inner transition-transform duration-300 group-hover:rotate-12">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+                <span>{HERO_SHOWCASE.sidebar.cta.label}</span>
+              </Link>
             </div>
           </div>
         </section>
