@@ -221,13 +221,6 @@ export function ServiceProcessTimeline({
 
         {/* Desktop sticky oversized step number */}
         <div className="hidden lg:flex lg:col-span-5 sticky top-40 h-[55vh] items-center justify-center pointer-events-none select-none overflow-visible">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background: `radial-gradient(50% 50% at 50% 50%, ${accentHex}2a 0%, transparent 72%)`,
-            }}
-          />
           <AnimatePresence mode="wait">
             <motion.span
               key={activeStep}
@@ -240,7 +233,7 @@ export function ServiceProcessTimeline({
                 backgroundImage: `${HEADING_GRAIN_URI}, ${gradient}`,
                 backgroundSize: "140px 140px, 100% 100%",
                 backgroundBlendMode: "overlay, normal",
-                filter: `drop-shadow(0 14px 36px ${accentHex}55)`,
+                filter: "drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45))",
               }}
             >
               {activeLabel}
