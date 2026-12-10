@@ -180,7 +180,7 @@ export default function WebDevelopmentPage() {
         </section>
 
         {/* SECTION 3 — TECH STACK GLASSY GRID */}
-        <section id="tech-breakdown" className="relative w-full py-24 md:py-32 bg-background px-6">
+        {/* <section id="tech-breakdown" className="relative w-full py-24 md:py-32 bg-background px-6">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-16 flex flex-col items-center">
               <Badge variant="outline" className={`mb-4 font-mono tracking-widest text-[10px] uppercase ${CYAN_BADGE_CLASS}`}>
@@ -209,10 +209,10 @@ export default function WebDevelopmentPage() {
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* SECTION 4 — LIGHTHOUSE AUDIT SCORES */}
-        <section className="relative w-full py-16 bg-background px-6">
+        {/* <section className="relative w-full py-16 bg-background px-6">
           <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6">
             {LIGHTHOUSE.items.map((item) => (
               <GlassyNoiseCard key={item.label} accentHex="#3A82A4" className="p-6">
@@ -227,7 +227,7 @@ export default function WebDevelopmentPage() {
               </GlassyNoiseCard>
             ))}
           </div>
-        </section>
+        </section> */}
 
         {/* SECTION 5 — CTA */}
         <ServiceCtaSection

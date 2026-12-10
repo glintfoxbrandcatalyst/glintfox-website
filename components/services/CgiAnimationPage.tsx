@@ -157,7 +157,7 @@ export default function CgiAnimationPage() {
         />
 
         {/* SECTION 4 — GLASSY NOISY COMPUTE STATS */}
-        <section className="relative w-full py-20 bg-background px-6">
+        {/* <section className="relative w-full py-20 bg-background px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
@@ -180,7 +180,7 @@ export default function CgiAnimationPage() {
               )
             })}
           </div>
-        </section>
+        </section> */}
 
         {/* SECTION 5 — CTA */}
         <ServiceCtaSection

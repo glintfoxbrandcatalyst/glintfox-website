@@ -205,23 +205,23 @@ export default function PrManagementPage() {
         />
 
         {/* SECTION 4 — GLASSY BOLD STATS */}
-        <section className="relative w-full py-20 bg-background px-6">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-            {STATS.items.map((stat, idx) => {
-              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
-              return (
-                <GlassyNoiseCard key={stat.label} accentHex="#EDA100" className="p-8 text-center">
-                  <span className="font-anton text-5xl md:text-6xl font-black text-[#EDA100] tracking-tight inline-block">
-                    {stat.value}
-                  </span>
-                  <h4 className="mt-3 text-xs font-mono font-bold text-white/70 uppercase tracking-widest flex items-center justify-center gap-2">
-                    <IconComp className="w-4 h-4 text-[#EDA100]" /> {stat.label}
-                  </h4>
-                </GlassyNoiseCard>
-              )
-            })}
-          </div>
-        </section>
+          {/* <section className="relative w-full py-20 bg-background px-6">
+            <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+              {STATS.items.map((stat, idx) => {
+                const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
+                return (
+                  <GlassyNoiseCard key={stat.label} accentHex="#EDA100" className="p-8 text-center">
+                    <span className="font-anton text-5xl md:text-6xl font-black text-[#EDA100] tracking-tight inline-block">
+                      {stat.value}
+                    </span>
+                    <h4 className="mt-3 text-xs font-mono font-bold text-white/70 uppercase tracking-widest flex items-center justify-center gap-2">
+                      <IconComp className="w-4 h-4 text-[#EDA100]" /> {stat.label}
+                    </h4>
+                  </GlassyNoiseCard>
+                )
+              })}
+            </div>
+          </section> */}
 
         {/* SECTION 5 — CTA */}
         <ServiceCtaSection

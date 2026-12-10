@@ -290,7 +290,7 @@ export default function BrandDesignPage() {
         </section>
 
         {/* SECTION 3 — GLASSY NOISY STATS */}
-        <section className="relative w-full py-20 bg-background px-6">
+        {/* <section className="relative w-full py-20 bg-background px-6">
           <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
             {STATS.items.map((stat, idx) => {
               const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
@@ -311,7 +311,7 @@ export default function BrandDesignPage() {
               )
             })}
           </div>
-        </section>
+        </section> */}
 
         {/* SECTION 4 — CTA */}
         <ServiceCtaSection
