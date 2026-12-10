@@ -1,7 +1,6 @@
 "use client"
 
 import React, { useCallback, useEffect, useId, useRef, useState } from "react"
-import Script from "next/script"
 import { motion, useReducedMotion } from "framer-motion"
 
 interface CursorSwarmInstance {
@@ -17,11 +16,17 @@ interface CursorSwarmOptions {
   cursors?: number
   names?: string[]
   colors?: string[]
+  startPosition?:
+    | string
+    | { x: number; y: number }
+    | ((index: number, total: number) => { x: number; y: number })
   deconstruct?: boolean
   exitAfterBuild?: boolean | "edge" | "home"
   hud?: boolean
   labels?: boolean
   speed?: number
+  typeDuration?: number
+  adaptiveSpeed?: boolean
   trigger?: number
   respectReducedMotion?: boolean
   onDone?: () => void
@@ -35,12 +40,40 @@ declare global {
 
 const TARGET_SELECTOR =
   "[data-swarm-target], h1, h2, h3, p, li, article, a, button"
+const CONTAINER_TAGS = new Set(["ARTICLE", "LI", "DIV", "SECTION"])
 
-interface HoverRect {
-  left: number
-  top: number
-  width: number
-  height: number
+let swarmScriptPromise: Promise<boolean> | null = null
+
+function loadSwarmScript(): Promise<boolean> {
+  if (typeof window === "undefined") return Promise.resolve(false)
+  if (window.CursorSwarm) return Promise.resolve(true)
+  if (swarmScriptPromise) return swarmScriptPromise
+
+  swarmScriptPromise = new Promise<boolean>((resolve) => {
+    const existing = document.querySelector<HTMLScriptElement>(
+      'script[data-cursor-swarm="true"]'
+    )
+    if (existing) {
+      existing.addEventListener("load", () => resolve(Boolean(window.CursorSwarm)), {
+        once: true,
+      })
+      existing.addEventListener("error", () => resolve(false), { once: true })
+      return
+    }
+
+    const script = document.createElement("script")
+    script.src = "/cursor-swarm.js"
+    script.async = true
+    script.dataset.cursorSwarm = "true"
+    script.onload = () => resolve(Boolean(window.CursorSwarm))
+    script.onerror = () => {
+      swarmScriptPromise = null
+      resolve(false)
+    }
+    document.body.appendChild(script)
+  })
+
+  return swarmScriptPromise
 }
 
 function findSwarmTarget(
@@ -83,22 +116,44 @@ function readScopedColors(scope: HTMLElement): string[] {
 export function ClickSwarmController() {
   const hintId = useId()
   const prefersReducedMotion = useReducedMotion() ?? false
-  const [scriptReady, setScriptReady] = useState(
-    () => typeof window !== "undefined" && Boolean(window.CursorSwarm)
-  )
   const [enabled, setEnabled] = useState(false)
-  const [hoverRect, setHoverRect] = useState<HoverRect | null>(null)
+  const [loading, setLoading] = useState(false)
   const [announcement, setAnnouncement] = useState("")
 
   const toggleButtonRef = useRef<HTMLButtonElement | null>(null)
+  const hoverBoxRef = useRef<HTMLDivElement | null>(null)
+  const lastHoveredElRef = useRef<HTMLElement | null>(null)
+  const hoverRafRef = useRef<number | null>(null)
+
+  const cachedColorsRef = useRef<string[] | null>(null)
   const activeSwarmRef = useRef<CursorSwarmInstance | null>(null)
-  const cleanupTimerRef = useRef<number | null>(null)
+  const fadeTimerRef = useRef<number | null>(null)
+  const destroyTimerRef = useRef<number | null>(null)
+
+  const hideHoverBox = useCallback(() => {
+    lastHoveredElRef.current = null
+    if (hoverRafRef.current !== null) {
+      cancelAnimationFrame(hoverRafRef.current)
+      hoverRafRef.current = null
+    }
+    if (hoverBoxRef.current) {
+      hoverBoxRef.current.style.opacity = "0"
+    }
+  }, [])
+
+  const clearTimers = useCallback(() => {
+    if (fadeTimerRef.current !== null) {
+      window.clearTimeout(fadeTimerRef.current)
+      fadeTimerRef.current = null
+    }
+    if (destroyTimerRef.current !== null) {
+      window.clearTimeout(destroyTimerRef.current)
+      destroyTimerRef.current = null
+    }
+  }, [])
 
   const destroyActiveSwarm = useCallback(() => {
-    if (cleanupTimerRef.current !== null) {
-      window.clearTimeout(cleanupTimerRef.current)
-      cleanupTimerRef.current = null
-    }
+    clearTimers()
     if (activeSwarmRef.current) {
       try {
         activeSwarmRef.current.destroy()
@@ -107,55 +162,109 @@ export function ClickSwarmController() {
       }
       activeSwarmRef.current = null
     }
-  }, [])
+  }, [clearTimers])
 
   const runSwarmOnTarget = useCallback(
-    (target: HTMLElement, scope: HTMLElement) => {
+    (target: HTMLElement, scope: HTMLElement, origin?: { x: number; y: number }) => {
       if (typeof window === "undefined" || !window.CursorSwarm) return
 
       destroyActiveSwarm()
-      setHoverRect(null)
+      hideHoverBox()
 
-      const isMobile = window.innerWidth < 768
-      const colors = readScopedColors(scope)
+      const rect = target.getBoundingClientRect()
+      const cx = origin?.x ?? rect.left + rect.width / 2
+      const cy = origin?.y ?? rect.top + rect.height / 2
+
+      const isContainer =
+        CONTAINER_TAGS.has(target.tagName) ||
+        target.hasAttribute("data-swarm-target") ||
+        rect.height > 120
+      const cursorCount = isContainer ? 3 : 2
+      const names = isContainer ? ["ARCH·01", "TYPE·02", "UI·03"] : ["TYPE·01", "UI·02"]
+
+      if (!cachedColorsRef.current) {
+        cachedColorsRef.current = readScopedColors(scope)
+      }
+
       setAnnouncement(`Swarming ${describeElement(target)}.`)
 
       const instance = new window.CursorSwarm({
         root: target,
-        cursors: isMobile ? 2 : 3,
-        names: isMobile ? ["UI·01", "TYPE·02"] : ["ARCH·01", "TYPE·02", "UI·03"],
-        colors,
+        cursors: cursorCount,
+        names,
+        colors: cachedColorsRef.current,
+        // Spawn agents smoothly in a small ring around the click point
+        startPosition: (i, n) => {
+          const angle = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI / 4
+          const radius = 52
+          return {
+            x: Math.max(24, Math.min(window.innerWidth - 24, cx + Math.cos(angle) * radius)),
+            y: Math.max(24, Math.min(window.innerHeight - 24, cy + Math.sin(angle) * radius)),
+          }
+        },
         deconstruct: false,
-        exitAfterBuild: "edge",
+        exitAfterBuild: "home",
         hud: false,
         labels: true,
-        speed: 1.4,
+        speed: 1.25,
+        typeDuration: 1.15,
+        adaptiveSpeed: true,
         trigger: 1,
         respectReducedMotion: true,
         onDone: () => {
-          cleanupTimerRef.current = window.setTimeout(() => {
-            if (activeSwarmRef.current === instance) {
-              instance.destroy()
-              activeSwarmRef.current = null
-            }
-          }, 950)
+          // Gracefully fade cursors out before restoring DOM to avoid any visual pop or jank
+          fadeTimerRef.current = window.setTimeout(() => {
+            if (activeSwarmRef.current !== instance) return
+            instance.stop({ reveal: true })
+            destroyTimerRef.current = window.setTimeout(() => {
+              if (activeSwarmRef.current !== instance) return
+              const finish = () => {
+                if (activeSwarmRef.current !== instance) return
+                instance.destroy()
+                activeSwarmRef.current = null
+              }
+              if ("requestIdleCallback" in window) {
+                window.requestIdleCallback(finish, { timeout: 300 })
+              } else {
+                finish()
+              }
+            }, 480)
+          }, 260)
         },
       }).init()
 
       activeSwarmRef.current = instance
     },
-    [destroyActiveSwarm]
+    [destroyActiveSwarm, hideHoverBox]
   )
 
+  // Cleanup on unmount
   useEffect(() => {
     return () => {
+      hideHoverBox()
       destroyActiveSwarm()
     }
-  }, [destroyActiveSwarm])
+  }, [hideHoverBox, destroyActiveSwarm])
 
+  // Auto-disable if viewport shrinks below tablet/desktop breakpoint
+  useEffect(() => {
+    if (!enabled) return
+    const mq = window.matchMedia("(min-width: 768px)")
+    const handleChange = () => {
+      if (!mq.matches) {
+        setEnabled(false)
+        hideHoverBox()
+        destroyActiveSwarm()
+      }
+    }
+    mq.addEventListener("change", handleChange)
+    return () => mq.removeEventListener("change", handleChange)
+  }, [enabled, hideHoverBox, destroyActiveSwarm])
+
+  // Zero-re-render hover highlight + capture click/keyboard to swarm ONLY the chosen element
   useEffect(() => {
     if (!enabled || prefersReducedMotion) {
-      setHoverRect(null)
+      hideHoverBox()
       destroyActiveSwarm()
       return
     }
@@ -163,30 +272,42 @@ export function ClickSwarmController() {
     const scope = document.querySelector<HTMLElement>("[data-swarm-scope]")
     if (!scope) return
 
-    const updateHighlight = (target: HTMLElement | null) => {
-      if (!target) {
-        setHoverRect(null)
-        return
+    cachedColorsRef.current = readScopedColors(scope)
+
+    const positionHoverBox = (target: HTMLElement | null) => {
+      if (target === lastHoveredElRef.current) return
+      lastHoveredElRef.current = target
+
+      if (hoverRafRef.current !== null) {
+        cancelAnimationFrame(hoverRafRef.current)
       }
-      const r = target.getBoundingClientRect()
-      setHoverRect({
-        left: r.left,
-        top: r.top,
-        width: r.width,
-        height: r.height,
+
+      hoverRafRef.current = requestAnimationFrame(() => {
+        hoverRafRef.current = null
+        const box = hoverBoxRef.current
+        if (!box) return
+        if (!target) {
+          box.style.opacity = "0"
+          return
+        }
+        const r = target.getBoundingClientRect()
+        box.style.transform = `translate3d(${r.left - 4}px, ${r.top - 4}px, 0)`
+        box.style.width = `${r.width + 8}px`
+        box.style.height = `${r.height + 8}px`
+        box.style.opacity = "1"
       })
     }
 
     const handlePointerMove = (e: PointerEvent) => {
-      updateHighlight(findSwarmTarget(e.target, scope))
+      positionHoverBox(findSwarmTarget(e.target, scope))
     }
 
     const handleFocusIn = (e: FocusEvent) => {
-      updateHighlight(findSwarmTarget(e.target, scope))
+      positionHoverBox(findSwarmTarget(e.target, scope))
     }
 
     const handleScroll = () => {
-      setHoverRect(null)
+      hideHoverBox()
     }
 
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -212,7 +333,7 @@ export function ClickSwarmController() {
 
       e.preventDefault()
       e.stopPropagation()
-      runSwarmOnTarget(target, scope)
+      runSwarmOnTarget(target, scope, { x: e.clientX, y: e.clientY })
     }
 
     document.addEventListener("pointermove", handlePointerMove, { passive: true })
@@ -227,54 +348,59 @@ export function ClickSwarmController() {
       window.removeEventListener("scroll", handleScroll)
       window.removeEventListener("keydown", handleKeyDown, true)
       scope.removeEventListener("click", handleClickCapture, true)
+      hideHoverBox()
     }
-  }, [enabled, prefersReducedMotion, destroyActiveSwarm, runSwarmOnTarget])
+  }, [enabled, prefersReducedMotion, hideHoverBox, destroyActiveSwarm, runSwarmOnTarget])
 
-  const handleToggle = () => {
-    if (prefersReducedMotion) return
-    setEnabled((prev) => {
-      const next = !prev
-      if (next) {
-        setAnnouncement(
-          "Swarm mode enabled. Click or press Enter on any text or component to animate it. Press Escape to exit."
-        )
-      } else {
-        destroyActiveSwarm()
-        setHoverRect(null)
-        setAnnouncement("Swarm mode disabled.")
-      }
-      return next
-    })
+  const prefetchScript = () => {
+    if (!prefersReducedMotion) {
+      void loadSwarmScript()
+    }
   }
 
-  const isDisabled = prefersReducedMotion || !scriptReady
+  const handleToggle = async () => {
+    if (prefersReducedMotion || loading) return
+
+    if (enabled) {
+      setEnabled(false)
+      hideHoverBox()
+      destroyActiveSwarm()
+      setAnnouncement("Swarm mode disabled.")
+      return
+    }
+
+    setLoading(true)
+    const ok = await loadSwarmScript()
+    setLoading(false)
+
+    if (!ok) {
+      setAnnouncement("Unable to load swarm animation.")
+      return
+    }
+
+    setEnabled(true)
+    setAnnouncement(
+      "Swarm mode enabled. Click or press Enter on any text or component to animate it. Press Escape to exit."
+    )
+  }
+
+  const isDisabled = prefersReducedMotion || loading
 
   return (
     <>
-      <Script
-        src="/cursor-swarm.js"
-        strategy="afterInteractive"
-        onReady={() => setScriptReady(true)}
-      />
-
       {/* Screen-reader live status announcements */}
       <div role="status" aria-live="polite" aria-atomic="true" className="sr-only">
         {announcement}
       </div>
 
-      {/* Non-layout-shifting target preview outline when Swarm mode is active */}
-      {enabled && hoverRect && (
-        <div
-          aria-hidden="true"
-          data-cs-ignore
-          className="pointer-events-none fixed top-0 left-0 z-40 rounded-lg border border-dashed border-[var(--wm-blue-light)]/80"
-          style={{
-            transform: `translate3d(${hoverRect.left - 4}px, ${hoverRect.top - 4}px, 0)`,
-            width: hoverRect.width + 8,
-            height: hoverRect.height + 8,
-          }}
-        />
-      )}
+      {/* Zero-re-render GPU-composited target highlight box */}
+      <div
+        ref={hoverBoxRef}
+        aria-hidden="true"
+        data-cs-ignore
+        className="pointer-events-none fixed top-0 left-0 z-40 rounded-lg border border-dashed border-[var(--wm-blue-light)]/80 opacity-0 transition-[transform,width,height,opacity] duration-150 ease-out will-change-transform"
+        style={{ transform: "translate3d(-9999px, -9999px, 0)" }}
+      />
 
       {/* Compact Swarm toggle anchored below the header on tablet/desktop only */}
       <aside
@@ -289,6 +415,8 @@ export function ClickSwarmController() {
           aria-checked={enabled}
           aria-describedby={hintId}
           disabled={isDisabled}
+          onMouseEnter={prefetchScript}
+          onFocus={prefetchScript}
           onClick={handleToggle}
           className={`group inline-flex min-h-[44px] items-center gap-2.5 rounded-xl border px-3 py-1.5 text-left backdrop-blur-md transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--wm-blue-light)] disabled:cursor-not-allowed disabled:opacity-50 ${
             enabled
@@ -296,7 +424,6 @@ export function ClickSwarmController() {
               : "border-white/15 bg-[#0b0d13]/85 text-foreground-secondary hover:border-[var(--wm-blue)] hover:text-foreground"
           }`}
         >
-          {/* Compact flat dual-cursor icon */}
           <svg
             aria-hidden="true"
             width="15"
@@ -315,9 +442,10 @@ export function ClickSwarmController() {
             />
           </svg>
 
-          <span className="text-xs font-medium tracking-wide">Swarm</span>
+          <span className="text-xs font-medium tracking-wide">
+            {loading ? "Loading…" : "Swarm"}
+          </span>
 
-          {/* Compact sliding toggle track */}
           <span
             aria-hidden="true"
             className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors duration-200 ${
@@ -340,7 +468,6 @@ export function ClickSwarmController() {
           </span>
         </button>
 
-        {/* Quiet helper hint: sr-only when off, tiny caption only while active */}
         <span
           id={hintId}
           className={
