@@ -63,7 +63,7 @@
           "href": "/services/pr-management",
           "title": "PR Management",
           "tag": "INFLUENCE",
-          "image": "/images/seo.png",
+          "image": "/new-images/services/pr.webp",
           "description": "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
           "color": "#EDA100"
         },
@@ -73,7 +73,7 @@
           "href": "/services/social-media",
           "title": "Social Media",
           "tag": "GROWTH",
-          "image": "/new-images/services/web-development.webp",
+          "image": "/new-images/services/social-media.webp",
           "description": "Short-form video assets, organic distribution loops, paid campaign optimization, and account audits.",
           "color": "#D70145"
         },
@@ -83,7 +83,7 @@
           "href": "/services/dvc-marketing",
           "title": "DVC Marketing",
           "tag": "VIDEO ADS",
-          "image": "/services/carousel/dvc-carousel.jpg",
+          "image": "/new-images/services/dvc.webp",
           "description": "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
           "color": "#D70145"
         }

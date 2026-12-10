@@ -144,24 +144,24 @@ export default function PrManagementPage() {
               </defs>
 
               <path
-                d="M -20 665 C 55 615, 115 655, 180 615 C 235 582, 265 538, 315 512 C 365 485, 395 270, 450 155 L 450 800 L -20 800 Z"
+                d="M -20 690 C 60 655, 130 680, 210 620 C 275 572, 305 512, 345 486 C 385 460, 415 415, 450 375 L 450 800 L -20 800 Z"
                 fill="url(#new-pr-growth-area-mobile)"
-                opacity="0.72"
+                opacity="0.65"
               />
               <path
-                d="M -20 665 C 55 615, 115 655, 180 615 C 235 582, 265 538, 315 512 C 365 485, 395 270, 450 155"
+                d="M -20 690 C 60 655, 130 680, 210 620 C 275 572, 305 512, 345 486 C 385 460, 415 415, 450 375"
                 stroke="url(#new-pr-growth-stroke-mobile)"
-                strokeWidth="3"
+                strokeWidth="2.4"
                 strokeLinecap="round"
-                opacity="0.9"
+                opacity="0.78"
               />
               <circle
-                cx="315"
-                cy="512"
-                r="12"
+                cx="345"
+                cy="486"
+                r="10"
                 fill="url(#new-pr-growth-orb-mobile)"
                 stroke="rgba(255, 248, 225, 0.7)"
-                strokeWidth="1.2"
+                strokeWidth="1.15"
               />
             </svg>
           </div>
@@ -183,10 +183,10 @@ export default function PrManagementPage() {
 
             <GrainHeading
               as="h1"
-              gradient="linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)"
-              className="whitespace-normal px-2 py-0 font-display font-black uppercase text-[clamp(2.8rem,7.8vw,6.8rem)] leading-[0.9] tracking-tight"
+              gradient="linear-gradient(to top, rgba(165, 172, 186, 0.85) 0%, rgba(232, 236, 244, 0.96) 45%, #ffffff 100%)"
+              className="whitespace-normal px-2 py-0 font-display font-black uppercase text-[clamp(2.5rem,7.8vw,6.8rem)] leading-[0.94] tracking-tight"
               style={{
-                backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, #050507 0%, rgba(16, 16, 20, 0.9) 14%, rgba(220, 224, 232, 0.88) 54%, #ffffff 100%)`,
+                backgroundImage: `${STRONG_WHITE_GRAIN_URI}, linear-gradient(to top, rgba(165, 172, 186, 0.85) 0%, rgba(232, 236, 244, 0.96) 45%, #ffffff 100%)`,
                 backgroundSize: "110px 110px, 100% 100%",
                 backgroundBlendMode: "multiply, normal",
               }}
