@@ -84,7 +84,7 @@ export default function SocialMediaPage() {
               <div className="absolute w-64 left-8 top-1/4 -translate-x-28 -rotate-6 text-left opacity-92">
                 <GlassyNoiseCard accentHex="#D70145" hoverLift={false} className="p-5 font-sans text-xs">
                   <div className="flex items-center gap-2 mb-3">
-                    <div className="w-8 h-8 rounded-full bg-[#D70145] flex items-center justify-center font-bold text-white">G</div>
+                    <div className="w-8 h-8 rounded-full bg-[#D70145] flex items-center justify-center font-bold text-white">RS</div>
                     <div>
                       <h5 className="font-bold text-white text-[11px]">{SOCIAL_POST_PREVIEW?.handle}</h5>
                       <p className="text-[9px] text-white/45">{SOCIAL_POST_PREVIEW?.timestamp}</p>
