@@ -18,10 +18,15 @@
         "src": "",
         "alt": ""
       },
-      "eyebrow": "01 / The Origin",
+      "eyebrow": "THE BEGINNING",
       "locationTag": "Karachi · Independent Studio",
-      "headline": "We got tired of cookie-cutter agencies and templates.",
-      "statement": "We started GlintFox because brands deserve more than a template, and clients deserve numbers they can trust.",
+      "headlineLine1": "Every Great Story Begins With a Thought.",
+      "headlineLine2": "Ours Began With a Different One.",
+      "headline": "Every Great Story Begins With a Thought. Ours Began With a Different One.",
+      "statement": "What if creativity could challenge conventions, shift perspectives, and give brands a reason to stand apart?",
+      "ambition": "That question became an ambition. An ambition to build something beyond the ordinary.",
+      "closingPrefix": "That was the beginning of ",
+      "closingBrand": "GlintFox.",
       "scrollLabel": "Scroll to explore our journey"
     },
     "manifestoStrip": {
