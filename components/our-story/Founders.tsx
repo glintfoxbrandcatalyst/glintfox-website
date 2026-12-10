@@ -137,19 +137,19 @@ export function Founders() {
         })}
       </div>
 
-      {/* Together + Closing Tagline Band */}
-      <div className="relative border-t border-white/[0.08] bg-[#040406] px-6 py-16 sm:px-12 sm:py-20 md:px-16 md:py-24 text-center">
+      {/* Together Band */}
+      <div className="relative border-t border-white/[0.08] bg-[#040406] px-6 py-20 sm:px-12 sm:py-24 md:px-16 md:py-28 text-center">
         <NoiseLayer opacity={0.14} />
-        <div className="relative z-10 mx-auto max-w-3xl flex flex-col items-center">
-          <div className="mb-5 flex items-center gap-3">
-            <span className="h-px w-8 bg-white/20" aria-hidden="true" />
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#eda100]">
+        <div className="relative z-10 mx-auto max-w-4xl flex flex-col items-center">
+          <div className="mb-6 flex items-center gap-3.5">
+            <span className="h-px w-10 bg-white/20" aria-hidden="true" />
+            <span className="font-mono text-xs sm:text-sm font-semibold uppercase tracking-[0.26em] text-[#eda100]">
               {TOGETHER.label}
             </span>
-            <span className="h-px w-8 bg-white/20" aria-hidden="true" />
+            <span className="h-px w-10 bg-white/20" aria-hidden="true" />
           </div>
 
-          <blockquote className="text-balance font-display text-lg sm:text-xl md:text-2xl font-medium leading-[1.55] tracking-[-0.015em] text-white/90">
+          <blockquote className="text-balance font-display text-[clamp(1.45rem,3.4vw,2.75rem)] font-semibold leading-[1.28] tracking-[-0.025em] text-white/95">
             &ldquo;{TOGETHER.statement}&rdquo;
           </blockquote>
         </div>

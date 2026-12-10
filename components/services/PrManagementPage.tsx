@@ -37,18 +37,19 @@ export default function PrManagementPage() {
             className="pointer-events-none absolute inset-0 z-0"
             style={{
               background:
-                "radial-gradient(58% 62% at 82% 85%, rgba(237, 161, 0, 0.2) 0%, rgba(171, 96, 0, 0.08) 45%, transparent 75%), radial-gradient(45% 45% at 20% 92%, rgba(237, 161, 0, 0.12) 0%, transparent 70%)",
+                "radial-gradient(54% 52% at 82% 72%, rgba(237, 161, 0, 0.18) 0%, rgba(171, 96, 0, 0.06) 45%, transparent 72%), radial-gradient(42% 38% at 20% 78%, rgba(237, 161, 0, 0.1) 0%, transparent 68%)",
             }}
           />
 
           {/* Glowing S-Curve Growth Line Background */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+            {/* Desktop S-Curve */}
             <svg
               viewBox="0 0 1440 760"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
               preserveAspectRatio="xMidYMid slice"
-              className="w-full h-full"
+              className="hidden md:block w-full h-full"
             >
               <defs>
                 <linearGradient id="new-pr-growth-area" x1="50%" y1="15%" x2="50%" y2="100%">
@@ -111,8 +112,57 @@ export default function PrManagementPage() {
                 strokeLinecap="round"
                 opacity="0.88"
               />
-              <circle cx="865" cy="498" r="28" fill="#EDA100" opacity="0.28" filter="url(#new-pr-growth-blur-wide)" />
               <circle cx="865" cy="498" r="17" fill="url(#new-pr-growth-orb)" stroke="rgba(255, 248, 225, 0.7)" strokeWidth="1.25" />
+            </svg>
+
+            {/* Mobile S-Curve (proportioned for portrait screens so the full curve & orb stay visible) */}
+            <svg
+              viewBox="0 0 430 760"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              preserveAspectRatio="xMidYMid slice"
+              className="block md:hidden w-full h-full"
+            >
+              <defs>
+                <linearGradient id="new-pr-growth-area-mobile" x1="50%" y1="20%" x2="50%" y2="100%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.2" />
+                  <stop offset="55%" stopColor="#EDA100" stopOpacity="0.06" />
+                  <stop offset="100%" stopColor="#050507" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="new-pr-growth-stroke-mobile" x1="0%" y1="75%" x2="100%" y2="15%">
+                  <stop offset="0%" stopColor="#EDA100" stopOpacity="0.2" />
+                  <stop offset="28%" stopColor="#EDA100" stopOpacity="0.65" />
+                  <stop offset="65%" stopColor="#FFD26A" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#FFF7DF" stopOpacity="1" />
+                </linearGradient>
+                <radialGradient id="new-pr-growth-orb-mobile" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="32%" stopColor="#FFE7A8" />
+                  <stop offset="70%" stopColor="#EDA100" />
+                  <stop offset="100%" stopColor="#6E4400" />
+                </radialGradient>
+              </defs>
+
+              <path
+                d="M -20 665 C 55 615, 115 655, 180 615 C 235 582, 265 538, 315 512 C 365 485, 395 270, 450 155 L 450 800 L -20 800 Z"
+                fill="url(#new-pr-growth-area-mobile)"
+                opacity="0.72"
+              />
+              <path
+                d="M -20 665 C 55 615, 115 655, 180 615 C 235 582, 265 538, 315 512 C 365 485, 395 270, 450 155"
+                stroke="url(#new-pr-growth-stroke-mobile)"
+                strokeWidth="3"
+                strokeLinecap="round"
+                opacity="0.9"
+              />
+              <circle
+                cx="315"
+                cy="512"
+                r="12"
+                fill="url(#new-pr-growth-orb-mobile)"
+                stroke="rgba(255, 248, 225, 0.7)"
+                strokeWidth="1.2"
+              />
             </svg>
           </div>
 
@@ -171,6 +221,11 @@ export default function PrManagementPage() {
               </a>
             </div>
           </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-[5] h-20 sm:h-24 bg-gradient-to-b from-transparent to-background"
+          />
         </section>
 
         {/* SECTION 2 — CAPABILITIES GLASSY TAB DECK (Client Island) */}
