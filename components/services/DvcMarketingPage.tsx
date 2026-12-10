@@ -160,27 +160,8 @@ export default function DvcMarketingPage() {
           </div>
         </section>
 
-        {/* SECTION 4 — DVC PERFORMANCE STATS */}
-        <section className="relative w-full py-20 bg-background px-6">
-          <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-            {STATS.items.map((stat, idx) => {
-              const IconComp = STAT_ICONS[idx % STAT_ICONS.length]
-              return (
-                <GlassyNoiseCard key={stat.label} accentHex="#D70145" className="p-8">
-                  <div className="flex flex-col items-center md:items-start text-center md:text-left">
-                    <IconComp className="w-7 h-7 text-[#ff6b98] mb-4" />
-                    <span className="font-anton text-5xl font-black text-white tracking-tight">{stat.value}</span>
-                    <p className="mt-2 text-[10px] font-mono font-bold text-white/60 uppercase tracking-widest">
-                      {stat.label}
-                    </p>
-                  </div>
-                </GlassyNoiseCard>
-              )
-            })}
-          </div>
-        </section>
 
-        {/* SECTION 5 — GLASSY EDITORIAL QUOTE */}
+        {/* SECTION 4 — GLASSY EDITORIAL QUOTE */}
         <section className="relative w-full py-20 bg-background px-6">
           <div className="max-w-4xl mx-auto">
             <GlassyNoiseCard accentHex="#D70145" hoverLift={false} className="p-10 md:p-14 text-center">
@@ -199,6 +180,7 @@ export default function DvcMarketingPage() {
 
         {/* SECTION 6 — CTA */}
         <ServiceCtaSection
+          badge={CTA.badge}
           heading={CTA.heading}
           description={CTA.description}
           buttonLabel={CTA.button.label}

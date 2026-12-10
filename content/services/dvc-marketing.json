@@ -9,10 +9,10 @@
     "hero": {
       "badge": "DIGITAL VIDEO COMMERCIALS",
       "headline": {
-        "line1": "Where Advertising",
-        "outlined": "Meets Cinema."
+        "line1": "Give Your Brand",
+        "outlined": "Its Moment in Motion."
       },
-      "description": "From product launches to brand campaigns, compelling video commercials put products in focus, communicate brand value and inspire audience engagement.",
+      "description": "We bring products and brand stories to life through cinematic creativity, turning everyday messages into compelling commercials that command attention and leave a lasting impression.",
       "cta": {
         "label": "Explore DVC Strategy",
         "action": "scrollTo:#parallax-section"
@@ -21,38 +21,38 @@
     "showcase": {
       "blocks": [
         {
-          "tag": "PRODUCTION & HOOKS",
-          "title": "High-Converting Digital Video Commercials",
-          "description": "Purposeful storytelling, compelling opening hooks and carefully crafted visuals bring brand messages to life, capturing attention early and keeping audiences engaged throughout the commercial.",
+          "tag": "THE ART OF CREATION",
+          "title": "Where Vision Becomes Visual",
+          "description": "Creative thinking meets cinematic execution, shaping original brand concepts into visually captivating commercials with a clear message, distinctive character and lasting appeal.",
           "image": "/new-images/services/dvc/1.webp"
         },
         {
-          "tag": "OMNICHANNEL SCALE",
-          "title": "Multi-Platform Cutdowns & OTT Distribution",
-          "description": "One commercial, multiple viewing experiences. Adapted formats, durations and creative variations help brands deliver consistent messaging across YouTube, social media and connected TV platforms.",
+          "tag": "MULTI-PLATFORM DISTRIBUTION",
+          "title": "One Commercial. Every Screen",
+          "description": "A commercial's impact shouldn't end with one format or platform. We adapt its visuals, pacing and duration for YouTube, social media and connected TV, keeping your brand message consistent across every viewing experience",
           "image": "/new-images/services/dvc/2.webp"
         }
       ]
     },
     "capabilities": {
-      "badge": "Capabilities",
-      "heading": "DVC Growth Engine",
+      "badge": "BEYOND THE COMMERCIAL",
+      "heading": "Turn Every View Into Opportunity",
       "domains": [
         {
           "title": "YouTube & OTT Ad Strategy",
-          "description": "Full-funnel TrueView, non-skippable in-stream, and Connected TV campaign architecture designed for maximum reach and qualified traffic."
+          "description": "Strategic video campaigns across YouTube and connected TV, placing commercials in relevant viewing environments to expand brand visibility and reach audiences with greater intent."
         },
         {
           "title": "Platform-Specific Ad Cutdowns",
-          "description": "Aspect-ratio and pacing adaptations (16:9, 9:16, 1:1) tailored to YouTube, Meta, TikTok, and programmatic video networks."
+          "description": "Every platform has its own viewing rhythm. Tailored edits, formats and durations ensure commercials feel native to each channel while preserving the strength of the original creative"
         },
         {
           "title": "Hook & Retention Engineering",
-          "description": "Data-backed A/B variants for opening hooks, voiceovers, captions, and end-card CTAs to lower cost-per-view and drive conversions."
+          "description": "The opening seconds earn attention, but the story must hold it. Creative variations, sharper hooks and purposeful pacing help keep viewers engaged and move them towards action"
         },
         {
           "title": "Video SEO & Paid Promotion",
-          "description": "Metadata optimization, thumbnail split-testing, and targeted media buying to ensure your commercial dominates post-production."
+          "description": "Optimised metadata, compelling thumbnails and targeted advertising strengthen video discoverability, extend campaign reach and help commercials find the audiences they are created for."
         }
       ]
     },
@@ -68,10 +68,11 @@
       "attribution": "Glintfox Performance & Video Division"
     },
     "cta": {
-      "heading": "Ready to launch your next DVC?",
-      "description": "Scale your brand across YouTube, OTT, and paid social feeds with high-converting digital video commercials.",
+      "badge": "THE NEXT FRAME IS YOURS",
+      "heading": "Give Your Vision the Spotlight.",
+      "description": "A powerful commercial begins with a vision. Bring yours to life through distinctive concepts, cinematic storytelling and visuals that make your brand impossible to forget.",
       "button": {
-        "label": "Launch DVC Campaign",
+        "label": "Let's Get Started",
         "href": "/contact"
       }
     }
