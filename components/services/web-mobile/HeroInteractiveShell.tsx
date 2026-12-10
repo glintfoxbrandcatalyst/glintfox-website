@@ -20,7 +20,7 @@ export function HeroInteractiveShell({ children }: HeroInteractiveShellProps) {
       ref={heroRef}
       aria-labelledby="web-mobile-hero-heading"
       onPointerDown={handleHeroPointerDown}
-      className="relative z-10 flex min-h-[100svh] items-center justify-center overflow-hidden px-5 pt-36 pb-36 sm:px-8 md:px-16 md:pt-32 md:pb-44 lg:px-24"
+      className="relative z-10 flex items-center justify-center overflow-hidden px-5 pt-24 pb-12 sm:px-8 md:min-h-[88svh] md:px-16 md:pt-28 md:pb-20 lg:px-24"
     >
       {/* Interactive craft shapes */}
       <HeroShapes heroRef={heroRef} clickPulse={clickPulse} />

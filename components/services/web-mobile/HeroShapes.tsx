@@ -250,9 +250,9 @@ export function HeroShapes({ heroRef, clickPulse }: HeroShapesProps) {
         </button>
       </DraggableShape>
 
-      {/* 2. PHONE (VIOLET) — Mobile (top-left) & Desktop (top-right); tap/click rotates and cycles 3 screens */}
+      {/* 2. PHONE (VIOLET) — Mobile (aligned beside eyebrow on right) & Desktop (top-right); tap/click rotates and cycles 3 screens */}
       <DraggableShape
-        className="left-5 top-20 md:left-auto md:right-14 md:top-24 lg:right-[13%] lg:top-[20%]"
+        className="right-5 top-[78px] md:right-14 md:top-24 lg:right-[13%] lg:top-[20%]"
         heroRef={heroRef}
         canDrag={canDrag}
         reducedMotion={prefersReducedMotion}
@@ -517,9 +517,9 @@ export function HeroShapes({ heroRef, clickPulse }: HeroShapesProps) {
         </div>
       </DraggableShape>
 
-      {/* 5. BROWSER WINDOW (AMBER) — Mobile (top-right) & Desktop (bottom-right); hover/tap rearranges desktop <-> mobile blocks */}
+      {/* 5. BROWSER WINDOW (AMBER) — Mobile (aligned beside bottom link on right) & Desktop (bottom-right); hover/tap rearranges desktop <-> mobile blocks */}
       <DraggableShape
-        className="right-5 top-20 md:top-auto md:bottom-12 md:right-14 lg:bottom-[15%] lg:right-[14%]"
+        className="bottom-10 right-5 md:bottom-12 md:right-14 lg:bottom-[15%] lg:right-[14%]"
         heroRef={heroRef}
         canDrag={canDrag}
         reducedMotion={prefersReducedMotion}

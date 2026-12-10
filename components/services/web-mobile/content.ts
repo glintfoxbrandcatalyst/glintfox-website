@@ -6,9 +6,10 @@ export interface ProcessStep {
   accentDarkVar: string
 }
 
-export interface ToolGroup {
+export interface QualityStandard {
   label: string
-  items: string[]
+  detail: string
+  accentVar: string
 }
 
 export const WEB_CAPABILITIES = [
@@ -58,25 +59,29 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ]
 
-export const TOOL_GROUPS: ToolGroup[] = [
+export const QUALITY_STANDARDS: QualityStandard[] = [
   {
-    label: "Web & Interface",
-    items: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+    label: "Fast on real devices",
+    detail:
+      "Pages and app screens open quickly on everyday phones and slower connections, not just studio Wi-Fi.",
+    accentVar: "var(--wm-coral)",
   },
   {
-    label: "Motion & Interaction",
-    items: ["Framer Motion", "GSAP", "Lenis"],
+    label: "Made for every screen",
+    detail:
+      "Layouts adapt cleanly from compact phones to wide desktop monitors with comfortable tap targets throughout.",
+    accentVar: "var(--wm-amber)",
   },
   {
-    label: "Mobile Apps",
-    items: [
-      "[PLACEHOLDER: Confirm mobile frameworks, e.g. React Native, Flutter, Swift, Kotlin]",
-    ],
+    label: "Clear and accessible",
+    detail:
+      "Structured so visitors find what they need quickly, keyboard and screen-reader navigation work properly, and search engines read every page clearly.",
+    accentVar: "var(--wm-mint)",
   },
   {
-    label: "Backend & Data",
-    items: [
-      "[PLACEHOLDER: Confirm backend & database stack, e.g. Node.js, PostgreSQL, Supabase]",
-    ],
+    label: "Yours to own and grow",
+    detail:
+      "Clean handoff with full ownership of your code, designs, and accounts, ready for future features whenever you need them.",
+    accentVar: "var(--wm-violet)",
   },
 ]

@@ -5,7 +5,7 @@ import { WEB_MOBILE_TOKENS } from "./web-mobile/tokens"
 import {
   MOBILE_CAPABILITIES,
   PROCESS_STEPS,
-  TOOL_GROUPS,
+  QUALITY_STANDARDS,
   WEB_CAPABILITIES,
 } from "./web-mobile/content"
 import { HeroInteractiveShell } from "./web-mobile/HeroInteractiveShell"
@@ -71,7 +71,7 @@ export default function WebDevelopmentPage() {
         <section
           id="what-we-build"
           aria-labelledby="what-we-build-heading"
-          className="relative z-10 px-5 py-20 sm:px-8 md:px-16 md:py-28 lg:px-24"
+          className="relative z-10 px-5 py-10 sm:px-8 md:px-16 md:py-16 lg:px-24"
         >
           <div className="mx-auto max-w-6xl">
             <div className="max-w-2xl">
@@ -86,7 +86,7 @@ export default function WebDevelopmentPage() {
               </h2>
             </div>
 
-            <div className="mt-14 space-y-10 md:mt-16 md:space-y-14">
+            <div className="mt-8 space-y-6 md:mt-12 md:space-y-10">
               {/* Panel 1: WEB (Landscape editorial split, amber accent) */}
               <article className="grid grid-cols-1 gap-8 rounded-3xl border border-white/10 bg-[#0b0d13] p-6 sm:p-8 lg:grid-cols-12 lg:items-center lg:gap-12 lg:p-11">
                 <div className="lg:col-span-5">
@@ -180,7 +180,7 @@ export default function WebDevelopmentPage() {
         <section
           id="how-we-work"
           aria-labelledby="how-we-work-heading"
-          className="relative z-10 px-5 py-20 sm:px-8 md:px-16 md:py-28 lg:px-24"
+          className="relative z-10 px-5 py-10 sm:px-8 md:px-16 md:py-16 lg:px-24"
         >
           <div className="mx-auto max-w-5xl">
             <div className="max-w-xl">
@@ -195,11 +195,11 @@ export default function WebDevelopmentPage() {
               </h2>
             </div>
 
-            <ol className="mt-14 divide-y divide-white/10 border-t border-b border-white/10 md:mt-16">
+            <ol className="mt-8 divide-y divide-white/10 border-t border-b border-white/10 md:mt-10">
               {PROCESS_STEPS.map((step) => (
                 <li
                   key={step.number}
-                  className="flex flex-col gap-3 py-7 md:flex-row md:items-baseline md:gap-8"
+                  className="flex flex-col gap-2.5 py-5 md:flex-row md:items-baseline md:gap-8 md:py-6"
                 >
                   <div className="flex items-center gap-3 md:w-52 md:shrink-0">
                     <span
@@ -235,47 +235,52 @@ export default function WebDevelopmentPage() {
           </div>
         </section>
 
-        {/* SECTION 4 — TOOLS (Quiet typographic list, no logo wall) */}
-        <section
-          id="tools"
-          aria-labelledby="tools-heading"
-          className="relative z-10 px-5 py-20 sm:px-8 md:px-16 md:py-28 lg:px-24"
+        {/* SECTION 4 — WHAT COMES STANDARD (Quiet typographic list, no tech jargon) */}
+        {/* <section
+          id="standards"
+          aria-labelledby="standards-heading"
+          className="relative z-10 px-5 py-10 sm:px-8 md:px-16 md:py-16 lg:px-24"
         >
           <div className="mx-auto max-w-5xl">
             <div className="max-w-xl">
               <p className="text-xs font-medium uppercase tracking-[0.18em] text-foreground-muted">
-                Tools we use
+                What comes standard
               </p>
               <h2
-                id="tools-heading"
+                id="standards-heading"
                 className="mt-3 font-display normal-case text-[clamp(1.85rem,3.8vw,3.1rem)] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground"
               >
-                Chosen for speed and long-term maintainability.
+                Every project ships with the basics done right.
               </h2>
             </div>
 
-            <div className="mt-12 divide-y divide-white/10 border-t border-b border-white/10 md:mt-14">
-              {TOOL_GROUPS.map((group) => (
+            <div className="mt-8 divide-y divide-white/10 border-t border-b border-white/10 md:mt-10">
+              {QUALITY_STANDARDS.map((item) => (
                 <div
-                  key={group.label}
-                  className="grid grid-cols-1 gap-2 py-5 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                  key={item.label}
+                  className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6 md:py-5"
                 >
-                  <h3 className="font-display normal-case text-xs font-medium uppercase tracking-[0.16em] text-foreground-muted sm:col-span-4">
-                    {group.label}
+                  <h3 className="flex items-center gap-2.5 font-display normal-case text-sm font-semibold tracking-[-0.01em] text-foreground sm:col-span-4 sm:text-base">
+                    <span
+                      aria-hidden="true"
+                      style={{ backgroundColor: item.accentVar }}
+                      className="h-1.5 w-1.5 shrink-0 rounded-full"
+                    />
+                    <span>{item.label}</span>
                   </h3>
-                  <p className="text-base leading-relaxed text-foreground sm:col-span-8">
-                    {group.items.join("  ·  ")}
+                  <p className="text-base leading-relaxed text-foreground-secondary sm:col-span-8">
+                    {item.detail}
                   </p>
                 </div>
               ))}
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* SECTION 5 — CLOSING CTA */}
         <section
           aria-labelledby="closing-cta-heading"
-          className="relative z-10 px-5 py-28 sm:px-8 md:px-16 md:py-36 lg:px-24"
+          className="relative z-10 px-5 py-14 sm:px-8 md:px-16 md:py-20 lg:px-24"
         >
           <div className="mx-auto flex max-w-2xl flex-col items-start text-left md:items-center md:text-center">
             <h2
