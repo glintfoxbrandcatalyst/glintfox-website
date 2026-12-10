@@ -7,16 +7,16 @@
   },
   "sections": {
     "hero": {
-      "badge": "DIGITAL VIDEO COMMERCIALS",
+      "bannerImages": {
+        "desktop": "/new-images/services/cgi/hero-desktop.jpg.webp",
+        "mobile": "/new-images/services/cgi/hero-mobile.jpg.webp",
+        "alt": "DVC Marketing Cinema Camera Setup"
+      },
       "headline": {
         "line1": "Give Your Brand",
         "outlined": "Its Moment in Motion."
       },
-      "description": "We bring products and brand stories to life through cinematic creativity, turning everyday messages into compelling commercials that command attention and leave a lasting impression.",
-      "cta": {
-        "label": "Explore DVC Strategy",
-        "action": "scrollTo:#parallax-section"
-      }
+      "description": "We bring products and brand stories to life through cinematic creativity, turning everyday messages into compelling commercials that command attention and leave a lasting impression."
     },
     "showcase": {
       "blocks": [
