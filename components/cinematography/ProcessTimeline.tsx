@@ -48,42 +48,7 @@ export default function ProcessTimeline() {
         }
       )
 
-      // 2. Animate step items individually on entrance
-      stepEls.forEach((stepEl) => {
-        const dot = stepEl.querySelector(".timeline-dot")
-        const content = stepEl.querySelector(".timeline-content")
-        const number = stepEl.querySelector(".timeline-number")
-
-        if (dot && content && number) {
-          gsap.fromTo(
-            [dot, number, content],
-            {
-              opacity: 0,
-              x: (index, el) => {
-                if (el === content) return -40
-                if (el === number) return -20
-                return 0
-              },
-              scale: (index, el) => (el === dot ? 0.3 : 1),
-            },
-            {
-              opacity: 1,
-              x: 0,
-              scale: 1,
-              duration: 0.8,
-              ease: "power2.out",
-              stagger: 0.15,
-              scrollTrigger: {
-                trigger: stepEl,
-                start: "top 85%",
-                toggleActions: "play none none none",
-              },
-            }
-          )
-        }
-      })
-
-      // 3. Track active step cleanly in both scroll directions without tween races
+      // 2. Track active step cleanly in both scroll directions without tween races
       stepEls.forEach((stepEl, idx) => {
         ScrollTrigger.create({
           trigger: stepEl,
@@ -143,19 +108,19 @@ export default function ProcessTimeline() {
                 className="relative flex items-start gap-4 md:gap-6 group"
               >
                 {/* Timeline node/dot */}
-                <div className="timeline-dot absolute left-[-20px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-[#e05a24]/70 lg:border-border-strong group-hover:border-[#e05a24] transition-colors duration-300 z-10 flex items-center justify-center">
+                <div className="absolute left-[-20px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-[#e05a24]/70 lg:border-border-strong group-hover:border-[#e05a24] transition-colors duration-300 z-10 flex items-center justify-center">
                   <div className="w-1.5 h-1.5 rounded-full bg-[#e05a24] lg:bg-foreground-muted group-hover:bg-[#e05a24] transition-colors duration-300" />
                 </div>
 
                 {/* Step contents */}
                 <div className="flex flex-col md:flex-row gap-2 md:gap-4 items-start pl-2 md:pl-6 w-full">
                   {/* Step number badge */}
-                  <span className="timeline-number font-anton text-xl sm:text-2xl md:text-3xl text-foreground-subtle tracking-wide font-black mt-[-2px] md:mt-[-4px]">
+                  <span className="font-anton text-xl sm:text-2xl md:text-3xl text-foreground-subtle tracking-wide font-black mt-[-2px] md:mt-[-4px]">
                     0{idx + 1}
                   </span>
 
                   {/* Step text */}
-                  <div className="timeline-content flex flex-col items-start max-w-xl">
+                  <div className="flex flex-col items-start max-w-xl">
                     <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-foreground mb-1.5 md:mb-2 group-hover:text-[#e05a24] transition-colors duration-300">
                       {step.title}
                     </h3>
