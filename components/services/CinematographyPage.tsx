@@ -28,7 +28,7 @@ export default function CinematographyPage() {
         <CameraHero />
 
         {/* SECTION 2 — WHAT WE SHOOT */}
-        <section className="relative w-full py-24 md:py-36 bg-background px-6 overflow-hidden">
+        <section className="relative w-full py-16 sm:py-20 md:py-36 bg-background px-4 sm:px-6 overflow-hidden">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -46,27 +46,29 @@ export default function CinematographyPage() {
             }}
           />
           <div className="max-w-7xl mx-auto relative z-10">
-            <div className="flex flex-col items-center text-center mb-16 md:mb-24">
+            <div className="flex flex-col items-center text-center mb-12 md:mb-24">
               <Badge
                 variant="outline"
                 className="mb-4 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
               >
                 {WHAT_WE_SHOOT.badge}
               </Badge>
-              <GrainHeading>{WHAT_WE_SHOOT.heading}</GrainHeading>
+              <GrainHeading className="whitespace-normal max-w-full text-[clamp(1.75rem,7vw,3.75rem)]">
+                {WHAT_WE_SHOOT.heading}
+              </GrainHeading>
               <p className="mt-4 text-xs sm:text-sm text-foreground-secondary font-sans max-w-md font-medium leading-relaxed">
                 {WHAT_WE_SHOOT.description}
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
               {WHAT_WE_SHOOT_CARDS.map((card, idx) => {
                 const IconComp = card.icon
                 const hoverColor = card.color === "#E38900" ? "#3A82A4" : card.color
                 return (
                   <div
                     key={idx}
-                    className="p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 md:backdrop-blur-xl shadow-[0_18px_46px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 hover:-translate-y-1.5 relative group overflow-hidden"
+                    className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white/[0.08] via-white/[0.03] to-black/45 md:backdrop-blur-xl shadow-[0_18px_46px_rgba(0,0,0,0.48),inset_0_1px_0_rgba(255,255,255,0.18)] transition-all duration-300 hover:-translate-y-1.5 relative group overflow-hidden"
                   >
                     <div
                       aria-hidden="true"
@@ -121,7 +123,7 @@ export default function CinematographyPage() {
         <BtsGallery />
 
         {/* SECTION 5 — CTA BANNER */}
-        <section className="relative w-full py-28 md:py-36 bg-background px-6 text-center">
+        <section className="relative w-full py-20 sm:py-24 md:py-36 bg-background px-5 sm:px-6 text-center">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 z-0"
@@ -144,14 +146,16 @@ export default function CinematographyPage() {
             >
               {CTA.badge}
             </Badge>
-            <GrainHeading>{CTA.heading}</GrainHeading>
-            <p className="mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
+            <GrainHeading className="whitespace-normal max-w-full text-[clamp(1.85rem,7.2vw,3.75rem)]">
+              {CTA.heading}
+            </GrainHeading>
+            <p className="mt-5 md:mt-6 text-sm md:text-base text-foreground-secondary font-sans max-w-xl font-medium leading-relaxed">
               {CTA.description}
             </p>
-            <div className="mt-10">
+            <div className="mt-8 md:mt-10 w-full sm:w-auto flex justify-center">
               <Link
                 href={CTA.button.href}
-                className="inline-flex items-center gap-2 rounded-full bg-[#AB3200] text-white border border-[#AB3200] hover:bg-[#c93e06] hover:border-[#e05a24] font-bold px-8 py-4 transition-colors"
+                className="inline-flex w-full sm:w-auto justify-center items-center gap-2 rounded-full bg-[#AB3200] text-white border border-[#AB3200] hover:bg-[#c93e06] hover:border-[#e05a24] font-bold px-8 py-4 transition-colors"
               >
                 {CTA.button.label} <ArrowRight className="w-4 h-4" />
               </Link>

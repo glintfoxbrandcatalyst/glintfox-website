@@ -107,30 +107,30 @@ export default function ProcessTimeline() {
     <section
       id="process-timeline"
       ref={containerRef}
-      className="relative w-full py-24 md:py-36 bg-background text-foreground px-6 md:px-12 overflow-hidden"
+      className="relative w-full py-16 sm:py-24 md:py-36 bg-background text-foreground px-4 sm:px-6 md:px-12 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
         {/* Left column: Badge, Title & Vertical Timeline */}
         <div className="col-span-1 lg:col-span-7 flex flex-col items-start relative">
           <Badge
             variant="outline"
-            className="mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
+            className="mb-5 md:mb-6 border-[#AB3200]/60 bg-[#AB3200]/20 text-[#ff8b5c] font-mono tracking-widest text-[10px] uppercase"
           >
             {PROCESS.badge}
           </Badge>
-          <h2 className="text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-none font-anton mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-black uppercase text-foreground tracking-tight leading-none font-anton mb-10 md:mb-16">
             {PROCESS.heading}
           </h2>
 
           {/* Timeline Wrapper */}
-          <div className="relative w-full pl-6 md:pl-10 flex flex-col gap-16 md:gap-24">
+          <div className="relative w-full pl-8 md:pl-10 flex flex-col gap-10 sm:gap-14 md:gap-24">
             {/* Background static line */}
             <div className="absolute top-0 bottom-0 left-[18px] w-[2px] bg-border rounded-full" />
 
-            {/* GSAP Progressive filled line */}
+            {/* GSAP Progressive filled line (full height immediately on mobile) */}
             <div
               ref={lineProgressRef}
-              className="absolute top-0 left-[18px] w-[2px] bg-gradient-to-b from-[#AB3200] via-[#e05a24] to-[#AB3200] rounded-full origin-top h-full scale-y-0"
+              className="absolute top-0 left-[18px] w-[2px] bg-gradient-to-b from-[#AB3200] via-[#e05a24] to-[#AB3200] rounded-full origin-top h-full scale-y-100 lg:scale-y-0"
             />
 
             {/* Steps list */}
@@ -140,26 +140,26 @@ export default function ProcessTimeline() {
                 ref={(el) => {
                   stepsRef.current[idx] = el
                 }}
-                className="relative flex items-start gap-6 group"
+                className="relative flex items-start gap-4 md:gap-6 group"
               >
                 {/* Timeline node/dot */}
-                <div className="timeline-dot absolute left-[-24px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-border-strong group-hover:border-[#e05a24] transition-colors duration-300 z-10 flex items-center justify-center">
-                  <div className="w-1.5 h-1.5 rounded-full bg-foreground-muted group-hover:bg-[#e05a24] transition-colors duration-300" />
+                <div className="timeline-dot absolute left-[-20px] md:left-[-28px] top-1.5 w-[14px] h-[14px] rounded-full bg-background border-2 border-[#e05a24]/70 lg:border-border-strong group-hover:border-[#e05a24] transition-colors duration-300 z-10 flex items-center justify-center">
+                  <div className="w-1.5 h-1.5 rounded-full bg-[#e05a24] lg:bg-foreground-muted group-hover:bg-[#e05a24] transition-colors duration-300" />
                 </div>
 
                 {/* Step contents */}
-                <div className="flex flex-col md:flex-row gap-4 items-start pl-4 md:pl-6 w-full">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-4 items-start pl-2 md:pl-6 w-full">
                   {/* Step number badge */}
-                  <span className="timeline-number font-anton text-2xl md:text-3xl text-foreground-subtle tracking-wide font-black mt-[-4px]">
+                  <span className="timeline-number font-anton text-xl sm:text-2xl md:text-3xl text-foreground-subtle tracking-wide font-black mt-[-2px] md:mt-[-4px]">
                     0{idx + 1}
                   </span>
 
                   {/* Step text */}
                   <div className="timeline-content flex flex-col items-start max-w-xl">
-                    <h3 className="font-display font-black text-xl uppercase tracking-wider text-foreground mb-2 group-hover:text-[#e05a24] transition-colors duration-300">
+                    <h3 className="font-display font-black text-lg sm:text-xl uppercase tracking-wider text-foreground mb-1.5 md:mb-2 group-hover:text-[#e05a24] transition-colors duration-300">
                       {step.title}
                     </h3>
-                    <p className="text-foreground-secondary font-sans text-sm font-medium leading-relaxed">
+                    <p className="text-foreground-secondary font-sans text-xs sm:text-sm font-medium leading-relaxed">
                       {step.desc}
                     </p>
                   </div>

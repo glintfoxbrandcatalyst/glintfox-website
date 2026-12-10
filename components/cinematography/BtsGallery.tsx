@@ -14,7 +14,7 @@ const BTS_ITEMS = BTS.items.map((item) => ({
 
 export default function BtsGallery() {
   return (
-    <section className="relative w-full py-24 md:py-36 bg-background text-foreground px-6 md:px-12 overflow-hidden">
+    <section className="relative w-full py-16 sm:py-24 md:py-36 bg-background text-foreground px-4 sm:px-6 md:px-12 overflow-hidden">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 select-none z-0"
@@ -25,17 +25,19 @@ export default function BtsGallery() {
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
-        <div className="flex flex-col items-center text-center mb-16 md:mb-24">
+        <div className="flex flex-col items-center text-center mb-12 md:mb-24">
           <Badge variant="outline" className="mb-4 border-[#AB3200]/40 bg-[#AB3200]/10 text-[#AB3200] font-mono tracking-widest text-[10px] uppercase">
             {BTS.badge}
           </Badge>
-          <GrainHeading>{BTS.heading}</GrainHeading>
+          <GrainHeading className="whitespace-normal max-w-full text-[clamp(1.75rem,7vw,3.75rem)]">
+            {BTS.heading}
+          </GrainHeading>
           <p className="mt-4 text-sm sm:text-base text-neutral-400 font-sans max-w-xl font-medium">
             {BTS.description}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
           {BTS_ITEMS.map((item, idx) => (
             <div
               key={idx}
