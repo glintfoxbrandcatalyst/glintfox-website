@@ -1,9 +1,9 @@
 {
-  "page": "Web Development",
+  "page": "Web & Mobile Development",
   "route": "/services/web-development",
   "metadata": {
-    "title": "High-Performance Website Development | Glintfox Brand Catalyst",
-    "description": "Discover how our premium, data-backed high-performance website development can elevate your brand equity, scale acquisitions, and command industry authority."
+    "title": "Web & Mobile Development | Glintfox",
+    "description": "We design and build websites, web apps, and iOS and Android mobile apps people enjoy using."
   },
   "sections": {
     "hero": {
