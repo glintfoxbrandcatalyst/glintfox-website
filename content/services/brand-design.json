@@ -11,8 +11,12 @@
         "src": "/new-images/services/branding-and-visual-identity/brand-design-banner.webp",
         "alt": "Brand Design Hero"
       },
-      "eyebrow": "ART OF",
-      "headline": "BRAND DESIGN"
+      "eyebrow": "Branding & Design",
+      "headline": {
+        "line1": "The Bold Side",
+        "highlight": "of Branding."
+      },
+      "description": "We transform bold ideas into captivating brand experiences through fearless creativity and purposeful strategy, helping brands stand out, connect, and leave lasting impressions."
     },
     "heroAndShowcase": {
       "sidebar": {
