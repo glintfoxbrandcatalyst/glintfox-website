@@ -2,7 +2,7 @@ import React from "react"
 import { GRAIN_TEXTURE_URI } from "./NoiseLayer"
 import { OurStoryHero } from "./OurStoryHero"
 
-import { StudioTeamSection } from "./StudioTeamSection"
+import { Founders } from "./Founders"
 import { ClosingDockSection } from "./ClosingDockSection"
 import StoryNarrative from "./StoryNarrative"
 
@@ -34,7 +34,7 @@ export default function OurStoryExperience() {
       <main className="relative z-10 w-full">
         <OurStoryHero />
         <StoryNarrative/>
-        <StudioTeamSection />
+        <Founders />
         <ClosingDockSection />
       </main>
     </div>

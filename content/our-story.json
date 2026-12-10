@@ -137,9 +137,9 @@
       ]
     },
     "studioAndTeam": {
-      "eyebrow": "04 / THE STUDIO",
-      "heading": "Small senior table. Outsized output.",
-      "description": "No junior hand-offs or bloated account layers. You work directly with the founders leading creative and growth.",
+      "eyebrow": "THE FOUNDERS",
+      "heading": "Two Minds. One Vision.",
+      "description": "Different strengths, shared ambition, and a common belief in creating something that stands apart.",
       "stats": [
         { "value": "200+", "label": "Brands Partnered" },
         { "value": "5x", "label": "Average ROAS" },
@@ -152,33 +152,30 @@
           "name": "Bilal",
           "role": "Founder & Growth Architect",
           "image": "/new-images/our-story/bilal-v2.webp",
-          "bio": "Engineers data-driven acquisition systems that convert creative attention into compounding revenue. His expertise in performance marketing ensures every campaign scales with measurable precision.",
-          "qualities": [
-            "Performance Systems",
-            "Paid Acquisition",
-            "Conversion Architecture",
-            "Revenue Analytics"
-          ]
+          "bio": "He turns attention into revenue. Performance, acquisition, conversion, and revenue systems, all built to make growth measurable and repeatable.",
+          "quoteAttribution": "Bilal · Founder & Growth Architect",
+          "quote": "A brand without momentum is just a logo. I build the strategy that turns attention into growth, with purpose behind every move."
         },
         {
           "index": "02",
           "name": "Munazza",
           "role": "Founder & Creative Director",
           "image": "/new-images/our-story/munazza-v2.webp",
-          "bio": "Directs the visual language, cinema, and brand worlds that make GlintFox clients impossible to ignore. Her eye for design merges storytelling with conversion psychology.",
-          "qualities": [
-            "Art Direction",
-            "Brand Systems",
-            "Cinematic Storytelling",
-            "Visual Identity"
-          ]
+          "bio": "She makes ideas impossible to forget. Art direction, brand identity, visual storytelling, and cinema, giving bold ideas a look and feel all their own.",
+          "quoteAttribution": "Munazza · Founder & Creative Director",
+          "quote": "People may forget what you said, but they remember how your brand looked and felt. Every frame, every detail, every experience should tell a story only you can tell."
         }
-      ]
+      ],
+      "together": {
+        "label": "Together",
+        "statement": "Strategy without creativity goes unnoticed. Creativity without strategy goes nowhere. We make them move as one."
+      }
     },
     "closing": {
-      "eyebrow": "05 / START A PROJECT",
-      "heading": "One service or all six? Tell us about your project.",
-      "description": "Share where your brand is headed. We will respond within 24 hours with a complimentary growth audit and clear next steps.",
+      "eyebrow": "NEVER STANDING STILL",
+      "heading": "Creativity Has No Boundaries",
+      "description": "Ideas evolve. Perspectives shift. Possibilities expand. The pursuit of better thinking and more meaningful creative work never really ends.",
+      "closingThought": "And the story is still unfolding.",
       "primaryAction": {
         "label": "Book a Discovery Call",
         "href": "/contact"

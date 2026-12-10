@@ -22,15 +22,20 @@ export function ClosingDockSection() {
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-8 p-8 sm:p-12 lg:p-16 border-b lg:border-b-0 lg:border-r border-white/[0.08]">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#EDA100] block mb-4">
+            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.26em] text-[#EDA100] block mb-4">
               {CLOSING.eyebrow}
             </span>
-            <h2 className="font-display text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold uppercase leading-[0.95] tracking-[-0.025em] text-white max-w-2xl">
+            <h2 className="font-display normal-case text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white max-w-2xl">
               {CLOSING.heading}
             </h2>
-            <p className="mt-5 font-sans text-base text-white/70 max-w-xl leading-relaxed">
+            <p className="mt-5 font-display text-base sm:text-lg text-white/70 max-w-xl leading-[1.7]">
               {CLOSING.description}
             </p>
+            {CLOSING.closingThought && (
+              <p className="mt-6 font-display text-base sm:text-lg italic font-medium text-[#6ec2e8]">
+                {CLOSING.closingThought}
+              </p>
+            )}
           </div>
 
           <div className="lg:col-span-4 p-8 sm:p-12 flex flex-col justify-between gap-6">
@@ -52,7 +57,7 @@ export function ClosingDockSection() {
               </Link>
             </div>
 
-            <div className="pt-5 border-t border-white/[0.1] flex flex-col gap-1.5 font-mono text-[11px] text-white/65">
+            <div className="pt-5 border-t border-white/[0.1] flex flex-col gap-1.5 font-mono text-sm text-white/65">
               <a
                 href={`mailto:${CLOSING.directContact.email}`}
                 className="hover:text-[#EDA100] transition-colors"
