@@ -1,8 +1,7 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { LINE_RECALC_EVENT } from "./ScrollLine"
 
 const TABS = [
   { id: "site", label: "Website", url: "yourbrand.com" },
@@ -15,10 +14,6 @@ type TabId = (typeof TABS)[number]["id"]
 export default function LiveWebFrame() {
   const [activeTab, setActiveTab] = useState<TabId>("site")
   const prefersReducedMotion = useReducedMotion() ?? false
-
-  useEffect(() => {
-    window.dispatchEvent(new Event(LINE_RECALC_EVENT))
-  }, [])
 
   const currentTab = TABS.find((t) => t.id === activeTab) ?? TABS[0]
 

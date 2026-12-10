@@ -28,7 +28,7 @@ export function HeroInteractiveShell({ children }: HeroInteractiveShellProps) {
       aria-labelledby="web-mobile-hero-heading"
       data-hero-mode={mode}
       onPointerDown={handleHeroPointerDown}
-      className="group/hero relative z-10 flex min-h-[100svh] items-center justify-center overflow-hidden pl-12 pr-5 pt-36 pb-36 md:px-20 md:pt-32 md:pb-44 lg:px-28"
+      className="group/hero relative z-10 flex min-h-[100svh] items-center justify-center overflow-hidden px-5 pt-36 pb-36 sm:px-8 md:px-16 md:pt-32 md:pb-44 lg:px-24"
     >
       {/* Subtle architectural wireframe guide lines — visible only in wireframe mode */}
       <div

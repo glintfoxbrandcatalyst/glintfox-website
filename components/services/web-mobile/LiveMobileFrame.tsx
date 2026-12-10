@@ -1,18 +1,13 @@
 "use client"
 
-import React, { useEffect, useState } from "react"
+import React, { useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
-import { LINE_RECALC_EVENT } from "./ScrollLine"
 
 export default function LiveMobileFrame() {
   const [offlineReady, setOfflineReady] = useState(true)
   const [alertsOn, setAlertsOn] = useState(false)
   const [activeNav, setActiveNav] = useState<0 | 1 | 2>(0)
   const prefersReducedMotion = useReducedMotion() ?? false
-
-  useEffect(() => {
-    window.dispatchEvent(new Event(LINE_RECALC_EVENT))
-  }, [])
 
   return (
     <div className="mx-auto flex h-[344px] w-full max-w-[244px] flex-col overflow-hidden rounded-[2rem] border border-white/15 bg-[#080a0f] p-3">

@@ -281,7 +281,7 @@ export function HeroShapes({
 
       {/* 2. PHONE (VIOLET) — Mobile (top-left) & Desktop (top-right); tap/click rotates and cycles 3 screens */}
       <DraggableShape
-        className="left-12 top-20 md:left-auto md:right-14 md:top-24 lg:right-[13%] lg:top-[20%]"
+        className="left-5 top-20 md:left-auto md:right-14 md:top-24 lg:right-[13%] lg:top-[20%]"
         heroRef={heroRef}
         canDrag={canDrag}
         reducedMotion={prefersReducedMotion}
@@ -581,7 +581,7 @@ export function HeroShapes({
 
       {/* 4. TOGGLE SWITCH (MINT) — Main interaction (wireframe <-> finished) + quiet hint */}
       <DraggableShape
-        className="bottom-8 left-12 md:bottom-12 md:left-14 lg:bottom-[14%] lg:left-[15%]"
+        className="bottom-8 left-5 md:bottom-12 md:left-14 lg:bottom-[14%] lg:left-[15%]"
         heroRef={heroRef}
         canDrag={canDrag}
         reducedMotion={prefersReducedMotion}
