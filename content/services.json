@@ -23,7 +23,7 @@
           "href": "/services/cinematography",
           "title": "Cinematography",
           "tag": "CINEMA",
-          "image": "/new-images/services/cinematography.webp",
+          "image": "/new-images/services/v2/cinematography-v2.webp",
           "description": "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
           "color": "#AB3200"
         },
@@ -33,7 +33,7 @@
           "href": "/services/cgi-animation",
           "title": "CGI Animation",
           "tag": "MOTION DESIGN",
-          "image": "/new-images/services/cgi-animation.webp",
+          "image": "/new-images/services/v2/cgi-creation-v2.webp",
           "description": "Photorealistic 3D product renders, simulated physical dynamics, fluid rendering, and custom character design.",
           "color": "#00015F"
         },
@@ -43,7 +43,7 @@
           "href": "/services/brand-design",
           "title": "Branding & Design",
           "tag": "IDENTITY",
-          "image": "/new-images/services/brand-design.webp",
+          "image": "/new-images/services/v2/brand-design-v2.webp",
           "description": "Custom corporate typography, visual identity systems, brand stories, and multi-format asset guidelines.",
           "color": "#461248"
         },
@@ -53,7 +53,7 @@
           "href": "/services/web-development",
           "title": "Web Development",
           "tag": "ENGINEERING",
-          "image": "/new-images/services/web-development.webp",
+          "image": "/new-images/services/v2/web-development-v2.webp",
           "description": "Headless React web systems, secure hosting pipelines, fast Core Web Vitals, and conversion-optimized architectures.",
           "color": "#3A82A4"
         },
@@ -63,7 +63,7 @@
           "href": "/services/pr-management",
           "title": "PR Management",
           "tag": "INFLUENCE",
-          "image": "/new-images/services/pr.webp",
+          "image": "/new-images/services/v2/pr-v2.webp",
           "description": "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
           "color": "#EDA100"
         },
@@ -73,7 +73,7 @@
           "href": "/services/social-media",
           "title": "Social Media",
           "tag": "GROWTH",
-          "image": "/new-images/services/social-media.webp",
+          "image": "/new-images/services/v2/social-media-v2.webp",
           "description": "Short-form video assets, organic distribution loops, paid campaign optimization, and account audits.",
           "color": "#D70145"
         },
@@ -83,7 +83,7 @@
           "href": "/services/dvc-marketing",
           "title": "DVC Marketing",
           "tag": "VIDEO ADS",
-          "image": "/new-images/services/dvc.webp",
+          "image": "/new-images/services/v2/dvc-v2.webp",
           "description": "YouTube/OTT strategy, video SEO, platform-specific cuts, and paid video promotion to maximize reach post-production.",
           "color": "#D70145"
         }
