@@ -17,16 +17,7 @@
     "catalog": {
       "actionLabel": "Explore Department",
       "items": [
-        {
-          "index": "01",
-          "id": "cinematography",
-          "href": "/services/cinematography",
-          "title": "Cinematography",
-          "tag": "CINEMA",
-          "image": "/new-images/services/v2/cinematography-v2.webp",
-          "description": "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
-          "color": "#AB3200"
-        },
+       
         {
           "index": "02",
           "id": "cgi-animation",
@@ -66,6 +57,16 @@
           "image": "/new-images/services/v2/pr-v2.webp",
           "description": "Authority reputation layout, syndication releases, editorial features, and targeted media outreach campaigns.",
           "color": "#EDA100"
+        },
+         {
+          "index": "01",
+          "id": "cinematography",
+          "href": "/services/cinematography",
+          "title": "Cinematography",
+          "tag": "CINEMA",
+          "image": "/new-images/services/v2/cinematography-v2.webp",
+          "description": "End-to-end commercial film execution, storyboarding, script development, and high-fidelity 4K & 6K cinema exports.",
+          "color": "#AB3200"
         },
         {
           "index": "06",
