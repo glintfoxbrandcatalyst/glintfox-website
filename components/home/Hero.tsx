@@ -1,0 +1,57 @@
+import { ArrowDownRight, ArrowUpRight } from "lucide-react"
+import homeContent from "@/content/home.json"
+
+const HERO = homeContent.sections.hero
+
+export default function Hero() {
+  const primaryCta = HERO.ctas[0]
+  const secondaryCta = HERO.ctas[1]
+
+  return (
+    <section
+      id="hero"
+      className="relative flex min-h-screen items-center pb-16 pt-28 sm:pt-32"
+    >
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+        <div className="lg:col-span-7">
+          <h1 className="font-display text-[clamp(3.35rem,7.8vw,6.85rem)] font-extrabold uppercase leading-[0.88] text-white">
+            {HERO.headline.line1} <br />
+            <span className="text-gradient-catalyst">{HERO.headline.highlight}</span>
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-[17px]">
+            {HERO.description}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            {primaryCta && (
+              <a
+                href="#contact-form"
+                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#FFA41B] via-[#FF6B1A] to-[#D9267A] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-white shadow-[0_0_32px_rgba(255,107,26,0.38)] transition-all hover:scale-[1.02] sm:px-7 sm:tracking-[0.16em]"
+              >
+                <span>{primaryCta.label}</span>
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
+
+            {secondaryCta && (
+              <a
+                href={secondaryCta.href ?? "#services"}
+                className="group inline-flex items-center gap-2 rounded-full border border-[#00B4FF]/35 bg-[#00B4FF]/[0.06] px-6 py-3.5 text-xs font-medium uppercase tracking-[0.12em] text-white/95 md:backdrop-blur-md transition-colors hover:border-[#00B4FF] hover:bg-[#00B4FF]/15 sm:tracking-[0.16em]"
+              >
+                <span>{secondaryCta.label}</span>
+                <ArrowDownRight className="h-4 w-4 text-[#00B4FF] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </a>
+            )}
+          </div>
+        </div>
+        <div className="hidden min-h-[420px] lg:col-span-5 lg:block" aria-hidden="true" />
+      </div>
+
+      <div className="pointer-events-none absolute bottom-7 left-1/2 hidden -translate-x-1/2 items-center gap-2 text-[10px] uppercase tracking-[0.26em] text-white/40 md:flex">
+        <span className="h-4 w-px animate-pulse bg-gradient-to-b from-[#F59E0B] to-transparent" />
+        <span>{HERO.scrollPrompt}</span>
+      </div>
+    </section>
+  )
+}

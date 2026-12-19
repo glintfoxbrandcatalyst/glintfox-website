@@ -1,0 +1,80 @@
+{
+  "page": "DVC Marketing",
+  "route": "/services/dvc-marketing",
+  "metadata": {
+    "title": "DVC Marketing & Digital Video Commercials | Glintfox Brand Catalyst",
+    "description": "Discover how our premium, data-backed dvc marketing & digital video commercials can elevate your brand equity, scale acquisitions, and command industry authority."
+  },
+  "sections": {
+    "hero": {
+      "bannerImages": {
+        "desktop": "/new-images/services/cgi/hero-desktop.jpg.webp",
+        "mobile": "/new-images/services/cgi/hero-mobile.jpg.webp",
+        "alt": "DVC Marketing Cinema Camera Setup"
+      },
+      "headline": {
+        "line1": "Give Your Brand",
+        "outlined": "Its Moment in Motion."
+      },
+      "description": "We bring products and brand stories to life through cinematic creativity, turning everyday messages into compelling commercials that command attention and leave a lasting impression."
+    },
+    "showcase": {
+      "blocks": [
+        {
+          "tag": "THE ART OF CREATION",
+          "title": "Where Vision Becomes Visual",
+          "description": "Creative thinking meets cinematic execution, shaping original brand concepts into visually captivating commercials with a clear message, distinctive character and lasting appeal.",
+          "image": "/new-images/services/dvc/1.webp"
+        },
+        {
+          "tag": "MULTI-PLATFORM DISTRIBUTION",
+          "title": "One Commercial. Every Screen",
+          "description": "A commercial's impact shouldn't end with one format or platform. We adapt its visuals, pacing and duration for YouTube, social media and connected TV, keeping your brand message consistent across every viewing experience",
+          "image": "/new-images/services/dvc/2.webp"
+        }
+      ]
+    },
+    "capabilities": {
+      "badge": "BEYOND THE COMMERCIAL",
+      "heading": "Turn Every View Into Opportunity",
+      "domains": [
+        {
+          "title": "YouTube & OTT Ad Strategy",
+          "description": "Strategic video campaigns across YouTube and connected TV, placing commercials in relevant viewing environments to expand brand visibility and reach audiences with greater intent."
+        },
+        {
+          "title": "Platform-Specific Ad Cutdowns",
+          "description": "Every platform has its own viewing rhythm. Tailored edits, formats and durations ensure commercials feel native to each channel while preserving the strength of the original creative"
+        },
+        {
+          "title": "Hook & Retention Engineering",
+          "description": "The opening seconds earn attention, but the story must hold it. Creative variations, sharper hooks and purposeful pacing help keep viewers engaged and move them towards action"
+        },
+        {
+          "title": "Video SEO & Paid Promotion",
+          "description": "Optimised metadata, compelling thumbnails and targeted advertising strengthen video discoverability, extend campaign reach and help commercials find the audiences they are created for."
+        }
+      ]
+    },
+    "stats": {
+      "items": [
+        { "value": "3.8x", "label": "Average Return on Video Ad Spend" },
+        { "value": "68%", "label": "Average 3-Second Hook Retention Rate" },
+        { "value": "-42%", "label": "Reduction in Cost Per Completed View" }
+      ]
+    },
+    "editorialQuote": {
+      "quote": "A great commercial without distribution is a hidden masterpiece. We pair cinema-grade DVC production with ruthless media buying to turn views into revenue.",
+      "attribution": "Glintfox Performance & Video Division"
+    },
+    "cta": {
+      "badge": "THE NEXT FRAME IS YOURS",
+      "heading": "Give Your Vision the Spotlight.",
+      "description": "A powerful commercial begins with a vision. Bring yours to life through distinctive concepts, cinematic storytelling and visuals that make your brand impossible to forget.",
+      "button": {
+        "label": "Let's Get Started",
+        "href": "/contact"
+      }
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "page": "Contact",
+  "route": "/contact",
+  "metadata": {
+    "title": "Contact Us | Glintfox Brand Catalyst",
+    "description": "Get in touch with Glintfox Brand Catalyst to claim your complimentary growth and competitor strategy audit."
+  },
+  "sections": {
+    "contactBanner": {
+      "badge": "Connect",
+      "headline": {
+        "line1": "Get Your",
+        "highlight": "Free Audit."
+      },
+      "description": "Tell us about your brand and your goals. We'll review your marketing and send you a free growth audit with clear next steps, so you know where to start.",
+      "highlights": [
+        "Strategic Brand Scaling",
+        "Data-Driven Execution"
+      ],
+      "form": {
+        "fields": [
+          {
+            "id": "name",
+            "label": "Your Name",
+            "type": "text",
+            "placeholder": "Enter your name",
+            "required": true
+          },
+          {
+            "id": "email",
+            "label": "Work Email",
+            "type": "email",
+            "placeholder": "you@company.com",
+            "required": true
+          },
+          {
+            "id": "message",
+            "label": "Message",
+            "type": "textarea",
+            "placeholder": "Tell us about your project...",
+            "required": true
+          },
+          {
+            "id": "interest",
+            "label": "Primary Interest",
+            "type": "select",
+            "options": [
+              { "value": "seo", "label": "SEO Architecture" },
+              { "value": "ads", "label": "High-ROAS Paid Ads" },
+              { "value": "social", "label": "Social & Branding" },
+              { "value": "all", "label": "Full Digital Scaling" }
+            ]
+          }
+        ],
+        "submitLabel": "Send Message",
+        "submittingLabel": "Sending...",
+        "successState": {
+          "heading": "Message Sent!",
+          "descriptionTemplate": "Thank you, {{name}}. We've received your message and will get back to you at {{email}} very soon.",
+          "resetButtonLabel": "Send another message"
+        }
+      }
+    },
+    "headquarters": {
+      "badge": "OUR HEADQUARTERS",
+      "heading": "VISIT THE SUITE",
+      "details": [
+        {
+          "type": "location",
+          "label": "Location",
+          "value": "Z Signature By Z house, DHA Phase 6, Karachi, Pakistan"
+        },
+        {
+          "type": "email",
+          "label": "Inquiries",
+          "value": "info@glintfoxbrandcatalyst.com",
+          "href": "mailto:info@glintfoxbrandcatalyst.com"
+        },
+        {
+          "type": "phone",
+          "label": "Direct Line",
+          "value": "+92 331 8999256",
+          "href": "tel:+923318999256"
+        }
+      ],
+      "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3622.024484800418!2d67.04861199999999!3d24.794615099999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33dfec5e9f5a5%3A0xde424a2802dfc3b4!2sZ%20Signature%20By%20Z%20house!5e0!3m2!1sen!2s!4v1781532475791!5m2!1sen!2s"
+    }
+  }
+}
