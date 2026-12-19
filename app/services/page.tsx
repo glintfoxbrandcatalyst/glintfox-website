@@ -9,10 +9,13 @@ import { ArrowRight, Film, Box, PenTool, Terminal, Globe, Share2, Compass } from
 import servicesContent from "@/content/services.json"
 
 export const metadata: Metadata = {
-  title: servicesContent.metadata?.title ?? "Services | Glintfox Brand Catalyst",
+  title: "Services",
   description:
     servicesContent.metadata?.description ??
     "Explore our full suite of cinematography, CGI, brand design, web development, PR, social media, and DVC marketing services.",
+  alternates: {
+    canonical: "/services",
+  },
 }
 
 const SERVICE_ICONS: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties }>> = {
@@ -139,9 +142,9 @@ export default function ServicesPage() {
                           >
                             <IconComponent className="w-5 h-5" style={{ color: srv.color }} />
                           </div>
-                          <h3 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-foreground group-hover:text-white transition-colors duration-300">
+                          <h2 className="font-display font-black text-lg md:text-xl uppercase tracking-wider text-foreground group-hover:text-white transition-colors duration-300">
                             {srv.title}
-                          </h3>
+                          </h2>
                         </div>
 
                         <p className="text-foreground-secondary text-xs sm:text-sm font-sans leading-relaxed font-medium mb-7">

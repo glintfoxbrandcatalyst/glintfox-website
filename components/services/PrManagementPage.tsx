@@ -269,9 +269,9 @@ export default function PrManagementPage() {
                     <span className="font-anton text-5xl md:text-6xl font-black text-[#EDA100] tracking-tight inline-block">
                       {stat.value}
                     </span>
-                    <h4 className="mt-3 text-xs font-mono font-bold text-white/70 uppercase tracking-widest flex items-center justify-center gap-2">
+                    <h3 className="mt-3 text-xs font-mono font-bold text-white/70 uppercase tracking-widest flex items-center justify-center gap-2">
                       <IconComp className="w-4 h-4 text-[#EDA100]" /> {stat.label}
-                    </h4>
+                    </h3>
                   </GlassyNoiseCard>
                 )
               })}

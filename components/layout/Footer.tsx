@@ -137,9 +137,9 @@ export function Footer() {
 
           {/* Column 2: Navigation Links */}
           <div className="col-span-1 md:col-span-3">
-            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
+            <p className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
               {FOOTER_CONTENT.navigation.heading}
-            </h4>
+            </p>
             <ul className="flex flex-col gap-4">
               {FOOTER_CONTENT.navigation.links.map((item) => (
                 <li key={item.href}>
@@ -157,9 +157,9 @@ export function Footer() {
 
           {/* Column 3: Contact details */}
           <div className="col-span-1 md:col-span-3">
-            <h4 className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
+            <p className="mb-6 text-xs font-bold uppercase tracking-widest text-white/50">
               {FOOTER_CONTENT.contact.heading}
-            </h4>
+            </p>
             <ul className="flex flex-col gap-4 font-sans text-sm font-semibold text-white/80">
               {FOOTER_CONTENT.contact.items.map((item) => (
                 <li key={item.label}>

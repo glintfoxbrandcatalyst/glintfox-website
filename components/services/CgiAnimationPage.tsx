@@ -82,10 +82,10 @@ export default function CgiAnimationPage() {
                   <div className="w-full h-40 rounded-2xl overflow-hidden bg-black mb-4">
                     <OptimizedVideo src={HERO.floatingCards[0]?.video ?? "/new-images/services/cgi/cgi-2.mp4"} priority className="w-full h-full object-cover" />
                   </div>
-                  <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
+                  <p className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Box className="w-3.5 h-3.5 text-[#818cf8]" />
                     {HERO.floatingCards[0]?.title}
-                  </h4>
+                  </p>
                   <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[0]?.subtitle}</p>
                 </GlassyNoiseCard>
               </div>
@@ -95,10 +95,10 @@ export default function CgiAnimationPage() {
                   <div className="w-full h-32 rounded-xl overflow-hidden bg-black mb-3">
                     <OptimizedVideo src={HERO.floatingCards[1]?.video ?? "/new-images/services/cgi/cgi-3.mp4"} priority className="w-full h-full object-cover" />
                   </div>
-                  <h4 className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
+                  <p className="font-display font-black text-xs uppercase tracking-wider text-white flex items-center gap-1.5">
                     <Cpu className="w-3.5 h-3.5 text-[#818cf8]" />
                     {HERO.floatingCards[1]?.title}
-                  </h4>
+                  </p>
                   <p className="text-[10px] text-foreground-muted mt-1 font-semibold">{HERO.floatingCards[1]?.subtitle}</p>
                 </GlassyNoiseCard>
               </div>
@@ -118,7 +118,7 @@ export default function CgiAnimationPage() {
                       {panel.tag}
                     </Badge>
                     <GrainHeading
-                      as="h3"
+                      as="h2"
                       gradient={CGI_GRADIENT}
                       className="whitespace-normal px-0 py-0 text-[clamp(1.6rem,3.2vw,2.6rem)]"
                     >
@@ -168,9 +168,9 @@ export default function CgiAnimationPage() {
                       <IconComp className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="font-anton text-3xl font-black tracking-tight text-white">
+                      <h3 className="font-anton text-3xl font-black tracking-tight text-white">
                         {stat.value}
-                      </h4>
+                      </h3>
                       <p className="text-[10px] text-foreground-muted uppercase tracking-widest font-bold font-sans mt-1">
                         {stat.label}
                       </p>

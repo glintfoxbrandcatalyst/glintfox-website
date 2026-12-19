@@ -3,8 +3,13 @@ import HomeExperience from "@/components/home/HomeExperience"
 import homeContent from "@/content/home.json"
 
 export const metadata: Metadata = {
-  title: homeContent.metadata.title,
+  title: {
+    absolute: `${homeContent.metadata.title} | Karachi, Pakistan`,
+  },
   description: homeContent.metadata.description,
+  alternates: {
+    canonical: "/",
+  },
 }
 
 export default function Home() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import React from "react"
 import CinematographyPage from "@/components/services/CinematographyPage"
@@ -7,6 +8,8 @@ import WebDevelopmentPage from "@/components/services/WebDevelopmentPage"
 import PrManagementPage from "@/components/services/PrManagementPage"
 import SocialMediaPage from "@/components/services/SocialMediaPage"
 import DvcMarketingPage from "@/components/services/DvcMarketingPage"
+import { JsonLd } from "@/components/seo/JsonLd"
+import { SITE, absoluteUrl, getServiceBySlug } from "@/lib/site"
 import cinematographyContent from "@/content/services/cinematography.json"
 import cgiAnimationContent from "@/content/services/cgi-animation.json"
 import brandDesignContent from "@/content/services/brand-design.json"
@@ -14,6 +17,8 @@ import webDevelopmentContent from "@/content/services/web-development.json"
 import prManagementContent from "@/content/services/pr-management.json"
 import socialMediaContent from "@/content/services/social-media.json"
 import dvcMarketingContent from "@/content/services/dvc-marketing.json"
+
+export const dynamicParams = false
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -27,52 +32,149 @@ const SERVICE_METADATA: Record<string, { title: string; description: string }> =
   "pr-management": prManagementContent.metadata,
   "social-media": socialMediaContent.metadata,
   "dvc-marketing": dvcMarketingContent.metadata,
-  "visual-storytelling": dvcMarketingContent.metadata,
+}
+
+function stripBrandSuffix(title: string): string {
+  return title.replace(/\s*\|\s*Glint[Ff]ox(?:\s+Brand\s+Catalyst)?$/i, "").trim()
 }
 
 export async function generateStaticParams() {
-  return [
-    { slug: "cinematography" },
-    { slug: "cgi-animation" },
-    { slug: "brand-design" },
-    { slug: "web-development" },
-    { slug: "pr-management" },
-    { slug: "social-media" },
-    { slug: "dvc-marketing" },
-  ]
+  return SITE.services.map((service) => ({ slug: service.slug }))
 }
 
-export async function generateMetadata({ params }: PageProps) {
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  return (
-    SERVICE_METADATA[slug] ?? {
-      title: "Specialized Services | Glintfox Brand Catalyst",
+  const entry = SERVICE_METADATA[slug]
+
+  if (!entry) {
+    return {
+      title: "Specialized Services",
       description:
-        "Discover how our premium, data-backed services can elevate your brand equity, scale acquisitions, and command industry authority.",
+        "Explore GlintFox Brand Catalyst services across cinematography, CGI, brand design, web development, PR, social media, and DVC marketing.",
     }
-  )
+  }
+
+  const pageTitle = stripBrandSuffix(entry.title)
+  const canonicalPath = `/services/${slug}`
+  const canonicalUrl = absoluteUrl(canonicalPath)
+
+  return {
+    title: pageTitle,
+    description: entry.description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      siteName: SITE.name,
+      title: `${pageTitle} | ${SITE.name}`,
+      description: entry.description,
+      images: [
+        {
+          url: absoluteUrl(SITE.logo),
+          alt: `${pageTitle} — ${SITE.name}`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${pageTitle} | ${SITE.name}`,
+      description: entry.description,
+      images: [absoluteUrl(SITE.logo)],
+    },
+  }
+}
+
+function buildServiceJsonLd(slug: string) {
+  const service = getServiceBySlug(slug)
+  const meta = SERVICE_METADATA[slug]
+  if (!service || !meta) return null
+
+  const serviceUrl = absoluteUrl(service.href)
+  const organizationId = `${SITE.url}/#organization`
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${serviceUrl}#service`,
+        name: service.name,
+        serviceType: service.category,
+        description: meta.description,
+        url: serviceUrl,
+        provider: {
+          "@id": organizationId,
+        },
+        areaServed: {
+          "@type": "Country",
+          name: "Pakistan",
+        },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${serviceUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE.url,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Services",
+            item: absoluteUrl("/services"),
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.name,
+            item: serviceUrl,
+          },
+        ],
+      },
+    ],
+  }
 }
 
 export default async function ServiceCategoryPage({ params }: PageProps) {
   const { slug } = await params
+  const schema = buildServiceJsonLd(slug)
 
+  let content: React.ReactNode
   switch (slug) {
     case "cinematography":
-      return <CinematographyPage />
+      content = <CinematographyPage />
+      break
     case "cgi-animation":
-      return <CgiAnimationPage />
+      content = <CgiAnimationPage />
+      break
     case "brand-design":
-      return <BrandDesignPage />
+      content = <BrandDesignPage />
+      break
     case "web-development":
-      return <WebDevelopmentPage />
+      content = <WebDevelopmentPage />
+      break
     case "pr-management":
-      return <PrManagementPage />
+      content = <PrManagementPage />
+      break
     case "social-media":
-      return <SocialMediaPage />
+      content = <SocialMediaPage />
+      break
     case "dvc-marketing":
-    case "visual-storytelling":
-      return <DvcMarketingPage />
+      content = <DvcMarketingPage />
+      break
     default:
       notFound()
   }
+
+  return (
+    <>
+      {schema && <JsonLd id={`service-schema-${slug}`} data={schema} />}
+      {content}
+    </>
+  )
 }

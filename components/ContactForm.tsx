@@ -22,7 +22,14 @@ const INITIAL_STATE: ContactActionState = {
   submissionId: 0,
 }
 
-export function ContactForm({ defaultInterest }: { defaultInterest?: string } = {}) {
+export function ContactForm({
+  defaultInterest,
+  headingAs = "h3",
+}: {
+  defaultInterest?: string
+  headingAs?: "h2" | "h3"
+} = {}) {
+  const HeadingTag = headingAs
   const [state, formAction, isPending] = useActionState(submitContactForm, INITIAL_STATE)
   const formRef = useRef<HTMLFormElement>(null)
 
@@ -71,9 +78,9 @@ export function ContactForm({ defaultInterest }: { defaultInterest?: string } = 
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#FFA41B]">
             {CONTACT_FORM.eyebrow}
           </p>
-          <h3 className="mt-2 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
+          <HeadingTag className="mt-2 font-display text-2xl font-bold uppercase text-white sm:text-3xl">
             {CONTACT_FORM.heading}
-          </h3>
+          </HeadingTag>
         </div>
 
         <input

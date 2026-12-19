@@ -1,12 +1,16 @@
+import type { Metadata } from "next"
 import React from "react"
 import { ContactBanner } from "@/components/ContactBanner"
 import { Badge } from "@/components/ui/badge"
 import { MapPin, Mail, Phone } from "lucide-react"
 import contactContent from "@/content/contact.json"
 
-export const metadata = {
-  title: contactContent.metadata.title,
+export const metadata: Metadata = {
+  title: "Contact Us",
   description: contactContent.metadata.description,
+  alternates: {
+    canonical: "/contact",
+  },
 }
 
 const HQ = contactContent.sections.headquarters
@@ -23,7 +27,7 @@ export default function ContactPage() {
       {/* Main Sections */}
       <main className="flex-grow pt-24 md:pt-32">
         {/* Dark Mode Contact Form */}
-        <ContactBanner />
+        <ContactBanner headingAs="h1" />
 
         {/* Embedded Map Section */}
         <section className="relative w-full pb-20 md:pb-28 bg-background text-foreground px-6">
@@ -58,9 +62,9 @@ export default function ContactPage() {
                         <IconComponent className="w-5 h-5" />
                       </div>
                       <div className="flex flex-col justify-center">
-                        <h4 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">
+                        <h3 className="text-[11px] font-bold uppercase tracking-widest text-foreground-muted mb-1">
                           {detail.label}
-                        </h4>
+                        </h3>
                         {detail.href ? (
                           <a
                             href={detail.href}
@@ -84,6 +88,7 @@ export default function ContactPage() {
             <div className="col-span-1 lg:col-span-7 w-full">
               <div className="relative w-full rounded-3xl overflow-hidden border border-border bg-surface shadow-2xl aspect-[16/10] md:aspect-[16/9]">
                 <iframe
+                  title="GlintFox Brand Catalyst Location Map"
                   src={HQ.mapEmbedUrl}
                   className="absolute inset-0 w-full h-full border-0  invert-[0.9] contrast-[0.92] transition-opacity duration-300 hover:opacity-95"
                   allowFullScreen={true}

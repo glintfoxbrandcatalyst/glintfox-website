@@ -7,9 +7,13 @@ const CONTACT_SECTION = homeContent.sections.contactForm
 
 export type ContactBannerProps = {
   defaultInterest?: string
+  headingAs?: "h1" | "h2"
 }
 
-export function ContactBanner({ defaultInterest }: ContactBannerProps = {}) {
+export function ContactBanner({ defaultInterest, headingAs = "h2" }: ContactBannerProps = {}) {
+  const HeadingTag = headingAs
+  const formHeadingTag = headingAs === "h1" ? "h2" : "h3"
+
   return (
     <section id="contact" className="agency-home relative py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
@@ -20,10 +24,10 @@ export function ContactBanner({ defaultInterest }: ContactBannerProps = {}) {
               {CONTACT_SECTION.eyebrow}
             </span>
           </div>
-          <h2 className="font-display text-[clamp(2.6rem,5.5vw,4.65rem)] font-extrabold uppercase leading-[0.9] text-white">
+          <HeadingTag className="font-display text-[clamp(2.6rem,5.5vw,4.65rem)] font-extrabold uppercase leading-[0.9] text-white">
             {CONTACT_SECTION.heading.prefix}{" "}
             <span className="text-gradient-catalyst">{CONTACT_SECTION.heading.highlight}</span>
-          </h2>
+          </HeadingTag>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">
             {CONTACT_SECTION.description}
           </p>
@@ -79,7 +83,7 @@ export function ContactBanner({ defaultInterest }: ContactBannerProps = {}) {
           </div>
         </div>
 
-        <ContactForm defaultInterest={defaultInterest} />
+        <ContactForm defaultInterest={defaultInterest} headingAs={formHeadingTag} />
       </div>
     </section>
   )

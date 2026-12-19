@@ -103,7 +103,7 @@ export default function SocialMediaPage() {
                   <div className="flex items-center gap-2 mb-3">
                     <div className="w-8 h-8 rounded-full bg-[#D70145] flex items-center justify-center font-bold text-white">RS</div>
                     <div>
-                      <h5 className="font-bold text-white text-[11px]">{SOCIAL_POST_PREVIEW?.handle}</h5>
+                      <p className="font-bold text-white text-[11px]">{SOCIAL_POST_PREVIEW?.handle}</p>
                       <p className="text-[9px] text-white/45">{SOCIAL_POST_PREVIEW?.timestamp}</p>
                     </div>
                   </div>
@@ -205,7 +205,7 @@ export default function SocialMediaPage() {
                 {METRICS.badge}
               </Badge>
               <GrainHeading
-                as="h3"
+                as="h2"
                 gradient={CRIMSON_GRADIENT}
                 className="whitespace-normal px-2 text-[clamp(1.6rem,3.6vw,2.8rem)]"
               >
