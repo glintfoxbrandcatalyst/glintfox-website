@@ -24,8 +24,8 @@ export function ContactBanner({ defaultInterest, headingAs = "h2" }: ContactBann
               {CONTACT_SECTION.eyebrow}
             </span>
           </div>
-          <HeadingTag className="font-display text-[clamp(2.6rem,5.5vw,4.65rem)] font-extrabold uppercase leading-[0.9] text-white">
-            {CONTACT_SECTION.heading.prefix}{" "}
+          <HeadingTag className="font-display text-[clamp(2.6rem,5.5vw,4.65rem)] font-extrabold uppercase leading-[0.9]">
+            <span className="text-grain-white">{CONTACT_SECTION.heading.prefix}</span>{" "}
             <span className="text-gradient-catalyst">{CONTACT_SECTION.heading.highlight}</span>
           </HeadingTag>
           <p className="mt-6 max-w-lg text-sm leading-relaxed text-white/65 sm:text-base">

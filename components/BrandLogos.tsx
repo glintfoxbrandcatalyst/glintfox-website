@@ -69,7 +69,7 @@ export const BrandLogos = () => {
         <p className="font-mono text-[10px] font-medium uppercase tracking-[0.2em] text-[#00B4FF] sm:text-xs sm:tracking-[0.22em]">
           {BRAND_LOGOS_SECTION.eyebrow}
         </p>
-        <h2 className="mt-2.5 font-display text-2xl font-bold uppercase tracking-tight text-white sm:mt-3 sm:text-3xl md:text-4xl">
+        <h2 className="text-grain-white mt-2.5 inline-block font-display text-2xl font-bold uppercase tracking-tight sm:mt-3 sm:text-3xl md:text-4xl">
           {BRAND_LOGOS_SECTION.heading}
         </h2>
       </div>

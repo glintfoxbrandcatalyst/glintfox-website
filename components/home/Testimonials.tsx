@@ -76,8 +76,8 @@ export default function Testimonials() {
                 {TESTIMONIALS_SECTION.eyebrow}
               </span>
             </div>
-            <h2 className="font-display text-[clamp(1.95rem,7.8vw,4.35rem)] font-extrabold uppercase leading-[0.95] text-white sm:text-[clamp(2.5rem,5.2vw,4.35rem)] sm:leading-[0.9]">
-              {TESTIMONIALS_SECTION.heading.prefix}{" "}
+            <h2 className="font-display text-[clamp(1.95rem,7.8vw,4.35rem)] font-extrabold uppercase leading-[0.95] sm:text-[clamp(2.5rem,5.2vw,4.35rem)] sm:leading-[0.9]">
+              <span className="text-grain-white">{TESTIMONIALS_SECTION.heading.prefix}</span>{" "}
               <span className="text-gradient-catalyst">{TESTIMONIALS_SECTION.heading.highlight}</span>
             </h2>
           </div>

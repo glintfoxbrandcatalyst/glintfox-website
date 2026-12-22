@@ -181,6 +181,8 @@ html.lenis, html.lenis body {
   isolation: isolate;
   background: var(--background);
   color: var(--foreground);
+  --grain-white-uri: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncG type='linear' slope='0.65' intercept='0.48'/%3E%3CfeFuncB type='linear' slope='0.65' intercept='0.48'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-overlay-uri: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .agency-home .glass-panel {
@@ -195,11 +197,30 @@ html.lenis, html.lenis body {
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 164, 27, 0.08);
 }
 
-.agency-home .text-gradient-catalyst {
-  background: linear-gradient(115deg, #fff 8%, #ffa41b 45%, #ff6b1a 74%, #d9267a 98%);
+.agency-home .text-grain-white {
+  background-image:
+    var(--grain-white-uri),
+    linear-gradient(to top, rgba(165, 172, 186, 0.85) 0%, rgba(232, 236, 244, 0.96) 45%, #ffffff 100%);
+  background-size: 110px 110px, 100% 100%;
+  background-blend-mode: multiply, normal;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.agency-home .text-gradient-catalyst {
+  background-image:
+    var(--grain-overlay-uri),
+    linear-gradient(115deg, #fff 8%, #ffa41b 45%, #ff6b1a 74%, #d9267a 98%);
+  background-size: 128px 128px, 100% 100%;
+  background-blend-mode: overlay, normal;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 .agency-home .text-gradient-cobalt {

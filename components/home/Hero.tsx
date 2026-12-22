@@ -14,8 +14,8 @@ export default function Hero() {
     >
       <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
         <div className="lg:col-span-7">
-          <h1 className="font-display text-[clamp(3.35rem,7.8vw,6.85rem)] font-extrabold uppercase leading-[0.88] text-white">
-            {HERO.headline.line1} <br />
+          <h1 className="font-display text-[clamp(3.35rem,7.8vw,6.85rem)] font-extrabold uppercase leading-[0.88]">
+            <span className="text-grain-white">{HERO.headline.line1}</span> <br />
             <span className="text-gradient-catalyst">{HERO.headline.highlight}</span>
           </h1>
 

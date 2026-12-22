@@ -328,7 +328,7 @@ export default function ServicesStack() {
           </p>
           <h2
             id="services-heading"
-            className="max-w-4xl font-display text-3xl font-bold uppercase leading-[0.98] text-white sm:text-4xl md:text-5xl"
+            className="text-grain-white max-w-4xl font-display text-3xl font-bold uppercase leading-[0.98] sm:text-4xl md:text-5xl"
           >
             {SERVICES_SECTION.heading}
           </h2>
